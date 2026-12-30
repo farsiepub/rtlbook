@@ -170,6 +170,14 @@ def test_a_page_is_read_through_a_finder_registered_in_the_slot(monkeypatch):
     assert set(stages) == {"find", "read"} and all(v >= 0 for v in stages.values())  # the finder and the reader apart
     assert seen[0][0] is binarized and seen[0][1] is gray  # the finder sees both pages; a detector, the unbinarized
 
+    gray.paste(200, (0, 0, 400, 100))  # a watermark
+    gray.paste(120, (0, 100, 400, 200))
+    pl.read_lines(gray, binarized, key, exported=True)
+    assert [seen[-1][1].getpixel((5, y)) for y in (50, 150)] == [255, 120]  # an exported page's is hidden from it...
+    assert gray.getpixel((5, 50)) == 200  # ...and not from the reader
+    pl.read_lines(gray, binarized, key)
+    assert seen[-1][1] is gray  # a scan's page is as it was: its paper may be as dark
+
     Boxes.pad = (0, 0)  # a finder's own margin around a cut line (its boxes already grown): none here
     monkeypatch.setattr(pl, "_FINDERS", {})
     assert [ln.text for ln in pl.read_lines(gray, binarized, key)] == ["190x40", "290x40"]

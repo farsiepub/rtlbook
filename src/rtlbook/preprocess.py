@@ -105,3 +105,12 @@ def erase(img: Image.Image, boxes: list[tuple[int, int, int, int]], pad: int = 2
     for x0, y0, x1, y1 in boxes:
         draw.rectangle((x0 - pad, y0 - pad, x1 + pad, y1 - 1 + pad), fill=255)
     return out
+
+
+PALE = 180  # lighter than this (0 black, 255 white) is no print of an exported PDF's text
+
+
+def without_pale(gray: Image.Image) -> Image.Image:
+    """An exported page with its pale areas (a watermark, a tint) made white, for the line finder: a line under a
+    watermark is lost to it otherwise. Never for a scan: on dark paper that loses lines."""
+    return gray.point(lambda v: 255 if v > PALE else v)

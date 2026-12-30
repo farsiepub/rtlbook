@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Callable
 
 from rtlbook import finders, ocr, pdf, preprocess, readers
+from rtlbook.doctype import page_kind
 from rtlbook.languages import FARSI, Rules
 from rtlbook.model import Line, Page, Paragraph, Section
 
@@ -76,7 +77,8 @@ def _process_page(number: int, settings: dict) -> dict:
             lambda im, psm: ocr.ocr_words(im, settings["lang"], psm or settings["psm"]), img, rule))
         page.stages["read"] = round(time.perf_counter() - prepared, 3)  # Tesseract finds what it reads: one call
     else:
-        page.lines = read_lines(gray, img, {**settings, WORDS_FILE: words_file}, rule, page.stages)
+        exported = page_kind(pdf.page_info(_DOC, number - 1)).kind == "exported"
+        page.lines = read_lines(gray, img, {**settings, WORDS_FILE: words_file}, rule, page.stages, exported)
     page.seconds = round(time.perf_counter() - start, 2)
     return page.to_dict()
 
@@ -102,11 +104,12 @@ def _word_list(path: str | None):
 
 
 def read_lines(gray, img, settings: dict, rule: tuple[int, int, int, int] | None = None,
-               stages: dict | None = None) -> list[Line]:
+               stages: dict | None = None, exported: bool = False) -> list[Line]:
     """The line finder (finders.DEFAULT unless told otherwise) finds the lines on the page without reading
     them; each line is cut from the unbinarized page with a little padding and read alone by the line reader. Specks,
     pictures and lines read as nothing are dropped (Tesseract reading the page drops them too: it finds no letters
-    there). `stages` gets the seconds the finder took (find) and the reader (read)."""
+    there). `stages` gets the seconds the finder took (find) and the reader (read). On an `exported` PDF's page the
+    finder doesn't see what is pale (preprocess.without_pale); the reader does."""
     name, finder_name = settings["reader"], settings.get("finder", finders.DEFAULT)
     if name not in _READERS:
         _READERS[name] = readers.get(name, settings["lang"])
@@ -120,7 +123,7 @@ def read_lines(gray, img, settings: dict, rule: tuple[int, int, int, int] | None
     lowest, highest = (h * scale for h in finder.limits)
     lines = []
     start = time.perf_counter()
-    found_lines = finder.find(img, rule, gray)
+    found_lines = finder.find(img, rule, preprocess.without_pale(gray) if exported else gray)
     found_at = time.perf_counter()
     for found in found_lines:
         x0, y0, x1, y1 = found.box
