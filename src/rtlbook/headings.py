@@ -97,7 +97,8 @@ def numbered_title(text: str) -> str | None:
     return f"{number}- {rest}"
 
 
-SUNK_WIDTH = 0.6  # a title sunk on its opening page: narrower than this share of the text column...
+SUNK_WIDTH = 0.72  # a title sunk on its opening page: narrower than this share of the text column (a detector's box
+                   # grown around large type reaches 0.69; the narrowest line that is no title, an imprint, 0.75)...
 SUNK_CENTRE = 0.08  # ...its middle this near the column's middle (a share of its width)...
 SUNK_TEXT = 0.75  # ...and text under it: one of the next two rows at least this wide a share of the column
 SUNK_ALONE_CONF = 60  # a line alone on its page is a title (a half-title) only read with this confidence: else a picture

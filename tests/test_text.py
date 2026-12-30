@@ -602,6 +602,19 @@ def test_a_name_alone_on_the_cover_is_the_author_of_the_title_after_it():
     assert guess_title_author([page(1, title), page(2, _row("بخش یکم", 300, h=160), _row("نامی دیگر", 520)), *body]) == ("نام کتاب", None)
 
 
+def test_a_short_storys_head_is_left_out_though_its_title_is_in_big_type():
+    pages = []
+    for n in range(1, 21):
+        lines = [Line(BODY, (100, 300 + 60 * i, 900, 340 + 60 * i), 90.0) for i in range(12)]
+        if n == 10:  # the story's title, in type large enough for a heading, sunk on its opening page
+            lines = [Line("باغ سیب", (400, 420, 600, 500), 90.0)] + lines[5:]
+        elif n in (12, 14):  # its head, on two pages only
+            lines.insert(0, Line(f"باغ سیب {n}", (400, 240, 600, 280), 90.0))
+        pages.append(Page(n, "ocr", width=1000, height=1400, lines=lines))
+    paras = build_paragraphs(pages)
+    assert [p.text for p in paras if "باغ سیب" in p.text] == ["باغ سیب"]
+
+
 def test_title_page_labels_and_pen_names():
     from rtlbook.frontmatter import guess_title_author
 

@@ -134,15 +134,19 @@ def running_headers(pages: list[Page], min_share: float = 0.2) -> set[str]:
 def section_heads(pages: list[Page], line_h: float) -> set[str]:
     """Keys of running heads that change with the book's sections (the chapter's name over its
     pages), among the lines of a page's top or bottom row (_outermost, wherever the row is: a story's title sunk on
-    its opening page is counted with the heads that repeat it, on two pages only in a short story), short and not in
-    big type (a chapter's title on its first page, which its head repeats): OCR's readings of one head are counted together
+    its opening page is counted with the heads that repeat it, on two pages only in a short story; one in big type
+    counts so too, but is no head itself), short: OCR's readings of one head are counted together
     (_is_running_header), and a head is one that repeats within a stretch of pages (_in_stretch), however few pages
     its section has."""
     edge: dict[str, set[int]] = {}
+    big: list[tuple[str, int]] = []
     for p in pages:
         for ln in _outermost(p):  # a title sunk on its page too: it stays (is_furniture), and counts with its heads
-            if not _big_type(ln, line_h) and len(ln.text.split()) <= STRETCH_WORDS and len(k := _margin_key(ln.text)) >= 3:
-                edge.setdefault(k, set()).add(p.number)
+            if len(ln.text.split()) <= STRETCH_WORDS and len(k := _margin_key(ln.text)) >= 3:
+                if _big_type(ln, line_h):
+                    big.append((k, p.number))
+                else:
+                    edge.setdefault(k, set()).add(p.number)
     groups: list[tuple[set[str], set[int]]] = []  # one head's readings, and the pages they're on
     for k, nums in sorted(edge.items(), key=lambda kv: -len(kv[1])):
         if group := next((g for g in groups if _is_running_header(k, g[0])), None):
@@ -150,6 +154,10 @@ def section_heads(pages: list[Page], line_h: float) -> set[str]:
             group[1].update(nums)
         else:
             groups.append(({k}, set(nums)))
+    for k, n in big:
+        for keys, nums in groups:
+            if _is_running_header(k, keys):
+                nums.add(n)
     return {k for keys, nums in groups if _in_stretch(nums) for k in keys}
 
 

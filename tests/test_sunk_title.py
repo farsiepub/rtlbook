@@ -32,6 +32,14 @@ def test_a_title_alone_on_its_page():
     assert headings(Line("باغ سیب", TITLE, 20.0)) == []  # read badly: a picture
 
 
+def test_a_title_is_up_to_seven_tenths_of_the_column():
+    """A detector's box is grown around the ink: a title in very large type fills more of the column than its letters
+    do. A line three quarters of it wide, or more, is text or an imprint."""
+    wide = lambda share: Line("باغ سیب", (round(1000 - 700 * share), 1100, round(1000 + 700 * share), 1100 + LINE), 95.0)
+    assert headings(wide(0.7), *body(1700, 8)) == ["باغ سیب"] and headings(wide(0.7)) == ["باغ سیب"]
+    assert headings(wide(0.75), *body(1700, 8)) == [] and headings(wide(0.75)) == []
+
+
 def test_no_title():
     high = (850, 400, 1150, 400 + LINE)
     aside = (1400, 1100, RIGHT, 1100 + LINE)
