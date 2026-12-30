@@ -82,6 +82,31 @@ def test_one_note_under_a_rule_is_known_by_its_narrow_letters():
     assert find_notes(page("یک سطر کوتاه", x1=400)) == 0  # too few letters to tell
 
 
+def test_a_short_note_under_a_rule_needs_no_dash_after_its_number():
+    text = "۲۰ سال پیش در این شهر خانه ای بود که کسی در آن نبود"
+
+    def found(*foot, body=12, rule=1100):  # each line of the foot: its text and its width, in the text's own type
+        foot = [Line(t, (900 - w, rule + 20 + 70 * i, 900, rule + 70 + 70 * i), 90.0) for i, (t, w) in enumerate(foot)]
+        pages = [_page(1, [_text(200 + 70 * i) for i in range(body)] + foot, [(300, rule, 900, rule + 4)])] + \
+            [_page(n, [_text(200 + 70 * i) for i in range(13)]) for n in (2, 3)]
+        find_notes(pages)
+        return len(pages[0].notes)
+
+    assert found(("۲ همان کتاب", 170)) == 1
+    assert found(("۲. همان کتاب", 170), ("۳) کلمه", 120)) == 2
+    assert found(("۱۲", 40)) == found(("۱۲ .", 50)) == 0  # a page number
+    assert found(("همان کتاب", 150)) == 0  # no number
+    assert found((text, 800)) == 0  # the text's last line under a table's rule
+    assert found((text, 800), *[("متن کتاب در این سطر ادامه دارد", 800)] * 5, body=6, rule=680) == 0  # a chapter's text
+    assert found(*[(f"{n}. کلمه", 170) for n in "۱۲۳۴۵"], body=8, rule=800) == 0  # a list
+
+
+def test_a_footer_under_a_rule_with_its_page_number_is_no_note():
+    pages = [_page(n, [_text(200 + 70 * i) for i in range(13)] + [Line(f"{n} نام کتاب", (700, 1330, 900, 1375), 90.0)],
+                   [(100, 1310, 900, 1314)]) for n in range(11, 18)]
+    assert find_notes(pages) == 0
+
+
 def test_a_block_split_into_its_notes():
     from rtlbook.notes import split_notes
 

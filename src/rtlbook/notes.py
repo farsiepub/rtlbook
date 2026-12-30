@@ -3,8 +3,8 @@
 A scanned book sets its notes at the page's foot under a short rule, in smaller type, each "N - text" (sometimes
 several to a line). A page's foot is a footnote block when two of three signs agree: a printed rule above it,
 type smaller than the text's (its lines' height, the distance between them, or its letters' width), and a note's start,
-a number and a dash (at a line's start, or after another note on the line: a misread dash doesn't hide a block). Its
-lines move from the page's lines to its notes.
+a number and a dash (at a line's start, or after another note on the line: a misread dash doesn't hide a block; under a
+rule, one or two short lines need no dash). Its lines move from the page's lines to its notes.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from dataclasses import dataclass, replace
 from rtlbook.chars import TO_LATIN_DIGITS
 from rtlbook.furniture import _in_margin, _is_running_header, _margin_key, running_headers
 from rtlbook.model import Line, Page, usual_line_height
+from rtlbook.verse import _page_edges
 
 NOTE_TYPE = 0.88  # a note's lines are at most this share of the text's height, line spacing or letters' width
 WIDTH_LETTERS = 20  # a line's width tells its type's size only with more characters than this
@@ -23,6 +24,12 @@ NOTES_BELOW = 0.25  # a rule above notes is below this share of the page's heigh
                     # its notes, and their rule, above the middle); the rules above are a running head's
 NUMBERED = re.compile(r"^\s*[0-9۰-۹٠-٩]{1,3}\s*[-–—ـ]")  # "۳ - ..." starts a note
 NOTE_START = re.compile(r"(?:^|(?<=[\s.،؛]))[0-9۰-۹٠-٩]{1,3}\s*[-–—ـ]")  # ...at a line's start or after another
+
+# Under a rule, a note's start without its dash ("۲ همان کتاب", "۲. ..."), never a number alone (a page number). Only in
+# a block of a line or two, each this share of the text column wide or less: text or a list that happens to follow a
+# rule and open with a number has full lines, or more of them
+NUMBER_FIRST = re.compile(r"^\s*[0-9۰-۹٠-٩]{1,2}(?:\s*[.,:،)]\s*|\s*)(?=[^\W\d_])")
+SHORT_NOTE_LINES, SHORT_NOTE_WIDTH = 2, 0.4
 
 
 def _middle(ln: Line) -> float:
@@ -48,6 +55,12 @@ def _small(lines: list[Line], line_h: float, pitch: float | None, letter_w: floa
     return bool(pitch and steps) and statistics.median(steps) <= NOTE_TYPE * pitch
 
 
+def _short_note(block: list[Line], column: tuple[float, float] | None) -> bool:
+    """A line or two under a rule, short in the text `column` (its left and right edges), opening with a number."""
+    return (column is not None and len(block) <= SHORT_NOTE_LINES and NUMBER_FIRST.match(block[0].text) is not None
+            and all(ln.bbox[2] - ln.bbox[0] <= SHORT_NOTE_WIDTH * (column[1] - column[0]) for ln in block))
+
+
 def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[int] = frozenset(),
          letter_w: float | None = None) -> list[Line]:
     """The page's footnote block, or nothing. Its top is the lowest rule with lines below it (below the running
@@ -68,11 +81,12 @@ def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[in
             if lines[i].bbox[3] - lines[i].bbox[1] > NOTE_TYPE * line_h and not close:
                 break
             run.insert(0, lines[i])
-        numbered = [i for i, ln in enumerate(run) if NUMBERED.match(ln.text)]
-        block = run[numbered[0]:] if numbered else []
+        first = next((i for i, ln in enumerate(run) if NUMBERED.match(ln.text)), None)
+        block = run[first:] if first is not None else []
     if not block or len(block) == len(lines):
         return []
-    signs = bool(rules) + _small(block, line_h, pitch, letter_w) + any(NOTE_START.search(ln.text) for ln in block)
+    numbered = any(NOTE_START.search(ln.text) for ln in block) or bool(rules) and _short_note(block, _page_edges(page))
+    signs = bool(rules) + _small(block, line_h, pitch, letter_w) + numbered
     return block if signs >= 2 else []
 
 

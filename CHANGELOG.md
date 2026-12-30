@@ -29,6 +29,7 @@ top of its opening page becomes a heading.
   were known by their lines' height alone, and a detector's boxes are nearly as high for small type as for the text's.
   In 38 pages of *Neyrangestan*, two pages' notes more; the other books' notes are the same.
   Narrower letters count as smaller type too, however high the boxes: one note under a rule has no spacing to go by.
+  And under a rule, one or two short lines that open with a number need no dash after it.
 - **The regression's books:** *Neyrangestan* (1963) joins for its footnotes, 38 pages; *The Blind Owl* (1936) leaves:
   handwritten, it is unreadable with any finder.
 - **A scan's lines are found by a text detector,** PP-OCRv6 small (`ppocr.py`), instead of Tesseract's layout;
