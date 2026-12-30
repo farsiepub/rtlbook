@@ -1,75 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="572" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
-<style>text { fill: #1f2328 } .label, .caption { fill: #59636e } .c3 { fill: #008a17 } .c4 { fill: #ee7fac } @media (prefers-color-scheme: dark) { .c3 { fill: #0aac23 } .c4 { fill: #e24d8b } } @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>
-<text x="0" y="18" font-size="14" font-weight="600">Words wrong, %, Arabic (lower is better)</text>
-<text x="0.0" y="66" font-weight="600">Gibran 1908, scan</text>
-<text class="label" x="120.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="130.0" y="91" width="146.8" height="14" rx="2" fill="#2f6fb0"/>
-<text x="282.8" y="98.0" dy="0.35em" font-weight="600">46.3</text>
-<text class="label" x="120.0" y="122.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
-<rect x="130.0" y="115" width="131.6" height="14" rx="2" class="c3"/>
-<text x="267.6" y="122.0" dy="0.35em">41.5</text>
-<text class="label" x="120.0" y="146.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
-<rect x="130.0" y="139" width="72.6" height="14" rx="2" class="c4"/>
-<text x="208.6" y="146.0" dy="0.35em">22.9</text>
-<text class="label" x="120.0" y="170.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
-<rect x="130.0" y="163" width="203.3" height="14" rx="2" fill="#8c959f"/>
-<text x="339.3" y="170.0" dy="0.35em">64.1</text>
-<line x1="130.0" x2="130.0" y1="86" y2="182" stroke="#8c959f"/>
-<text x="486.0" y="66" font-weight="600">Zaydan 1923, scan</text>
-<text class="label" x="606.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="616.0" y="91" width="139.9" height="14" rx="2" fill="#2f6fb0"/>
-<text x="761.9" y="98.0" dy="0.35em" font-weight="600">44.1</text>
-<text class="label" x="606.0" y="122.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
-<rect x="616.0" y="115" width="137.3" height="14" rx="2" class="c3"/>
-<text x="759.3" y="122.0" dy="0.35em">43.3</text>
-<text class="label" x="606.0" y="146.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
-<rect x="616.0" y="139" width="64.4" height="14" rx="2" class="c4"/>
-<text x="686.4" y="146.0" dy="0.35em">20.3</text>
-<text class="label" x="606.0" y="170.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
-<rect x="616.0" y="163" width="216.9" height="14" rx="2" fill="#8c959f"/>
-<text x="838.9" y="170.0" dy="0.35em">68.4</text>
-<line x1="616.0" x2="616.0" y1="86" y2="182" stroke="#8c959f"/>
-<text x="0.0" y="236" font-weight="600">Taha Hussein 1926, scan</text>
-<text class="label" x="120.0" y="268.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="130.0" y="261" width="109.4" height="14" rx="2" fill="#2f6fb0"/>
-<text x="245.4" y="268.0" dy="0.35em" font-weight="600">34.5</text>
-<text class="label" x="120.0" y="292.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
-<rect x="130.0" y="285" width="94.8" height="14" rx="2" class="c3"/>
-<text x="230.8" y="292.0" dy="0.35em">29.9</text>
-<text class="label" x="120.0" y="316.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
-<rect x="130.0" y="309" width="41.9" height="14" rx="2" class="c4"/>
-<text x="177.9" y="316.0" dy="0.35em">13.2</text>
-<text class="label" x="120.0" y="340.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
-<rect x="130.0" y="333" width="174.1" height="14" rx="2" fill="#8c959f"/>
-<text x="310.1" y="340.0" dy="0.35em">54.9</text>
-<line x1="130.0" x2="130.0" y1="256" y2="352" stroke="#8c959f"/>
-<text x="486.0" y="236" font-weight="600">al-Jahiz, Hindawi 2021, exported</text>
-<text class="label" x="606.0" y="268.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="616.0" y="261" width="56.5" height="14" rx="2" fill="#2f6fb0"/>
-<text x="678.5" y="268.0" dy="0.35em" font-weight="600">17.8</text>
-<text class="label" x="606.0" y="292.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
-<rect x="616.0" y="285" width="53.3" height="14" rx="2" class="c3"/>
-<text x="675.3" y="292.0" dy="0.35em">16.8</text>
-<text class="label" x="606.0" y="316.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
-<rect x="616.0" y="309" width="14.3" height="14" rx="2" class="c4"/>
-<text x="636.3" y="316.0" dy="0.35em">4.5</text>
-<text class="label" x="606.0" y="340.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
-<rect x="616.0" y="333" width="148.7" height="14" rx="2" fill="#8c959f"/>
-<text x="770.7" y="340.0" dy="0.35em">46.9</text>
-<line x1="616.0" x2="616.0" y1="256" y2="352" stroke="#8c959f"/>
-<text x="0.0" y="406" font-weight="600">Morocco&#x27;s constitution 1996, exported</text>
-<text class="label" x="120.0" y="438.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="130.0" y="431" width="2.5" height="14" rx="2" fill="#2f6fb0"/>
-<text x="138.5" y="438.0" dy="0.35em" font-weight="600">0.8</text>
-<text class="label" x="120.0" y="462.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
-<rect x="130.0" y="455" width="3.5" height="14" rx="2" class="c3"/>
-<text x="139.5" y="462.0" dy="0.35em">1.1</text>
-<text class="label" x="120.0" y="486.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
-<rect x="130.0" y="479" width="5.7" height="14" rx="2" class="c4"/>
-<text x="141.7" y="486.0" dy="0.35em">1.8</text>
-<text class="label" x="120.0" y="510.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
-<rect x="130.0" y="503" width="157.3" height="14" rx="2" fill="#8c959f"/>
-<text x="293.3" y="510.0" dy="0.35em">49.6</text>
-<line x1="130.0" x2="130.0" y1="426" y2="522" stroke="#8c959f"/>
-<text class="caption" x="0" y="566" font-size="12">One scale for all five. Blue and bold: what the engine starts with in Arabic. Grey: a Farsi model.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="716" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<style>text { fill: #1f2328 } .label, .caption { fill: #59636e } .c3 { fill: #008a17 } .c4 { fill: #ee7fac } .c6 { fill: #6a4ce2 } .c7 { fill: #8a6d00 } @media (prefers-color-scheme: dark) { .c3 { fill: #0aac23 } .c4 { fill: #e24d8b } .c6 { fill: #9887ef } .c7 { fill: #a08018 } } @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>
+<text x="0" y="18" font-size="14" font-weight="600">Line readers, Arabic: words wrong by book, and speed</text>
+<text x="0.0" y="66" font-weight="600">Gibran 1908, scan: words wrong, % (lower is better)</text>
+<text class="label" x="132.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
+<rect x="142.0" y="91" width="152.1" height="14" rx="2" fill="#2f6fb0"/>
+<text x="300.1" y="98.0" dy="0.35em" font-weight="600">46.3</text>
+<text class="label" x="132.0" y="122.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
+<rect x="142.0" y="115" width="136.4" height="14" rx="2" class="c3"/>
+<text x="284.4" y="122.0" dy="0.35em">41.5</text>
+<text class="label" x="132.0" y="146.0" dy="0.35em" text-anchor="end">PG-OCR Arabic v1</text>
+<rect x="142.0" y="139" width="58.8" height="14" rx="2" class="c6"/>
+<text x="206.8" y="146.0" dy="0.35em">17.9</text>
+<text class="label" x="132.0" y="170.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
+<rect x="142.0" y="163" width="75.2" height="14" rx="2" class="c4"/>
+<text x="223.2" y="170.0" dy="0.35em">22.9</text>
+<text class="label" x="132.0" y="194.0" dy="0.35em" text-anchor="end">Waraqa Turath H96</text>
+<rect x="142.0" y="187" width="64.7" height="14" rx="2" class="c7"/>
+<text x="212.7" y="194.0" dy="0.35em">19.7</text>
+<text class="label" x="132.0" y="218.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
+<rect x="142.0" y="211" width="210.6" height="14" rx="2" fill="#8c959f"/>
+<text x="358.6" y="218.0" dy="0.35em">64.1</text>
+<line x1="142.0" x2="142.0" y1="86" y2="230" stroke="#8c959f"/>
+<text x="506.0" y="66" font-weight="600">Zaydan 1923, scan: words wrong, % (lower is better)</text>
+<text class="label" x="638.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
+<rect x="648.0" y="91" width="144.9" height="14" rx="2" fill="#2f6fb0"/>
+<text x="798.9" y="98.0" dy="0.35em" font-weight="600">44.1</text>
+<text class="label" x="638.0" y="122.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
+<rect x="648.0" y="115" width="142.3" height="14" rx="2" class="c3"/>
+<text x="796.3" y="122.0" dy="0.35em">43.3</text>
+<text class="label" x="638.0" y="146.0" dy="0.35em" text-anchor="end">PG-OCR Arabic v1</text>
+<rect x="648.0" y="139" width="58.2" height="14" rx="2" class="c6"/>
+<text x="712.2" y="146.0" dy="0.35em">17.7</text>
+<text class="label" x="638.0" y="170.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
+<rect x="648.0" y="163" width="66.7" height="14" rx="2" class="c4"/>
+<text x="720.7" y="170.0" dy="0.35em">20.3</text>
+<text class="label" x="638.0" y="194.0" dy="0.35em" text-anchor="end">Waraqa Turath H96</text>
+<rect x="648.0" y="187" width="65.4" height="14" rx="2" class="c7"/>
+<text x="719.4" y="194.0" dy="0.35em">19.9</text>
+<text class="label" x="638.0" y="218.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
+<rect x="648.0" y="211" width="224.7" height="14" rx="2" fill="#8c959f"/>
+<text x="878.7" y="218.0" dy="0.35em">68.4</text>
+<line x1="648.0" x2="648.0" y1="86" y2="230" stroke="#8c959f"/>
+<text x="0.0" y="284" font-weight="600">Taha Hussein 1926, scan: words wrong, % (lower is better)</text>
+<text class="label" x="132.0" y="316.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
+<rect x="142.0" y="309" width="113.4" height="14" rx="2" fill="#2f6fb0"/>
+<text x="261.4" y="316.0" dy="0.35em" font-weight="600">34.5</text>
+<text class="label" x="132.0" y="340.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
+<rect x="142.0" y="333" width="98.2" height="14" rx="2" class="c3"/>
+<text x="246.2" y="340.0" dy="0.35em">29.9</text>
+<text class="label" x="132.0" y="364.0" dy="0.35em" text-anchor="end">PG-OCR Arabic v1</text>
+<rect x="142.0" y="357" width="31.5" height="14" rx="2" class="c6"/>
+<text x="179.5" y="364.0" dy="0.35em">9.6</text>
+<text class="label" x="132.0" y="388.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
+<rect x="142.0" y="381" width="43.4" height="14" rx="2" class="c4"/>
+<text x="191.4" y="388.0" dy="0.35em">13.2</text>
+<text class="label" x="132.0" y="412.0" dy="0.35em" text-anchor="end">Waraqa Turath H96</text>
+<rect x="142.0" y="405" width="43.0" height="14" rx="2" class="c7"/>
+<text x="191.0" y="412.0" dy="0.35em">13.1</text>
+<text class="label" x="132.0" y="436.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
+<rect x="142.0" y="429" width="180.4" height="14" rx="2" fill="#8c959f"/>
+<text x="328.4" y="436.0" dy="0.35em">54.9</text>
+<line x1="142.0" x2="142.0" y1="304" y2="448" stroke="#8c959f"/>
+<text x="506.0" y="284" font-weight="600">al-Jahiz 2021, exported: words wrong, % (lower is better)</text>
+<text class="label" x="638.0" y="316.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
+<rect x="648.0" y="309" width="58.5" height="14" rx="2" fill="#2f6fb0"/>
+<text x="712.5" y="316.0" dy="0.35em" font-weight="600">17.8</text>
+<text class="label" x="638.0" y="340.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
+<rect x="648.0" y="333" width="55.2" height="14" rx="2" class="c3"/>
+<text x="709.2" y="340.0" dy="0.35em">16.8</text>
+<text class="label" x="638.0" y="364.0" dy="0.35em" text-anchor="end">PG-OCR Arabic v1</text>
+<rect x="648.0" y="357" width="15.1" height="14" rx="2" class="c6"/>
+<text x="669.1" y="364.0" dy="0.35em">4.6</text>
+<text class="label" x="638.0" y="388.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
+<rect x="648.0" y="381" width="14.8" height="14" rx="2" class="c4"/>
+<text x="668.8" y="388.0" dy="0.35em">4.5</text>
+<text class="label" x="638.0" y="412.0" dy="0.35em" text-anchor="end">Waraqa Turath H96</text>
+<rect x="648.0" y="405" width="15.4" height="14" rx="2" class="c7"/>
+<text x="669.4" y="412.0" dy="0.35em">4.7</text>
+<text class="label" x="638.0" y="436.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
+<rect x="648.0" y="429" width="154.1" height="14" rx="2" fill="#8c959f"/>
+<text x="808.1" y="436.0" dy="0.35em">46.9</text>
+<line x1="648.0" x2="648.0" y1="304" y2="448" stroke="#8c959f"/>
+<text x="0.0" y="502" font-weight="600">Constitution 1996, exported: words wrong, % (lower is better)</text>
+<text class="label" x="132.0" y="534.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
+<rect x="142.0" y="527" width="2.6" height="14" rx="2" fill="#2f6fb0"/>
+<text x="150.6" y="534.0" dy="0.35em" font-weight="600">0.8</text>
+<text class="label" x="132.0" y="558.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
+<rect x="142.0" y="551" width="3.6" height="14" rx="2" class="c3"/>
+<text x="151.6" y="558.0" dy="0.35em">1.1</text>
+<text class="label" x="132.0" y="582.0" dy="0.35em" text-anchor="end">PG-OCR Arabic v1</text>
+<rect x="142.0" y="575" width="0.3" height="14" rx="2" class="c6"/>
+<text x="148.3" y="582.0" dy="0.35em">0.1</text>
+<text class="label" x="132.0" y="606.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
+<rect x="142.0" y="599" width="5.9" height="14" rx="2" class="c4"/>
+<text x="153.9" y="606.0" dy="0.35em">1.8</text>
+<text class="label" x="132.0" y="630.0" dy="0.35em" text-anchor="end">Waraqa Turath H96</text>
+<rect x="142.0" y="623" width="2.6" height="14" rx="2" class="c7"/>
+<text x="150.6" y="630.0" dy="0.35em">0.8</text>
+<text class="label" x="132.0" y="654.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
+<rect x="142.0" y="647" width="163.0" height="14" rx="2" fill="#8c959f"/>
+<text x="311.0" y="654.0" dy="0.35em">49.6</text>
+<line x1="142.0" x2="142.0" y1="522" y2="666" stroke="#8c959f"/>
+<text x="506.0" y="502" font-weight="600">Seconds a page to read, 1 thread (lower is better)</text>
+<text class="label" x="638.0" y="534.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
+<rect x="648.0" y="527" width="38.4" height="14" rx="2" fill="#2f6fb0"/>
+<text x="692.4" y="534.0" dy="0.35em" font-weight="600">1.35</text>
+<text class="label" x="638.0" y="558.0" dy="0.35em" text-anchor="end">PP-OCRv5 Arabic</text>
+<rect x="648.0" y="551" width="48.6" height="14" rx="2" class="c3"/>
+<text x="702.6" y="558.0" dy="0.35em">1.71</text>
+<text class="label" x="638.0" y="582.0" dy="0.35em" text-anchor="end">PG-OCR Arabic v1</text>
+<rect x="648.0" y="575" width="149.8" height="14" rx="2" class="c6"/>
+<text x="803.8" y="582.0" dy="0.35em">5.27</text>
+<text class="label" x="638.0" y="606.0" dy="0.35em" text-anchor="end">Waraqa v1</text>
+<rect x="648.0" y="599" width="72.5" height="14" rx="2" class="c4"/>
+<text x="726.5" y="606.0" dy="0.35em">2.55</text>
+<text class="label" x="638.0" y="630.0" dy="0.35em" text-anchor="end">Waraqa Turath H96</text>
+<rect x="648.0" y="623" width="230.0" height="14" rx="2" class="c7"/>
+<text x="884.0" y="630.0" dy="0.35em">8.09</text>
+<text class="label" x="638.0" y="654.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.1</text>
+<rect x="648.0" y="647" width="163.8" height="14" rx="2" fill="#8c959f"/>
+<text x="817.8" y="654.0" dy="0.35em">5.76</text>
+<line x1="648.0" x2="648.0" y1="522" y2="666" stroke="#8c959f"/>
+<text class="caption" x="0" y="710" font-size="12">The five books share one scale. Blue and bold: what the engine starts with in Arabic. Grey: a Farsi model.</text>
 </svg>

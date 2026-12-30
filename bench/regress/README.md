@@ -40,9 +40,10 @@ checked text is also scored, letters and words wrong.
 
 ## Adding a book
 
-The books are fixed and kept by hand: nothing adds one. A book joins only when it covers what no book here does (a
-layout, a period of print, a feature of the script: long verse in two columns, say), and its row above says which.
-What each one costs:
+The regression stays thin, its books fixed and kept by hand: nothing adds one. A bug gets a small test on made-up
+sentences first. A book joins only when that can't show the problem and no book here covers it (a layout, a period of
+print, a feature of the script: long verse in two columns, say), with only the pages it needs, and replaces one that
+covers the same where it can. Its row above says what it covers. What each one costs:
 
 - **Time in CI**, by its pages when it is read from its PDF (about 2 seconds a page on CI's 2 CPUs; the regression
   job stops at 90 minutes).
