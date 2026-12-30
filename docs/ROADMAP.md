@@ -48,7 +48,9 @@ Where the engine is weakest, in the order to work on it (2026-12-16; none is a r
 Each has its item under §4. Text clean-up, structure, the EPUB and validation hold up.
 
 ### Replaceable models, and an engine that leaves reading to them
-The work that follows from the two aims (§1), in this order, each step measured alone on the regression's books:
+The work that follows from the two aims (§1), in this order, each step measured alone on the regression's books. Prose,
+titles, notes and their marks, lines lost, time and memory decide; verse and couplets, not fully supported yet, are
+reported apart and decide nothing, unless a change makes them much worse (2026-12-29):
 - **The line finder (on trial):** Tesseract's layout against PP-OCRv5 mobile and PP-OCRv6 small, with the same reader
   and margins, on tilted, curved and close-set verse pages too. Measured so far (2026-12-14): v5 mobile (Ketab OCR's
   detector, ONNX, 4.8 MB, Apache-2.0) gives one clean box a printed line (1932 book: 24 lines where Tesseract gives
