@@ -28,9 +28,9 @@ Useful `convert` options:
 | `--crop 0.075` | Cut page frames/borders before OCR |
 | `--drop-lines REGEX` | Remove watermark or banner lines |
 | `--min-line-conf 40` | Drop OCR lines below this confidence |
-| `--reader tesseract` | Read every PDF's lines with Tesseract: five times faster on a scan, many more letters wrong (default `auto`: a scan's lines by ParisaOCR, an exported PDF's whole pages by Tesseract; `page`: whole pages always) |
+| `--reader tesseract` | Read every PDF's lines with Tesseract: five times faster on a scan, many more letters wrong (default `auto`: lines by ParisaOCR, 0.1 for a scan and 0.2 for an exported PDF; `page`: Tesseract, whole pages, as exported PDFs in another language than Farsi are always read) |
 | `--scan-reader tesseract` | With `--reader auto`: Tesseract for a scan's lines only |
-| `--finder tesseract` | Find a scan's lines with Tesseract's layout analysis (default `ppocrv6-small`, a text detector) |
+| `--finder tesseract` | Find the lines with Tesseract's layout analysis (default `ppocrv6-small`, a text detector) |
 | `--no-split-joined` | Keep words run together as read (scans only; see below) |
 | `--verse` | A book of verse set flush right, one half-line a line: lines, stanzas and poem titles kept (see below) |
 | `--words FILE` | A word list that decides the gaps ParisaOCR is unsure of (scans only; see below) |
@@ -48,7 +48,7 @@ size for a book without chapters), `--no-embed-font`, `--no-check-script`, and t
 What `convert` does:
 - **OCRs every page**, exported PDFs too: the text stored in Persian PDFs is rarely usable (wrong character codes,
   words in reversed order). A scan's lines are found by PP-OCRv6's text detector and read by
-  ParisaOCR's model; an exported PDF's pages are read by Tesseract.
+  ParisaOCR's models: 0.1 for a scan, 0.2 for an exported PDF.
 - **Cleans up the text:** Persian letters and digits, commas misread as `»`/`ء`/`,`, mirrored parentheses, stray
   marks, running heads and watermarks.
 - **Splits words run together** in scans (`ورفتم` → `و رفتم`), using word lists (`joined_words_split` in
@@ -144,8 +144,8 @@ What the figures mean, and how the engine itself is measured from release to rel
 ## The published image
 
 What the image carries, each with its license beside it: rtlbook (Apache-2.0, `/app`), Tesseract's `tessdata_best`
-models (Apache-2.0, `/opt/tessdata`), PP-OCRv6 small (Apache-2.0, `/opt/models/ppocrv6-small`), ParisaOCR's model
-(Apache-2.0, `/opt/models/parisaocr`), Lilak's word list (Apache-2.0, `/opt/words`), the Parastoo font (SIL OFL 1.1,
+models (Apache-2.0, `/opt/tessdata`), PP-OCRv6 small (Apache-2.0, `/opt/models/ppocrv6-small`), ParisaOCR's models
+(Apache-2.0, `/opt/models/parisaocr` and `parisaocr-02`), Lilak's word list (Apache-2.0, `/opt/words`), the Parastoo font (SIL OFL 1.1,
 `/opt/fonts`), epubcheck and its libraries (BSD-3-Clause, MIT, MPL-2.0, W3C; `/opt/epubcheck/licenses`), Python
 packages (MIT, BSD, Apache-2.0, ISC; the libraries inside OpenCV's, FFmpeg's among them under LGPL-2.1, are listed in
 its `LICENSE-3RD-PARTY.txt`), and Debian 12 packages (Tesseract, Leptonica, OpenJDK and the base system: Apache-2.0,

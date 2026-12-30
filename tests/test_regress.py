@@ -118,9 +118,9 @@ def test_a_book_converted_from_its_saved_pages(tmp_path):
     from typer.testing import CliRunner
 
     from rtlbook.cli import app
-    from rtlbook.pipeline import OcrSettings, cache_key
+    from rtlbook.pipeline import OcrSettings, cache_key, reader_for
 
-    _saved_book(tmp_path / "b", cache_key(OcrSettings()))
+    _saved_book(tmp_path / "b", cache_key(OcrSettings(reader=reader_for("auto", "exported"))))
     saved = (tmp_path / "b" / "pages" / "0001.json").read_text("utf-8")
     assert saved.count("\n") > 10 and '"seconds": 0' in saved  # a text line to a line, for diffs
     out = tmp_path / "out"
@@ -129,7 +129,7 @@ def test_a_book_converted_from_its_saved_pages(tmp_path):
     assert "ما در خانه ماندیم" in (out / "w" / "paragraphs.txt").read_text("utf-8") and (out / "b.epub").exists()
     assert (out / "w" / "notes.txt").read_text("utf-8") == ""  # no notes in it
 
-    _saved_book(tmp_path / "c", {**cache_key(OcrSettings()), "revision": 0})  # the OCR changed since
+    _saved_book(tmp_path / "c", {**cache_key(OcrSettings(reader=reader_for("auto", "exported"))), "revision": 0})  # the OCR changed since
     r = CliRunner().invoke(app, ["convert", str(tmp_path / "c"), "-o", str(out / "c.epub"), "--work", str(out / "c")])
     assert r.exit_code == 2 and "other OCR settings" in r.output
 

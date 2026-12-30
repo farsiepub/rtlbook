@@ -23,6 +23,7 @@ from rtlbook.doctype import PageKind, confidence_message, document_type, page_ki
 
 if TYPE_CHECKING:
     from rtlbook.backmatter import BackPage
+    from rtlbook.pipeline import OcrSettings
 
 COVER_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}  # --cover: suffix to media type
 
@@ -91,9 +92,18 @@ def page_kinds(pdf_path: Path, numbers: list[int]) -> list[PageKind]:
     return [page_kind(pdf.page_info(doc, n - 1)) for n in numbers]
 
 
-def check_script_of(pdf_path: Path, numbers: list[int], lang: str, digest: str | None = None) -> script.ScriptCheck:
+def check_script_of(pdf_path: Path, numbers: list[int], settings: OcrSettings, cache: Path, jobs: int, digest: str,
+                    on_done=None) -> script.ScriptCheck | script.Letters:
+    """Whether the book is in its language (script.py). A Farsi book's pages are read as the conversion reads them and
+    left in its page `cache`, so nothing is read twice."""
+    from rtlbook.pipeline import PARISAOCR, extract_pages
+
+    lang = settings.lang
+    if lang.split("+")[0] == "fas" and settings.reader in PARISAOCR:
+        return script.check_letters(lambda todo: [[ln.text for ln in p.lines] for p in extract_pages(
+            pdf_path, todo, cache, settings, jobs, on_done)], numbers, digest)
     doc = pdf.open_book(pdf_path)
-    return script.check(lambda n: pdf.render(doc, n - 1, 300), numbers, lang, digest or pdf.digest(pdf_path))
+    return script.check(lambda n: pdf.render(doc, n - 1, 300), numbers, lang, digest)
 
 
 def select_pages(pdf_path: Path, pages: str | None, saved: dict | None) -> tuple[list[int], list[PageKind]]:
@@ -179,8 +189,21 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     on_event("doctype", kinds=kinds)
     digest = saved["digest"] if saved else pdf.digest(pdf_path)
     check_script = s.check_script and not saved  # saved pages have been read already
+    read_with = reader_for(s.reader, document_type(kinds).kind, s.scan_reader, lang)
+    settings = OcrSettings(s.dpi, lang, s.psm, s.binarize, s.crop, read_with, s.finder,
+                           str(s.words) if s.words else None)
+    removed = 0 if saved else claim_cache(work / "pages", digest)
+    timed: list[dict] = []  # the steps' seconds of each page read in this run (a cached page's were another run's)
+    checked: set[int] = set()  # pages the check read in this run
+
+    def read_for_check(page, from_cache: bool) -> None:
+        if not from_cache:
+            checked.add(page.number)
+            timed.append(page.stages)
+
     t0 = time.perf_counter()
-    scripts = check_script_of(pdf_path, numbers, lang, digest) if check_script else script.ScriptCheck(None)
+    scripts = check_script_of(pdf_path, numbers, settings, work / "pages", max(1, jobs), digest,
+                              read_for_check) if check_script else script.ScriptCheck(None)
     timings["script"] = time.perf_counter() - t0
     if check_script:
         on_event("script", check=scripts)
@@ -188,20 +211,17 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
              script=scripts.found, script_expected=scripts.expected)
     rules = languages.rules(lang)  # the language settled, once: every step after the reading goes by these
 
-    read_with = reader_for(s.reader, document_type(kinds).kind, s.scan_reader)
-    settings = OcrSettings(s.dpi, lang, s.psm, s.binarize, s.crop, read_with, s.finder,
-                           str(s.words) if s.words else None)
     t0 = time.perf_counter()
     cached = 0
     finished = 0
     on_event("ocr", total=len(numbers))
-    timed: list[dict] = []  # the steps' seconds of each page read in this run (a cached page's were another run's)
 
     def done(page, from_cache: bool) -> None:
         nonlocal cached, finished
+        from_cache = from_cache and page.number not in checked
         cached += from_cache
         finished += 1
-        if not from_cache and page.stages:
+        if not from_cache and page.stages and page.number not in checked:
             timed.append(page.stages)
         on_event("page", page=page.number, done=finished, total=len(numbers), cached=from_cache)
 
@@ -211,7 +231,7 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
         except ValueError as e:
             raise ConvertError(str(e))
     else:
-        if removed := claim_cache(work / "pages", digest):
+        if removed:
             on_event("message", text=f"{work} held {removed} pages read from another PDF: reading them again",
                      style="yellow")
         page_results = extract_pages(

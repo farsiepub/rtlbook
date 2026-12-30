@@ -92,6 +92,32 @@ note marks in a small check.
 **Not checked:** the other books. **Look again** after 0.28.0, now that finder and margins are chosen: the note marks
 it reads in Neyrangestan first ([ROADMAP](../docs/ROADMAP.md)); or with a new ParisaOCR model.
 
+### Exported PDFs
+*2026-12-30.* Can exported PDFs go the scans' way, PP-OCRv6 small's lines read by ParisaOCR fa-0.2, in place of Tesseract's whole pages?
+**Tested on:** seven books that aren't public, picked at random, 40 pages each. Three have stored text that rebuilds cleanly, a
+fourth (a decorative font) roughly:
+
+| Letters wrong | Tesseract | PP-OCRv6 and fa-0.2 | of |
+|---|---|---|---|
+| C | 1,455 | 531 | 32,045 |
+| D | 231 | 44 | 30,177 |
+| E | 173 | 48 | 53,769 |
+| F, decorative | 6,797 | 1,656 | 16,032 |
+
+Tomorrow, the regression's: 26 to 1 of 15,531. Speed the same (2.4 and 2.3 seconds a page); memory 2.1 GB against 0.9 with a page worker on every CPU. Joined words up a little (C 715 to 828), words wrong down all the same.
+**Mended on the way:** lines lost beside or under a watermark; a list taken for notes; 26 good lines dropped at pages' edges for
+low confidence. A looser box threshold brought none of the watermark's lines back. Whitening pale areas did, but on two scans on
+dark paper it lost 24 rows, so exported PDFs only.
+**Confidence:** on fa-0.1's scale a right "2- title" got 17 and was no heading. fa-0.2 now has its own (`readers.ParisaOCR02.SCALE`),
+matched to Tesseract's by letters wrong on C, D and E (its 98 to 72, 95 to 60, 93 to 52). In the eight books, 6,630 lines, two
+changed: that title is back, a stray mark is left out.
+**Decision:** the default for exported Farsi PDFs. **Not checked:** the other three books' letters (their stored text is scrambled).
+
+### Note marks in Neyrangestan
+*2026-12-30.* Which finder and reader link most of its 56 notes? fa-0.1: 33 on PP-OCRv6's lines, 39 on Tesseract's. fa-0.2: 44 on
+either. **Decision:** with fa-0.2, `--finder tesseract` is no longer needed for notes; scans get fa-0.2 only once the whole
+regression says so.
+
 ## Layout and paragraphs
 
 ### Paragraphs by their indent
@@ -125,6 +151,9 @@ Tesseract's lines, read by ParisaOCR fa-0.1. Today's check lets all four Arabic 
   Arabic pages. Limit tried: 0.8%.
 - **Confidence** alone fails: ParisaOCR reads English as surely as Farsi (94–100), handwritten Farsi at 78.5.
 
-**Decision:** the three together replace the check when Tesseract leaves (ROADMAP), confidence only as a warning; under about 300
-letters read, more pages are looked at and nothing is stopped. It takes 4.2 seconds a PDF against 1.5, unless the readings are kept.
-**Not checked:** new PDFs (the limits were set on these) and PP-OCRv6's lines. **Look again** with both, before Tesseract leaves.
+**Tried again (2026-12-30),** the same limits, 46 new PDFs, PP-OCRv6's lines and fa-0.2: 33 Farsi go on (2.1% or more of پ چ ژ گ), 5
+Arabic are told apart (0.4% at most; one page alone had 1.0%), Hebrew, Russian and English are stopped. Urdu, Pashto and one of two
+Ottoman books pass as Farsi. Tesseract's check let 4 of the 5 Arabic through. All six pages sampled gave the same answers.
+**Decision:** the alphabet and the four letters replace Tesseract's check for Farsi, on two pages, more up to six until 300 letters
+are read. The conversion uses the pages read. Confidence isn't used: `convert` warns of it after reading.
+**Not checked:** exported PDFs in other languages, beyond the first trial's five.

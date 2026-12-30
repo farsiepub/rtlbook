@@ -1,4 +1,6 @@
-"""Which writing system a book is in, checked before OCR: Tesseract's orientation and script detection (OSD,
+"""Is a book in the language it is read as, checked on a few pages before the rest is read.
+
+A Farsi book read by ParisaOCR: by the letters read (Letters). With another language or reader: Tesseract's orientation and script detection (OSD,
 --psm 0) on a few pages picked at random from the body of the book. OSD looks at the shapes on the page, not at the
 PDF's text layer, so it works on scans and on PDFs whose text layer is garbled (old Persian fonts often are). It
 names the script (Arabic covers Persian, Arabic, Urdu...), not the language; its confidence number varies too much
@@ -8,6 +10,7 @@ from __future__ import annotations
 
 import io
 import random
+import re
 import subprocess
 from collections import Counter
 from dataclasses import dataclass, field
@@ -95,4 +98,77 @@ def check(render, numbers: list[int], lang: str, seed: str) -> ScriptCheck:
         answers = Counter(s for s in result.seen.values() if s)
         if answers.total() >= SAMPLE or max(answers.values(), default=0) > SAMPLE / 2:  # decided: stop early
             break
+    return result
+
+
+LEAST = 2  # pages read at least: one page of an Arabic book can hold several foreign names
+ENOUGH = 300  # letters read before anything is said; pages are added up to TRIES
+OTHER = "Other"  # the script found when most letters read aren't Arabic script (which one it is, the reader can't tell)
+ARABIC_SHARE = 0.5  # at least this share of the letters in Arabic script, else another alphabet
+FARSI_SHARE = 0.008  # پ چ ژ گ among the Arabic-script letters: 1.2% or more in Farsi, 0.54% at most in Arabic, which
+                     # lacks them (Urdu and Pashto have them and pass; experiments/fa.md, "The script check")
+_ARABIC = re.compile("[\u0621-\u063a\u0641-\u064a\u067e\u0686\u0698\u06a9\u06af\u06cc]")
+_FARSI_ONLY = re.compile("[\u067e\u0686\u0698\u06af]")
+_LATIN = re.compile("[A-Za-z]")
+SHORT = 5  # a line of fewer characters than this is a page number or a speck: not counted
+
+
+@dataclass
+class Letters:
+    """What the pages read say about a book expected to be Farsi: its alphabet, and the letters Arabic lacks. Its
+    `found`, `expected`, `mismatch` and message() are ScriptCheck's, for the same callers."""
+
+    seen: dict[int, tuple[int, int, int]] = field(default_factory=dict)  # page → Arabic-script, Latin, پ چ ژ گ letters
+    expected: str = "Arabic"
+
+    def add(self, number: int, lines: list[str]) -> None:
+        text = "".join(t for t in lines if len(t.replace(" ", "")) >= SHORT)
+        self.seen[number] = tuple(len(r.findall(text)) for r in (_ARABIC, _LATIN, _FARSI_ONLY))
+
+    @property
+    def _sums(self) -> tuple[int, int, int]:
+        return tuple(sum(page[i] for page in self.seen.values()) for i in range(3))
+
+    @property
+    def enough(self) -> bool:
+        return sum(self._sums[:2]) >= ENOUGH
+
+    @property
+    def found(self) -> str | None:
+        """The script: "Arabic" (Farsi's too), OTHER, or None when too little was read."""
+        arabic, latin, _ = self._sums
+        return None if not self.enough else "Arabic" if arabic >= ARABIC_SHARE * (arabic + latin) else OTHER
+
+    @property
+    def not_farsi(self) -> bool:
+        """Arabic script, but nearly without the letters only Farsi has."""
+        arabic, _, farsi = self._sums
+        return self.found == "Arabic" and farsi < FARSI_SHARE * arabic
+
+    @property
+    def mismatch(self) -> bool:
+        return self.found == OTHER or self.not_farsi
+
+    def message(self) -> str:
+        pages = "pages " + ", ".join(map(str, sorted(self.seen)))
+        if self.found is None:
+            return f"Language: no clear answer, too little text ({pages})."
+        if self.found == OTHER:
+            return (f"Language: not Farsi, another alphabet ({pages}). This book is probably in another language: OCR "
+                    "would produce nonsense.")
+        share = f"{self._sums[2] / self._sums[0]:.1%} of the letters are pe, che, zhe and gaf"
+        if self.not_farsi:
+            return (f"Language: probably Arabic, not Farsi: only {share} ({pages}). Read as Farsi, expect many "
+                    "misread letters.")
+        return f"Language: Farsi, or another with its letters ({share}; {pages})."
+
+
+def check_letters(read, numbers: list[int], seed: str) -> Letters:
+    """Sampled pages read until they hold ENOUGH letters. `read(numbers)` gives each page's lines of text."""
+    result, pages = Letters(), sample_pages(numbers, seed)
+    todo, pages = pages[:LEAST], pages[LEAST:]
+    while todo:
+        for n, lines in zip(todo, read(todo)):
+            result.add(n, lines)
+        todo, pages = ([], []) if result.enough else (pages[:1], pages[1:])
     return result

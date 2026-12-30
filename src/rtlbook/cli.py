@@ -4,6 +4,7 @@ import collections
 import json
 import os
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Annotated, Optional
@@ -45,7 +46,7 @@ def print_doctype(kinds: list[PageKind]) -> None:
     console.print(f"[green]{dt.message()}[/]" if dt.supported else f"[yellow]{dt.message()}[/]")
 
 
-def print_script(check: script.ScriptCheck) -> None:
+def print_script(check: script.ScriptCheck | script.Letters) -> None:
     console.print(f"[yellow]{check.message()}[/]" if check.mismatch else check.message())
 
 
@@ -71,14 +72,18 @@ def inspect(
     pdf_path: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help=INPUT_HELP)],
     pages: Annotated[Optional[str], typer.Option(help="Page selection, e.g. 1-20,35")] = None,
     json_out: Annotated[Optional[Path], typer.Option("--json", help="Write per-page results as JSON")] = None,
-    lang: Annotated[str, typer.Option(help="OCR language(s) the book should be in; its script is checked on a few pages")] = "fas",
+    lang: Annotated[str, typer.Option(help="OCR language(s) the book should be in; checked on a few pages")] = "fas",
 ) -> None:
-    """Say what kind of document this is (exported PDF or scan), whether it's supported yet, and its script."""
+    """Say what kind of document this is (exported PDF or scan), whether it's supported yet, and whether it's in the language expected."""
+    from rtlbook.pipeline import OcrSettings, cpus, reader_for
+
     start = time.perf_counter()
     numbers = parse_pages(pages, len(pdf.open_book(pdf_path)))
     kinds = page_kinds(pdf_path, numbers)
     print_doctype(kinds)
-    print_script(check_script_of(pdf_path, numbers, lang))
+    settings = OcrSettings(lang=lang, reader=reader_for("auto", document_type(kinds).kind, lang=lang))
+    with tempfile.TemporaryDirectory() as cache:  # the pages it reads, for nothing else here
+        print_script(check_script_of(pdf_path, numbers, settings, Path(cache), cpus(), pdf.digest(pdf_path)))
     console.print(f"[dim]{len(kinds)} pages inspected in {time.perf_counter() - start:.1f}s[/]")
     if json_out:
         json_out.write_text(json.dumps([k.__dict__ for k in kinds], indent=1), encoding="utf-8")
@@ -126,7 +131,7 @@ def convert(
     chunk_pages: Annotated[int, typer.Option(help="Pages per EPUB section when no chapters are found")] = 20,
     progress: Annotated[str, typer.Option(help="Progress output: bar, or json (one JSON line per event on stderr, for other programs)")] = "bar",
     check_script: Annotated[bool, typer.Option(help="Before OCR, check that a few pages are in the OCR language's script")] = True,
-    reader: Annotated[str, typer.Option(help="How lines are read: auto (a scan's lines cut and read one by one by ParisaOCR, an exported PDF's whole pages by Tesseract), page (Tesseract reads whole pages in one call), or a line reader: parisaocr, tesseract")] = "auto",
+    reader: Annotated[str, typer.Option(help="How lines are read: auto (lines cut and read one by one by ParisaOCR: 0.1 for a scan, 0.2 for an exported PDF; an exported PDF in another language than Farsi: page), page (Tesseract reads whole pages in one call), or a line reader: parisaocr, tesseract")] = "auto",
     scan_reader: Annotated[str, typer.Option(help="With --reader auto, the line reader for a scan's lines: parisaocr (fewer letters wrong) or tesseract (five times faster)")] = "parisaocr",
     finder: Annotated[str, typer.Option(help="What finds the lines a line reader reads: ppocrv6-small (a text detector) or tesseract (its layout analysis); not used when Tesseract reads whole pages")] = "ppocrv6-small",
     split_joined: Annotated[bool, typer.Option(help="Split words run together after a letter that never joins the next (Farsi scans; the image's word lists)")] = True,

@@ -19,7 +19,7 @@ words that the engine's output gets wrong; a checked text is one a person has co
 differs between an old printing and today's (Arabic `ي`/`ك`, digits, half-spaces, vowel marks) counts as equal. Words
 wrong runs far above letters wrong: one wrong letter, or a word joined to its neighbour or split in two, makes the
 whole word wrong. Today (0.21.0): a whole 1963 printing, 118 pages, 0.43% of letters and 8.8% of words wrong; hand-checked
-pages of a 1932 printing, 0.3% of letters; an exported story, 0.5%.
+pages of a 1932 printing, 0.3% of letters. Since 0.29.0: an exported story, 1 letter of 15,531.
 
 **Four instruments,** each for one question:
 

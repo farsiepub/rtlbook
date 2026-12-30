@@ -5,7 +5,8 @@ publishes the engine's image and puts it on GitHub's Releases page. A version's 
 When the version changes is at the end, under "Versions and releases"; how to release, in the README.
 
 ## 0.29.0 (unreleased)
-Farsi's own steps no longer run on books in other languages. Farsi books come out as before.
+Exported PDFs are read by the same kind of models as scans, and Farsi's own steps no longer run on books in other
+languages.
 
 - **What a language turns on is in one table** (`languages.py`), chosen by `--lang` once the PDF is inspected. With
   `--lang ara`, letters and digits stay as read (ي and ك were made Persian), a hamza at a word's end is never taken for
@@ -14,8 +15,15 @@ Farsi's own steps no longer run on books in other languages. Farsi books come ou
 - **A line at a page's edge read with little confidence stays when it is spaced as the text** (`furniture.py`); only one
   standing apart is dropped as junk. Three Drops: letters wrong 63 -> 54 (the last line of page 71 was dropped); the
   regression's other books are the same.
+- **Exported Farsi PDFs are read as scans are:** lines found by PP-OCRv6 small, each read alone, by ParisaOCR fa-0.2 (now
+  in the image). Letters wrong fall to about a third or less on three books against their own stored text, at the same
+  speed (Tomorrow: 26 to 1 of 15,531). Memory rises: 2.1 GB against 0.9 on Tomorrow with a page worker on
+  every CPU; fewer (`-j`) take less. `--reader page` brings Tesseract's whole pages back; exported PDFs in other languages keep them.
+- **Lines beside or under a watermark are kept,** and a page all in small type (a list) is no footnote.
+- **The script check tells Arabic from Farsi,** by the letters read on two to six pages, which the conversion then uses.
 - **For programs that call the engine:** `conversion.language` and `conversion.Language` are now `languages.rules` and
-  `languages.Rules`.
+  `languages.Rules`. In the `start` event and `report.json`, a book in another alphabet has the script `Other` (it was
+  `Latin`, `Hebrew`…), and `report.json`'s script pages hold letter counts.
 
 ## 0.28.0 (2026-12-30)
 A scan's lines are found by a text detector, paragraphs start where the print sets a line in, and a title sunk at the

@@ -7,7 +7,7 @@ import pytest
 
 from rtlbook import book, conversion, frontmatter, languages, regress
 from rtlbook.model import Line, Page
-from rtlbook.pipeline import OcrSettings, cache_key
+from rtlbook.pipeline import OcrSettings, cache_key, reader_for
 
 # Correct Arabic: yeh, alef maksura, kaf, teh marbuta, hamza at words' ends (and no comma, which would look like a
 # book whose commas were misread), mi- before a dash at a line's end, and words Farsi would write with a half-space
@@ -21,7 +21,8 @@ def _saved(folder, lines, lang):
     (folder / "pages").mkdir(parents=True)
     for n in (1, 2):
         page = Page(n, "ocr", 2000, 3000, [Line(w, (300, 400 + 80 * i, 1700, 460 + 80 * i), 95.0)
-                                           for i, w in enumerate(lines)], settings=cache_key(OcrSettings(lang=lang)))
+                                           for i, w in enumerate(lines)], settings=cache_key(
+                                                   OcrSettings(lang=lang, reader=reader_for("auto", "exported", lang=lang))))
         (folder / "pages" / f"{n:04d}.json").write_text(regress._page_json(page.to_dict()), "utf-8")
     (folder / "source.json").write_text(json.dumps({
         "name": "b", "pdf": "b.pdf", "pages": None, "page_count": 2, "digest": "0" * 64,

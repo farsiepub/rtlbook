@@ -138,14 +138,20 @@ def read_lines(gray, img, settings: dict, rule: tuple[int, int, int, int] | None
     return lines
 
 
-def reader_for(choice: str, document: str, scan_reader: str = "parisaocr") -> str:
+PARISAOCR = ("parisaocr", "parisaocr-02")
+EXPORTED_READER = "parisaocr-02"  # an exported Farsi PDF's
+
+
+def reader_for(choice: str, document: str, scan_reader: str = "parisaocr", lang: str = "fas") -> str:
     """The reader setting for --reader `choice` ("auto", PAGE or a line reader) and the document type: auto reads a
     scan's lines one by one with `scan_reader` (--scan-reader; ParisaOCR by default: on old print a tenth of
-    Tesseract's letters wrong, five times slower) and an exported PDF's whole pages with Tesseract (ParisaOCR barely
-    better there, six times slower)."""
+    Tesseract's letters wrong, five times slower) and an exported PDF's with ParisaOCR 0.2 (a third of Tesseract's
+    letters wrong, as fast), but in another language than Farsi, which it can't read, its whole pages with Tesseract."""
     if choice != "auto":
         return choice
-    return scan_reader if document == "scan" else PAGE
+    if document == "scan":
+        return scan_reader
+    return EXPORTED_READER if lang.split("+")[0] == "fas" else PAGE
 
 
 def describe(settings: OcrSettings) -> dict[str, str]:
@@ -174,7 +180,7 @@ def cache_key(settings: OcrSettings) -> dict:
 def words_key(settings: OcrSettings) -> dict:
     """A word list in the cache key, by its content and the rule (gaps.RULE), only when there is one and the reader
     uses it (ParisaOCR): pages read without one keep their keys, the saved ones too."""
-    if not settings.words or settings.reader not in ("parisaocr", "parisaocr-02"):
+    if not settings.words or settings.reader not in PARISAOCR:
         return {}
     from rtlbook import gaps
 

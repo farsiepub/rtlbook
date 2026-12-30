@@ -76,8 +76,11 @@ not in the table has all of these off, and the EPUB's words in English:
 ## 4. Stages
 
 ### 4.1 Inspect
-`inspect` and `convert` tell a scan (page images) from an exported PDF, and check the script on up to six pages with
-Tesseract's script detection: a book in another script than the OCR language's is reported (`convert` goes on).
+`inspect` and `convert` tell a scan (page images) from an exported PDF, and check that a book is in Farsi on two to six
+sampled pages, by the letters read (`script.Letters`): under half in Arabic script, another alphabet; under 0.8% of
+پ چ ژ گ, Arabic. It is reported and `convert` goes on, using the pages read
+([trial](../experiments/fa.md#the-script-check)). Books in other languages, or read by Tesseract, get Tesseract's script
+detection.
 
 ### 4.2 Rendering
 Pages render at 300 DPI with `pypdfium2`.
@@ -86,13 +89,15 @@ Pages render at 300 DPI with `pypdfium2`.
 Grayscale and Otsu binarization; optional edge crop.
 
 ### 4.4 Layout and reading order
-- A scan's lines are found by PP-OCRv6 small, a text detector, its boxes side by side joined into rows (`ppocr.py`).
-  With `--finder tesseract`, and on exported PDFs, Tesseract's layout finds them (single column, `--psm 4`), and rows
+- Lines are found by PP-OCRv6 small, a text detector, its boxes side by side joined into rows (`ppocr.py`).
+  On an exported PDF it doesn't see what is pale (a watermark over a line); on a scan's dark paper that would lose lines.
+  With `--finder tesseract` Tesseract's layout finds them (single column, `--psm 4`), and rows
   of ink it lost are found again alone. With either, lines under a page's foot rule are found again, and two-column verse is split at wide gaps
   that line up down the page.
 - Slivers and specks (letters' tails, frame pieces) are dropped, and so is a mark taller than a line, about as wide as
   high, alone in its row and unreadable (a scan's stamp, a bit of a drawing); lines side by side read as one row, right to left.
-- Running heads and footers, also those that change by chapter, are left out; a row far below where pages start (a
+- Running heads and footers, also those that change by chapter, are left out, and a page's edge line read unsurely and
+  apart from the text; a row far below where pages start (a
   story's sunk title) is never taken for one.
 - Footnotes: a page's foot is its note block when two of three signs agree (a rule; type that is
   smaller, by its lines' height or its letters' width, or closer set; a note's number, its dash not
@@ -100,12 +105,13 @@ Grayscale and Otsu binarization; optional edge crop.
   matched to them.
 
 ### 4.5 Readers
-Two slots: a **finder** finds a scan's lines (PP-OCRv6 small, or Tesseract's layout) and a **reader** reads each line
+Two slots: a **finder** finds the lines (PP-OCRv6 small, or Tesseract's layout) and a **reader** reads each line
 cut out alone, 8 pixels more above and below and 12 at its ends (ParisaOCR; its confidence put on Tesseract's scale).
 Both models run with ONNX Runtime. PP-OCRv6 took the finder's place (decided 2026-12-30, after a review by eye): on
 Buried Alive 323 letters wrong against 365 with Tesseract's lines, words level, for twice the time finding (0.33 s a
 page) and 814 MB against 503 for a conversion with two page workers. Turned down: PP-OCRv5 mobile, wider margins and
-joining Tesseract's cut lines ([trials](../experiments/fa.md#finding-lines)). Exported PDFs are read as whole pages by Tesseract 5 (`fas`). Pages
+joining Tesseract's cut lines ([trials](../experiments/fa.md#finding-lines)). Exported PDFs are read by ParisaOCR
+fa-0.2 ([trial](../experiments/fa.md#exported-pdfs)), in another language than Farsi as whole pages by Tesseract 5. Pages
 are read in parallel, on the CPUs the container may use. Other readers (Ketab OCR, Bina) are compared in their own
 image, never shipped. Why these: [experiments](../experiments/README.md).
 

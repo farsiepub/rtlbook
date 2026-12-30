@@ -45,7 +45,12 @@ RUN mkdir -p /opt/models/ppocrv6-small && cd /opt/models/ppocrv6-small \
         https://github.com/givia/ParisaOCR/releases/download/v0.8.0/parisaocr-0.8.0-py3-none-any.whl \
     && unzip -q -j /tmp/parisaocr.whl parisaocr/models/ppocrv6-det-small.onnx \
         'parisaocr-0.8.0.dist-info/licenses/LICENSE' 'parisaocr-0.8.0.dist-info/licenses/NOTICE' \
-    && echo "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f  ppocrv6-det-small.onnx" | sha256sum -c \
+    && echo "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f  ppocrv6-det-small.onnx" | sha256sum -c
+# ParisaOCR 0.2, exported PDFs' line reader (readers.ParisaOCR02), out of the same package, with its LICENSE and NOTICE
+RUN mkdir -p /opt/models/parisaocr-02 && cd /opt/models/parisaocr-02 \
+    && echo "0f72b08ba19561729194f02344abc769cc7b3b3cf8811f48753b9abc19db4010  /tmp/parisaocr.whl" | sha256sum -c \
+    && unzip -q -j /tmp/parisaocr.whl parisaocr/models/parisaocr-fa-0.2.onnx \
+        'parisaocr-0.8.0.dist-info/licenses/LICENSE' 'parisaocr-0.8.0.dist-info/licenses/NOTICE' \
     && chmod -R a+rX /opt/models && rm /tmp/parisaocr.whl
 
 # ---- ParisaOCR's line reader as an ONNX file: PyTorch and Kraken stay in this stage ----
@@ -91,6 +96,7 @@ COPY --from=downloads /opt/epubcheck /opt/epubcheck
 COPY --from=downloads /opt/fonts /opt/fonts
 COPY --from=downloads /opt/words /opt/words
 COPY --from=downloads /opt/models/ppocrv6-small /opt/models/ppocrv6-small
+COPY --from=downloads /opt/models/parisaocr-02 /opt/models/parisaocr-02
 COPY --from=parisaocr /opt/models/parisaocr /opt/models/parisaocr
 # Tesseract's own Farsi word list, unpacked from the model: the everyday list for joined words (joined.py)
 RUN cd /tmp && combine_tessdata -u /opt/tessdata/fas.traineddata fas. >/dev/null \

@@ -61,14 +61,13 @@ figures: [experiments](../experiments/README.md).
     entries.
   - Known cost: fewer note marks read, so fewer notes linked (*Neyrangestan*: 33 of 56, 39 with Tesseract's lines); the
     notes themselves are kept. Tighter cuts don't help ([trial](../experiments/fa.md#line-finders)).
-- **One path for every PDF (after 0.28.0):** exported PDFs through the line finder and reader, as scans are, unless
-  that is clearly less accurate, or more than about twice as slow as Tesseract's whole page (being measured on
-  *Tomorrow*). Inspect's fork (DESIGN.md §4.1) goes, and Tesseract leaves the engine entirely (about 50 MB, and one
-  more program to keep up). Its script check is replaced by reading the same sampled pages: the alphabet written, the
-  share of پ چ ژ گ, and confidence only as a warning ([trial](../experiments/fa.md#the-script-check)); first tried on
-  new PDFs with the final finder, then in the whole converter. The Farsi word list taken from Tesseract's file
-  (`joined.py`) stays, as a plain file with its licence. **Condition:** before Tesseract leaves, *Neyrangestan*'s note
-  links are measured again: `--finder tesseract` is the only way to get more of them, and goes with it.
+- **One path for every PDF:** exported Farsi PDFs go through the line finder and reader since 0.29.0, and their script
+  check reads letters ([trials](../experiments/fa.md#exported-pdfs)). Left: the whole converter tried with it, then
+  Tesseract leaves the engine entirely (about 50 MB, and one more program to keep up), once other languages have a
+  reader and a check of their own. The Farsi word list taken from Tesseract's file
+  (`joined.py`) stays, as a plain file with its licence. *Neyrangestan*'s note links no
+  longer need `--finder tesseract` with fa-0.2 ([trial](../experiments/fa.md#note-marks-in-neyrangestan)); scans get fa-0.2
+  first, or lose that way to more of them.
   **In the same commit** (and whenever a default finder or reader changes): README's "Supported languages", its two Farsi
   rows made one, and [experiments](../experiments/README.md#by-model)' "By model".
 - **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after

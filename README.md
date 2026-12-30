@@ -39,7 +39,7 @@ who want to run the conversion themselves.
 | Language | Status | Finds lines | Reads |
 |---|---|---|---|
 | Farsi, scans | Supported | PP-OCRv6 small | ParisaOCR fa-0.1 |
-| Farsi, exported PDFs | Supported | Tesseract 5.3.0 | Tesseract 5.3.0 |
+| Farsi, exported PDFs | Supported | PP-OCRv6 small | ParisaOCR fa-0.2 |
 | Arabic | Being evaluated | – | – |
 | Urdu, Hebrew | Planned | – | – |
 
@@ -64,7 +64,7 @@ docker build -f docker/Dockerfile -t rtlbook:dev .
 # Create input/ and output/, then put your PDF in input/
 ./rtlbook init
 
-# Exported PDF or scan? Right script?
+# Exported PDF or scan? In Farsi?
 ./rtlbook inspect input/book.pdf
 
 # Convert to EPUB → output/book.epub
@@ -87,7 +87,7 @@ the OCR cache, so converting again with other options takes seconds. Both folder
 | `--cover IMAGE` | The cover (default: the largest image on page 1) |
 | `--drop-lines REGEX` | Remove watermark or banner lines |
 | `--corrections FILE` | A person's corrections of lines the engine read: a line's text, a heading, a line added or left out |
-| `--reader tesseract` | Read a scan with Tesseract too: faster, more letters wrong |
+| `--reader tesseract` | Read with Tesseract: a scan faster, more letters wrong |
 
 Every option, what `convert` does on its own (clean-up, half-spaces, chapters, footnotes), pages added after the text,
 and `eval`: [docs/USAGE.md](docs/USAGE.md).
@@ -124,7 +124,7 @@ What has been verified:
 Not yet done or known to be weak:
 - **Scans and accuracy are measured on few books so far:** on hand-checked pages of a 1932 letterpress scan, 0.3% of
   letters are misread (Tesseract alone: 6–8%); on a whole 1963 printing against its checked text, 0.36% of letters and
-  8.8% of words; an exported story against its own stored text, 0.5%. Typewriters aren't measured; ornamental frames
+  8.8% of words; an exported story against its own stored text, 1 letter of 15,531. Typewriters aren't measured; ornamental frames
   and very close lines can still turn into junk lines; a scan takes about five times as long as an exported PDF
   (about 5–6 s a page on one core).
 - **Layouts it doesn't handle yet:** a scan with two book pages to a PDF page comes out scrambled; long books
@@ -143,7 +143,7 @@ How it works: [DESIGN.md](docs/DESIGN.md). What's next: [ROADMAP.md](docs/ROADMA
 Every change is measured before it ships. *Letters wrong* and *words wrong* are the share of a checked text's letters
 and words that the output gets wrong, a checked text being one a person has compared with the print. In 0.28.0: a
 whole 1963 printing, 0.36% of letters and 8.8% of words. In 0.22.0: hand-checked pages of a 1932
-printing, 0.3% of letters; an exported story, 0.5%.
+printing, 0.3% of letters. Since 0.29.0: an exported story, 1 letter of 15,531.
 
 - **On every push:** the tests, and five public-domain books rebuilt from their saved OCR, where any changed
   paragraph fails.

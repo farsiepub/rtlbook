@@ -50,3 +50,38 @@ def test_check_stops_once_decided_and_skips_pages_without_an_answer(monkeypatch)
 def test_check_skipped_for_unknown_scripts(monkeypatch):
     monkeypatch.setattr(script, "osd", lambda image: 1 / 0)  # never called
     assert check(lambda n: None, [1, 2, 3], "xyz", "abc").seen == {}
+
+
+FARSI = "پدر چند ژاله و گل در باغ دید و به خانه برگشت"
+ARABIC = "ذهب الولد الى المدرسة ثم رجع الى البيت مع اخيه"
+
+
+def letters(*pages):
+    """The check on a book whose sampled pages hold these lines, in the order they are asked for."""
+    asked, given = [], iter(pages)
+
+    def read(numbers):
+        asked.append(len(numbers))
+        return [next(given) for _ in numbers]
+
+    return script.check_letters(read, list(range(1, 101)), "abc"), asked
+
+
+def test_farsi_goes_on_and_arabic_is_told_apart():
+    farsi, asked = letters([FARSI] * 10, [FARSI] * 10)
+    assert asked == [2] and farsi.found == "Arabic" and not farsi.mismatch
+    arabic, _ = letters([ARABIC] * 10, [ARABIC] * 9 + [ARABIC + " گ"])  # a foreign name in it changes nothing
+    assert arabic.found == arabic.expected and arabic.not_farsi and arabic.mismatch
+    assert "Arabic, not Farsi" in arabic.message()
+
+
+def test_another_alphabet_is_a_mismatch():
+    english, _ = letters(["The king of Persia came home"] * 20, [FARSI, "and the story ends here"] * 3)
+    assert english.found == script.OTHER and english.mismatch
+
+
+def test_more_pages_are_read_until_there_is_enough_text():
+    sparse, asked = letters([], ["12"], [FARSI] * 4, [FARSI] * 10)
+    assert asked == [2, 1, 1] and sparse.found == "Arabic"
+    empty, asked = letters(*[[]] * script.TRIES)
+    assert asked == [2, 1, 1, 1, 1] and empty.found is None and not empty.mismatch  # never stopped on too little

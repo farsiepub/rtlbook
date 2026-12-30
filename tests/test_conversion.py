@@ -4,12 +4,12 @@ import json
 import pytest
 
 from rtlbook import conversion
-from rtlbook.pipeline import OcrSettings, cache_key
+from rtlbook.pipeline import OcrSettings, cache_key, reader_for
 from tests.test_regress import _saved_book
 
 
 def test_a_book_converted_without_the_command(tmp_path):
-    _saved_book(tmp_path / "b", cache_key(OcrSettings()))
+    _saved_book(tmp_path / "b", cache_key(OcrSettings(reader=reader_for("auto", "exported"))))
     events = []
     s = conversion.Settings(tmp_path / "b", tmp_path / "b.epub", tmp_path / "w")
     report = conversion.run(s, lambda kind, **fields: events.append((kind, fields)))
@@ -20,7 +20,7 @@ def test_a_book_converted_without_the_command(tmp_path):
 
 
 def test_saved_pages_read_otherwise_are_refused(tmp_path):
-    _saved_book(tmp_path / "c", {**cache_key(OcrSettings()), "revision": 0})
+    _saved_book(tmp_path / "c", {**cache_key(OcrSettings(reader=reader_for("auto", "exported"))), "revision": 0})
     with pytest.raises(conversion.ConvertError, match="other OCR settings") as e:
         conversion.run(conversion.Settings(tmp_path / "c", tmp_path / "c.epub", tmp_path / "w"))
     assert e.value.code == 2
