@@ -20,12 +20,14 @@ languages.
   speed (Tomorrow: 26 to 1 of 15,531). Memory rises: 2.1 GB against 0.9 on Tomorrow with a page worker on
   every CPU; fewer (`-j`) take less. `--reader page` brings Tesseract's whole pages back; exported PDFs in other languages keep them.
 - **Lines beside or under a watermark are kept,** and a page all in small type (a list) is no footnote.
+- **`--lang` is required** by `convert` and `inspect` (`conversion.Settings.lang` too): the engine no longer assumes Farsi, and
+  says whether the book fits the language asked for. Add `--lang fas` to your commands.
 - **The script check tells Arabic from Farsi,** by the letters read on two to six pages, which the conversion then uses.
 - **For programs that call the engine:** `conversion.language` and `conversion.Language` are now `languages.rules` and
   `languages.Rules`. In the `start` event and `report.json`, a book in another alphabet has the script `Other` (it was
   `Latin`, `Hebrew`…), and `report.json`'s script pages hold letter counts. New in both
-  is `language` (`script.language` in the report): `fas`, `ara` (probably Arabic) or null. A check that fails no longer stops the conversion before
-  `start`.
+  (under `script` in the report): `language`, the one asked for, and `language_fits`: true, false or null (no answer).
+  A check that fails no longer stops the conversion before `start`.
 
 ## 0.28.0 (2026-12-30)
 A scan's lines are found by a text detector, paragraphs start where the print sets a line in, and a title sunk at the

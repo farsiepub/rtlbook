@@ -42,7 +42,7 @@ def _file(tmp_path, entries):
 
 def _convert(tmp_path, name, **options):
     work = tmp_path / f"{name}.work"
-    report = conversion.run(conversion.Settings(options.pop("source"), tmp_path / f"{name}.epub", work, **options))
+    report = conversion.run(conversion.Settings(options.pop("source"), tmp_path / f"{name}.epub", work, "fas", **options))
     with zipfile.ZipFile(tmp_path / f"{name}.epub") as z:
         epub = "\n".join(z.read(n).decode("utf-8") for n in z.namelist() if n.endswith(".xhtml"))
     return report, (work / "paragraphs.txt").read_text("utf-8"), epub
@@ -111,7 +111,7 @@ def test_an_entry_matching_no_line_stops_the_conversion(tmp_path):
     scan = _scan(tmp_path / "scan")
     fixes = _file(tmp_path, [{"page": 2, "bbox": [300, 1000, 1700, 1060], "text": "هیچ"}])
     with pytest.raises(conversion.ConvertError, match=r"page 2, box \[300, 1000, 1700, 1060\]: matches no line") as e:
-        conversion.run(conversion.Settings(scan, tmp_path / "b.epub", tmp_path / "w", corrections=fixes))
+        conversion.run(conversion.Settings(scan, tmp_path / "b.epub", tmp_path / "w", "fas", corrections=fixes))
     assert e.value.code == 2 and not (tmp_path / "b.epub").exists()
 
 
@@ -126,10 +126,10 @@ def test_a_file_of_another_shape_is_refused_before_the_ocr(tmp_path):
                 [{"page": 1, "bbox": [1, 2, 3, 4], "text": "x", "was": "y", "add": True}],  # and had no reading
                 [{"page": 1, "bbox": [1, 2, 3, 4], "text": "x", "spacing": "as-is"}]):  # gone in 0.26.0
         with pytest.raises(conversion.ConvertError, match="--corrections"):
-            conversion.run(conversion.Settings(scan, tmp_path / "b.epub", tmp_path / "w", corrections=_file(tmp_path, bad)))
+            conversion.run(conversion.Settings(scan, tmp_path / "b.epub", tmp_path / "w", "fas", corrections=_file(tmp_path, bad)))
     (tmp_path / "corrections.json").write_text("not json", "utf-8")
     with pytest.raises(conversion.ConvertError, match="not JSON"):
-        conversion.run(conversion.Settings(scan, tmp_path / "b.epub", tmp_path / "w",
+        conversion.run(conversion.Settings(scan, tmp_path / "b.epub", tmp_path / "w", "fas",
                                            corrections=tmp_path / "corrections.json"))
 
 

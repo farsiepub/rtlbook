@@ -11,7 +11,7 @@ from tests.test_regress import _saved_book
 def test_a_book_converted_without_the_command(tmp_path):
     _saved_book(tmp_path / "b", cache_key(OcrSettings(reader=reader_for("auto", "exported"))))
     events = []
-    s = conversion.Settings(tmp_path / "b", tmp_path / "b.epub", tmp_path / "w")
+    s = conversion.Settings(tmp_path / "b", tmp_path / "b.epub", tmp_path / "w", "fas")
     report = conversion.run(s, lambda kind, **fields: events.append((kind, fields)))
     assert [k for k, _ in events] == ["doctype", "start", "ocr", "page", "page", "ocr_done", "title"]
     assert [f["done"] for k, f in events if k == "page"] == [1, 2]
@@ -22,7 +22,7 @@ def test_a_book_converted_without_the_command(tmp_path):
 def test_saved_pages_read_otherwise_are_refused(tmp_path):
     _saved_book(tmp_path / "c", {**cache_key(OcrSettings(reader=reader_for("auto", "exported"))), "revision": 0})
     with pytest.raises(conversion.ConvertError, match="other OCR settings") as e:
-        conversion.run(conversion.Settings(tmp_path / "c", tmp_path / "c.epub", tmp_path / "w"))
+        conversion.run(conversion.Settings(tmp_path / "c", tmp_path / "c.epub", tmp_path / "w", "fas"))
     assert e.value.code == 2
 
 
@@ -39,7 +39,7 @@ def test_a_language_check_that_fails_leaves_it_to_the_ocr(tmp_path, monkeypatch)
     monkeypatch.setattr(pipeline, "extract_pages", fails)  # the check reads through it, and then the OCR
     events = []
     with pytest.raises(RuntimeError):
-        conversion.run(conversion.Settings(tmp_path / "b.pdf", tmp_path / "b.epub", tmp_path / "w"),
+        conversion.run(conversion.Settings(tmp_path / "b.pdf", tmp_path / "b.epub", tmp_path / "w", "fas"),
                        lambda kind, **fields: events.append((kind, fields)))
     assert [k for k, _ in events] == ["doctype", "script", "start", "ocr", "message"]  # told that it started
-    assert dict(events)["start"]["language"] is None and dict(events)["start"]["script"] is None
+    assert dict(events)["start"]["language_fits"] is None and dict(events)["start"]["script"] is None

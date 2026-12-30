@@ -61,7 +61,6 @@ def parse_osd(output: str) -> str | None:
 class ScriptCheck:
     expected: str | None  # from the OCR language; None: not checked
     seen: dict[int, str | None] = field(default_factory=dict)  # page number → script (None: no answer)
-    language = None  # not told: Farsi and Arabic are one script to it
 
     @property
     def found(self) -> str | None:
@@ -76,6 +75,11 @@ class ScriptCheck:
     def mismatch(self) -> bool:
         """The book is clearly in another script than the OCR language's."""
         return self.expected is not None and self.found is not None and self.found != self.expected
+
+    @property
+    def fits(self) -> bool | None:
+        """Is the book in the language expected? False, or None: the right script can still be another language."""
+        return False if self.mismatch else None
 
     def message(self) -> str:
         pages = ", ".join(f"{n}: {s or '-'}" for n, s in sorted(self.seen.items()))
@@ -147,9 +151,9 @@ class Letters:
         return self.found == "Arabic" and farsi < FARSI_SHARE * arabic
 
     @property
-    def language(self) -> str | None:
-        """"fas" (or another language with its letters, such as Urdu), "ara" (probably), or None: not told."""
-        return None if self.found != "Arabic" else "ara" if self.not_farsi else "fas"
+    def fits(self) -> bool | None:
+        """Is the book in Farsi, as expected? None: too little text. True for Urdu too, which has Farsi's letters."""
+        return None if self.found is None else not self.mismatch
 
     @property
     def mismatch(self) -> bool:
@@ -164,7 +168,7 @@ class Letters:
                     "would produce nonsense.")
         share = f"{self._sums[2] / self._sums[0]:.1%} of the letters are pe, che, zhe and gaf"
         if self.not_farsi:
-            return (f"Language: probably Arabic, not Farsi: only {share} ({pages}). Read as Farsi, expect many "
+            return (f"Language: not Farsi: only {share}, as in an Arabic book ({pages}). Read as Farsi, expect many "
                     "misread letters.")
         return f"Language: Farsi, or another with its letters ({share}; {pages})."
 

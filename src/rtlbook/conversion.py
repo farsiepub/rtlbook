@@ -43,9 +43,9 @@ class Settings:
     pdf: Path  # a PDF, or a folder of its saved pages (rtlbook regress)
     output: Path
     work: Path
+    lang: str  # the language the book is expected to be in (Tesseract's code: fas, fas+ara), never assumed
     title: str | None = None
     author: str | None = None
-    lang: str = "fas"
     pages: str | None = None
     dpi: int = 300
     psm: int = 4
@@ -72,7 +72,7 @@ class Settings:
 
 
 # on_event(kind, **fields), in this order: doctype (kinds), script (check; when checked), start (pages, document,
-# script, script_expected, language: "fas", "ara" or None, script.Letters.language), ocr (total), message (text,
+# script, script_expected, language, the one asked for, language_fits: True, False or None), ocr (total), message (text,
 # style) and page (page, done, total, cached) as they come,
 # ocr_done, title (title, title_from, author, author_from)
 OnEvent = Callable[..., None]
@@ -215,7 +215,8 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     if check_script:
         on_event("script", check=scripts)
     on_event("start", pages=len(numbers), document=document_type(kinds).kind,
-             script=scripts.found, script_expected=scripts.expected, language=scripts.language)
+             script=scripts.found, script_expected=scripts.expected, language=lang,
+             language_fits=scripts.fits)
     rules = languages.rules(lang)  # the language settled, once: every step after the reading goes by these
 
     t0 = time.perf_counter()
@@ -349,7 +350,7 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
         "half_spaces_unsure": unsure if halves is not None else None,  # -tar joined: page, box, words around it
         "half_spaces_skipped": skipped if halves is not None and fixes else None,  # in corrected lines: as unsure's
         "corrections": corrected,
-        "script": {"expected": scripts.expected, "found": scripts.found, "language": scripts.language,
+        "script": {"expected": scripts.expected, "found": scripts.found, "language": lang, "language_fits": scripts.fits,
                    "pages": scripts.seen} if check_script else None,
         "warning": confidence_message(mean_conf),
         "paragraphs": len(paras),

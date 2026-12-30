@@ -12,11 +12,12 @@ TOMORROW = Path(__file__).parents[1] / "input" / "public-domain" / "tomorrow-200
 
 @pytest.mark.skipif(not TOMORROW.exists() or not shutil.which("tesseract"), reason="needs the PDF in input/ and Tesseract")
 def test_convert_reports_progress_as_json_lines(tmp_path):
-    result = CliRunner().invoke(app, ["convert", str(TOMORROW), "--pages", "2-3", "--progress", "json",
+    result = CliRunner().invoke(app, ["convert", str(TOMORROW), "--lang", "fas", "--pages", "2-3", "--progress", "json",
                                       "-o", str(tmp_path / "book.epub"), "-j", "2"])
     events = [json.loads(line) for line in result.stderr.splitlines() if line.startswith("{")]
     assert events[0] == {"event": "start", "pages": 2, "document": "exported",
-                         "script": "Arabic", "script_expected": "Arabic", "language": "fas"}
+                         "script": "Arabic", "script_expected": "Arabic", "language": "fas",
+                         "language_fits": True}
     pages = [e for e in events if e["event"] == "page"]
     assert [e["done"] for e in pages] == [1, 2] and {e["page"] for e in pages} == {2, 3}
     assert all(e["total"] == 2 for e in pages)
@@ -55,7 +56,7 @@ def test_convert_reads_again_the_pages_of_another_pdf(tmp_path, monkeypatch):
             doc = pdfium.PdfDocument.new()
             doc.new_page(width, 540)
             doc.save(str(tmp_path / "book.pdf"))
-        r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "-o", str(tmp_path / "book.epub"),
+        r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", "-o", str(tmp_path / "book.epub"),
                                      "--work", str(work), "--reader", "page"])
         assert r.exit_code == 0, r.output
         return json.loads((work / "report.json").read_text("utf-8"))["pages_from_cache"]
@@ -68,7 +69,7 @@ def test_convert_reads_again_the_pages_of_another_pdf(tmp_path, monkeypatch):
 def test_a_cover_of_another_type_is_refused_before_the_ocr(tmp_path):
     (tmp_path / "cover.webp").write_bytes(b"RIFF")
     (tmp_path / "book.pdf").write_bytes(b"not read")
-    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--cover", str(tmp_path / "cover.webp"),
+    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", "--cover", str(tmp_path / "cover.webp"),
                                  "-o", str(tmp_path / "book.epub")])
     assert r.exit_code == 2 and "PNG or JPEG" in r.output  # the PDF isn't even opened
 
@@ -76,7 +77,14 @@ def test_a_cover_of_another_type_is_refused_before_the_ocr(tmp_path):
 @pytest.mark.parametrize("option", ["--reader", "--scan-reader", "--finder"])
 def test_an_unknown_reader_or_finder_is_refused_before_the_ocr(tmp_path, option):
     (tmp_path / "book.pdf").write_bytes(b"not read")
-    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), option, "nosuch",
+    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", option, "nosuch",
                                  "-o", str(tmp_path / "book.epub")])
     assert r.exit_code == 2 and f"{option} nosuch: one of" in r.output  # the PDF isn't even opened
     assert "tesseract" in r.output
+
+
+@pytest.mark.parametrize("command", ["convert", "inspect"])
+def test_the_language_is_never_assumed(tmp_path, command):
+    (tmp_path / "book.pdf").write_bytes(b"%PDF-1.4")
+    r = CliRunner().invoke(app, [command, str(tmp_path / "book.pdf")])
+    assert r.exit_code == 2 and "--lang" in r.output + (r.stderr or "")

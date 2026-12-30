@@ -190,7 +190,7 @@ def test_convert_adds_the_back_matter(tmp_path, monkeypatch):
     doc.new_page(360, 540)
     doc.save(str(tmp_path / "book.pdf"))
     page(tmp_path)
-    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "-o", str(tmp_path / "book.epub"),
+    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", "-o", str(tmp_path / "book.epub"),
                                  "--work", str(tmp_path / "work"), "--reader", "page",
                                  "--back-matter", str(tmp_path / "about.xhtml"),
                                  "--back-matter-css", str(tmp_path / "about.css")])
@@ -203,7 +203,7 @@ def test_convert_adds_the_back_matter(tmp_path, monkeypatch):
 def test_back_matter_css_needs_its_page(tmp_path):
     (tmp_path / "book.pdf").write_bytes(b"not read")
     (tmp_path / "about.css").write_text(ABOUT_CSS)
-    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--back-matter-css",
+    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", "--back-matter-css",
                                  str(tmp_path / "about.css"), "-o", str(tmp_path / "book.epub")])
     assert r.exit_code == 2 and "goes with --back-matter" in r.output
 
@@ -211,7 +211,7 @@ def test_back_matter_css_needs_its_page(tmp_path):
 def test_a_broken_page_is_refused_before_the_ocr(tmp_path):
     (tmp_path / "book.pdf").write_bytes(b"not read")
     (tmp_path / "about.xhtml").write_text("<p>باز", encoding="utf-8")
-    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--back-matter", str(tmp_path / "about.xhtml"),
+    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", "--back-matter", str(tmp_path / "about.xhtml"),
                                  "-o", str(tmp_path / "book.epub")])
     assert r.exit_code == 2 and "well-formed" in r.output
 

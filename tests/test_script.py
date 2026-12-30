@@ -72,17 +72,17 @@ def test_farsi_goes_on_and_arabic_is_told_apart():
     assert asked == [2] and farsi.found == "Arabic" and not farsi.mismatch
     arabic, _ = letters([ARABIC] * 10, [ARABIC] * 9 + [ARABIC + " گ"])  # a foreign name in it changes nothing
     assert arabic.found == arabic.expected and arabic.not_farsi and arabic.mismatch
-    assert (farsi.language, arabic.language) == ("fas", "ara")
-    assert "Arabic, not Farsi" in arabic.message()
+    assert (farsi.fits, arabic.fits) == (True, False)
+    assert "not Farsi" in arabic.message()
 
 
 def test_another_alphabet_is_a_mismatch():
     english, _ = letters(["The king of Persia came home"] * 20, [FARSI, "and the story ends here"] * 3)
-    assert english.found == script.OTHER and english.mismatch and english.language is None
+    assert english.found == script.OTHER and english.mismatch and english.fits is False
 
 
 def test_more_pages_are_read_until_there_is_enough_text():
     sparse, asked = letters([], ["12"], [FARSI] * 4, [FARSI] * 10)
     assert asked == [2, 1, 1] and sparse.found == "Arabic"
     empty, asked = letters(*[[]] * script.TRIES)
-    assert asked == [2, 1, 1, 1, 1] and empty.found is None and not empty.mismatch  # never stopped on too little
+    assert asked == [2, 1, 1, 1, 1] and empty.found is None and empty.fits is None and not empty.mismatch  # never stopped on too little

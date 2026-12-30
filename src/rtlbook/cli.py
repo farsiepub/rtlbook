@@ -58,7 +58,7 @@ def init() -> None:
         state = "exists" if folder.is_dir() else "created"
         folder.mkdir(exist_ok=True)
         console.print(f"{name}/ {state}")
-    console.print("Next: put a PDF in input/, then: [bold]rtlbook convert input/book.pdf[/]")
+    console.print("Next: put a PDF in input/, then: [bold]rtlbook convert input/book.pdf --lang fas[/]")
 
 
 @app.command()
@@ -70,9 +70,9 @@ def version() -> None:
 @app.command()
 def inspect(
     pdf_path: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help=INPUT_HELP)],
+    lang: Annotated[str, typer.Option(help="The language the book is in, as Tesseract names it: fas, or fas+ara for Farsi with Arabic passages; checked on a few pages")],
     pages: Annotated[Optional[str], typer.Option(help="Page selection, e.g. 1-20,35")] = None,
     json_out: Annotated[Optional[Path], typer.Option("--json", help="Write per-page results as JSON")] = None,
-    lang: Annotated[str, typer.Option(help="OCR language(s) the book should be in; checked on a few pages")] = "fas",
 ) -> None:
     """Say what kind of document this is (exported PDF or scan), whether it's supported yet, and whether it's in the language expected."""
     from rtlbook.pipeline import OcrSettings, cpus, reader_for
@@ -111,10 +111,10 @@ def read_back_page(page: Path | None, css: Path | None):
 def convert(
     pdf_path: Annotated[Path, typer.Argument(exists=True, help=INPUT_HELP + ", or a folder of its saved pages "
                                              "(rtlbook regress: source.json and pages/, no OCR)")],
+    lang: Annotated[str, typer.Option(help="The language the book is in, as Tesseract names it: fas, or fas+ara for Farsi with Arabic passages; checked on a few pages")],
     output: Annotated[Optional[Path], typer.Option("-o", "--output", help="Output .epub (default: output/<pdf name>.epub)")] = None,
     title: Annotated[Optional[str], typer.Option(help="Book title (default: from the title page, else the file name)")] = None,
     author: Annotated[Optional[str], typer.Option(help="Author (default: from the title page)")] = None,
-    lang: Annotated[str, typer.Option(help="Tesseract language(s), e.g. fas or fas+ara")] = "fas",
     pages: Annotated[Optional[str], typer.Option(help="Page selection, e.g. 1-20")] = None,
     dpi: Annotated[int, typer.Option(help="Render resolution for OCR")] = 300,
     psm: Annotated[int, typer.Option(help="Tesseract page segmentation mode (4: one column of lines of any size; column gaps are split afterwards)")] = 4,

@@ -22,7 +22,7 @@ Useful `convert` options:
 |---|---|
 | `--digits keep` | Keep digits as printed (default `auto`: Persian ۰–۹ for `fas`) |
 | `--pages 1-120` | Convert part of a book |
-| `--lang fas+ara` | Tesseract's language(s) (default `fas`; the image has `fas` and `ara`): `fas+ara` for a Persian book with Arabic passages. Tesseract reads with them, and the script check expects them; ParisaOCR reads Persian whatever this says |
+| `--lang fas` | **Required:** the language the book is in, never assumed (Tesseract's codes; the image has `fas` and `ara`); `fas+ara` for a Persian book with Arabic passages. The language check says whether the book fits it (`language_fits` in the `start` event and `report.json`: true, false, or null for no answer; Urdu and Pashto fit Farsi) and `convert` goes on: what to do then is the caller's choice. Tesseract reads with them; ParisaOCR reads Persian whatever this says |
 | `-j 8` | Pages OCR'd in parallel (default: the CPUs it may use, a container's `--cpus` limit included) |
 | `--progress json` | Progress as JSON lines on stderr (`start`, one `page` per page, `done`), for other programs |
 | `--crop 0.075` | Cut page frames/borders before OCR |
@@ -112,7 +112,7 @@ is the paragraph's (`paragraphs.txt`); a heading taken from the contents page gi
 A run with site credits on the title pages and extra front pages:
 
 ```bash
-./rtlbook convert input/Gandom.pdf --title "گندم" --author "م. مودب‌پور" \
+./rtlbook convert input/Gandom.pdf --lang fas --title "گندم" --author "م. مودب‌پور" \
   --drop-lines 'کتابخانه مجازی|تهیه و تنظیم' --pages 2-557
 ```
 
@@ -120,7 +120,7 @@ A page after the text, such as an "About this book" page (an XHTML document, or 
 its own CSS if it has one), in the table of contents under its first heading:
 
 ```bash
-./rtlbook convert input/book.pdf --back-matter input/about.xhtml --back-matter-css input/about.css
+./rtlbook convert input/book.pdf --lang fas --back-matter input/about.xhtml --back-matter-css input/about.css
 ./rtlbook append output/book.epub input/about.xhtml --css input/about.css   # a finished EPUB, without converting it again
 ```
 

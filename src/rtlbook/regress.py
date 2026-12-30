@@ -157,6 +157,7 @@ def convert(book: Book, jobs: int, source: Path | None = None, work: Path | None
     work = out / f"{book.name}.rtlbook"
     cmd = [sys.executable, "-c", "from rtlbook.cli import app; app()", "convert", str(source or book.source()), "--work",
            str(work), "-o", str(out / f"{book.name}.epub"), "-j", str(jobs), "--progress", "plain"]
+    cmd += ["--lang", {"fa": "fas", "ar": "ara"}[book.language]]
     if book.pages:
         cmd += ["--pages", book.pages]
     if reader:

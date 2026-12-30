@@ -76,9 +76,10 @@ not in the table has all of these off, and the EPUB's words in English:
 ## 4. Stages
 
 ### 4.1 Inspect
-`inspect` and `convert` tell a scan (page images) from an exported PDF, and check that a book is in Farsi on two to six
-sampled pages, by the letters read (`script.Letters`): under half in Arabic script, another alphabet; under 0.8% of
-پ چ ژ گ, Arabic. It is reported and `convert` goes on, using the pages read
+`inspect` and `convert` tell a scan (page images) from an exported PDF, and check that the book fits the language
+the caller names (`--lang`, required: the engine assumes none). Farsi is checked on two to six sampled pages, by the
+letters read (`script.Letters`): it doesn't fit with under half in Arabic script, or under 0.8% of پ چ ژ گ (an Arabic
+book). The engine says so and `convert` goes on, using the pages read; refusing the book is the caller's choice
 ([trial](../experiments/fa.md#the-script-check)). Books in other languages, or read by Tesseract, get Tesseract's script
 detection.
 

@@ -65,10 +65,10 @@ docker build -f docker/Dockerfile -t rtlbook:dev .
 ./rtlbook init
 
 # Exported PDF or scan? In Farsi?
-./rtlbook inspect input/book.pdf
+./rtlbook inspect input/book.pdf --lang fas
 
 # Convert to EPUB → output/book.epub
-./rtlbook convert input/book.pdf --title "…" --author "…"
+./rtlbook convert input/book.pdf --lang fas --title "…" --author "…"
 ```
 
 `./rtlbook` runs the CLI in Docker, and **only this repository folder is shared with the container**: a PDF must be
@@ -108,7 +108,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work ghcr.io/farsiepub/rtl
   convert book.pdf --title "…" --author "…"
 
 # Or with ./rtlbook in a clone checked out at that tag
-RTLBOOK_IMAGE=ghcr.io/farsiepub/rtlbook:vX.Y.Z ./rtlbook convert input/book.pdf
+RTLBOOK_IMAGE=ghcr.io/farsiepub/rtlbook:vX.Y.Z ./rtlbook convert input/book.pdf --lang fas
 ```
 
 What the image carries, each with its license: [docs/USAGE.md](docs/USAGE.md#the-published-image).
