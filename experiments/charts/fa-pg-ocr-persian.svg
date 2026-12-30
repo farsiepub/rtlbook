@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="184" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<style>text { fill: #1f2328 } .label, .caption { fill: #59636e } .c5 { fill: #ec4647 } @media (prefers-color-scheme: dark) { .c5 { fill: #eb6263 } } @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>
+<text x="0" y="18" font-size="14" font-weight="600">PG-OCR Persian v1 against ParisaOCR fa-0.1, through the engine</text>
+<text x="0.0" y="66" font-weight="600">Letters wrong (lower is better)</text>
+<text class="label" x="112.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="122.0" y="91" width="107.0" height="14" rx="2" fill="#2f6fb0"/>
+<text x="235.0" y="98.0" dy="0.35em" font-weight="600">365</text>
+<text class="label" x="112.0" y="122.0" dy="0.35em" text-anchor="end">PG-OCR Persian</text>
+<rect x="122.0" y="115" width="114.7" height="14" rx="2" class="c5"/>
+<text x="242.7" y="122.0" dy="0.35em">391</text>
+<line x1="122.0" x2="122.0" y1="86" y2="134" stroke="#8c959f"/>
+<text x="370.7" y="66" font-weight="600">Words wrong (lower is better)</text>
+<text class="label" x="482.7" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="492.7" y="91" width="111.7" height="14" rx="2" fill="#2f6fb0"/>
+<text x="610.4" y="98.0" dy="0.35em" font-weight="600">2,078</text>
+<text class="label" x="482.7" y="122.0" dy="0.35em" text-anchor="end">PG-OCR Persian</text>
+<rect x="492.7" y="115" width="114.7" height="14" rx="2" class="c5"/>
+<text x="613.4" y="122.0" dy="0.35em">2,133</text>
+<line x1="492.7" x2="492.7" y1="86" y2="134" stroke="#8c959f"/>
+<text x="741.3" y="66" font-weight="600">Word gaps wrong (lower is better)</text>
+<text class="label" x="853.3" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="863.3" y="91" width="111.5" height="14" rx="2" fill="#2f6fb0"/>
+<text x="980.8" y="98.0" dy="0.35em" font-weight="600">1,097</text>
+<text class="label" x="853.3" y="122.0" dy="0.35em" text-anchor="end">PG-OCR Persian</text>
+<rect x="863.3" y="115" width="114.7" height="14" rx="2" class="c5"/>
+<text x="984.0" y="122.0" dy="0.35em">1,128</text>
+<line x1="863.3" x2="863.3" y1="86" y2="134" stroke="#8c959f"/>
+<text class="caption" x="0" y="178" font-size="12">Buried Alive 1963, of 90,802 letters and 23,626 words; PG-OCR&#x27;s confidence matched to fa-0.1&#x27;s on this same book. Blue and bold: what the engine uses today.</text>
+</svg>

@@ -12,10 +12,11 @@ on, with model versions or checksums, so it can be repeated; the figures that de
 | Model | Part | Farsi | Arabic |
 |---|---|---|---|
 | Tesseract 5.3.0's layout | Finds lines | **In use** ([trial](fa.md#line-finders)) | **Starting choice** |
-| PP-OCRv6 small | Finds lines | On trial ([trial](fa.md#line-finders)) | – |
+| PP-OCRv6 small | Finds lines | Being built in, CI decides ([trial](fa.md#line-finders)) | – |
 | PP-OCRv5 mobile | Finds lines | Not taken further ([trial](fa.md#line-finders)) | – |
 | ParisaOCR fa-0.1 | Reads | **In use**, scans ([trial](fa.md#parisaocr-fa-02)) | Not used ([trial](ar.md#readers)) |
 | ParisaOCR fa-0.2 | Reads | Not in 0.28.0 ([trial](fa.md#parisaocr-fa-02)) | – |
+| PG-OCR Persian v1 | Reads | Not in 0.28.0 ([trial](fa.md#pg-ocr-persian-v1)) | – |
 | Tesseract 5.3.0 | Reads | **In use**, exported PDFs ([numbers](../bench/readers/tesseract.json)) | **Starting choice** ([trial](ar.md#readers)) |
 | Waraqa v1 | Reads | – | On trial ([trial](ar.md#readers)) |
 | PP-OCRv5 Arabic mobile | Reads | – | On trial ([trial](ar.md#readers)) |

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="232" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<style>text { fill: #1f2328 } .label, .caption { fill: #59636e } .c6 { fill: #f47230 } .c7 { fill: #f47230 } .c8 { fill: #f47230 } @media (prefers-color-scheme: dark) { .c6 { fill: #e76624 } .c7 { fill: #e76624 } .c8 { fill: #e76624 } } @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>
+<text x="0" y="18" font-size="14" font-weight="600">Margins around a line, with PP-OCRv6 small&#x27;s lines</text>
+<text x="0.0" y="66" font-weight="600">Letters wrong (lower is better)</text>
+<text class="label" x="132.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract, today&#x27;s</text>
+<rect x="142.0" y="91" width="106.5" height="14" rx="2" fill="#2f6fb0"/>
+<text x="254.5" y="98.0" dy="0.35em" font-weight="600">365</text>
+<text class="label" x="132.0" y="122.0" dy="0.35em" text-anchor="end">v6, today&#x27;s</text>
+<rect x="142.0" y="115" width="97.5" height="14" rx="2" class="c6"/>
+<text x="245.5" y="122.0" dy="0.35em">334</text>
+<text class="label" x="132.0" y="146.0" dy="0.35em" text-anchor="end">v6, wider, painted</text>
+<rect x="142.0" y="139" width="108.0" height="14" rx="2" class="c7"/>
+<text x="256.0" y="146.0" dy="0.35em">370</text>
+<text class="label" x="132.0" y="170.0" dy="0.35em" text-anchor="end">v6, wider</text>
+<rect x="142.0" y="163" width="108.0" height="14" rx="2" class="c8"/>
+<text x="256.0" y="170.0" dy="0.35em">370</text>
+<line x1="142.0" x2="142.0" y1="86" y2="182" stroke="#8c959f"/>
+<text x="384.0" y="66" font-weight="600">Words wrong (lower is better)</text>
+<text class="label" x="516.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract, today&#x27;s</text>
+<rect x="526.0" y="91" width="106.6" height="14" rx="2" fill="#2f6fb0"/>
+<text x="638.6" y="98.0" dy="0.35em" font-weight="600">2,078</text>
+<text class="label" x="516.0" y="122.0" dy="0.35em" text-anchor="end">v6, today&#x27;s</text>
+<rect x="526.0" y="115" width="106.6" height="14" rx="2" class="c6"/>
+<text x="638.6" y="122.0" dy="0.35em">2,078</text>
+<text class="label" x="516.0" y="146.0" dy="0.35em" text-anchor="end">v6, wider, painted</text>
+<rect x="526.0" y="139" width="107.8" height="14" rx="2" class="c7"/>
+<text x="639.8" y="146.0" dy="0.35em">2,101</text>
+<text class="label" x="516.0" y="170.0" dy="0.35em" text-anchor="end">v6, wider</text>
+<rect x="526.0" y="163" width="108.0" height="14" rx="2" class="c8"/>
+<text x="640.0" y="170.0" dy="0.35em">2,105</text>
+<line x1="526.0" x2="526.0" y1="86" y2="182" stroke="#8c959f"/>
+<text x="768.0" y="66" font-weight="600">Note marks right, of 30 (higher is better)</text>
+<text class="label" x="900.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract, today&#x27;s</text>
+<rect x="910.0" y="91" width="93.6" height="14" rx="2" fill="#2f6fb0"/>
+<text x="1009.6" y="98.0" dy="0.35em" font-weight="600">26</text>
+<text class="label" x="900.0" y="122.0" dy="0.35em" text-anchor="end">v6, today&#x27;s</text>
+<rect x="910.0" y="115" width="82.8" height="14" rx="2" class="c6"/>
+<text x="998.8" y="122.0" dy="0.35em">23</text>
+<text class="label" x="900.0" y="146.0" dy="0.35em" text-anchor="end">v6, wider, painted</text>
+<rect x="910.0" y="139" width="72.0" height="14" rx="2" class="c7"/>
+<text x="988.0" y="146.0" dy="0.35em">20</text>
+<text class="label" x="900.0" y="170.0" dy="0.35em" text-anchor="end">v6, wider</text>
+<rect x="910.0" y="163" width="72.0" height="14" rx="2" class="c8"/>
+<text x="988.0" y="170.0" dy="0.35em">20</text>
+<line x1="910.0" x2="910.0" y1="86" y2="182" stroke="#8c959f"/>
+<text class="caption" x="0" y="226" font-size="12">Letters and words: Buried Alive 1963, of 90,802 and 23,626. Note marks: Golestan&#x27;s five marked pages. Blue and bold: what the engine uses today.</text>
+</svg>

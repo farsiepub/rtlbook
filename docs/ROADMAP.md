@@ -52,15 +52,14 @@ The work that follows from the two aims (§1), in this order, each step measured
 Prose, titles, notes and their marks, lines lost, time and memory decide; verse and couplets, not fully supported yet,
 are reported apart and decide nothing, unless a change makes them much worse (2026-12-29). What was tried, with its
 figures: [experiments](../experiments/README.md).
-- **The line finder:** choose between Tesseract's layout and PP-OCRv6 small
-  ([trial](../experiments/fa.md#line-finders)); a detector that wins may also make Tesseract's repairs unneeded.
-- **The margins around a line cut out for reading,** with the finder that wins: today a fixed 8 and 12 pixels, set
-  with Tesseract's boxes; to try, a share of the page's line height, the neighbouring lines painted out.
-- **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder and margins chosen; all of
-  it after 0.28.0, which doesn't wait for it. Each repair below is turned off alone and measured with ParisaOCR's
-  fa-0.1 and fa-0.2: letters, words and word gaps wrong, notes found and linked. One that no longer helps may go; the
-  newer model may replace today's if it does as well with fewer. No new repair for one book or one model. Layout
-  (titles, paragraphs, running heads, linking notes) isn't part of it.
+- **The line finder:** build PP-OCRv6 small into the engine, Tesseract asked where it finds no line; the full
+  regression in CI decides ([trial](../experiments/fa.md#line-finders)). If it goes in, Tesseract's repairs may be
+  unneeded. The margins around a line stay as they are ([trial](../experiments/fa.md#margins-around-a-line)).
+- **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after
+  0.28.0, which doesn't wait for it. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and
+  fa-0.2: letters, words and word gaps wrong, notes found and linked. One that no longer helps may go; the newer model
+  may replace today's if it does as well with fewer. No new repair for one book or one model. Layout (titles,
+  paragraphs, running heads, linking notes) isn't part of it.
   1. Words run together split (`joined.py`).
   2. A whole book's commas read as » or ء (`detect_comma_misreads`; made for Tesseract).
   3. A Latin comma between Persian words made ، (`_latin_to_persian_commas`).
@@ -81,12 +80,12 @@ figures: [experiments](../experiments/README.md).
   `322291160d4137ac84399aef269410b11c4aa2afb4169f44c7ed7e3ab5415188`), gets a quick check first, on Buried Alive and
   Golestan's five hand-marked pages, and is dropped if it's behind there. On 109 lines of the 1932 book (2026-12-14)
   it got 13.5% of word gaps wrong, fa-0.1 5.2%.
-  PG-OCR Persian v1 (`loay/pg-ocr-persian-v1`, revision `5d74f08f`, Apache-2.0) gets the same quick check.
 - **Where the code doesn't keep to the aims yet:**
   - The comma, quote, parenthesis and note-number repairs (2 to 6 above) run on every reader's text, without a switch
     each.
   - The engine's confidence scale is Tesseract's, and limits tuned to it are spread over the layout code (`layout.py`,
-    `headings.py`, `text.py`, `furniture.py`, `frontmatter.py`, `verse.py`).
+    `headings.py`, `text.py`, `furniture.py`, `frontmatter.py`, `verse.py`). Each reader is to set its own scale; then
+    PG-OCR Persian v1 is read again, with the full regression in CI ([trial](../experiments/fa.md#pg-ocr-persian-v1)).
   - `--words` and its cache key ask for ParisaOCR by name (`pipeline.py`).
   - Specks and slivers of Tesseract's line finding are dropped in the layout code (`layout.py`), not in its finder.
   - A gap between columns counts when it lines up on 20% of the page's lines (`MIN_GUTTER_SHARE`, `ocr.py`), a share
@@ -144,6 +143,8 @@ the next; only word knowledge helps (`--words`).
 Compare `lines.json` instead of paragraphs, and report the lines that changed and at which step.
 
 ### Verse layout (phase 3)
+- **Golestan comes back as a test when couplets are supported:** out of the regression since 2026-12-29, as most of it
+  is verse.
 - **Couplets stacked and stepped in prose** (Golestan): kept as lines, not paired; a prototype paired them but
   missed one on a framed page.
 - **A couplet's number in the margin** (a numbered Masnavi): read into its half-line, which then spans the gutter;
