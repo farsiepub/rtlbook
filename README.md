@@ -21,9 +21,8 @@ their stored text is rarely usable (wrong character codes, words in reversed ord
 searched or reflowed either.
 
 RTLBook reads every page of a PDF and builds the book again as text: words that join, lines that run right to left,
-chapters you can jump to. It handles PDFs exported from a word processor and scanned books; scans are read with
-ParisaOCR's model and work well on the few measured so far. More kinds of print, and Arabic, Urdu and Hebrew, are on the
-[roadmap](docs/ROADMAP.md).
+chapters you can jump to. It handles PDFs exported from a word processor and scanned books; scans work well on the few
+measured so far. More kinds of print are on the [roadmap](docs/ROADMAP.md).
 
 Finding and reading the lines is left to models that can be swapped as better ones appear; RTLBook's own work goes into
 the book: titles, paragraphs, footnotes, verse. How it works: [docs/DESIGN.md](docs/DESIGN.md).
@@ -34,6 +33,16 @@ who want to run the conversion themselves.
 
 > **Note:** This project was designed and written by **Claude Opus 5.5** (Anthropic) in
 > [Claude Code](https://claude.com/claude-code). See [Credits](#credits).
+
+## Supported languages
+
+| Language | Status |
+|---|---|
+| Farsi | Supported |
+| Arabic | Being evaluated |
+| Urdu, Hebrew | Planned |
+
+Which models read each, and why: [experiments/README.md](experiments/README.md).
 
 ## Quick start (Docker)
 
@@ -77,7 +86,7 @@ the OCR cache, so converting again with other options takes seconds. Both folder
 | `--cover IMAGE` | The cover (default: the largest image on page 1) |
 | `--drop-lines REGEX` | Remove watermark or banner lines |
 | `--corrections FILE` | A person's corrections of lines the engine read: a line's text, a heading, a line added or left out |
-| `--reader tesseract` | Read a scan with Tesseract instead of ParisaOCR: faster, more letters wrong |
+| `--reader tesseract` | Read a scan with Tesseract too: faster, more letters wrong |
 
 Every option, what `convert` does on its own (clean-up, half-spaces, chapters, footnotes), pages added after the text,
 and `eval`: [docs/USAGE.md](docs/USAGE.md).
@@ -117,7 +126,6 @@ Not yet done or known to be weak:
   8.8% of words; an exported story against its own stored text, 0.5%. Typewriters aren't measured; ornamental frames
   and very close lines can still turn into junk lines; a scan takes about five times as long as an exported PDF
   (about 5–6 s a page on one core).
-- **Persian only:** Arabic, Urdu and Hebrew are on the [roadmap](docs/ROADMAP.md), not built.
 - **Layouts it doesn't handle yet:** a scan with two book pages to a PDF page comes out scrambled; long books
   whose chapters are marked by a lone number, or by a title in ordinary type, get few or no headings (a
   corrections file can mark them).
@@ -184,6 +192,8 @@ and release the next version (`make github-release V=0.6.0` if only the Release'
   Javadi (Apache-2.0), whose recognition model reads scans, run by [ONNX Runtime](https://onnxruntime.ai/) (MIT) ·
   [Kraken](https://github.com/mittagessen/kraken) by Benjamin Kiessling (Apache-2.0), whose bidi algorithm puts
   ParisaOCR's output in reading order.
+- **Models:** used under their own open licenses. What they were trained on isn't always fully known; if you find
+  something that concerns you, please let us know by [opening an issue](https://github.com/farsiepub/rtlbook/issues).
 
 ## License
 
