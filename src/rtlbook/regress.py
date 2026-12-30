@@ -535,7 +535,8 @@ SCAN_PAGES = 3  # at most this many pages for one change
 
 def scans(r: Result) -> list[list[str]]:
     """What the print has where each change is, to judge it by: for each of the book's changes, the pages' strips with
-    its new paragraphs' lines (a deletion's: the paragraphs either side), as HTML. The lines come from
+    its new paragraphs' lines (a deletion's: what was left out between the paragraphs either side, else those), as
+    HTML. The lines come from
     the work folder's lines.json, whose paragraphs are in the book's order. Empty without the PDF or that file, and for
     a change in the notes, which have no paragraph."""
     import base64
@@ -547,16 +548,20 @@ def scans(r: Result) -> list[list[str]]:
     if not r.changes or not r.book.pdf.exists() or not (work / "lines.json").exists():
         return [[] for _ in r.changes]
     lines: dict[str, list[dict]] = {}
+    left_out: dict[int, list[dict]] = {}  # by how many paragraphs come before: the slivers, stamps and debris there
     for ln in json.loads((work / "lines.json").read_text("utf-8")):
         if ln.get("paragraph"):
             lines.setdefault(ln["paragraph"], []).append(ln)
+        elif "running head" not in (ln.get("dropped") or "running head"):
+            left_out.setdefault(len(lines), []).append(ln)
     paras = list(lines.values())
     dpi = json.loads((work / "report.json").read_text("utf-8"))["ocr_settings"]["dpi"]
     doc = pdf.open_book(r.book.pdf)
     out = []
     for c in r.changes:
         first = c.at - 1
-        there = paras[first:first + len(c.new)] if c.new else paras[max(0, first - 1):first + 1]
+        there = (paras[first:first + len(c.new)] if c.new else
+                 [left_out[first]] if first in left_out else paras[max(0, first - 1):first + 1])
         spans: dict[int, list[int]] = {}
         for ln in (ln for p in there for ln in p):
             top, bottom = spans.get(ln["page"], (ln["bbox"][1], ln["bbox"][3]))
@@ -572,6 +577,29 @@ def scans(r: Result) -> list[list[str]]:
                           f"{base64.b64encode(buf.getvalue()).decode()}'>")
         out.append(strips)
     return out
+
+
+def _marked(old: list[str], new: list[str]) -> tuple[str, str]:
+    """A change's two sides as HTML, paragraph by paragraph, the words only one side has marked; a paragraph break only
+    one side has is a marked ¶ at its place."""
+    words = lambda paras: [w for k, p in enumerate(paras) for w in ["¶"] * bool(k) + re.findall(r"[\n\t]|[^\s]+", p)]
+    a, b = words(old), words(new)
+    only: tuple[set[int], set[int]] = (set(), set())
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag != "equal":
+            only[0].update(range(i1, i2))
+            only[1].update(range(j1, j2))
+
+    def side(found: list[str], mine: set[int]) -> str:
+        out = ["<p>"]
+        for k, w in enumerate(found):
+            shown = {"\n": "<br/>", "\t": "<span class=tab>⇥</span>", "¶": "¶"}.get(w) or html.escape(w)
+            if w != "¶" or k in mine:
+                out.append(f"<mark>{shown}</mark> " if k in mine else f"{shown} ")
+            if w == "¶":
+                out.append("</p><p>")
+        return "".join(out) + "</p>" if found else ""
+    return side(a, only[0]), side(b, only[1])
 
 
 CHOICES = ("baseline", "now", "neither")  # the report's choice for each change: which text is closer to the print
@@ -624,10 +652,10 @@ def write_page(results: list[Result], path: Path, suggested: dict[tuple[str, int
             continue
         counts = "".join(f"<tr><td>{e(k)}</td><td>{e(str(a))}</td><td>{e(str(b))}</td></tr>" for k, (a, b) in r.counts.items())
         rows = "".join(
-            f"<tr><td class=n>{c.kind} at ¶{c.at}</td><td dir=rtl>{''.join(f'<p>{e(t)}</p>' for t in c.old)}</td>"
-            f"<td dir=rtl>{''.join(f'<p>{e(t)}</p>' for t in c.new)}</td><td>{''.join(strips) or '–'}</td>"
+            f"<tr><td class=n>{c.kind} at ¶{c.at}</td><td dir=rtl class=was>{was}</td>"
+            f"<td dir=rtl>{now}</td><td>{''.join(strips) or '–'}</td>"
             f"{_choice(r.book.name, c, (suggested or {}).get((r.book.name, c.at)))}</tr>"
-            for c, strips in zip(r.changes, scans(r)))
+            for c, strips in zip(r.changes, scans(r)) for was, now in [_marked(c.old, c.new)])
         out.append(head + (f"<table class=counts><tr><th>count</th><th>baseline</th><th>now</th></tr>{counts}</table>"
                            if counts else "")
                    + (f"<table class=diff><tr><th></th><th>baseline</th><th>now</th><th>scan</th><th>closer to the print?</th></tr>{rows}</table>" if rows else ""))
@@ -635,7 +663,7 @@ def write_page(results: list[Result], path: Path, suggested: dict[tuple[str, int
            " table{border-collapse:collapse;margin:.6em 0;background:#fff} td,th{border:1px solid #ddd;padding:6px 10px;"
            "vertical-align:top} .diff td[dir=rtl]{font-family:'Vazirmatn','Noto Naskh Arabic','Geeza Pro',serif;"
            "font-size:16px;line-height:1.8;width:30%} .diff img{width:100%;min-width:380px;border:1px solid #ddd} .diff p{margin:0 0 .5em} .n{white-space:nowrap;color:#666} .worse{color:#b00;font-weight:600}"
-           " .tab{color:#bbb} .choice label{display:block;white-space:nowrap} .choice textarea{width:11em;height:3em}"
+           " .tab{color:#bbb} mark{background:#c9ecc4;border-radius:3px;padding:0 2px} .was mark{background:#f8cfc9} .choice label{display:block;white-space:nowrap} .choice textarea{width:11em;height:3em}"
            " .save{position:sticky;bottom:0;background:#f6f5f2;padding:.6em 0}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f"<!doctype html><meta charset=utf-8><title>Regression: the engine against its baseline</title>"

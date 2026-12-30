@@ -32,6 +32,13 @@ def test_a_book_against_its_baseline(tmp_path, monkeypatch):
     assert "value=now checked>" in page and "Two paragraphs in print." in page
 
 
+def test_the_report_marks_what_differs():
+    old, new = rg._marked(["باد آمد و باران زد."], ["باد آمد", "و برف زد."])
+    assert old == "<p>باد آمد و <mark>باران</mark> زد. </p>"
+    assert new == "<p>باد آمد <mark>¶</mark> </p><p>و <mark>برف</mark> زد. </p>"  # the new break, and the new word
+    assert rg._marked(["شگ"], []) == ("<p><mark>شگ</mark> </p>", "")  # left out whole
+
+
 def test_a_book_against_its_checked_text(tmp_path, monkeypatch):
     import zipfile
 
