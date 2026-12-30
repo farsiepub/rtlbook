@@ -57,8 +57,11 @@ figures: [experiments](../experiments/README.md).
   unneeded. The margins around a line stay as they are ([trial](../experiments/fa.md#margins-around-a-line)).
 - **One path for every PDF (after 0.28.0):** exported PDFs through the line finder and reader, as scans are, unless
   that is clearly less accurate, or more than about twice as slow as Tesseract's whole page (being measured on
-  *Tomorrow*). It removes Inspect's fork (DESIGN.md §4.1) and most of Tesseract; the script check, Tesseract's too,
-  then needs replacing.
+  *Tomorrow*). Inspect's fork (DESIGN.md §4.1) goes, and Tesseract leaves the engine entirely (about 50 MB, and one
+  more program to keep up). Its script check becomes the reader's own confidence on a few pages, very low warning that
+  the book may be in another language; to test first, since a reader can be sure and wrong (ParisaOCR reads Arabic as
+  Persian letters), so Farsi or Arabic is told by the language chosen for the book. The Farsi word list taken from
+  Tesseract's file (`joined.py`) stays, as a plain file with its licence.
 - **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after
   0.28.0, which doesn't wait for it. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and
   fa-0.2: letters, words and word gaps wrong, notes found and linked. One that no longer helps may go; the newer model
