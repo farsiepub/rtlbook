@@ -24,8 +24,3 @@ def test_saved_pages_read_otherwise_are_refused(tmp_path):
     with pytest.raises(conversion.ConvertError, match="other OCR settings") as e:
         conversion.run(conversion.Settings(tmp_path / "c", tmp_path / "c.epub", tmp_path / "w"))
     assert e.value.code == 2
-
-
-def test_what_a_language_turns_on():
-    assert conversion.language("fas+ara") == conversion.Language("fa", "fa", True, True)
-    assert conversion.language("ara") == conversion.Language("ar", "keep", False, False)

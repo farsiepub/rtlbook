@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
-from rtlbook.chars import TO_PERSIAN_DIGITS
+from rtlbook.languages import FARSI, Rules
 from rtlbook.model import Paragraph, Section
 from rtlbook.notes import NOTEREF, BookNote, is_ref
 
@@ -19,6 +19,7 @@ class BookMeta:
     title: str
     author: str
     lang: str = "fa"
+    rules: Rules = FARSI  # the language's (languages.py): the EPUB's own words, its numbers' digits
     identifier: str = ""  # stable id, e.g. derived from the source PDF hash
     cover: tuple[bytes, str] | None = None  # (bytes, media type)
     fonts: tuple[Path, ...] = ()
@@ -81,28 +82,28 @@ def _xhtml(title: str, body: str, lang: str, css: str = "css/book.css") -> str:
 """
 
 
-def _label(note: BookNote) -> str:
-    return str(note.number).translate(TO_PERSIAN_DIGITS) if note.number is not None else ""
+def _label(note: BookNote, rules: Rules) -> str:
+    return rules.number(note.number) if note.number is not None else ""
 
 
-def _text_html(text: str, notes: list[BookNote]) -> str:
+def _text_html(text: str, notes: list[BookNote], rules: Rules = FARSI) -> str:
     """Text, its note marks (notes.NOTEREF) as links to their notes."""
     out = []
     for ch in text:
         if is_ref(ch) and (k := ord(ch) - NOTEREF) < len(notes):
             out.append(f'<a epub:type="noteref" role="doc-noteref" id="ref{k + 1}" href="#note{k + 1}">'
-                       f"{_label(notes[k])}</a>")
+                       f"{_label(notes[k], rules)}</a>")
         elif not is_ref(ch):
             out.append(escape(ch, quote=False))
     return "".join(out)
 
 
-def _notes_html(found: list[int], notes: list[BookNote]) -> str:
+def _notes_html(found: list[int], notes: list[BookNote], rules: Rules = FARSI) -> str:
     """A chapter's notes at its end, each linked back to its mark (if it has one)."""
     out = []
     for k in found:
         note = notes[k]
-        label = _label(note)
+        label = _label(note, rules)
         if note.referenced and label:
             label = f'<a href="#ref{k + 1}" role="doc-backlink">{label}</a>'
         out.append(f'<aside epub:type="footnote" role="doc-footnote" id="note{k + 1}" class="footnote">'
@@ -122,13 +123,13 @@ def _pagebreak(n: int) -> str:
     return f'<span epub:type="pagebreak" role="doc-pagebreak" id="page{n}" aria-label="{n}"></span>'
 
 
-def _poem_html(p: Paragraph, notes: list[BookNote] = ()) -> str:
+def _poem_html(p: Paragraph, notes: list[BookNote] = (), rules: Rules = FARSI) -> str:
     """A poem: each couplet a <p class="b">, its half-lines <span class="m1"> and <span class="m2"> (a space between
     them, so a reader without the CSS shows the couplet on one line)."""
     ident = f' id="{p.id}"' if p.id else ""
     out = []
     for m1, m2 in p.couplets():
-        halves = [f'<span class="{cls}">' + "".join(_pagebreak(s) if isinstance(s, int) else _text_html(s, notes)
+        halves = [f'<span class="{cls}">' + "".join(_pagebreak(s) if isinstance(s, int) else _text_html(s, notes, rules)
                                                      for s in segs) + "</span>"
                   for cls, segs in (("m1", m1), ("m2", m2)) if segs]
         if halves:
@@ -136,15 +137,15 @@ def _poem_html(p: Paragraph, notes: list[BookNote] = ()) -> str:
     return f'<div{ident} class="poem">' + "\n".join(out) + "</div>"
 
 
-def _para_html(p: Paragraph, notes: list[BookNote] = ()) -> str:
+def _para_html(p: Paragraph, notes: list[BookNote] = (), rules: Rules = FARSI) -> str:
     if p.poem and not p.heading:
-        return _poem_html(p, notes)
+        return _poem_html(p, notes, rules)
     out = []
     for seg in p.segments:
         if isinstance(seg, int):
             out.append(_pagebreak(seg))
         else:
-            out.append("<br/>" if seg == "\n" else _text_html(seg, notes))  # "\n": a verse line's end
+            out.append("<br/>" if seg == "\n" else _text_html(seg, notes, rules))  # "\n": a verse line's end
     tag = "h2" if p.heading else "p"
     ident = f' id="{p.id}"' if p.id else ""  # what a link, a correction or a narration's timings point at
     cls = "" if p.heading else ' class="verse"' if p.verse else ' class="end"' if p.end else ""
@@ -154,7 +155,7 @@ def _para_html(p: Paragraph, notes: list[BookNote] = ()) -> str:
 def write_epub(path: Path, meta: BookMeta, sections: list[Section], notes: list[BookNote] = ()) -> None:
     """notes: the book's footnotes (notes.mark_refs), which the text's note marks point at; each chapter ends with
     its own."""
-    lang = meta.lang
+    lang, rules = meta.lang, meta.rules
     book_id = meta.identifier or f"urn:uuid:{uuid.uuid4()}"
     modified = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -196,9 +197,9 @@ def write_epub(path: Path, meta: BookMeta, sections: list[Section], notes: list[
     toc_items, page_items = [], []
     for i, sec in enumerate(sections, 1):
         name = f"text/sec{i:03d}.xhtml"
-        body = "\n".join(_para_html(p, notes) for p in sec.paragraphs)
+        body = "\n".join(_para_html(p, notes, rules) for p in sec.paragraphs)
         if notes and (found := _section_notes(sec, notes)):
-            body += "\n" + _notes_html(found, notes)
+            body += "\n" + _notes_html(found, notes, rules)
         files[f"OEBPS/{name}"] = _xhtml(sec.title, body, lang, "../css/book.css")
         manifest.append(f'<item id="sec{i:03d}" href="{name}" media-type="application/xhtml+xml"/>')
         spine.append(f'<itemref idref="sec{i:03d}"/>')
@@ -208,17 +209,17 @@ def write_epub(path: Path, meta: BookMeta, sections: list[Section], notes: list[
 
     # Navigation document (TOC + page list + landmarks)
     toc_li = "\n".join(f'<li><a href="{h}">{escape(t)}</a></li>' for t, h in toc_items)
-    page_li = "\n".join(f'<li><a href="{h}">{str(n).translate(TO_PERSIAN_DIGITS)}</a></li>' for n, h in page_items)
+    page_li = "\n".join(f'<li><a href="{h}">{rules.number(n)}</a></li>' for n, h in page_items)
     first = toc_items[0][1] if toc_items else "title.xhtml"
     # No page list when the book has no printed pages (a translation, say): an empty list fails epubcheck
     page_nav = f'<nav epub:type="page-list" hidden=""><ol>\n{page_li}\n</ol></nav>\n' if page_items else ""
-    nav_body = f"""<nav epub:type="toc" id="toc"><h1>فهرست</h1><ol>
+    nav_body = f"""<nav epub:type="toc" id="toc"><h1>{rules.words.contents}</h1><ol>
 {toc_li}
 </ol></nav>
 {page_nav}<nav epub:type="landmarks" hidden=""><ol>
-<li><a epub:type="bodymatter" href="{first}">متن</a></li>
+<li><a epub:type="bodymatter" href="{first}">{rules.words.text}</a></li>
 </ol></nav>"""
-    files["OEBPS/nav.xhtml"] = _xhtml("فهرست", nav_body, lang)
+    files["OEBPS/nav.xhtml"] = _xhtml(rules.words.contents, nav_body, lang)
     manifest.append('<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>')
 
     # NCX for EPUB 2 reading systems

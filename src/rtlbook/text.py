@@ -15,6 +15,7 @@ from rtlbook.contents import Entry, contents_pages, locate
 from rtlbook.furniture import (BIG_TYPE, _margin_key, _outermost, is_furniture, running_headers, section_heads,
                                usual_edges)
 from rtlbook.headings import match_heading, numbered_title, sunk_title
+from rtlbook.languages import FARSI, Rules
 from rtlbook.model import Line, Page, Paragraph, usual_line_height
 # The punctuation fixes, here too for callers that import them from text
 from rtlbook.punctuation import (CommaFix, close_marks, close_marks_across_lines, detect_comma_misreads,  # noqa: F401
@@ -66,8 +67,8 @@ def normalize_letters(s: str) -> str:
     return _HEH_ZWNJ_HAMZA.sub("هٔ", s.translate(_LETTER_MAP))
 
 
-def normalize_text(s: str) -> str:
-    s = normalize_letters(s)
+def normalize_text(s: str, rules: Rules = FARSI) -> str:
+    s = normalize_letters(s) if rules.letters else s
     s = re.sub(r"[ \t\u00a0]+", " ", s)
     return s.strip()
 
@@ -104,7 +105,8 @@ NUMBERED_MIN_CONF = 40
 
 
 def _layout_heading(ln: Line, text: str, gap: float | None, line_h: float, page: Page,
-                    margins: tuple[float, float] | None, after_break: bool = True) -> str | None:
+                    margins: tuple[float, float] | None, after_break: bool = True,
+                    rules: Rules = FARSI) -> str | None:
     """A heading recognised by layout: large type, or a short numbered title with space above it that
     follows a finished sentence (a title never interrupts one)."""
     if not line_h:
@@ -116,7 +118,7 @@ def _layout_heading(ln: Line, text: str, gap: float | None, line_h: float, page:
         return text
     short = margins is None or not page.width or width / page.width < 0.6 * margins[1]
     if short and after_break and (gap is None or gap >= 2 * line_h) and conf >= NUMBERED_MIN_CONF:
-        return numbered_title(text)
+        return numbered_title(text, rules)
     return None
 
 
@@ -289,7 +291,7 @@ def _trail(ln: Line, **marks) -> None:
 
 def build_paragraphs(
     pages: list[Page], drop: re.Pattern | None = None, min_conf: float = 0.0, ocr_fixes: bool = True,
-    verse: bool = False,
+    verse: bool = False, rules: Rules = FARSI,
 ) -> list[Paragraph]:
     """Join visual lines into paragraphs, across page breaks.
 
@@ -305,7 +307,7 @@ def build_paragraphs(
     The fixes for what OCR misreads (a comma read as » or ء, mirrored parentheses) leave checked lines alone (corrected
     ones, with --corrections: Line.checked), where a » with no « before it is a real
     one. Their marks can be trusted too, so such a dialogue line starts a paragraph only after a sentence's end or a
-    colon (a turn opened mid-sentence, at a line break, stays). ocr_fixes off: every line is taken as checked.
+    colon (a turn opened mid-sentence, at a line break, stays). ocr_fixes off: every line is taken as checked. rules: what the book's language turns on (languages.py).
 
     Verse keeps its lines: where a line joins the next and both are set apart (short at the left, inset at the right,
     against their own page's text column), the break stays ("\\n", a <br/> in the EPUB); a paragraph whose every
@@ -328,7 +330,7 @@ def build_paragraphs(
     margins = _margins(pages)
     sparse = sparse_pages(pages) | contents.keys()
     prev_sparse = False
-    comma_fix = replace(detect_comma_misreads(pages), latin=True) if ocr_fixes else CommaFix()
+    comma_fix = replace(detect_comma_misreads(pages), latin=True) if ocr_fixes and rules.repairs else CommaFix()
     pitch = _line_pitch(pages)
     indent = book_indent(pages)
     headers = running_headers(pages)
@@ -365,7 +367,7 @@ def build_paragraphs(
         prev_entry: Entry | None = None  # on a contents page: the entry the line before is a piece of
         for number, ln in enumerate(page.lines, 1):
             checked = ln.checked or not ocr_fixes
-            text = close_marks(fix_misread_commas(normalize_text(ln.text), CommaFix() if checked else comma_fix))
+            text = close_marks(fix_misread_commas(normalize_text(ln.text, rules), CommaFix() if checked else comma_fix))
             entry = entry_lines.get(id(ln))
             # a corrected line is text, letters or not (a numeral), and so is a contents entry's page number
             debris = is_debris(ln, text) and not ln.checked and entry is None
@@ -387,8 +389,8 @@ def build_paragraphs(
             in_poem = role in ("m1", "m2")
             after_break = cur is None or cur.heading or prev_sparse and first_on_page or _ends_sentence(prev_text)
             heading = (text if ln.heading or role == "title" else None) or (
-                None if entry else match_heading(text)) or (
-                None if page_sparse else _layout_heading(ln, text, gap, line_h, page, margins, after_break)) or (
+                None if entry else match_heading(text, rules)) or (
+                None if page_sparse else _layout_heading(ln, text, gap, line_h, page, margins, after_break, rules)) or (
                 text if (verse_title or ln is sunk) and not in_poem else None)
             is_heading = heading is not None
             is_verse = id(ln) in verse_ids and not in_poem and not is_heading
@@ -448,7 +450,7 @@ def build_paragraphs(
                     cur.segments.append("\t")
             elif cur.segments:
                 last = max(i for i, s in enumerate(cur.segments) if isinstance(s, str))  # the previous line's text
-                if m := BROKEN_PREFIX.search(cur.segments[last]):
+                if rules.spacing and (m := BROKEN_PREFIX.search(cur.segments[last])):
                     cur.segments[last] = cur.segments[last][:m.end(1)] + "\u200c"
                 elif (not (cur.heading and ln.heading) and prev_apart and _set_apart(ln, edges)
                       and not (prev_box and _same_row(prev_box, ln.bbox))):
@@ -481,7 +483,8 @@ def build_paragraphs(
     for p in paras:
         drop_repeated_quotes(p)  # a typesetting habit, in checked text too
         fix_mirrored_parens(p, trusted.get(id(p), set()))
-        fix_unopened_guillemets(p, trusted.get(id(p), set()))
+        if rules.repairs:
+            fix_unopened_guillemets(p, trusted.get(id(p), set()))
         close_marks_across_lines(p)
         lines = sum(1 for seg in p.segments if isinstance(seg, str) and seg.strip())
         p.verse = not p.poem and 0 < p.segments.count("\n") == lines - 1

@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Callable
 
-from rtlbook import __version__, finders, pdf, script
+from rtlbook import __version__, finders, languages, pdf, script
 from rtlbook.doctype import PageKind, confidence_message, document_type, page_kind
 
 if TYPE_CHECKING:
@@ -33,22 +33,6 @@ class ConvertError(Exception):
     def __init__(self, message: str, code: int = 2):
         super().__init__(message)
         self.code = code
-
-
-@dataclass(frozen=True)
-class Language:
-    """What the OCR language turns on: Farsi's own steps, and the EPUB's language."""
-
-    epub: str  # the EPUB's language code
-    digits: str  # --digits auto: "fa" (Persian ۰-۹) or "keep"
-    split_joined: bool  # words run together split (joined.py; a scan's, and not in a checked line)
-    half_spaces: bool  # half-spaces made (halfspace.py)
-
-
-def language(lang: str) -> Language:
-    """Tesseract's language(s), e.g. fas or fas+ara: Farsi first turns its steps on."""
-    fas = lang.startswith("fas")
-    return Language(epub="fa" if fas else lang[:2], digits="fa" if fas else "keep", split_joined=fas, half_spaces=fas)
 
 
 @dataclass(frozen=True)
@@ -181,7 +165,6 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     jobs = s.jobs or cpus()  # docker --cpus 2: 2, not the machine's count
     timings: dict[str, float] = {}
     work.mkdir(parents=True, exist_ok=True)
-    language_on = language(lang)
 
     saved = saved_source(pdf_path) if pdf_path.is_dir() else None  # its saved pages, in place of the PDF
     if pdf_path.is_dir() and not saved:
@@ -203,6 +186,7 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
         on_event("script", check=scripts)
     on_event("start", pages=len(numbers), document=document_type(kinds).kind,
              script=scripts.found, script_expected=scripts.expected)
+    rules = languages.rules(lang)  # the language settled, once: every step after the reading goes by these
 
     read_with = reader_for(s.reader, document_type(kinds).kind, s.scan_reader)
     settings = OcrSettings(s.dpi, lang, s.psm, s.binarize, s.crop, read_with, s.finder,
@@ -256,11 +240,11 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     # checked lines (corrected ones) keep the book's gaps and marks, each by itself: joined.py, text.py
     unsure: list[dict] = []  # comparative endings joined: each may be تر, "wet" (halfspace.py)
     skipped: list[dict] = []  # half-spaces a corrected line would have had: it keeps its spaces (halfspace.py)
-    split, halves = book.fix_words(page_results, s.split_joined and scan and language_on.split_joined,
-                                   s.half_spaces and language_on.half_spaces, unsure, skipped)
+    split, halves = book.fix_words(page_results, s.split_joined and scan and rules.spacing,
+                                   s.half_spaces and rules.spacing, unsure, skipped)
     timings["joined"] = time.perf_counter() - t0  # and the half-spaces, a few milliseconds
 
-    found_title, found_author = frontmatter.guess_title_author(page_results)
+    found_title, found_author = frontmatter.guess_title_author(page_results, rules)
     title_from = "--title" if title else "title page" if found_title else "file name"
     author_from = "--author" if author else "title page" if found_author else "none"
     title = title or found_title or pdf_path.stem
@@ -268,9 +252,9 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     on_event("title", title=title, title_from=title_from, author=author, author_from=author_from)
 
     t0 = time.perf_counter()
-    digit_style = language_on.digits if s.digits == "auto" else s.digits
+    digit_style = ("fa" if rules.letters else "keep") if s.digits == "auto" else s.digits
     built = book.build(page_results, drop=s.drop_lines, min_line_conf=s.min_line_conf,
-                       digit_style=digit_style, chunk_pages=s.chunk_pages, verse=s.verse)
+                       digit_style=digit_style, chunk_pages=s.chunk_pages, verse=s.verse, rules=rules)
     paras, sections, book_notes = built.paragraphs, built.sections, built.notes
     write_text(work, paras, book_notes)
     trail.write(work / "lines.json", page_results, every, note_mark(book_notes),
@@ -288,7 +272,8 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     meta = epub.BookMeta(
         title=title,
         author=author,
-        lang=language_on.epub,
+        lang=rules.epub,
+        rules=rules,
         identifier=f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, 'rtlbook:' + digest)}",
         cover=cover_img,
         fonts=tuple(sorted(fonts_dir.glob("*.ttf"))) if s.embed_font and fonts_dir.exists() else (),

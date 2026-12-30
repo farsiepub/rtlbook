@@ -13,6 +13,7 @@ import re
 
 from rtlbook.chars import ARABIC_LETTERS, LETTERS, TO_LATIN_DIGITS, TO_PERSIAN_DIGITS
 from rtlbook.furniture import SUNK
+from rtlbook.languages import FARSI, Rules
 from rtlbook.layout import rows
 from rtlbook.model import Line, Page
 
@@ -53,8 +54,9 @@ def _edit_distance(a: str, b: str, limit: int) -> int:
     return prev[-1]
 
 
-def match_heading(text: str) -> str | None:
-    """Return the canonical heading ("فصل دوازدهم", "فصل ۳") or None."""
+def match_heading(text: str, rules: Rules = FARSI) -> str | None:
+    """Return the canonical heading ("فصل دوازدهم", "فصل ۳") or None; without the language's repairs, as read."""
+    as_read = text
     text = re.sub(r"[\s\u200c:.\-–—ـ]+$", "", text.strip())
     toks = text.split()
     if not 2 <= len(toks) <= 5 or re.search(r"[!?؟«»،,]", text):
@@ -64,7 +66,7 @@ def match_heading(text: str) -> str | None:
         return None
     rest = "".join(toks[1:]).replace("\u200c", "")
     if rest.translate(TO_LATIN_DIGITS).isdigit():
-        return f"{keyword} {rest}"
+        return f"{keyword} {rest}" if rules.repairs else as_read
     best, best_d = None, 99
     for key, (canon, _) in _ORDINALS_NOSPACE.items():
         d = _edit_distance(rest, key, 2)
@@ -72,19 +74,19 @@ def match_heading(text: str) -> str | None:
             best, best_d = canon, d
     # Short ordinals ("دوم") must be exact or 1 edit; long ones allow 2
     if best and best_d <= (1 if len(rest) <= 5 else 2):
-        return f"{keyword} {best}"
+        return f"{keyword} {best}" if rules.repairs else as_read
     return None
 
 
 NUMBERED = re.compile(r"^\s*(?:([۰-۹0-9]{1,2})\s*[-–—ـ:.)]?|ا\s*[-–—ـ:.)])\s*")
 
 
-def numbered_title(text: str) -> str | None:
+def numbered_title(text: str, rules: Rules = FARSI) -> str | None:
     """A numbered title such as "۲ـ غلام" or "۳: طرح یک بیماری", as "۲- غلام". OCR often reads a
     lone ۱ as the letter ا ("ا-مهدی"). Only the text is checked here: the caller also requires a
     short line with space above it, so numbered list items inside paragraphs don't qualify."""
     m = NUMBERED.match(text)
-    if not m:
+    if not m or not m.group(1) and not rules.repairs:
         return None
     rest = text[m.end():].strip()
     letters = re.findall(f"[{ARABIC_LETTERS}]", rest)
@@ -93,6 +95,8 @@ def numbered_title(text: str) -> str | None:
         return None
     if m.group(1) and int(m.group(1)) == 0:  # chapters never start at zero: OCR junk
         return None
+    if not rules.letters:
+        return text.strip()  # as read
     number = (m.group(1) or "1").translate(TO_PERSIAN_DIGITS)
     return f"{number}- {rest}"
 

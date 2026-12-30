@@ -15,6 +15,7 @@ from dataclasses import dataclass, replace
 
 from rtlbook.chars import TO_LATIN_DIGITS
 from rtlbook.furniture import _in_margin, _is_running_header, _margin_key, running_headers
+from rtlbook.languages import FARSI, Rules
 from rtlbook.model import Line, Page, usual_line_height
 from rtlbook.verse import _page_edges
 
@@ -137,7 +138,7 @@ LETTER_DIGIT = {"ه": 5, "ا": 1, "ٱ": 1}
 MAX_SKIP = 2  # a note's number may skip this many (a note OCR lost) when its dash is a dash
 
 
-def split_notes(lines: list[Line]) -> list[Note]:
+def split_notes(lines: list[Line], rules: Rules = FARSI) -> list[Note]:
     """A page's notes block, its lines in reading order, as notes: the joined text cut where each note's number
     starts it. The numbers run on from one to the next (they often start at 1 on each page), so a number in a note's
     text is no new note: a number is the next one, or with a dash (or ، . : for it) a little further on (a note
@@ -146,10 +147,12 @@ def split_notes(lines: list[Line]) -> list[Note]:
     they are numbered 1, 2, 3... in order, whatever was read."""
     from rtlbook.text import normalize_text
 
-    text = normalize_text(" ".join(ln.text for ln in lines))
+    text = normalize_text(" ".join(ln.text for ln in lines), rules)
     starts: list[tuple[int, int, int]] = []  # (number, where its mark starts, where its text starts)
     for m in NOTE_MARK.finditer(text):
         last = starts[-1][0] if starts else 0
+        if m.group(4) and not rules.repairs:
+            continue
         if m.group(4):  # a letter for a digit
             n, mark = LETTER_DIGIT[m.group(4)], 1
         else:
@@ -195,7 +198,7 @@ def is_ref(ch: str) -> bool:
     return NOTEREF <= ord(ch) < NOTEREF + 0x10000
 
 
-def mark_refs(pages: list[Page]) -> list[BookNote]:
+def mark_refs(pages: list[Page], rules: Rules = FARSI) -> list[BookNote]:
     """The book's notes (each page's notes block split), and their marks in the text: a small raised number stuck to
     a word, read as digits after it, before the next word, or on their own. Digits are a note's mark only when their
     page has a note with that number, each mark once, in rising order (a page's marks come in its notes' order); a
@@ -204,7 +207,7 @@ def mark_refs(pages: list[Page]) -> list[BookNote]:
     book: list[BookNote] = []
     for page in pages:
         index = {}
-        for note in split_notes(page.notes) if page.notes else []:
+        for note in split_notes(page.notes, rules) if page.notes else []:
             if note.number is not None and note.number not in index:
                 index[note.number] = len(book)
             book.append(BookNote(page.number, note.number, note.text))

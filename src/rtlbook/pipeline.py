@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Callable
 
 from rtlbook import finders, ocr, pdf, preprocess, readers
-from rtlbook.chars import TO_PERSIAN_DIGITS
+from rtlbook.languages import FARSI, Rules
 from rtlbook.model import Line, Page, Paragraph, Section
 
 _DOC = None  # the PDF, opened once per worker process
@@ -292,13 +292,13 @@ def extract_pages(
     return [results[n] for n in numbers]
 
 
-def split_sections(paras: list[Paragraph], chunk_pages: int = 20) -> list[Section]:
+def split_sections(paras: list[Paragraph], chunk_pages: int = 20, rules: Rules = FARSI) -> list[Section]:
     """Split at detected headings; without headings, chunk every ~N pages at a paragraph boundary."""
     if sum(p.heading for p in paras) >= 2:
         sections: list[Section] = []
         for p in paras:
             if p.heading or not sections:
-                sections.append(Section(p.text if p.heading else "آغاز", []))
+                sections.append(Section(p.text if p.heading else rules.words.start, []))
             sections[-1].paragraphs.append(p)
         return sections
 
@@ -310,9 +310,9 @@ def split_sections(paras: list[Paragraph], chunk_pages: int = 20) -> list[Sectio
         if start_page is None and pages:
             start_page = pages[0]
         if current and pages and start_page is not None and pages[0] - start_page >= chunk_pages:
-            sections.append(Section(f"صفحهٔ {str(start_page).translate(TO_PERSIAN_DIGITS)}", current))
+            sections.append(Section(f"{rules.words.page} {rules.number(start_page)}", current))
             current, start_page = [], pages[0]
         current.append(p)
     if current:
-        sections.append(Section(f"صفحهٔ {str(start_page or 1).translate(TO_PERSIAN_DIGITS)}", current))
+        sections.append(Section(f"{rules.words.page} {rules.number(start_page or 1)}", current))
     return sections

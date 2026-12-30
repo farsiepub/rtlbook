@@ -51,7 +51,7 @@ A model is chosen on its results and used on its own licence (Apache-2.0 or as o
 
 **The engine doesn't do a model's job.** Reading (letters, spaces, half-spaces, note digits) is the reader's, finding
 lines the finder's. The engine does what needs the whole page or book: titles, paragraphs, running heads, notes linked
-to their marks, chapters. A language's spelling and typesetting conventions are its profile's (`conversion.Language`):
+to their marks, chapters. A language's spelling and typesetting conventions are its rules' (`languages.py`):
 making Persian's half-spaces from printed spaces (`halfspace.py`) is spelling, on any reader's text, while a
 half-space a model writes between two words is its reading mistake. When a model does badly, a better model is looked
 for first. A repair of its output is the exception, and it:
@@ -61,6 +61,17 @@ for first. A repair of its output is the exception, and it:
 - is measured again whenever a model changes, and removed when it no longer helps.
 
 Not all of today's code keeps to this yet: ROADMAP.md, "Replaceable models".
+
+**The language is settled once.** After inspecting the PDF, `convert` looks up `--lang` in one table (`languages.py`)
+and hands its rules to every step after the reading. A step asks what to do, never which language it is; a language
+not in the table has all of these off, and the EPUB's words in English:
+
+| Rule | Turns on | Farsi | Arabic |
+|---|---|---|---|
+| `letters` | Persian letters and digits, one ezafe form, no tatweel | on | – |
+| `repairs` | Commas misread, letters read for digits, chapter words mended | on | – |
+| `spacing` | Joined words split, half-spaces, a verb broken after می- | on | – |
+| `words` | "Contents", "Text", "Beginning", "Page" in the EPUB | Farsi | Arabic |
 
 ## 4. Stages
 

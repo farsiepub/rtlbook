@@ -4,6 +4,16 @@ rtlbook's versions, newest first. A version is a git tag `vX.Y.Z`, the number `r
 publishes the engine's image and puts it on GitHub's Releases page. A version's section here is its release's notes.
 When the version changes is at the end, under "Versions and releases"; how to release, in the README.
 
+## 0.29.0 (unreleased)
+Farsi's own steps no longer run on books in other languages. Farsi books come out as before.
+
+- **What a language turns on is in one table** (`languages.py`), chosen by `--lang` once the PDF is inspected. With
+  `--lang ara`, letters and digits stay as read (ي and ك were made Persian), a hamza at a word's end is never taken for
+  a comma, a lone alef or heh in a note's number is no digit, and the EPUB's own words are Arabic. Another language has
+  these steps off too, and English words. The regression's five books give the same EPUBs, file for file.
+- **For programs that call the engine:** `conversion.language` and `conversion.Language` are now `languages.rules` and
+  `languages.Rules`.
+
 ## 0.28.0 (2026-12-30)
 A scan's lines are found by a text detector, paragraphs start where the print sets a line in, and a title sunk at the
 top of its opening page becomes a heading.
