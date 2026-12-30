@@ -71,6 +71,11 @@ Each has its item under §4. Text clean-up, structure, the EPUB and validation h
   unsure gaps) is off by default: measured on, not off. Making half-spaces (`halfspace.py`) is Persian spelling, not a
   repair, and stays. A half-space a model writes between two words is its reading mistake: counted against it on its
   own (half-spaces for spaces), with no rule to undo it.
+  A third reader beside the two: Ketab OCR's v7 (Apache-2.0), which its author finds best on scanned books, at
+  keeping tight print's word gaps and small raised note numbers. `models/v7.onnx` at tag v1.8.1, SHA-256
+  `322291160d4137ac84399aef269410b11c4aa2afb4169f44c7ed7e3ab5415188`. So far measured only on 109 lines of the 1932
+  book (2026-12-14): 0.95% letters wrong without spaces and 13.5% word gaps, v10 0.80% and 13.5%, ParisaOCR fa-0.1
+  0.60% and 5.2%; never on whole books or on notes.
 - **Where the code doesn't keep to DESIGN.md's two aims yet** (models replaceable; the engine doesn't do their job):
   - The comma, quote, parenthesis and note-number repairs (2 to 6 above) run on every reader's text, without a switch
     each.
