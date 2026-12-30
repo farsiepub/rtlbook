@@ -23,4 +23,5 @@ on, with model versions or checksums, so it can be repeated; the figures that de
 | Waraqa Turath H96 | Reads | – | Not chosen ([trial](ar.md#readers)) |
 | PP-OCRv5 Arabic mobile | Reads | – | Not chosen ([trial](ar.md#readers)) |
 | Ketab OCR v10 | Reads | Not used ([numbers](../bench/readers/ketab.json)) | – |
+| Bina 0.4 | Reads | Not used, CC BY-NC 4.0 ([numbers](../bench/readers/bina.json)) | – |
 | Ketab OCR's layout model | Marks headings, notes | Not used ([trial](fa.md#a-layout-model)) | – |

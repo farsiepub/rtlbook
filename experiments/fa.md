@@ -20,7 +20,7 @@ it's read the same.
 
 ### Line finders
 *2026-12-29.* Does a text detector find a scan's lines better than Tesseract's layout?
-**Tested on:** the regression's four scans (494 pages) and the 1932 Three Drops' tilted pages 110, 124, 134, 150; reader fa-0.1.
+**Tested on:** 0.27.0's four regression scans (494 pages) and the 1932 Three Drops' tilted pages 110, 124, 134, 150; reader fa-0.1.
 Tesseract 5.3.0; PP-OCRv5 mobile, SHA-256 `6e58ad7b…0ef67af85e`; PP-OCRv6 small, `090f04ab…1ef44e1ff94f`.
 
 ![Line finders: PP-OCRv6 small gets the fewest letters wrong (334, Tesseract 365) and cuts hardly any (2 lines, Tesseract 23), but takes twice as long, 0.33 seconds a page](charts/fa-line-finders.svg)
@@ -89,7 +89,8 @@ ParisaOCR reading, so it may lean ParisaOCR's way.
 A word list helps both alike (1,996 and 2,091 words wrong, engine 0.27.0). fa-0.2 reads about five times faster, and read more
 note marks in a small check.
 **Decision:** the reader stays fa-0.1, fa-0.2 isn't in 0.28.0: it joins words, and the full regression would fail it.
-**Not checked:** the other books. **Look again** once finder and margins are chosen, or with a new ParisaOCR model.
+**Not checked:** the other books. **Look again** after 0.28.0, now that finder and margins are chosen: the note marks
+it reads in Neyrangestan first ([ROADMAP](../docs/ROADMAP.md)); or with a new ParisaOCR model.
 
 ## Layout and paragraphs
 
@@ -126,4 +127,4 @@ Tesseract's lines, read by ParisaOCR fa-0.1. Today's check lets all four Arabic 
 
 **Decision:** the three together replace the check when Tesseract leaves (ROADMAP), confidence only as a warning; under about 300
 letters read, more pages are looked at and nothing is stopped. It takes 4.2 seconds a PDF against 1.5, unless the readings are kept.
-**Not checked:** new PDFs (the limits were set on these) and PP-OCRv6's lines. **Look again** with the final finder.
+**Not checked:** new PDFs (the limits were set on these) and PP-OCRv6's lines. **Look again** with both, before Tesseract leaves.

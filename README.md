@@ -36,13 +36,14 @@ who want to run the conversion themselves.
 
 ## Supported languages
 
-| Language | Status |
-|---|---|
-| Farsi | Supported |
-| Arabic | Being evaluated |
-| Urdu, Hebrew | Planned |
+| Language | Status | Finds lines | Reads |
+|---|---|---|---|
+| Farsi, scans | Supported | PP-OCRv6 small | ParisaOCR fa-0.1 |
+| Farsi, exported PDFs | Supported | Tesseract 5.3.0 | Tesseract 5.3.0 |
+| Arabic | Being evaluated | – | – |
+| Urdu, Hebrew | Planned | – | – |
 
-Which models read each, and why: [experiments/README.md](experiments/README.md).
+What else was tried, and why these: [experiments/README.md](experiments/README.md).
 
 ## Quick start (Docker)
 
@@ -122,7 +123,7 @@ What has been verified:
 
 Not yet done or known to be weak:
 - **Scans and accuracy are measured on few books so far:** on hand-checked pages of a 1932 letterpress scan, 0.3% of
-  letters are misread (Tesseract alone: 6–8%); on a whole 1963 printing against its checked text, 0.43% of letters and
+  letters are misread (Tesseract alone: 6–8%); on a whole 1963 printing against its checked text, 0.36% of letters and
   8.8% of words; an exported story against its own stored text, 0.5%. Typewriters aren't measured; ornamental frames
   and very close lines can still turn into junk lines; a scan takes about five times as long as an exported PDF
   (about 5–6 s a page on one core).
@@ -140,9 +141,9 @@ How it works: [DESIGN.md](docs/DESIGN.md). What's next: [ROADMAP.md](docs/ROADMA
 ## How it is measured
 
 Every change is measured before it ships. *Letters wrong* and *words wrong* are the share of a checked text's letters
-and words that the output gets wrong, a checked text being one a person has compared with the print. Today (0.22.0): a
-whole 1963 printing, 0.43% of letters and 8.8% of words; hand-checked pages of a 1932 printing, 0.3% of letters; an
-exported story, 0.5%.
+and words that the output gets wrong, a checked text being one a person has compared with the print. In 0.28.0: a
+whole 1963 printing, 0.36% of letters and 8.8% of words. In 0.22.0: hand-checked pages of a 1932
+printing, 0.3% of letters; an exported story, 0.5%.
 
 - **On every push:** the tests, and five public-domain books rebuilt from their saved OCR, where any changed
   paragraph fails.
