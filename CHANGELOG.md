@@ -11,6 +11,9 @@ Farsi's own steps no longer run on books in other languages. Farsi books come ou
   `--lang ara`, letters and digits stay as read (ي and ك were made Persian), a hamza at a word's end is never taken for
   a comma, a lone alef or heh in a note's number is no digit, and the EPUB's own words are Arabic. Another language has
   these steps off too, and English words. The regression's five books give the same EPUBs, file for file.
+- **A line at a page's edge read with little confidence stays when it is spaced as the text** (`furniture.py`); only one
+  standing apart is dropped as junk. Three Drops: letters wrong 63 -> 54 (the last line of page 71 was dropped); the
+  regression's other books are the same.
 - **For programs that call the engine:** `conversion.language` and `conversion.Language` are now `languages.rules` and
   `languages.Rules`.
 

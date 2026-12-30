@@ -381,7 +381,7 @@ def build_paragraphs(
                 _trail(ln, dropped="an ornament (--verse)")
                 continue
             if id(ln) in own_heads and not ln.checked or entry is None and is_furniture(
-                    ln, page, outer, headers, heads, line_h) and not (  # verse or a title, misread in the margin
+                    ln, page, outer, headers, heads, line_h, pitch) and not (  # verse or a title, misread in the margin
                     (verse_title or id(ln) in verse_ids) and _margin_key(ln.text) not in headers | heads):
                 _trail(ln, dropped="a running head or page number")
                 continue

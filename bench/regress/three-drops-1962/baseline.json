@@ -1,7 +1,7 @@
 {
  "pdf": "input/public-domain/three-drops-1962.pdf",
  "pages": null,
- "version": "0.28.0-3-g66dd138",
+ "version": "0.28.0-9-g76fdbd8",
  "counts": {
   "pages": 177,
   "paragraphs": 794,
@@ -18,8 +18,8 @@
   "epubcheck_ok": true
  },
  "score": {
-  "cer": 0.0005,
-  "char_errors": 63,
+  "cer": 0.0004,
+  "char_errors": 54,
   "ref_chars": 122068,
   "breaks_missed": 46,
   "breaks_extra": 32,
@@ -319,7 +319,7 @@
   "682a04d191ea",
   "755e5028be50",
   "afc2a2bf3d24",
-  "9f4f47f61c9c",
+  "d891faade547",
   "4885086fcce3",
   "bcae0fc1187f",
   "6e11727ace18",

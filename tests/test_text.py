@@ -397,6 +397,19 @@ def test_title_page_lines_stand_alone_and_dont_join_the_next_page():
     assert texts[3].startswith(body)  # the credits line didn't swallow the first paragraph
 
 
+def test_a_line_read_unsurely_at_the_pages_edge_stays_when_spaced_as_the_text():
+    text = [f"این خط شماره {w} از متن کتاب است" for w in ("یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت")]
+    first, foot = "سطر نخست صفحه", "نشانی ناخوانا"
+    row = lambda t, y, conf=90.0: Line(t, (100, y, 900, y + 40), conf)
+    body = lambda top: [row(t, top + 60 * i) for i, t in enumerate(text)]
+    pages = [Page(n, "ocr", width=1000, height=1400, lines=body(100)) for n in range(1, 5)]
+    pages.append(Page(5, "ocr", width=1000, height=1400, lines=[
+        row(first, 100, 10.0), *body(160), row(foot, 1240, 10.0), row(foot + " دیگر", 1300, 10.0)]))
+    out = " ".join(p.text for p in build_paragraphs(pages))
+    assert first in out  # one usual step above the text
+    assert foot not in out  # two lines close to each other, far from the text
+
+
 def test_low_confidence_junk_in_the_margin_is_dropped():
     from rtlbook.model import Line
 

@@ -10,7 +10,9 @@ import statistics
 from rtlbook.model import Line, Page
 
 MARGIN_ZONE = 0.15  # top/bottom fraction of the page where running headers/footers live
-MARGIN_MIN_CONF = 50  # margin lines OCR'd below this are page furniture read as junk (e.g. a footer in Latin)
+MARGIN_MIN_CONF = 50  # margin lines OCR'd below this and apart from the text (_with_text) are page furniture read as
+                      # junk (e.g. a footer in Latin)
+APART = 1.4  # usual line spacings: a wider step from one row to the next sets them apart
 BIG_TYPE = 1.6  # a short line this many times the book's usual line height is a heading (text._layout_heading)
 
 
@@ -161,9 +163,28 @@ def section_heads(pages: list[Page], line_h: float) -> set[str]:
     return {k for keys, nums in groups if _in_stretch(nums) for k in keys}
 
 
-def is_furniture(ln: Line, page: Page, outer: list[Line], headers: set[str], heads: set[str], line_h: float) -> bool:
-    """A line to leave out of the text: in the top or bottom zone, a running header (running_headers) or read as junk;
-    or there or at the page's very top or bottom (`outer`, _outermost), a section's running head (section_heads), unless
+def _with_text(ln: Line, page: Page, pitch: float | None) -> bool:
+    """A line in the top or bottom zone that is the text's by its place: from its row to one outside the zone, every
+    step is a usual line's (`pitch`, the book's). A footer of two lines is close to itself, not to the text."""
+    from rtlbook.layout import rows
+
+    if not pitch:
+        return False
+    found = rows(page.lines)
+    tops = [min(o.bbox[1] for o in row) for row in found]
+    at = next(i for i, row in enumerate(found) if any(o is ln for o in row))
+    down = 1 if (ln.bbox[1] + ln.bbox[3]) / 2 < page.height / 2 else -1
+    while 0 <= at + down < len(found) and abs(tops[at + down] - tops[at]) <= APART * pitch:
+        at += down
+        if not any(_in_margin(o, page) for o in found[at]):
+            return True
+    return False
+
+
+def is_furniture(ln: Line, page: Page, outer: list[Line], headers: set[str], heads: set[str], line_h: float,
+                 pitch: float | None = None) -> bool:
+    """A line to leave out of the text: in the top or bottom zone, a running header (running_headers), or read as junk
+    and apart from the text (_with_text: a reader can be unsure of a good line); or there or at the page's very top or bottom (`outer`, _outermost), a section's running head (section_heads), unless
     in big type (a chapter's title, the same words as its head). A corrected line (Line.checked: a person gave its
     text, so it is text) never is, nor a heading said so by a correction."""
     if ln.heading or ln.checked:
@@ -173,5 +194,5 @@ def is_furniture(ln: Line, page: Page, outer: list[Line], headers: set[str], hea
     edge = any(ln is o for o in outer)
     numbered_edge = edge and bool(PAGE_NUMBER.search(ln.text))
     return (margin and (_is_running_header(key, headers, numbered_edge)
-                        or (ln.conf is not None and ln.conf < MARGIN_MIN_CONF))
+                        or (ln.conf is not None and ln.conf < MARGIN_MIN_CONF and not _with_text(ln, page, pitch)))
             or (margin or edge) and not _big_type(ln, line_h) and _is_running_header(key, heads, numbered_edge))
