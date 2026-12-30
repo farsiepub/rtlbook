@@ -13,7 +13,9 @@
 
 ## Numbers (2026-12-30)
 
-0.28.0: 13 letters wrong of 128,116 (0.01%). Paragraph breaks (watched): 8 missed and 9 extra of 390.
+0.28.0: 17 letters wrong of 128,116 (0.01%). Paragraph breaks (watched): 8 missed and 9 extra of 390.
 
 A person checked four places against the scan, where the engine and Wikisource disagreed with the edition: all corrected.
-Open: 144 places where Wikisource disagrees with the edition and the engine together, not checked against the scan.
+Where Wikisource disagreed with the edition and the engine together, 144 places, the assistant looked at the scan: 133 are
+as printed here, four are corrected (PDF pages 15, 27, 61, 132: scan and Wikisource agree, no person's check, at the
+maintainer's request), and seven stay as they were, too worn to settle (PDF pages 20, 38, 59, 85, 111, 160, 163).
