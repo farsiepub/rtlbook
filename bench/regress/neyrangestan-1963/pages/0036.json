@@ -1,0 +1,17 @@
+{
+ "number": 36,
+ "route": "ocr",
+ "width": 2175,
+ "height": 3150,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "seconds": 0,
+ "rules": [[584, 247, 1901, 254], [273, 340, 1910, 347]],
+ "lines": [
+  {"text": "زن آبستن۳۷", "bbox": [291, 243, 1236, 348], "conf": 93.0, "heading": false, "id": null},
+  {"text": "و روی پله حمام پیاز ها را درآورده زیر پایش له میکنند و", "bbox": [314, 390, 1874, 489], "conf": 100.0, "heading": false, "id": null},
+  {"text": "یا یک گردو زیر پایش شکسته و پیازها را بآب روان میدهند", "bbox": [317, 502, 1874, 600], "conf": 99.0, "heading": false, "id": null},
+  {"text": "و با جام چهل کلید آب بسرش میریزند . بعد از حمام هر گاه", "bbox": [314, 614, 1877, 712], "conf": 100.0, "heading": false, "id": null},
+  {"text": "زائو تنها بماند دیگر آل نمیتواند باو آزار برساند .", "bbox": [608, 719, 1874, 827], "conf": 99.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}
