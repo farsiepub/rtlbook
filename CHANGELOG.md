@@ -25,6 +25,9 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
   collections (Buried Alive 2, Stray Dog 1, Three Drops 1) were cut into their lines, and are whole. So is the page The
   Blind Owl's text opens on, under a drawing, and its title there is now a heading.
 
+- **Notes under a broken rule are found by their spacing too** (`notes.foot`). Without a rule found above them, they
+  were known by their lines' height alone, and a detector's boxes are nearly as high for small type as for the text's.
+  In 38 pages of *Neyrangestan*, two pages' notes more; the regression's five books' notes are the same.
 - **A scan's lines are found by a text detector,** PP-OCRv6 small (`ppocr.py`), instead of Tesseract's layout;
   `--finder tesseract` brings that back, and exported PDFs are read as before. Buried Alive: letters wrong 365 -> 323,
   words 2,078 -> 2,074, word gaps 1,097 -> 1,112; looked at against the scans, the changed lines of three books are
