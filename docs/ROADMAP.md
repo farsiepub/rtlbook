@@ -18,8 +18,8 @@ so its own work goes into the page and the book. What follows from them now is i
 
 ## 2. Where it stands
 
-Version 0.25.1 (2026-12-20). Exported PDFs convert well. A scan's lines are found by Tesseract (lost ones found
-again) and read by ParisaOCR; footnotes are linked, couplets in two columns laid out, `--verse` keeps a book of verse,
+Version 0.25.1 (2026-12-20). Exported PDFs convert well. A scan's lines are found by PP-OCRv6 small (from
+0.28.0) and read by ParisaOCR; footnotes are linked, couplets in two columns laid out, `--verse` keeps a book of verse,
 `--words` decides unsure gaps. A person's corrections go in as a file, final as typed, and `lines.json` follows each
 line into the book (unreleased). Every change is checked by `make regress` and the snapshot tests, every push and
 release by the full regression on four public scans (DESIGN.md §4.10).
@@ -52,11 +52,11 @@ The work that follows from the two aims (§1), in this order, each step measured
 Prose, titles, notes and their marks, lines lost, time and memory decide; verse and couplets, not fully supported yet,
 are reported apart and decide nothing, unless a change makes them much worse (2026-12-29). What was tried, with its
 figures: [experiments](../experiments/README.md).
-- **The line finder:** PP-OCRv6 small is built on its own branch and works alone: each finder has its own line limits,
-  and Tesseract is no longer asked ([trial](../experiments/fa.md#line-finders)). It passed the full regression in CI;
-  the snapshot tests wait for new baselines. Left: the front pages, two lost notes, the review of the changes, and the
-  maintainer's decision. If it goes in, Tesseract's repairs may be unneeded. The margins around a line stay as they are
-  ([trial](../experiments/fa.md#margins-around-a-line)).
+- **The line finder:** done (2026-12-30): PP-OCRv6 small, in 0.28.0 (DESIGN.md §4.5,
+  [trial](../experiments/fa.md#line-finders)). Left: which of Tesseract's repairs are unneeded.
+  - Known weak spots, none blocking: a publisher's stamp or logo read as a line of text (Three Drops), an opening
+    quotation mark before a dash read as a comma, some words split in two, a contents page's ditto marks kept in its
+    entries.
 - **One path for every PDF (after 0.28.0):** exported PDFs through the line finder and reader, as scans are, unless
   that is clearly less accurate, or more than about twice as slow as Tesseract's whole page (being measured on
   *Tomorrow*). Inspect's fork (DESIGN.md §4.1) goes, and Tesseract leaves the engine entirely (about 50 MB, and one

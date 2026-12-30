@@ -26,10 +26,11 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
   Blind Owl's text opens on, under a drawing, and its title there is now a heading.
 
 - **A scan's lines are found by a text detector,** PP-OCRv6 small (`ppocr.py`), instead of Tesseract's layout;
-  `--finder tesseract` brings that back, and exported PDFs are read as before. Buried Alive: letters wrong 365 -> 327,
-  words 2,078 -> 2,077, word gaps 1,097 -> 1,113; five titles in the regression's collections are read right that
-  weren't, and a title in very large type is no longer taken for a picture (each finder now has its own height
-  limits). Lines on tilted and curved pages are no longer cut in pieces. Finding takes 0.33 s a page on one core, not
+  `--finder tesseract` brings that back, and exported PDFs are read as before. Buried Alive: letters wrong 365 -> 323,
+  words 2,078 -> 2,074, word gaps 1,097 -> 1,112; looked at against the scans, the changed lines of three books are
+  closer to the print in 469 places and further in 285, mostly in spacing. Five titles in the regression's collections
+  are read right that weren't, and a title in very large type is no longer taken for a picture (each finder now has
+  its own height limits). Lines on tilted and curved pages are no longer cut in pieces. Finding takes 0.33 s a page on one core, not
   0.17, and a conversion with two page workers 814 MB, not 503. Known loss: 3 of 30 hand-marked note marks more go
   unread: ParisaOCR misreads them in the new cuts. Scans are read again once.
 

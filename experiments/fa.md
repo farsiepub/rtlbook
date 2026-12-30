@@ -26,20 +26,30 @@ Tesseract 5.3.0; PP-OCRv5 mobile, SHA-256 `6e58ad7b…0ef67af85e`; PP-OCRv6 smal
 ![Line finders: PP-OCRv6 small gets the fewest letters wrong (334, Tesseract 365) and cuts hardly any (2 lines, Tesseract 23), but takes twice as long, 0.33 seconds a page](charts/fa-line-finders.svg)
 
 Words wrong are level (2,078, 2,074, 2,078).
-**Decision (2026-12-29):** v6 small gets built into the engine on a branch, and the full regression in CI decides; v5 isn't taken
-further. The detectors mend five titles and find all 23 lines of the tilted pages, where a person judging the scan preferred v6's
+**Decision (2026-12-30):** v6 small finds the lines of scans from 0.28.0; v5 isn't taken further. The detectors mend five titles and find all 23 lines of the tilted pages, where a person judging the scan preferred v6's
 reading in 24 lines and Tesseract's in 13 (2026-12-30). A lost title page (Buried Alive 97) is back since v6 has its own height
 limits. Accepted: with v6's lines fa-0.1 misses a few more
 note marks, which fa-0.2 reads from the same cuts. A whole conversion takes 814 MB with v6, 503 with Tesseract.
-**Not checked:** by eye, the note marks and the pages where only the detectors find lines (Three Drops 146, 177).
+**Built in, with its own limits and the title rules that go with it:** Buried Alive 323 letters wrong, 2,074 words, 1,112 word gaps
+(Tesseract 365, 2,078, 1,097). All 801 changed lines of the three typeset books against the scan: v6 closer in 469, Tesseract in 285,
+neither in 36, unsure 11 (judged by the assistant, spacing mostly). Of the 25 changed titles, notes, lines and unsure places a person
+judged v6 closer in 15, Tesseract in 3, neither in 3, and left 4 open. Neither book that counts a note fewer lost one: they were junk
+and an item of a list. Against proofread Wikisource texts, partly of other printings, so only the differences count:
+
+| | Buried Alive | Three Drops | Stray Dog |
+|---|---|---|---|
+| places with wrong letters, Tesseract \| v6 | 73 \| 48 | 359 \| 339 | 2,138 \| 2,118 |
+| spaces and half-spaces, Tesseract \| v6 | 1,149 \| 1,173 | 2,061 \| 1,958 | 908 \| 878 |
+
+**Weak spots:** a publisher's stamp read as text, « before a dash read as a comma, some words split in two.
+**Not checked:** by eye, the handwritten Blind Owl, unreadable with either.
 
 ### Joining cut lines
 *2026-12-29.* Tesseract's layout sometimes cuts a printed line in two, even through a word. Can the boxes be joined?
 **Tested on:** the regression's books, Tesseract 5.3.0 and ParisaOCR fa-0.1. Letters wrong went from 365 to 360; two places
 changed in the typeset scans, both mended, and six in the handwritten Blind Owl, two for the worse.
-**Decision:** on hold on its own branch, only for Tesseract: PP-OCRv5's and v6's lines leave it nothing to join in prose. Joining
-stray specks to their line was dropped: it mended one title but spoiled a word and a note.
-**Look again** if Tesseract stays the finder.
+**Decision (2026-12-30):** dropped: PP-OCRv6 finds scans' lines now, and its lines leave nothing to join in prose. Joining stray
+specks to their line was dropped before: it mended one title but spoiled a word and a note.
 
 ## Reading
 

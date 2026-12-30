@@ -76,8 +76,8 @@ Grayscale and Otsu binarization; optional edge crop.
 
 ### 4.4 Layout and reading order
 - A scan's lines are found by PP-OCRv6 small, a text detector, its boxes side by side joined into rows (`ppocr.py`).
-  With `--finder tesseract`, and on exported PDFs, Tesseract's layout finds them (single column, `--psm 4`), and rows of ink it lost are found
-  again alone. With either, lines under a page's foot rule are found again, and two-column verse is split at wide gaps
+  With `--finder tesseract`, and on exported PDFs, Tesseract's layout finds them (single column, `--psm 4`), and rows
+  of ink it lost are found again alone. With either, lines under a page's foot rule are found again, and two-column verse is split at wide gaps
   that line up down the page.
 - Slivers and specks (letters' tails, frame pieces) are dropped, and so is a mark taller than a line, about as wide as
   high, alone in its row and unreadable (a scan's stamp, a bit of a drawing); lines side by side read as one row, right to left.
@@ -89,10 +89,10 @@ Grayscale and Otsu binarization; optional edge crop.
 ### 4.5 Readers
 Two slots: a **finder** finds a scan's lines (PP-OCRv6 small, or Tesseract's layout) and a **reader** reads each line
 cut out alone, 8 pixels more above and below and 12 at its ends (ParisaOCR; its confidence put on Tesseract's scale).
-Both models run with ONNX Runtime. PP-OCRv6 took the finder's place on 2026-12-29: on Buried Alive 327 letters wrong
-against 365 with Tesseract's lines, words level, for twice the time finding (0.33 s a page) and 814 MB against 503 for
-a conversion with two page workers. Turned down: PP-OCRv5 mobile and wider margins
-([trials](../experiments/fa.md#finding-lines)). Exported PDFs are read as whole pages by Tesseract 5 (`fas`). Pages
+Both models run with ONNX Runtime. PP-OCRv6 took the finder's place (decided 2026-12-30, after a review by eye): on
+Buried Alive 323 letters wrong against 365 with Tesseract's lines, words level, for twice the time finding (0.33 s a
+page) and 814 MB against 503 for a conversion with two page workers. Turned down: PP-OCRv5 mobile, wider margins and
+joining Tesseract's cut lines ([trials](../experiments/fa.md#finding-lines)). Exported PDFs are read as whole pages by Tesseract 5 (`fas`). Pages
 are read in parallel, on the CPUs the container may use. Other readers (Ketab OCR, Bina) are compared in their own
 image, never shipped. Why these: [experiments](../experiments/README.md).
 
