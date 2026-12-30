@@ -79,3 +79,18 @@ speech? That guess makes 33 of Buried Alive's 44 extra breaks. Decided: a turn o
 It was no better than the engine on notes in this small check, and takes 2–6 seconds a page.
 **Decision:** not used. **Not checked:** titles and running heads over whole books.
 **Look again** if titles or notes are still a main weakness after the line finder, or when a smaller, faster model appears.
+
+## Inspect
+
+### The script check
+*2026-12-30.* Can the reader's own text tell a book in another language, in place of Tesseract's script detection?
+**Tested on:** 20 PDFs (7 Farsi, 4 Arabic, 2 Urdu, 2 Hebrew, 3 English, 2 Russian), the two to six pages today's check samples;
+Tesseract's lines, read by ParisaOCR fa-0.1. Today's check lets all four Arabic PDFs through and stops a Farsi one of pictures.
+- **Alphabet:** 98% or more of the letters are Arabic script on Farsi, Arabic and Urdu, 1.3% at most on the others.
+- **پ چ ژ گ,** which Arabic lacks and Urdu has: 1.2% or more of the letters in five Farsi books (490 pages), 0.54% at most on 91
+  Arabic pages. Limit tried: 0.8%.
+- **Confidence** alone fails: ParisaOCR reads English as surely as Farsi (94–100), handwritten Farsi at 78.5.
+
+**Decision:** the three together replace the check when Tesseract leaves (ROADMAP), confidence only as a warning; under about 300
+letters read, more pages are looked at and nothing is stopped. It takes 4.2 seconds a PDF against 1.5, unless the readings are kept.
+**Not checked:** new PDFs (the limits were set on these) and PP-OCRv6's lines. **Look again** with the final finder.

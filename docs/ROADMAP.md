@@ -52,16 +52,18 @@ The work that follows from the two aims (§1), in this order, each step measured
 Prose, titles, notes and their marks, lines lost, time and memory decide; verse and couplets, not fully supported yet,
 are reported apart and decide nothing, unless a change makes them much worse (2026-12-29). What was tried, with its
 figures: [experiments](../experiments/README.md).
-- **The line finder:** build PP-OCRv6 small into the engine, Tesseract asked where it finds no line; the full
-  regression in CI decides ([trial](../experiments/fa.md#line-finders)). If it goes in, Tesseract's repairs may be
-  unneeded. The margins around a line stay as they are ([trial](../experiments/fa.md#margins-around-a-line)).
+- **The line finder:** PP-OCRv6 small is built on its own branch and works alone: each finder has its own line limits,
+  and Tesseract is no longer asked ([trial](../experiments/fa.md#line-finders)). It passed the full regression in CI;
+  the snapshot tests wait for new baselines. Left: the front pages, two lost notes, the review of the changes, and the
+  maintainer's decision. If it goes in, Tesseract's repairs may be unneeded. The margins around a line stay as they are
+  ([trial](../experiments/fa.md#margins-around-a-line)).
 - **One path for every PDF (after 0.28.0):** exported PDFs through the line finder and reader, as scans are, unless
   that is clearly less accurate, or more than about twice as slow as Tesseract's whole page (being measured on
   *Tomorrow*). Inspect's fork (DESIGN.md §4.1) goes, and Tesseract leaves the engine entirely (about 50 MB, and one
-  more program to keep up). Its script check becomes the reader's own confidence on a few pages, very low warning that
-  the book may be in another language; to test first, since a reader can be sure and wrong (ParisaOCR reads Arabic as
-  Persian letters), so Farsi or Arabic is told by the language chosen for the book. The Farsi word list taken from
-  Tesseract's file (`joined.py`) stays, as a plain file with its licence.
+  more program to keep up). Its script check is replaced by reading the same sampled pages: the alphabet written, the
+  share of پ چ ژ گ, and confidence only as a warning ([trial](../experiments/fa.md#the-script-check)); first tried on
+  new PDFs with the final finder, then in the whole converter. The Farsi word list taken from Tesseract's file
+  (`joined.py`) stays, as a plain file with its licence.
 - **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after
   0.28.0, which doesn't wait for it. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and
   fa-0.2: letters, words and word gaps wrong, notes found and linked. One that no longer helps may go; the newer model
