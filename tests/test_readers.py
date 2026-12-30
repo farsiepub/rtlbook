@@ -122,7 +122,17 @@ def test_parisaocr_02_prepares_a_line_as_its_package_does():
     reader = object.__new__(readers.ParisaOCR02)
     reader._session, reader._chars = Session(), {1: "\u0628", 2: "\u0627"}  # beh, alef
     text, conf = reader.read(Image.new("L", (200, 128), 255))
-    assert text == "\u0628\u0627" and conf > 99  # right to left
+    assert text == "\u0628\u0627" and conf == 90  # right to left; 90 is the top of its scale
     assert reader._session.inputs["images"].shape == (1, 1, 64, 100) and reader._session.inputs["images"].max() == 0
     reader.read(Image.new("L", (9000, 64), 255))
     assert int(reader._session.inputs["widths"][0]) == 2400  # squeezed, as in its training
+
+
+def test_the_new_model_has_its_own_confidence_scale():
+    from rtlbook.readers import ParisaOCR02
+
+    scale = ParisaOCR02.tesseract_scale
+    assert [scale(c) for c in (100.0, 98.0, 93.0, 50.0)] == [90.0, 72.0, 52.0, 0.0]
+    assert scale(91.7) >= 40  # a short title read right ("2- ..."): a heading (text.NUMBERED_MIN_CONF), 17 on 0.1's
+    marks = [scale(c / 2) for c in range(201)]
+    assert marks == sorted(marks)

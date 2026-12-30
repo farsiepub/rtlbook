@@ -173,11 +173,11 @@ class ParisaOCR:
 
 
 class ParisaOCR02(ParisaOCR):
-    """ParisaOCR 0.8.0's reading model, 0.2 (Apache-2.0, Ali Javadi), measured against 0.1 and not used by convert: a
-    CNN + transformer read by CTC, 5.8M parameters, 8-bit ONNX as its package ships it (the readers image). Its own
+    """ParisaOCR 0.8.0's reading model, 0.2 (Apache-2.0, Ali Javadi), an exported PDF's reader (pipeline.EXPORTED_READER;
+    scans keep 0.1): a CNN + transformer read by CTC, 5.8M parameters, 8-bit ONNX as its package ships it. Its own
     steps for a line (parisaocr/onnx_reader.py): grey, 64 pixels high, bilinear, ink 1, no margin added, at most 2400
     wide (a longer line is squeezed). It writes a real ZWNJ. Decoding, reading order and clean-up as 0.1's, the same
-    code in its package too. Confidence: put on Tesseract's scale by 0.1's line, not tuned for it."""
+    code in its package too. Confidence: put on Tesseract's scale by its own points (SCALE)."""
 
     NAME = "parisaocr fa-0.2 onnx"
     HEIGHT, MIN_WIDTH, MAX_WIDTH = 64, 8, 2400
@@ -194,6 +194,17 @@ class ParisaOCR02(ParisaOCR):
         alphabet = json.loads(self._session.get_modelmeta().custom_metadata_map["alphabet"])
         self._chars = dict(enumerate(alphabet, 1))
         self.name = self.NAME
+
+    # its confidence and Tesseract's with as many letters wrong, on 5,767 and 2,877 lines of three exported books
+    # (experiments/fa.md, "Exported PDFs"). Below 92 there were few lines, short and nearly all right: a gentle slope
+    SCALE = ((60, 0), (93, 52), (95, 60), (98, 72), (99.25, 80), (100, 90))
+
+    @staticmethod
+    def tesseract_scale(conf: float) -> float:
+        """0.2's confidence on Tesseract's scale, by SCALE's points."""
+        import numpy as np
+
+        return round(float(np.interp(conf, *zip(*ParisaOCR02.SCALE))), 1)
 
     @staticmethod
     def folder() -> Path:
