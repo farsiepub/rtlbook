@@ -528,8 +528,84 @@ def check(now: dict, releases: list[dict]) -> tuple[list[str], list[str], list[s
     return failures, slower, list(dict.fromkeys(notes))
 
 
-def write_page(results: list[Result], path: Path) -> None:
-    """The changes, old and new side by side (Persian shows right only in a browser)."""
+SCAN_AROUND = 130  # the report's scan pictures: this many pixels (of the page as read) above and below the change
+SCAN_WIDTH = 700  # their width, in pixels
+SCAN_PAGES = 3  # at most this many pages for one change
+
+
+def scans(r: Result) -> list[list[str]]:
+    """What the print has where each change is, to judge it by: for each of the book's changes, the pages' strips with
+    its new paragraphs' lines (a deletion's: the paragraphs either side), as HTML. The lines come from
+    the work folder's lines.json, whose paragraphs are in the book's order. Empty without the PDF or that file, and for
+    a change in the notes, which have no paragraph."""
+    import base64
+    import io
+
+    from rtlbook import pdf
+
+    work = WORK / f"{r.book.name}.rtlbook"
+    if not r.changes or not r.book.pdf.exists() or not (work / "lines.json").exists():
+        return [[] for _ in r.changes]
+    lines: dict[str, list[dict]] = {}
+    for ln in json.loads((work / "lines.json").read_text("utf-8")):
+        if ln.get("paragraph"):
+            lines.setdefault(ln["paragraph"], []).append(ln)
+    paras = list(lines.values())
+    dpi = json.loads((work / "report.json").read_text("utf-8"))["ocr_settings"]["dpi"]
+    doc = pdf.open_book(r.book.pdf)
+    out = []
+    for c in r.changes:
+        first = c.at - 1
+        there = paras[first:first + len(c.new)] if c.new else paras[max(0, first - 1):first + 1]
+        spans: dict[int, list[int]] = {}
+        for ln in (ln for p in there for ln in p):
+            top, bottom = spans.get(ln["page"], (ln["bbox"][1], ln["bbox"][3]))
+            spans[ln["page"]] = [min(top, ln["bbox"][1]), max(bottom, ln["bbox"][3])]
+        strips = []
+        for n, (top, bottom) in sorted(spans.items())[:SCAN_PAGES]:
+            page = pdf.render(doc, n - 1, dpi)
+            strip = page.crop((0, max(0, top - SCAN_AROUND), page.width, min(page.height, bottom + SCAN_AROUND)))
+            strip = strip.resize((SCAN_WIDTH, max(1, round(strip.height * SCAN_WIDTH / strip.width))))
+            buf = io.BytesIO()
+            strip.save(buf, "JPEG", quality=70)
+            strips.append(f"<p class=meta>PDF page {n}</p><img alt='' src='data:image/jpeg;base64,"
+                          f"{base64.b64encode(buf.getvalue()).decode()}'>")
+        out.append(strips)
+    return out
+
+
+CHOICES = ("baseline", "now", "neither")  # the report's choice for each change: which text is closer to the print
+
+
+def _choice(book: str, c: Change, suggested: tuple[str, str] | None) -> str:
+    """A change's cell for a person's choice (and a note), one of them chosen already when `suggested`, with why."""
+    pick, why = suggested or (None, "")
+    e = lambda t: html.escape(t, quote=True)
+    radios = "".join(f"<label><input type=radio name='{e(book)}-{c.at}-{c.kind}' value={k}"
+                     f"{' checked' if k == pick else ''}> {k}</label>" for k in CHOICES)
+    return (f"<td class=choice data-book='{e(book)}' data-at={c.at} data-kind={c.kind} data-suggested='{pick or ''}'>"
+            f"{radios}{f'<p class=meta>Suggested: {pick}. {e(why)}</p>' if pick else ''}"
+            f"<textarea dir=auto placeholder='Note'></textarea></td>")
+
+
+SAVE_CHOICES = """<p class=save><button id=save>Save my choices</button> <span id=left></span></p><script>
+const cells = [...document.querySelectorAll('.choice')], picked = c => c.querySelector('input:checked')?.value || null;
+const count = () => { const n = cells.filter(c => !picked(c)).length;
+  document.getElementById('left').textContent = n ? n + ' of ' + cells.length + ' not chosen yet' : 'All chosen'; };
+document.addEventListener('change', count); count();
+document.getElementById('save').onclick = () => {
+  const rows = cells.map(c => ({book: c.dataset.book, at: +c.dataset.at, kind: c.dataset.kind, choice: picked(c),
+    suggested: c.dataset.suggested || null, note: c.querySelector('textarea').value.trim()}));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 1)], {type: 'application/json'}));
+  a.download = 'regress-choices.json'; a.click(); };
+</script>"""
+
+
+def write_page(results: list[Result], path: Path, suggested: dict[tuple[str, int], tuple[str, str]] | None = None) -> None:
+    """The changes, old and new side by side, with the scan where its PDF is here (Persian shows right only in a
+    browser), and a choice for each, saved by the page as JSON. `suggested`: by book and paragraph (Change.at), a
+    choice made beforehand and why."""
     e = lambda t: html.escape(t).replace("\n", "<br/>").replace("\t", " <span class=tab>⇥</span> ")
     out = []
     for r in results:
@@ -549,18 +625,22 @@ def write_page(results: list[Result], path: Path) -> None:
         counts = "".join(f"<tr><td>{e(k)}</td><td>{e(str(a))}</td><td>{e(str(b))}</td></tr>" for k, (a, b) in r.counts.items())
         rows = "".join(
             f"<tr><td class=n>{c.kind} at ¶{c.at}</td><td dir=rtl>{''.join(f'<p>{e(t)}</p>' for t in c.old)}</td>"
-            f"<td dir=rtl>{''.join(f'<p>{e(t)}</p>' for t in c.new)}</td></tr>" for c in r.changes)
+            f"<td dir=rtl>{''.join(f'<p>{e(t)}</p>' for t in c.new)}</td><td>{''.join(strips) or '–'}</td>"
+            f"{_choice(r.book.name, c, (suggested or {}).get((r.book.name, c.at)))}</tr>"
+            for c, strips in zip(r.changes, scans(r)))
         out.append(head + (f"<table class=counts><tr><th>count</th><th>baseline</th><th>now</th></tr>{counts}</table>"
                            if counts else "")
-                   + (f"<table class=diff><tr><th></th><th>baseline</th><th>now</th></tr>{rows}</table>" if rows else ""))
+                   + (f"<table class=diff><tr><th></th><th>baseline</th><th>now</th><th>scan</th><th>closer to the print?</th></tr>{rows}</table>" if rows else ""))
     css = ("body{font-family:system-ui;margin:1.5em;background:#f6f5f2} .meta{color:#666} .same{color:#2a7a2a}"
            " table{border-collapse:collapse;margin:.6em 0;background:#fff} td,th{border:1px solid #ddd;padding:6px 10px;"
            "vertical-align:top} .diff td[dir=rtl]{font-family:'Vazirmatn','Noto Naskh Arabic','Geeza Pro',serif;"
-           "font-size:16px;line-height:1.8;width:45%} .diff p{margin:0 0 .5em} .n{white-space:nowrap;color:#666} .worse{color:#b00;font-weight:600}"
-           " .tab{color:#bbb}")
+           "font-size:16px;line-height:1.8;width:30%} .diff img{width:100%;min-width:380px;border:1px solid #ddd} .diff p{margin:0 0 .5em} .n{white-space:nowrap;color:#666} .worse{color:#b00;font-weight:600}"
+           " .tab{color:#bbb} .choice label{display:block;white-space:nowrap} .choice textarea{width:11em;height:3em}"
+           " .save{position:sticky;bottom:0;background:#f6f5f2;padding:.6em 0}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f"<!doctype html><meta charset=utf-8><title>Regression: the engine against its baseline</title>"
-                    f"<style>{css}</style><h1>The engine against its baseline</h1>" + "".join(out), "utf-8")
+                    f"<style>{css}</style><h1>The engine against its baseline</h1>" + "".join(out)
+                    + (SAVE_CHOICES if any(r.changes for r in results) else ""), "utf-8")
 
 
 @dataclass(frozen=True)

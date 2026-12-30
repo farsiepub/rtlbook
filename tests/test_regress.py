@@ -26,6 +26,10 @@ def test_a_book_against_its_baseline(tmp_path, monkeypatch):
     rg.write_page([r, rg.compare(rg.Book("دیگر", rg.Path("input/test/x.pdf")), {}, [])], tmp_path / "r.html")
     page = (tmp_path / "r.html").read_text("utf-8")
     assert "و باران زد." in page and "no baseline" in page
+    assert page.count("type=radio") == 3 and "checked>" not in page and "Save my choices" in page  # none chosen for you
+    rg.write_page([r], tmp_path / "r.html", {("کتاب", 2): ("now", "Two paragraphs in print.")})
+    page = (tmp_path / "r.html").read_text("utf-8")
+    assert "value=now checked>" in page and "Two paragraphs in print." in page
 
 
 def test_a_book_against_its_checked_text(tmp_path, monkeypatch):
