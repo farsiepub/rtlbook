@@ -83,8 +83,9 @@ Grayscale and Otsu binarization; optional edge crop.
   high, alone in its row and unreadable (a scan's stamp, a bit of a drawing); lines side by side read as one row, right to left.
 - Running heads and footers, also those that change by chapter, are left out; a row far below where pages start (a
   story's sunk title) is never taken for one.
-- Footnotes: a page's foot is its note block when two of three signs agree (a rule, smaller or closer set type, a
-  note's number); the block is split at its numbers, and the marks in the text are matched to them.
+- Footnotes: a page's foot is its note block when two of three signs agree (a rule; type that is
+  smaller, by its lines' height or its letters' width, or closer set; a note's number); the block is split at its
+  numbers, and the marks in the text are matched to them.
 
 ### 4.5 Readers
 Two slots: a **finder** finds a scan's lines (PP-OCRv6 small, or Tesseract's layout) and a **reader** reads each line

@@ -2,9 +2,9 @@
 
 A scanned book sets its notes at the page's foot under a short rule, in smaller type, each "N - text" (sometimes
 several to a line). A page's foot is a footnote block when two of three signs agree: a printed rule above it,
-type smaller than the text's (its lines' height, or the distance between them), and a note's start, a number and a
-dash (at a line's start, or after another note on the line: a misread dash doesn't hide a block). Its lines move
-from the page's lines to its notes.
+type smaller than the text's (its lines' height, the distance between them, or its letters' width), and a note's start,
+a number and a dash (at a line's start, or after another note on the line: a misread dash doesn't hide a block). Its
+lines move from the page's lines to its notes.
 """
 
 from __future__ import annotations
@@ -17,7 +17,8 @@ from rtlbook.chars import TO_LATIN_DIGITS
 from rtlbook.furniture import _in_margin, _is_running_header, _margin_key, running_headers
 from rtlbook.model import Line, Page, usual_line_height
 
-NOTE_TYPE = 0.88  # a note's lines are at most this share of the text's height, or this share of its line spacing
+NOTE_TYPE = 0.88  # a note's lines are at most this share of the text's height, line spacing or letters' width
+WIDTH_LETTERS = 20  # a line's width tells its type's size only with more characters than this
 NOTES_BELOW = 0.25  # a rule above notes is below this share of the page's height (a page whose text ends early has
                     # its notes, and their rule, above the middle); the rules above are a running head's
 NUMBERED = re.compile(r"^\s*[0-9۰-۹٠-٩]{1,3}\s*[-–—ـ]")  # "۳ - ..." starts a note
@@ -28,16 +29,27 @@ def _middle(ln: Line) -> float:
     return (ln.bbox[1] + ln.bbox[3]) / 2
 
 
-def _small(lines: list[Line], line_h: float, pitch: float | None) -> bool:
-    """Smaller type than the text's: shorter lines, or (two lines or more) closer together."""
+def _letter_width(lines: list[Line]) -> float | None:
+    """The usual width of a letter, in pixels: the median of the lines' widths over their characters, spaces left out;
+    None without a line long enough. It doesn't depend on how high a finder draws its boxes."""
+    widths = [(ln.bbox[2] - ln.bbox[0]) / len("".join(ln.text.split())) for ln in lines if len(ln.text) > WIDTH_LETTERS]
+    return statistics.median(widths) if widths else None
+
+
+def _small(lines: list[Line], line_h: float, pitch: float | None, letter_w: float | None = None) -> bool:
+    """Smaller type than the text's: shorter lines, narrower letters (`letter_w`: the text's), or (two lines or more)
+    closer together."""
     if statistics.median(ln.bbox[3] - ln.bbox[1] for ln in lines) <= NOTE_TYPE * line_h:
+        return True
+    if letter_w and (own := _letter_width(lines)) is not None and own <= NOTE_TYPE * letter_w:
         return True
     tops = sorted(ln.bbox[1] for ln in lines)
     steps = [b - a for a, b in zip(tops, tops[1:]) if b - a > 0.3 * line_h]  # not two halves of one row
     return bool(pitch and steps) and statistics.median(steps) <= NOTE_TYPE * pitch
 
 
-def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[int] = frozenset()) -> list[Line]:
+def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[int] = frozenset(),
+         letter_w: float | None = None) -> list[Line]:
     """The page's footnote block, or nothing. Its top is the lowest rule with lines below it (below the running
     head's); without one, the topmost numbered line of the run of small or closely set lines at the page's foot (a
     finder whose boxes are grown around the ink gives small type nearly the text's height; its spacing stays). Lines in
@@ -60,7 +72,7 @@ def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[in
         block = run[numbered[0]:] if numbered else []
     if not block or len(block) == len(lines):
         return []
-    signs = bool(rules) + _small(block, line_h, pitch) + any(NOTE_START.search(ln.text) for ln in block)
+    signs = bool(rules) + _small(block, line_h, pitch, letter_w) + any(NOTE_START.search(ln.text) for ln in block)
     return block if signs >= 2 else []
 
 
@@ -75,18 +87,20 @@ def _footer(ln: Line, page: Page, headers: set[str]) -> bool:
 
 def find_notes(pages: list[Page]) -> int:
     """Move each page's footnote block from its lines to its notes (in reading order); the number of pages with
-    notes. The text's line height and spacing are the book's medians, over every page. A footer repeated on many pages
-    stays in the page's lines, where build_paragraphs leaves it out as furniture."""
+    notes. The text's line height, spacing and letter width are the book's medians, over every page. A footer repeated
+    on many pages stays in the page's lines, where build_paragraphs leaves it out as furniture."""
     from rtlbook.text import _line_pitch
 
     line_h = usual_line_height(pages)
     if line_h is None:
         return 0
     pitch = _line_pitch(pages)
+    letter_w = _letter_width([ln for p in pages for ln in p.lines])
     headers = running_headers(pages)
     found = 0
     for page in pages:
-        block = foot(page, line_h, pitch, frozenset(id(ln) for ln in page.lines if _footer(ln, page, headers)))
+        footers = frozenset(id(ln) for ln in page.lines if _footer(ln, page, headers))
+        block = foot(page, line_h, pitch, footers, letter_w)
         if block:
             ids = {id(ln) for ln in block}
             page.notes = [ln for ln in page.lines if id(ln) in ids]

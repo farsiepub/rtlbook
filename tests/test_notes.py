@@ -67,6 +67,21 @@ def test_notes_without_a_rule_are_known_by_their_spacing_when_their_boxes_are_as
     assert find_notes(pages) == 1 and len(pages[0].notes) == 3  # from its first numbered line on
 
 
+def test_one_note_under_a_rule_is_known_by_its_narrow_letters():
+    def page(last, x1=900, rules=((300, 1100, 900, 1104),)):  # as high as the text, no dash read after its number
+        foot = [Line(last, (300, 1120, x1, 1170), 90.0)]
+        return [_page(1, [_text(200 + 70 * i) for i in range(12)] + foot, rules)] + \
+            [_page(n, [_text(200 + 70 * i) for i in range(13)]) for n in (2, 3)]
+
+    text = "۱ کلمه ای دیگر در نسخه خطی آمده است و این جا نیست"  # about as many letters as a line of the text, 800 wide
+    pages = page(text, x1=880)
+    assert find_notes(pages) == 1 and [ln.text for ln in pages[0].notes] == [text]
+    assert find_notes(page(text, x1=880, rules=())) == 0  # narrow letters alone: one sign
+    assert find_notes(page(text, x1=1090)) == 0  # under a rule in the text's own type: its last line
+    assert find_notes(page("۱۲", x1=330)) == 0  # a page number under a rule
+    assert find_notes(page("یک سطر کوتاه", x1=400)) == 0  # too few letters to tell
+
+
 def test_a_block_split_into_its_notes():
     from rtlbook.notes import split_notes
 
