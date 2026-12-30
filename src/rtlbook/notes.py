@@ -1,7 +1,7 @@
 """Footnotes in a book's pages: the block of notes at a page's foot, taken out of its text.
 
-A scanned book sets its notes at the page's foot under a short rule, in smaller type, each "N - text" (several to a
-line in Golestan, 1937). A page's foot is a footnote block when two of three signs agree: a printed rule above it,
+A scanned book sets its notes at the page's foot under a short rule, in smaller type, each "N - text" (sometimes
+several to a line). A page's foot is a footnote block when two of three signs agree: a printed rule above it,
 type smaller than the text's (its lines' height, or the distance between them), and a note's start, a number and a
 dash (at a line's start, or after another note on the line: a misread dash doesn't hide a block). Its lines move
 from the page's lines to its notes.
@@ -107,7 +107,7 @@ MAX_SKIP = 2  # a note's number may skip this many (a note OCR lost) when its da
 
 def split_notes(lines: list[Line]) -> list[Note]:
     """A page's notes block, its lines in reading order, as notes: the joined text cut where each note's number
-    starts it. The numbers run on from one to the next (Golestan starts at 1 on each page), so a number in a note's
+    starts it. The numbers run on from one to the next (they often start at 1 on each page), so a number in a note's
     text is no new note: a number is the next one, or with a dash (or ، . : for it) a little further on (a note
     lost); with a dash, the one before again (the next misread: ۲ for ۳). OCR's other readings (no dash, ۰ for it,
     ه for ۵, ا for ۱) count only as the very next number. A page with as many notes as its highest number has them all:

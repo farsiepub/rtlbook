@@ -75,7 +75,7 @@ def _in_stretch(nums: set[int]) -> bool:
 
 SUNK = 4  # usual line heights: a page's top row set this far below where the book's pages start (its bottom row this
           # far above where they end) isn't at the page's edge. A story's title on its opening page is sunk 6 to 14
-          # (Hedayat's collections, 1962-63); a running head sits within 1 of the usual top (Golestan, 1937)
+          # (Hedayat's collections, 1962-63); a running head sits within 1 of the usual top
 
 
 def usual_edges(pages: list[Page]) -> tuple[float, float] | None:
@@ -95,7 +95,7 @@ def usual_edges(pages: list[Page]) -> tuple[float, float] | None:
 def _outermost(page: Page, edges: tuple[float, float] | None = None, line_h: float = 0) -> list[Line]:
     """The lines of the page's top and bottom rows (not headings): where its running head and foot are, however deep
     its margins (a scan's text block sits lower on some pages than _in_margin's zone allows). A row: a head can share
-    it with the page number and the chapter's name (Golestan, 1937), set a little higher. A row far from where the
+    it with the page number and the chapter's name, set a little higher. A row far from where the
     book's pages start and end (`edges`, usual_edges; SUNK usual line heights `line_h`) is no edge: a story's title
     sunk on its opening page, or alone on a page, is the text's, though its words head the pages after it; so is the
     last line of a page that ends short."""
@@ -132,8 +132,8 @@ def running_headers(pages: list[Page], min_share: float = 0.2) -> set[str]:
 
 
 def section_heads(pages: list[Page], line_h: float) -> set[str]:
-    """Keys of running heads that change with the book's sections (the chapter's name over its pages, as in
-    Golestan), among the lines of a page's top or bottom row (_outermost, wherever the row is: a story's title sunk on
+    """Keys of running heads that change with the book's sections (the chapter's name over its
+    pages), among the lines of a page's top or bottom row (_outermost, wherever the row is: a story's title sunk on
     its opening page is counted with the heads that repeat it, on two pages only in a short story), short and not in
     big type (a chapter's title on its first page, which its head repeats): OCR's readings of one head are counted together
     (_is_running_header), and a head is one that repeats within a stretch of pages (_in_stretch), however few pages

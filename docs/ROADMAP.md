@@ -88,8 +88,8 @@ figures: [experiments](../experiments/README.md).
   - `--words` and its cache key ask for ParisaOCR by name (`pipeline.py`).
   - Specks and slivers of Tesseract's line finding are dropped in the layout code (`layout.py`), not in its finder.
   - A gap between columns counts when it lines up on 20% of the page's lines (`MIN_GUTTER_SHARE`, `ocr.py`), a share
-    set on Tesseract's lines; a finder that cuts a page into more or fewer lines moves it (on Golestan's pages 30–60
-    it leaves 27 couplets joined that a detector's lines would part).
+    set on Tesseract's lines; a finder that cuts a page into more or fewer lines moves it (couplets
+    stay joined that a detector's lines would part).
 - **Still open:** speed (5.6 s a page on one M2 thread, 1.7 s at 2 CPUs on GitHub); the confidence map
   (100 − 10 × (100 − c)) rests on 22 training lines below 96: recheck on 1960s type.
 - **Next:** a checked text of 1932 type in the regression; the readers' comparison run in CI after each release (to
@@ -142,9 +142,8 @@ the next; only word knowledge helps (`--words`).
 Compare `lines.json` instead of paragraphs, and report the lines that changed and at which step.
 
 ### Verse layout (phase 3)
-- **Golestan comes back as a test, in the regression and with its hand-marked note pages, when couplets are
-  supported:** out since 2026-12-29, as most of it is verse.
-- **Couplets stacked and stepped in prose** (Golestan): kept as lines, not paired; a prototype paired them but
+- **A verse book joins the regression when couplets are supported.**
+- **Couplets stacked and stepped in prose:** kept as lines, not paired; a prototype paired them but
   missed one on a framed page.
 - **A couplet's number in the margin** (a numbered Masnavi): read into its half-line, which then spans the gutter;
   cut lines at the column's edge once the columns are known.
@@ -177,7 +176,7 @@ book is scored, noting that a text made from one reader's output leans toward it
 ### Planned, by stage
 - **Input:** a folder of page images instead of a PDF (dropped 2026-10-06; old books often come so).
 - **Preprocessing:** deskew, spreads, denoise, adaptive binarization, low-resolution warnings.
-- **Layout:** notes running on to the next page; note marks OCR doesn't read (a fifth of Golestan's): cut the raised
+- **Layout:** notes running on to the next page; note marks OCR doesn't read: cut the raised
   numbers out before reading; Latin page furniture; multi-column prose.
 - **Readers (phase 4):** the engine chosen per book from a reviewed sample; where two disagree, a person decides. An
   outside AI service only opt-in.

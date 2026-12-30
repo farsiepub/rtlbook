@@ -289,7 +289,7 @@ def test_running_headers_removed_and_fuzzy_headings():
 
 
 def test_running_heads_that_change_by_section():
-    """Golestan's heads: the chapter on even pages, its subject on odd ones, a new pair for every chapter, some
+    """Heads by section: the chapter on even pages, its subject on odd ones, a new pair for every chapter, some
     misread or missing, and below the 15% margin zone on deep-margined pages. A chapter's title in big type on its
     first page, the same words as its head, stays."""
     heads = {"باب اول": ("باب اول", "باب اوّل", "پاب اول"), "در سیرت پادشاهان": ("در سیرت پادشاهان",) * 3,
@@ -315,7 +315,7 @@ def test_running_heads_that_change_by_section():
 
 def test_a_running_head_beside_the_page_number_is_removed():
     """A head that shares its row with the page number, set a little higher, below the margin zone: the page's top
-    row is its edge, not its topmost line alone (Golestan, once the heads Tesseract's layout lost were found)."""
+    row is its edge, not its topmost line alone."""
     words = "سیب انار به گیلاس هلو انگور توت".split()
     body = lambda n: [Line(f"متن {words[n % 7]} و {words[n // 7 % 7]} سطر {words[i]} ادامه دارد",
                            (100, 300 + i * 70, 900, 350 + i * 70), 90.0) for i in range(6)]

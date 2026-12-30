@@ -78,7 +78,7 @@ def raw_lines(words_of, img: Image.Image) -> list[list[ocr.Word]]:
 def _with_foot(find, img, rule, found):
     """`found` (the page's lines), those under the foot rule found again on the strip below it, cut out alone with the
     rule taken out: Tesseract's layout can take a rule and the line just under it together for a picture and lose the
-    line (Golestan, 1937: the first line of a page's notes). On so little text neither of its modes finds every line
+    line (the first line of a page's notes). On so little text neither of its modes finds every line
     on every page, so the page's own lines there and each mode's (`find(image, psm)`) compete: the widest in all wins.
     Only there: taking the page's other rules out too (the one under a running head) changes how it lays out the
     whole page, and loses lines of text."""
