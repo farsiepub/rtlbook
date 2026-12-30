@@ -171,7 +171,7 @@ def cache_key(settings: OcrSettings) -> dict:
 def words_key(settings: OcrSettings) -> dict:
     """A word list in the cache key, by its content and the rule (gaps.RULE), only when there is one and the reader
     uses it (ParisaOCR): pages read without one keep their keys, the saved ones too."""
-    if not settings.words or settings.reader != "parisaocr":
+    if not settings.words or settings.reader not in ("parisaocr", "parisaocr-02"):
         return {}
     from rtlbook import gaps
 

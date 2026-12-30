@@ -79,5 +79,6 @@ def test_a_word_list_is_in_the_cache_key_only_when_used(tmp_path):
     assert pipeline.words_key(pipeline.OcrSettings(reader="parisaocr")) == {}
     key = pipeline.words_key(pipeline.OcrSettings(reader="parisaocr", words=str(f)))
     assert key == {"words": {"sha256": gaps.digest(f), "rule": gaps.RULE}}
+    assert pipeline.words_key(pipeline.OcrSettings(reader="parisaocr-02", words=str(f))) == key
     assert pipeline.words_key(pipeline.OcrSettings(reader=pipeline.PAGE, words=str(f))) == {}  # exported PDFs
     assert pipeline.words_key(pipeline.OcrSettings(reader="tesseract", words=str(f))) == {}
