@@ -36,7 +36,7 @@ pages of a 1932 printing, 0.3% of letters; an exported story, 0.5%.
 |---|---|---|---|
 | **Tests** (`make test`) | Every push (CI) | Made-up sentences; hand-checked pages | A broken rule, or lower accuracy |
 | **Snapshot tests** (in `make test`) | Every push (CI) | 6 public-domain books, saved OCR | Any changed paragraph, heading, couplet or note |
-| **Regression** (`make regress`) | Before and after an OCR change | The same books from their PDFs, plus local ones | Any change, until a person accepts it |
+| **Regression** (`make regress`) | On one book while working on an OCR change (`BOOK=…`); all the books in CI, below | The same books from their PDFs, plus local ones | Any change, until a person accepts it |
 | **Full regression** | Every push that changes code (CI), a job a book; a release's tag reuses main's result | Every book with a public scan (*Buried Alive* 1963, *The Blind Owl* 1936, *Stray Dog* 1963, *Three Drops of Blood* 1962) from its PDF, line finding included | More errors in a scored book (a slowdown only reported) |
 
 The full regression reads the books from their scans, so it sees what the saved pages can't: line finding, cutting

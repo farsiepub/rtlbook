@@ -13,6 +13,8 @@ decisions in full: `git show 9fb3150:docs/HISTORY.md`, troubleshooting notes: `g
 - Everything runs in Docker: `make build`, then the `./rtlbook` wrapper, which sees only this folder, so inputs go in
   `input/` (`input/public-domain/` for public-domain scans, `input/test/` for the rest, records in `input/BOOKS.md`).
   Tests: `make test` (tests needing PDFs in `input/` run when they are there).
+- **Full regressions run in CI, not on the Mac:** push the branch (once the maintainer says yes) and read the run's
+  report. Locally: `make test`, one book or a few pages while working, and what CI can't read (Golestan).
 - **Sandbox** off since 2026-12-17 (`"enabled": false` in the committed `.claude/settings.json`, its rules kept:
   turning it back on is that one value); it blocked more than it helped (a proxy cutting downloads short, keys
   hidden). If it's turned back on, add once to `~/.claude/settings.json` on a new Mac (merged; repositories side by
@@ -24,13 +26,14 @@ decisions in full: `git show 9fb3150:docs/HISTORY.md`, troubleshooting notes: `g
   sentences. The only real text is public-domain ground truth in `tests/data/` (author dead 70+ years, checked
   first), never scans or PDFs.
 - **Measure OCR or text changes** with `rtlbook eval` and `tests/test_ground_truth.py`; keep or beat the baselines in
-  `tests/data/*/README.md`. Run `make regress` before and after: every changed paragraph is looked at
-  (`output/regress/report.html`), by a person, or for a large change by the assistant with a person checking part of
-  it (`bench/regress/README.md`, "Reviewing a change"), and a person approves before `make regress SAVE=1`. The snapshot tests (`make test`, CI) run it from the
-  saved pages in `bench/regress/<book>/`: after an OCR change, `make regress-pages` too, in the same commit. The
-  full regression (the books with public scans, from their PDFs, a job each) runs in CI on every push, more letters
-  or words wrong failing it (a slowdown only reported, as GitHub's processors vary); code it already passed on (a
-  release's tag) reuses that result (below); a push of docs only (docs/, experiments/, .md files) runs no CI.
+  `tests/data/*/README.md`. Compare the books before and after (`make regress BOOK=…` for one, CI for
+  all): every changed paragraph is looked at (`output/regress/report.html`), by a person, or for a large change by the
+  assistant with a person checking part of it (`bench/regress/README.md`, "Reviewing a change"), and a person approves
+  before `make regress SAVE=1`. The snapshot tests (`make test`, CI) run it from the saved pages in
+  `bench/regress/<book>/`: after an OCR change, `make regress-pages` too, in the same commit. The full regression (the
+  books with public scans, from their PDFs, a job each) runs in CI on every push, more letters or words wrong failing
+  it (a slowdown only reported, as GitHub's processors vary); code it already passed on (a release's tag) reuses that
+  result (below); a push of docs only (docs/, experiments/, .md files) runs no CI.
 - **A regression book** is one folder, `bench/regress/<book>/` (`bench/regress/README.md` says what is kept where): nothing of
   a book goes anywhere else in git.
 - **Saved pages** (`bench/regress/<book>/pages/`) and a book's checked text (`reference.txt` there) are book text in
