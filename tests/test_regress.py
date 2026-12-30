@@ -39,6 +39,41 @@ def test_the_report_marks_what_differs():
     assert rg._marked(["شگ"], []) == ("<p><mark>شگ</mark> </p>", "")  # left out whole
 
 
+def _large(n=30):
+    """A public book with n small changes in two groups, and one of each kind a person always sees."""
+    book = rg.Book("کتاب", rg.Path("input/public-domain/a.pdf"))
+    small = [rg.Change("replace", k, ["باد آمد"], ["باد امد"]) for k in range(1, n + 1)]
+    title, lost = rg.Change("replace", 40, ["فصل"], ["## فصل"]), rg.Change("delete", 41, ["باران زد"], [])
+    unsure, note = (rg.Change("replace", k, ["شب شد"], ["شب سد"]) for k in (42, 50))
+    r = rg.Result(book, {}, 60, [*small, title, lost, unsure, note], notes_at=50)
+    chosen = {("کتاب", c.at): ("baseline", "The print has a madda.", "madda" if c.at % 2 else "alef") for c in r.changes}
+    return r, {**chosen, ("کتاب", 42): (None, "Blurred.")}
+
+
+def test_a_large_change_shows_a_person_what_must_be_seen(tmp_path):
+    r, chosen = _large()
+    why = {c.at: rg.must_see(r, c, rg.Suggestion(*chosen["کتاب", c.at])) for c in r.changes}
+    assert {k: v for k, v in why.items() if v} == {40: "title", 41: "line lost or added", 42: "unsure", 50: "note"}
+    assert rg.must_see(r, r.changes[0], None) == "unsure"  # nobody looked at it
+    private = rg.Result(rg.Book("b", rg.Path("input/test/b.pdf")), {}, 60, r.changes)
+    assert rg.must_see(private, r.changes[0], None) is None  # never looked at beforehand: only picked from
+
+    rg.write_page([r], tmp_path / "r.html", chosen, picks=10)
+    page = (tmp_path / "r.html").read_text("utf-8")
+    assert "To look at: 14 of 34" in page and "4 a person always sees, 10 of the other 30" in page
+    assert page.count("picked at random ·") == 10 and "Suggested: unsure. Blurred." in page
+    assert page.count("<td class=choice") == 34  # each place once, in what is to look at or in its group
+    assert "madda: 15" in page and "alef: 15" in page and "<summary>The other 9</summary>" in page
+
+
+def test_the_random_picks_are_the_reports_own():
+    places = [(g, ("کتاب", 10 * k + j)) for k, g in enumerate("abc") for j in range(5)] + [("d", ("کتاب", 99))]
+    got = rg.pick(places, 4)
+    assert got == rg.pick(places[::-1], 4)  # the same places, the same picks
+    assert len({g for g, key in places if key in got}) == 4  # one from each group first
+    assert len(rg.pick(places, 50)) == len(places) and rg.pick([], 10) == set()
+
+
 def test_a_book_against_its_checked_text(tmp_path, monkeypatch):
     import zipfile
 

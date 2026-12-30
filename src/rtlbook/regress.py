@@ -31,6 +31,7 @@ import html
 import http.client
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -39,7 +40,9 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
+from typing import Callable, NamedTuple
+
+from rtlbook.chars import LETTERS
 
 SAVED = Path("bench/regress")  # public-domain books, a folder each (committed): BOOK, BASELINE, its saved pages
 BOOK = "book.json"  # in a book's folder: its PDF, pages, scan address (url, sha256, source) and checked text
@@ -317,6 +320,7 @@ class Result:
     changes: list[Change]
     baseline_version: str | None = None
     missing: str | None = None  # why it wasn't compared
+    notes_at: int | None = None  # the paragraph's number its notes start at (Change.at)
     score: tuple[dict, dict] | None = None  # (baseline's, now) against the checked text, when the output changed
 
     @property
@@ -349,7 +353,8 @@ def compare(book: Book, counts: dict, paras: list[str]) -> Result:
     was = base["counts"]
     diff = {k: (was.get(k), v) for k, v in counts.items()
             if was.get(k) != v and not (was.get(k) is None and not v)}  # a count the baseline's version hadn't, 0
-    r = Result(book, diff, len(paras), changes, base.get("version"))
+    r = Result(book, diff, len(paras), changes, base.get("version"),
+               notes_at=paras.index(NOTES) + 1 if NOTES in paras else None)
     if book.reference and (changes or not base.get("score")):  # unchanged text scores the same: skip the minutes
         r.score = (base.get("score"), score(book, paras))
     return r
@@ -605,14 +610,85 @@ def _marked(old: list[str], new: list[str]) -> tuple[str, str]:
 CHOICES = ("baseline", "now", "neither")  # the report's choice for each change: which text is closer to the print
 
 
-def _choice(book: str, c: Change, suggested: tuple[str, str] | None) -> str:
+class Suggestion(NamedTuple):
+    """A choice made before the person's (bench/regress/README.md, "Reviewing a change")."""
+
+    choice: str | None  # one of CHOICES; None: looked at and unsure
+    why: str = ""
+    group: str = ""  # the kind of change it is, the same words for the same kind
+
+
+LOST_LETTERS = 12  # a change whose sides differ by this many letters or more lost or added a line, or part of one
+
+
+def must_see(r: Result, c: Change, suggested: Suggestion | None) -> str | None:
+    """Why a person sees this change of a large review whatever was suggested, or None: a title or a note changed, a
+    line lost or added, or a public-domain book's place nobody was sure of (a book that isn't public is never looked
+    at beforehand: its other places are only picked from)."""
+    heads = lambda paras: [p for p in paras if p.startswith("## ")]
+    letters = lambda paras: len(LETTERS.findall("".join(paras)))
+    if heads(c.old) != heads(c.new):
+        return "title"
+    if r.notes_at and c.at >= r.notes_at:
+        return "note"
+    if not c.old or not c.new or abs(letters(c.old) - letters(c.new)) >= LOST_LETTERS:
+        return "line lost or added"
+    if r.book.public and (suggested is None or suggested.choice is None):
+        return "unsure"
+    return None
+
+
+def pick(places: list[tuple[str, tuple[str, int]]], n: int) -> set[tuple[str, int]]:
+    """`n` of the places, each (its group, (book, Change.at)), at random, a group after another so that as many groups
+    as possible have one. The draw follows from the places alone: the same page again picks the same ones, and nobody
+    chooses them."""
+    draw = random.Random(repr(sorted(key for _, key in places)))
+    groups: dict[str, list[tuple[str, int]]] = {}
+    for group, key in sorted(places, key=lambda x: x[1]):
+        groups.setdefault(group, []).append(key)
+    piles = list(groups.values())
+    draw.shuffle(piles)
+    for pile in piles:
+        draw.shuffle(pile)
+    turns = [pile[k] for k in range(max(map(len, piles), default=0)) for pile in piles if k < len(pile)]
+    return set(turns[:n])
+
+
+def _large_review(rows: list[tuple[Result, Change, Suggestion | None, Callable[[str], str]]], picks: int) -> str:
+    """A large review's places, each once: those a person sees (must_see, then `picks` of the others at random), then
+    the rest by group, each with its count and an example that opens to the full list. A row is given why it is shown."""
+    table = lambda found: ("<table class=diff><tr><th></th><th>baseline</th><th>now</th><th>scan</th>"
+                           f"<th>closer to the print?</th></tr>{''.join(found)}</table>")
+    key = lambda r, c: (r.book.name, c.at)
+    group = lambda s: (s.group if s else "") or "no group"
+    must = [(row, why) for row in rows if (why := must_see(*row[:3]))]
+    sure = [row for row in rows if not must_see(*row[:3])]
+    drawn = pick([(group(s), key(r, c)) for r, c, s, _ in sure], picks)
+    shown = [show(why) for (_, _, _, show), why in must]
+    shown += [show(f"picked at random · {group(s)}") for r, c, s, show in sure if key(r, c) in drawn]
+    rest: dict[str, list] = {}
+    for row in sure:
+        if key(row[0], row[1]) not in drawn:
+            rest.setdefault(group(row[2]), []).append(row)
+    counts = {g: sum(group(row[2]) == g for row in sure) for g in rest}
+    out = [f"<h2>To look at: {len(shown)} of {len(rows)}</h2><p class=meta>{len(must)} a person always sees, "
+           f"{len(drawn)} of the other {len(sure)} picked at random</p>", table(shown)]
+    for g, found in sorted(rest.items(), key=lambda x: -len(x[1])):
+        cells = [show("") for _, _, _, show in found]
+        out.append(f"<h2>{html.escape(g)}: {counts[g]}</h2><p class=meta>An example</p>{table(cells[:1])}"
+                   + (f"<details><summary>The other {len(cells) - 1}</summary>{table(cells[1:])}</details>"
+                      if cells[1:] else ""))
+    return "".join(out)
+
+
+def _choice(book: str, c: Change, suggested: Suggestion | None) -> str:
     """A change's cell for a person's choice (and a note), one of them chosen already when `suggested`, with why."""
-    pick, why = suggested or (None, "")
+    pick, why = suggested[:2] if suggested else (None, "")
     e = lambda t: html.escape(t, quote=True)
     radios = "".join(f"<label><input type=radio name='{e(book)}-{c.at}-{c.kind}' value={k}"
                      f"{' checked' if k == pick else ''}> {k}</label>" for k in CHOICES)
     return (f"<td class=choice data-book='{e(book)}' data-at={c.at} data-kind={c.kind} data-suggested='{pick or ''}'>"
-            f"{radios}{f'<p class=meta>Suggested: {pick}. {e(why)}</p>' if pick else ''}"
+            f"{radios}{f'<p class=meta>Suggested: {pick or "unsure"}. {e(why)}</p>' if suggested else ''}"
             f"<textarea dir=auto placeholder='Note'></textarea></td>")
 
 
@@ -630,12 +706,24 @@ document.getElementById('save').onclick = () => {
 </script>"""
 
 
-def write_page(results: list[Result], path: Path, suggested: dict[tuple[str, int], tuple[str, str]] | None = None) -> None:
+def write_page(results: list[Result], path: Path, suggested: dict[tuple[str, int], tuple] | None = None,
+               picks: int | None = None) -> None:
     """The changes, old and new side by side, with the scan where its PDF is here (Persian shows right only in a
     browser), and a choice for each, saved by the page as JSON. `suggested`: by book and paragraph (Change.at), a
-    choice made beforehand and why."""
+    choice made beforehand, why, and its group (Suggestion). `picks`: a large change's page (bench/regress/README.md,
+    "Reviewing a change"), what a person looks at first, that many of it picked at random, and the rest by group."""
     e = lambda t: html.escape(t).replace("\n", "<br/>").replace("\t", " <span class=tab>⇥</span> ")
-    out = []
+    chosen = {k: Suggestion(*v) for k, v in (suggested or {}).items()}
+    out, places = [], []
+
+    def row(r: Result, c: Change, strips: list[str], shown: str = "") -> str:
+        was, now = _marked(c.old, c.new)
+        place = f"{e(r.book.name)}<br/>" if picks is not None else ""
+        why = f"<br/><b>{e(shown)}</b>" if shown else ""
+        return (f"<tr><td class=n>{place}{c.kind} at ¶{c.at}{why}</td><td dir=rtl class=was>{was}</td>"
+                f"<td dir=rtl>{now}</td><td>{''.join(strips) or '–'}</td>"
+                f"{_choice(r.book.name, c, chosen.get((r.book.name, c.at)))}</tr>")
+
     for r in results:
         head = f"<h2>{e(r.book.name)}</h2><p class=meta>{e(str(r.book.pdf))} {e(r.book.pages or 'all pages')}"
         if r.missing:
@@ -651,11 +739,11 @@ def write_page(results: list[Result], path: Path, suggested: dict[tuple[str, int
             out.append(head + "<p class=same>The same as its baseline.</p>")
             continue
         counts = "".join(f"<tr><td>{e(k)}</td><td>{e(str(a))}</td><td>{e(str(b))}</td></tr>" for k, (a, b) in r.counts.items())
-        rows = "".join(
-            f"<tr><td class=n>{c.kind} at ¶{c.at}</td><td dir=rtl class=was>{was}</td>"
-            f"<td dir=rtl>{now}</td><td>{''.join(strips) or '–'}</td>"
-            f"{_choice(r.book.name, c, (suggested or {}).get((r.book.name, c.at)))}</tr>"
-            for c, strips in zip(r.changes, scans(r)) for was, now in [_marked(c.old, c.new)])
+        found = list(zip(r.changes, scans(r)))
+        if picks is not None:
+            places += [(r, c, chosen.get((r.book.name, c.at)), lambda why, r=r, c=c, strips=strips: row(r, c, strips, why))
+                       for c, strips in found]
+        rows = "".join(row(r, c, strips) for c, strips in found) if picks is None else ""
         out.append(head + (f"<table class=counts><tr><th>count</th><th>baseline</th><th>now</th></tr>{counts}</table>"
                            if counts else "")
                    + (f"<table class=diff><tr><th></th><th>baseline</th><th>now</th><th>scan</th><th>closer to the print?</th></tr>{rows}</table>" if rows else ""))
@@ -668,6 +756,7 @@ def write_page(results: list[Result], path: Path, suggested: dict[tuple[str, int
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f"<!doctype html><meta charset=utf-8><title>Regression: the engine against its baseline</title>"
                     f"<style>{css}</style><h1>The engine against its baseline</h1>" + "".join(out)
+                    + (_large_review(places, picks) if places else "")
                     + (SAVE_CHOICES if any(r.changes for r in results) else ""), "utf-8")
 
 
