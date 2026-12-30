@@ -25,7 +25,8 @@ when to raise which number), `make` (targets: build, test, core, …).
   first), never scans or PDFs.
 - **Measure OCR or text changes** with `rtlbook eval` and `tests/test_ground_truth.py`; keep or beat the baselines in
   `tests/data/*/README.md`. Run `make regress` before and after: every changed paragraph is looked at
-  (`output/regress/report.html`) before `make regress SAVE=1`. The snapshot tests (`make test`, CI) run it from the
+  (`output/regress/report.html`), by a person, or for a large change by the assistant with a person checking part of
+  it (`bench/regress/README.md`, "Reviewing a change"), and a person approves before `make regress SAVE=1`. The snapshot tests (`make test`, CI) run it from the
   saved pages in `bench/regress/<book>/`: after an OCR change, `make regress-pages` too, in the same commit. The
   full regression (the books with public scans, from their PDFs, a job each) runs in CI on every push, more letters
   or words wrong failing it (a slowdown only reported, as GitHub's processors vary); code it already passed on (a
@@ -58,9 +59,9 @@ when to raise which number), `make` (targets: build, test, core, …).
   option, an output, a documented behaviour), judged on RTLBook's own terms; what only FarsiEPUB's way of working
   needs stays on its side.
 - **Models are replaceable, and the engine doesn't do their job** (DESIGN.md §1, in full §3). Nothing outside a
-  finder's or reader's own adapter depends on which model it is (its name, confidence scale or habits). Letters, spaces and note
-  digits read wrong, or lines found wrong: look for a better model before writing a fix. A repair goes in only if it
-  helps across the regression books, names the model and the weakness it makes up for, and has its own switch; when a
+  finder's or reader's own adapter depends on which model it is (its name, confidence scale or habits). Letters,
+  spaces and note digits read wrong, or lines found wrong: look for a better model before writing a fix. A repair
+  goes in only if it helps across the regression books, names the model and the weakness it makes up for, and has its own switch; when a
   model changes, measure each repair again and remove those that no longer help.
 - **Versions:** each version goes in `CHANGELOG.md`; docs and experiments need none. The version is
   only the tag, written into the image when it's built (no bump, no version commit). To release: date the version's

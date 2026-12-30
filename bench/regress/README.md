@@ -7,7 +7,7 @@ goes in one of these places, not in a new one.
 | In a book's folder | What | Written by | Rule |
 |---|---|---|---|
 | `book.json` | Its PDF's place (`pdf`), the pages read (`pages`; all without it), its scan's address (`url`, `sha256`; `source`, where it came from, a record never fetched) its checked text (`reference`: a file in the folder, or an address) and its language (`language`, `fa` without it; the readers' comparison groups by it) | hand | The folder's name is the book's name. [Adding a book](#adding-a-book) |
-| `baseline.json` | Counts, score and paragraph fingerprints, never the text | `make regress SAVE=1` | Saved only after a person looked at every changed place |
+| `baseline.json` | Counts, score and paragraph fingerprints, never the text | `make regress SAVE=1` | Saved only after its review ([Reviewing a change](#reviewing-a-change)) |
 | `reference.txt` | Its checked text, when it has one, with a `README.md` saying what it is and its numbers | hand, from a person's check | In git, never fetched. Public domain only |
 | `source.json`, `pages/NNNN.json` | Its saved pages: what `convert` would read from the PDF (name, page count, each page's kind, digest), and each page's OCR result, one text line to a line so a diff reads line by line | `make regress-pages` | For the snapshot tests and wherever there is no PDF. Public domain only, never edited by hand; no scan or PDF is kept here |
 
@@ -55,6 +55,31 @@ What each one costs:
 To add one: its folder with a `book.json` (the scan pinned by its SHA-256 and FarsiEPUB's copy of it, put there
 first; the pages to read, a later edition's notes or index left out), then `make regress SAVE=1 BOOK=<book>` and
 `make regress-pages BOOK=<book>`, its row above, and its record in `input/BOOKS.md`.
+
+## Reviewing a change
+
+**A small change:** a person looks at every changed place.
+
+**A large change** is a new or changed finder or reader model, or any other change with more than 50 changed places
+over all the books:
+
+1. **Scores first.** More letters or words wrong fails, as always. Of several options only the one that wins on the
+   scores is reviewed; the others are reported as figures.
+2. **The assistant looks at every changed place** against the scan and fills in the suggested choice with its reason,
+   or marks it unsure. It never marks a place sure without having looked at the scan.
+3. **Changes of one kind are grouped,** with a count and an example that opens to the full list. A place that fits no
+   group stands alone.
+4. **A person sees** every unsure place; every changed title and note; every line lost or added; and some of the sure
+   choices, 30 for a new finder or reader model and 10 for another large change, picked at random by the report, not
+   by the assistant, from as many groups as possible.
+5. **If the person disagrees with any of those picked,** the rest of that group is shown, and 20 more from the others.
+   A second disagreement makes it a small change: every place is looked at.
+6. **The person approves the new baselines once,** from a summary: scores before and after, counts by group, every
+   book that got worse, and what they disagreed with.
+
+**Books that aren't public:** the assistant doesn't open their pages, scans or text. It reports figures only (counts,
+scores). The report page, made and kept on this computer, shows the person their changed titles and notes, lines lost
+or added, and as many other places at random. Nothing of them goes in git or in a message.
 
 ## Two rules
 
