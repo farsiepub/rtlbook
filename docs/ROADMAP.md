@@ -12,6 +12,10 @@ Persian books printed as PDFs, born digital or scanned, become EPUB 3 you would 
 conversion: the right letters, half-spaces and punctuation, the book's own structure, verse as verse. One document
 type at a time, each measured on the regression's books before it ships.
 
+Two aims lead there ([DESIGN.md, Goal](DESIGN.md#1-goal), in full in [its section 3](DESIGN.md#3-pipeline)): models
+are replaceable, so the best line finder and reader of the day can be used, and the engine doesn't do a model's job,
+so its own work goes into the page and the book. What follows from them now is in §3, "Replaceable models".
+
 ## 2. Where it stands
 
 Version 0.25.1 (2026-12-20). Exported PDFs convert well. A scan's lines are found by Tesseract (lost ones found
@@ -43,19 +47,21 @@ Where the engine is weakest, in the order to work on it (2026-12-16; none is a r
 
 Each has its item under §4. Text clean-up, structure, the EPUB and validation hold up.
 
-### Readers and finders
-- **Next:** a checked text of 1932 type in the regression; the readers' comparison run in CI after each release (to
-  decide).
-- **A second finder, measured, not being built (2026-12-14):** Ketab OCR's detector (PP-OCRv5 mobile, ONNX, 4.8 MB,
-  Apache-2.0) gives one clean box a printed line (1932 book: 24 lines where Tesseract gives 31–45), leaves a page
-  frame out, finds each half-line of close verse; on pages 30, 54, 76 with ParisaOCR, 0.36% letters and 4.3% gaps
-  wrong, no line lost, 0.4–2 s a page. It would go in the finder slot with today's column gaps and rules; the default
-  stays Tesseract's until a book's score says otherwise.
-- **Which repairs of the reading are still needed (planned, 2026-12-29; after the line-finder trial, with the finder
-  that wins):** the engine shouldn't make up for what a model should do. Each repair below is turned off alone and
-  measured with ParisaOCR's fa-0.1 and fa-0.2 on the regression books: letters, words and word gaps wrong, notes found
-  and linked. One that no longer helps may go; the newer model may replace today's if it does as well with fewer. No
-  new repair for one book or one model. Layout (titles, paragraphs, running heads, linking notes) isn't part of it.
+### Replaceable models, and an engine that leaves reading to them
+The work that follows from the two aims (§1), in this order, each step measured alone on the regression's books:
+- **The line finder (on trial):** Tesseract's layout against PP-OCRv5 mobile and PP-OCRv6 small, with the same reader
+  and margins, on tilted, curved and close-set verse pages too. Measured so far (2026-12-14): v5 mobile (Ketab OCR's
+  detector, ONNX, 4.8 MB, Apache-2.0) gives one clean box a printed line (1932 book: 24 lines where Tesseract gives
+  31–45), leaves a page frame out, finds each half-line of close verse; on pages 30, 54, 76 with ParisaOCR, 0.36%
+  letters and 4.3% gaps wrong, no line lost, 0.4–2 s a page. The default stays Tesseract's until whole books say
+  otherwise; a finder that wins may also make its repairs unneeded.
+- **The margins around a line cut out for reading,** with the finder that wins: today a fixed 8 and 12 pixels, set
+  with Tesseract's boxes; to try, a share of the page's line height, the neighbouring lines painted out.
+- **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder and margins chosen. Each
+  repair below is turned off alone and measured with ParisaOCR's fa-0.1 and fa-0.2: letters, words and word gaps
+  wrong, notes found and linked. One that no longer helps may go; the newer model may replace today's if it does as
+  well with fewer. No new repair for one book or one model. Layout (titles, paragraphs, running heads, linking notes)
+  isn't part of it.
   1. Words run together split (`joined.py`).
   2. A whole book's commas read as » or ء (`detect_comma_misreads`; made for Tesseract).
   3. A Latin comma between Persian words made ، (`_latin_to_persian_commas`).
@@ -77,22 +83,25 @@ Each has its item under §4. Text clean-up, structure, the EPUB and validation h
   book (2026-12-14): 0.95% letters wrong without spaces and 13.5% word gaps, v10 0.80% and 13.5%, ParisaOCR fa-0.1
   0.60% and 5.2%; never on whole books or on notes. A quick check first, on Buried Alive and Golestan's five
   hand-marked pages only, and dropped if it's behind there.
-- **Not used: a layout model (tried 2026-12-14).** Ketab OCR's (1.8.1, `book/layout.onnx`, 172 MB, a fine-tune of
-  Docling's Heron), which marks headings, notes, pictures and tables: 2–6 s a page on one thread, and no better than
-  the engine's rules on notes or couplets (Ketab's own pipeline found 6 of 29 notes by number on Golestan's five
-  hand-marked pages, its reading of the numbers included); it found one heading Tesseract's layout lost. Titles and
-  running heads over whole books weren't measured. Look again if titles or notes are still a main weakness after the
-  line finder, or when a smaller, faster model appears.
-- **Where the code doesn't keep to DESIGN.md's two aims yet** (models replaceable; the engine doesn't do their job):
+- **Where the code doesn't keep to the aims yet:**
   - The comma, quote, parenthesis and note-number repairs (2 to 6 above) run on every reader's text, without a switch
     each.
   - The engine's confidence scale is Tesseract's, and limits tuned to it are spread over the layout code (`layout.py`,
     `headings.py`, `text.py`, `furniture.py`, `frontmatter.py`, `verse.py`).
   - `--words` and its cache key ask for ParisaOCR by name (`pipeline.py`).
   - Specks and slivers of Tesseract's line finding are dropped in the layout code (`layout.py`), not in its finder.
-- **Still open:** whether the clean-up fixes aimed at Tesseract (`»` for `،`, `!` read as `ا`) still fire on
-  ParisaOCR's text; speed (5.6 s a page on one M2 thread, 1.7 s at 2 CPUs on GitHub); the confidence map
+  - A gap between columns counts when it lines up on 20% of the page's lines (`MIN_GUTTER_SHARE`, `ocr.py`), a share
+    set on Tesseract's lines; a finder that cuts a page into more or fewer lines moves it.
+- **Not used: a layout model (tried 2026-12-14).** Ketab OCR's (1.8.1, `book/layout.onnx`, 172 MB, a fine-tune of
+  Docling's Heron), which marks headings, notes, pictures and tables: 2–6 s a page on one thread, and no better than
+  the engine's rules on notes or couplets (Ketab's own pipeline found 6 of 29 notes by number on Golestan's five
+  hand-marked pages, its reading of the numbers included); it found one heading Tesseract's layout lost. Titles and
+  running heads over whole books weren't measured. Look again if titles or notes are still a main weakness after the
+  line finder, or when a smaller, faster model appears.
+- **Still open:** speed (5.6 s a page on one M2 thread, 1.7 s at 2 CPUs on GitHub); the confidence map
   (100 − 10 × (100 − c)) rests on 22 training lines below 96: recheck on 1960s type.
+- **Next:** a checked text of 1932 type in the regression; the readers' comparison run in CI after each release (to
+  decide).
 - **Later:** Kraken's segmenter with verse and footnotes. A few built-in choices per slot, kept only when they win;
   no reader training of our own (2026-12-16).
 

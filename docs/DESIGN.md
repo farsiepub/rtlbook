@@ -58,7 +58,7 @@ for first. A repair of its output is the exception, and it:
 - can be switched off on its own;
 - is measured again whenever a model changes, and removed when it no longer helps.
 
-Not all of today's code keeps to this yet: ROADMAP.md, "Readers and finders".
+Not all of today's code keeps to this yet: ROADMAP.md, "Replaceable models".
 
 ## 4. Stages
 
