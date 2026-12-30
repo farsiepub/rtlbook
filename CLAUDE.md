@@ -54,6 +54,8 @@ decisions in full: `git show 9fb3150:docs/HISTORY.md`, troubleshooting notes: `g
   move to `DESIGN.md` when shipped, or to `experiments/` when only tried. Diagram: `docs/diagrams/diagrams.py`, `make
   diagrams`. Both are public: no private service or library plans, no admin or visitor details; naming and linking
   FarsiEPUB (RTLBook is its product) is fine.
+- **Docs stay compact:** say each thing once, in the file it belongs to, and link to it from elsewhere. Short
+  sentences, no history or figures that decided nothing; when adding, cut what it replaces.
 - **General rules, not one book's.** The engine follows what print has in common (a standard typesetting
   convention, or a layout seen in more than one book), never one PDF's habit: a single book's quirks (its sign-off
   lines, an odd font, digits it misreads) are fixed for that book with `convert --corrections` on FarsiEPUB's side,
