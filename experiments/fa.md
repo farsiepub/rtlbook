@@ -81,8 +81,16 @@ note marks in a small check.
 ## Layout and paragraphs
 
 ### Paragraphs by their indent
-*2026-12-29, not measured yet.* Does the print's own indent start paragraphs better than today's guess from words that open like
-speech? That guess makes 33 of Buried Alive's 44 extra breaks. Decided: a turn of speech set in like a paragraph is one.
+*2026-12-30.* Does the print's own indent start paragraphs better than a guess from words that open like speech?
+**Tested on:** the regression's five books, from their saved pages (v6 small, fa-0.1).
+Buried Alive against its checked text (356 paragraphs): extra breaks 43 to 25, missed 12 to 15. With a person's answers on its
+doubtful places nothing is extra or missed, but those answers mostly rest on the indent, which the rule itself looks at.
+Breaks added and taken out: Three Drops 59 and 18, Stray Dog 54 and 50, Tomorrow 7 and 8, the handwritten Blind Owl none. Letters,
+titles and notes are the same. The assistant looked at all 197 not judged before on the scans: 191 right, 6 unsure. A person, with
+the assistant's suggestions in view, backed the new rule in 9 of 10 random places; of the 6 unsure ones, the old in 5, 1 open.
+**Decision (2026-12-30):** in 0.28.0. A turn of speech set in like a paragraph is one. Accepted: a line set in though its sentence
+goes on starts a paragraph (Three Drops, PDF 68 and 149). A song's lines (Stray Dog, PDF 105) wait for verse in prose.
+**Not checked:** a book that sets its paragraphs apart by blank lines.
 
 ### A layout model
 *2026-12-14.* Can a model mark headings, notes and couplets better than the engine's rules?

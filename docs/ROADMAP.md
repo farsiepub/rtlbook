@@ -180,7 +180,8 @@ Compare `lines.json` instead of paragraphs, and report the lines that changed an
 ### Verse layout (phase 3)
 - **A verse book joins the regression when couplets are supported.**
 - **Couplets stacked and stepped in prose:** kept as lines, not paired; a prototype paired them but
-  missed one on a framed page.
+  missed one on a framed page. A song in a story (Stray Dog, PDF p. 105), each line opening with «, becomes a paragraph
+  a line; a person read it as verse or dialogue.
 - **A couplet's number in the margin** (a numbered Masnavi): read into its half-line, which then spans the gutter;
   cut lines at the column's edge once the columns are known.
 - **Two book pages on one PDF page** (Divan of Parvin 2002): needs spreads split first.

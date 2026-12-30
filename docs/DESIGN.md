@@ -112,8 +112,12 @@ Section:   title, paragraphs[] → one XHTML file
   are split (scans only); half-spaces are made before endings and after prefixes (Farsi), تر kept apart after a short
   word, every other -tar join listed in `report.json`. Neither step touches a corrected line (§4.11, the amber
   arrow in §3's diagram).
-- Paragraphs from line position, sentence ends, dialogue dashes and gaps, across page breaks; a line ending in a
-  broken می- joins the next with a half-space.
+- Paragraphs start where the print sets a line in, by the book's own indent, measured from its lines
+  (`text.book_indent`, [why](../experiments/fa.md#paragraphs-by-their-indent)); a turn of speech set in like a
+  paragraph is one. In a book without a clear indent (a ragged edge, as in handwriting), dialogue marks decide. In
+  both, a sentence ending in a short line, a large gap or a numbered list's next entry starts one too. Paragraphs run
+  across page breaks; a line ending in a broken می- joins the next with a half-space. Known limit: a line set in
+  though its sentence goes on starts a paragraph.
 - Verse keeps its lines; couplets set in two columns become poems; `--verse` reads a book set flush right as verse.
 - A short line set against the end side of its column (starting within 8% of it, reaching under half across, alone on
   its row, with two letters or more), after a text's end (a sentence's, a stanza's, a poem's, a line set in from the

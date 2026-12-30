@@ -33,6 +33,10 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
   its own height limits). Lines on tilted and curved pages are no longer cut in pieces. Finding takes 0.33 s a page on one core, not
   0.17, and a conversion with two page workers 814 MB, not 503. Known loss: 3 of 30 hand-marked note marks more go
   unread: ParisaOCR misreads them in the new cuts. Scans are read again once.
+- **Paragraphs start where the print sets a line in,** by the book's own indent, not where a line's words look like
+  speech; a book without a clear indent goes by those words as before. Buried Alive, against its checked text: extra
+  breaks 43 -> 25, missed 12 -> 15 (lines the print doesn't set in). Breaks also change in Three Drops, Stray Dog and
+  Tomorrow; letters, titles and notes don't. A turn of speech set in like a paragraph is a paragraph of its own.
 
 ## 0.27.0 (2026-12-25)
 The titles on a book's contents pages become its headings, though nothing in the text sets them apart.
