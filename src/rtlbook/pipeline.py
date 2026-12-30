@@ -21,7 +21,7 @@ _READERS: dict = {}  # line readers, made once per worker process
 _FINDERS: dict = {}  # line finders, the same
 PAGE = "page"  # the reader setting for whole pages read in Tesseract's one call
 LINE_PAD = (8, 12)  # pixels above and below, and at each end, around a cut line at 300 dpi (DESIGN.md §4.5)
-OCR_REVISION = 2  # raised by any change to what a page's OCR finds or reads, here, in finders, preprocess or ocr (a
+OCR_REVISION = 3  # raised by any change to what a page's OCR finds or reads, here, in finders, preprocess or ocr (a
                   # threshold, a constant, a step): every cached and saved page is read again (DESIGN.md §3). A new
                   # Tesseract, its language models or a reader's model need none: cache_key holds the version, the
                   # models' digest and the reader's name (a ParisaOCR fine-tuned again is exported under a new name)

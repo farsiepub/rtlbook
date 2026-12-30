@@ -194,7 +194,7 @@ def test_the_cache_keys_whole_pages_keep_and_a_scans_name_its_finder(monkeypatch
     monkeypatch.setattr(ocr, "tesseract_version", lambda: "tesseract 5.3.0")
     monkeypatch.setattr(ocr, "models_digest", lambda lang: "7bad54865291")
     monkeypatch.setattr(readers.ParisaOCR, "model_name", classmethod(lambda cls, folder=None: cls.NAME))
-    before = {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": True, "crop": 0.0, "revision": 2,
+    before = {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": True, "crop": 0.0, "revision": 3,
               "lines_found_by": "tesseract 5.3.0 fas", "tesseract_models": "7bad54865291"}
     assert pl.cache_key(pl.OcrSettings()) == {**before, "reader": "page",
                                                "read_by": "tesseract 5.3.0 fas, whole pages"}
