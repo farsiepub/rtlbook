@@ -26,8 +26,9 @@ Tesseract 5.3.0; PP-OCRv5 mobile, SHA-256 `6e58ad7b…0ef67af85e`; PP-OCRv6 smal
 ![Line finders: PP-OCRv6 small gets the fewest letters wrong (334, Tesseract 365) and cuts hardly any (2 lines, Tesseract 23), but takes twice as long, 0.33 seconds a page](charts/fa-line-finders.svg)
 
 Words wrong are level (2,078, 2,074, 2,078).
-**Decision (2026-12-30):** v6 small finds the lines of scans from 0.28.0; v5 isn't taken further. The detectors mend five titles and find all 23 lines of the tilted pages, where a person judging the scan preferred v6's
-reading in 24 lines and Tesseract's in 13 (2026-12-30). A lost title page (Buried Alive 97) is back since v6 has its own height
+**Decision (2026-12-30):** v6 small finds the lines of scans from 0.28.0; v5 isn't taken further. The detectors mend five
+titles and find all 23 lines of the tilted pages, where a person judging the scan preferred v6's reading in 24 lines and Tesseract's in
+13 (2026-12-30). A lost title page (Buried Alive 97) is back since v6 has its own height
 limits. Accepted: with v6's lines fa-0.1 misses a few more
 note marks, which fa-0.2 reads from the same cuts. A whole conversion takes 814 MB with v6, 503 with Tesseract.
 **Built in, with its own limits and the title rules that go with it:** Buried Alive 323 letters wrong, 2,074 words, 1,112 word gaps
@@ -41,6 +42,19 @@ and an item of a list. Against proofread Wikisource texts, partly of other print
 | places with wrong letters, Tesseract \| v6 | 73 \| 48 | 359 \| 339 | 2,138 \| 2,118 |
 | spaces and half-spaces, Tesseract \| v6 | 1,149 \| 1,173 | 2,061 \| 1,958 | 908 \| 878 |
 
+**Note marks and tighter cuts (2026-12-30):** 38 pages of Neyrangestan 1963, 56 notes. The reader scales a cut to one height, so v6's
+taller boxes give it smaller raised digits; two tighter cuts were tried for that:
+
+| | Tesseract | v6 | v6, no margin above and below | v6, trimmed to the ink |
+|---|---|---|---|---|
+| notes found, of 56 | 55 | 55 | 55 | 55 |
+| marks linked | 39 | 33 | 24 | 32 |
+| usual cut, pixels high | 103 | 121 | 105 | 104 |
+| Buried Alive, letters \| words wrong | 365 \| 2,078 | 323 \| 2,074 | 335 \| 2,105 | 347 \| 2,115 |
+
+As high as Tesseract's, the cuts don't bring the marks back: height isn't the cause, which is unknown. Seven marks read from
+Tesseract's lines are missed with all three v6 cuts. **Decision:** v6's cuts stay, the fewer links a known cost of 0.28.0. **Look again**
+with the next reading model, before Tesseract leaves the engine.
 **Weak spots:** a publisher's stamp read as text, « before a dash read as a comma, some words split in two.
 **Not checked:** by eye, the handwritten Blind Owl, unreadable with either.
 
