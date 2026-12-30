@@ -36,6 +36,12 @@ Each page is read once and cached in the work folder (`pages/`), keyed by the OC
 found and read the lines (names and versions); a re-run with other text or EPUB options takes seconds. The book's
 steps run in `book.py`, in the order drawn; `conversion.run` is `convert` without its CLI.
 
+**Independent of reader and language.** The engine improves whatever model reads the lines. A fix goes where its
+cause is: layout and typesetting in the engine; a language's letters, marks and spacing in its profile
+(`conversion.Language`); one model's misreadings in its reader (`readers.py`) or its training. Not all of it is there
+yet: Tesseract's comma repairs run on every reader's text, and Persian's letters and chapter words are in the shared
+clean-up.
+
 ## 4. Stages
 
 ### 4.1 Inspect
@@ -87,7 +93,8 @@ Section:   title, paragraphs[] → one XHTML file
   right): a paragraph of its own, set at the end side. A poem's place and date, a story's, a letter's closing.
 
 ### 4.8 Structure
-Headings: فصل with an ordinal, a short line in large type, a short numbered title. Books without headings are cut
+Headings: فصل with an ordinal, a short line in large type, a short numbered title, a short centred line sunk at the
+top of its page (over text, or alone there). Books without headings are cut
 into ~20-page sections. Title, credits and contents pages keep their lines apart; the contents page repairs headings.
 A contents page is also known by its layout, however long: rows of a title, sometimes a name, and a page number, most
 of the numbers rising. Each row is a line of its own. The shift from the print's page numbers to the PDF's is the one

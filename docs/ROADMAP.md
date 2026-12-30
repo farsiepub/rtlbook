@@ -32,9 +32,12 @@ release by the full regression on four public scans (DESIGN.md §4.10).
 
 Where the engine is weakest, in the order to work on it (2026-12-16; none is a regression):
 1. **Two-page spreads:** the only case where a book comes out unusable.
-2. **Chapter headings in long books:** the text is right, the contents empty.
+2. **Chapter headings in long books:** the text is right, the contents empty; titles sunk at the top of their page are
+   found (DESIGN.md §4.8), the rest not.
 3. **Line finding's gaps:** half-height copies and pieces of lines, page frames cut into "lines", close verse lines
-   merged, a page's only line or a lone numeral lost.
+   merged, a page's only line or a lone numeral lost, a short title cut in two (Buried Alive p. 39).
+   **A scanner's stamp read as text:** a round logo in the blank space under a story's end (Buried Alive pp. 38, 47,
+   63, 69, 80, 96, 126) comes out as a nonsense word; it is square, of one size and read with no confidence each time.
 4. **Spacing:** compound words' half-spaces.
 5. **Layout:** couplets stacked in prose, notes running on to the next page, a boxed title taken for a footnote rule.
 6. **Readers' marks in scans.**

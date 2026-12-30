@@ -1,5 +1,5 @@
 """Chapter heading detection that tolerates OCR errors. (Headings set in large type are found by
-their size, in text.build_paragraphs.)
+their size, in text.build_paragraphs; titles sunk on their opening page by their place, sunk_title below.)
 
 Persian novels mark chapters as "فصل <ordinal>" (or بخش/قسمت). OCR mangles these in predictable
 ways: a lost dot turns فصل into نصل/قصل, "اول" becomes "اآول", "یازدهم" becomes "بازدهم", and
@@ -11,7 +11,10 @@ from __future__ import annotations
 
 import re
 
-from rtlbook.chars import ARABIC_LETTERS, TO_LATIN_DIGITS, TO_PERSIAN_DIGITS
+from rtlbook.chars import ARABIC_LETTERS, LETTERS, TO_LATIN_DIGITS, TO_PERSIAN_DIGITS
+from rtlbook.furniture import SUNK
+from rtlbook.layout import rows
+from rtlbook.model import Line, Page
 
 KEYWORDS = ("فصل", "بخش", "قسمت")
 _UNITS = ["یکم", "دوم", "سوم", "چهارم", "پنجم", "ششم", "هفتم", "هشتم", "نهم"]
@@ -93,3 +96,30 @@ def numbered_title(text: str) -> str | None:
     number = (m.group(1) or "1").translate(TO_PERSIAN_DIGITS)
     return f"{number}- {rest}"
 
+
+SUNK_WIDTH = 0.6  # a title sunk on its opening page: narrower than this share of the text column...
+SUNK_CENTRE = 0.08  # ...its middle this near the column's middle (a share of its width)...
+SUNK_TEXT = 0.75  # ...and text under it: one of the next two rows at least this wide a share of the column
+SUNK_ALONE_CONF = 60  # a line alone on its page is a title (a half-title) only read with this confidence: else a picture
+
+
+def sunk_title(page: Page, column: tuple[float, float] | None, start: float | None, line_h: float,
+               sparse: bool = False) -> Line | None:
+    """The title a chapter or story opens with, known by its place alone, whatever its words, type or language: the
+    page's first row, set well below where the book's pages start (`start`, furniture.usual_edges; SUNK), one short
+    line centred on the text column (`column`, its left and right edges in pixels), and the text under it, or nothing
+    else on the page. A page of short lines (a poem) has no full line under its first; on one with few words (`sparse`:
+    credits, a contents page, a publisher's last page) a first line over others is no title."""
+    if not column or start is None or not line_h:
+        return None
+    found = rows([ln for ln in page.lines if len(LETTERS.findall(ln.text)) >= 2])  # specks aside
+    if not found or len(found[0]) > 1:
+        return None
+    ln, (left, right) = found[0][0], column
+    width = right - left
+    if (width <= 0 or ln.bbox[1] <= start + SUNK * line_h or ln.bbox[2] - ln.bbox[0] >= SUNK_WIDTH * width
+            or abs((ln.bbox[0] + ln.bbox[2]) / 2 - (left + right) / 2) > SUNK_CENTRE * width):
+        return None
+    if len(found) == 1:
+        return ln if ln.conf is None or ln.conf >= SUNK_ALONE_CONF else None
+    return ln if not sparse and any(o.bbox[2] - o.bbox[0] >= SUNK_TEXT * width for row in found[1:3] for o in row) else None

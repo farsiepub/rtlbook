@@ -14,7 +14,7 @@ from rtlbook.chars import ARABIC_LETTERS, LETTERS, PRIVATE_USE, TO_PERSIAN_DIGIT
 from rtlbook.contents import Entry, contents_pages, locate
 from rtlbook.furniture import (BIG_TYPE, _margin_key, _outermost, is_furniture, running_headers, section_heads,
                                usual_edges)
-from rtlbook.headings import match_heading, numbered_title
+from rtlbook.headings import match_heading, numbered_title, sunk_title
 from rtlbook.model import Line, Page, Paragraph, usual_line_height
 # The punctuation fixes, here too for callers that import them from text
 from rtlbook.punctuation import (CommaFix, close_marks, close_marks_across_lines, detect_comma_misreads,  # noqa: F401
@@ -252,8 +252,9 @@ def build_paragraphs(
     there is an unusually large vertical gap (blank line) before it. Lines on sparse pages
     (title, credits, contents) stand alone.
 
-    Headings: "فصل" + ordinal, a short line in large type, or a short numbered title ("۲ـ غلام")
-    with space above it. A large-type title that wraps stays one heading.
+    Headings: "فصل" + ordinal, a short line in large type, a short numbered title ("۲ـ غلام")
+    with space above it, or a short centred line sunk at the top of its page (headings.sunk_title). A large-type title
+    that wraps stays one heading.
 
     The fixes for what OCR misreads (a comma read as » or ء, mirrored parentheses) leave checked lines alone (corrected
     ones, with --corrections: Line.checked), where a » with no « before it is a real
@@ -308,6 +309,9 @@ def build_paragraphs(
         roles = couplet_roles(page, edges) if page.number not in contents else {}  # a title and a name are no couplet
         verse_ids, verse_edge = _verse_lines(page) if verse and page.number not in contents else (set(), None)
         outer = _outermost(page, page_edges, line_h)
+        column = edges or (margins and (margins[0] * page.width, sum(margins) * page.width))
+        sunk = (sunk_title(page, column, page_edges and page_edges[0], line_h, page.number in sparse)
+                if page.number not in contents and not verse_ids else None)  # --verse has its own titles
         prev_box = None
         page_sparse = page.number in sparse
         first_on_page = True
@@ -338,7 +342,7 @@ def build_paragraphs(
             heading = (text if ln.heading or role == "title" else None) or (
                 None if entry else match_heading(text)) or (
                 None if page_sparse else _layout_heading(ln, text, gap, line_h, page, margins, after_break)) or (
-                text if verse_title and not in_poem else None)
+                text if (verse_title or ln is sunk) and not in_poem else None)
             is_heading = heading is not None
             is_verse = id(ln) in verse_ids and not in_poem and not is_heading
             at_end = (entry is None and not is_heading and not is_verse and role is None

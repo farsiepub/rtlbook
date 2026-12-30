@@ -4,6 +4,17 @@ rtlbook's versions, newest first. A version is a git tag `vX.Y.Z`, the number `r
 publishes the engine's image and puts it on GitHub's Releases page. A version's section here is its release's notes.
 When the version changes is at the end, under "Versions and releases"; how to release, in the README.
 
+## 0.28.0 (unreleased)
+A title sunk at the top of its opening page becomes a heading, whatever its words or type.
+
+- **Titles known by their place** (`headings.sunk_title`). A page's first line, set well below where the book's pages
+  start, short, centred and with text under it (or alone on its page), is a heading. Only its place counts, so it holds
+  for any language and any reader. Measured: 25 titles in the regression's three story collections, which had none
+  (Buried Alive 8 of 9, Stray Dog 8 of 8, Three Drops 9 of 11: two titles missed were never found as lines, the third
+  has another line above it), and nothing wrong there; no new heading in eight other novels and stories. In the whole
+  of Golestan (221 pages) it also took two opening invocations. Letters and words wrong as in 0.27.0. A title keeps its
+  text as read.
+
 ## 0.27.0 (2026-12-25)
 The titles on a book's contents pages become its headings, though nothing in the text sets them apart.
 
