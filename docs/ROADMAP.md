@@ -53,7 +53,8 @@ Prose, titles, notes and their marks, lines lost, time and memory decide; verse 
 are reported apart and decide nothing, unless a change makes them much worse (2026-12-29). What was tried, with its
 figures: [experiments](../experiments/README.md).
 - **The line finder:** done (2026-12-30): PP-OCRv6 small, in 0.28.0 (DESIGN.md §4.5,
-  [trial](../experiments/fa.md#line-finders)). Left: which of Tesseract's repairs are unneeded.
+  [trial](../experiments/fa.md#line-finders)). Tesseract's repairs checked (2026-12-30): none to turn off in 0.28.0; lost
+  rows found again and `MIN_GUTTER_SHARE` serve only `--finder tesseract` and go with it.
   - Known weak spots, none blocking: a publisher's stamp or logo read as a line of text (Three Drops), an opening
     quotation mark before a dash read as a comma, some words split in two, a contents page's ditto marks kept in its
     entries.
