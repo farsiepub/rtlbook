@@ -134,6 +134,18 @@ def test_a_book_converted_from_its_saved_pages(tmp_path):
     assert r.exit_code == 2 and "other OCR settings" in r.output
 
 
+def test_a_book_may_name_several_page_ranges(tmp_path, monkeypatch):
+    from rtlbook.conversion import parse_pages
+
+    monkeypatch.setattr(rg, "SAVED", tmp_path)
+    monkeypatch.setattr(rg, "LOCAL_BOOKS", tmp_path / "none.json")
+    (tmp_path / "b").mkdir()
+    (tmp_path / "b" / rg.BOOK).write_text(json.dumps({"pdf": "b.pdf", "pages": "2-4,7,9-10"}), "utf-8")
+    [book] = rg.books()
+    assert parse_pages(book.pages, 20) == [2, 3, 4, 7, 9, 10]
+    assert parse_pages(book.pages, 9) == [2, 3, 4, 7, 9]  # never past the PDF's end
+
+
 def test_a_change_to_a_note_is_a_change(tmp_path, monkeypatch):
     monkeypatch.setattr(rg, "SAVED", tmp_path / "saved")
     monkeypatch.setattr(rg, "WORK", tmp_path / "work")
