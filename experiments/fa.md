@@ -27,8 +27,9 @@ Tesseract 5.3.0; PP-OCRv5 mobile, SHA-256 `6e58ad7b…0ef67af85e`; PP-OCRv6 smal
 
 Words wrong are level (2,078, 2,074, 2,078).
 **Decision (2026-12-29):** v6 small gets built into the engine on a branch, and the full regression in CI decides; v5 isn't taken
-further. The detectors mend five titles and find all 23 lines of the tilted pages. Where v6 finds no line Tesseract is asked, which
-brings back a lost title page (Buried Alive 97). Accepted: with v6's lines fa-0.1 misses a few more
+further. The detectors mend five titles and find all 23 lines of the tilted pages, where a person judging the scan preferred v6's
+reading in 24 lines and Tesseract's in 13 (2026-12-30). A lost title page (Buried Alive 97) is back since v6 has its own height
+limits. Accepted: with v6's lines fa-0.1 misses a few more
 note marks, which fa-0.2 reads from the same cuts. A whole conversion takes 814 MB with v6, 503 with Tesseract.
 **Not checked:** by eye, the note marks and the pages where only the detectors find lines (Three Drops 146, 177).
 
