@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from rtlbook import finders
+from rtlbook import finders, readers
 from rtlbook.bidi import get_display
 from rtlbook.pipeline import OcrSettings, describe as engine
 from rtlbook.readers import ParisaOCR, _canonical, _reading_order_words
@@ -106,3 +106,23 @@ def test_describe_asks_parisaocr_only_when_it_reads(monkeypatch):
     monkeypatch.setattr(ParisaOCR, "model_name", no)
     assert describe("page", "fas")["read_by"].endswith(", whole pages")
     assert describe("tesseract", "fas")["read_by"] == finders.describe("tesseract", "fas")
+
+
+def test_parisaocr_02_prepares_a_line_as_its_package_does():
+    import numpy as np
+
+    class Session:  # two letters in display order, a blank between them, then a frame past the line's end
+        def run(self, _, inputs):
+            self.inputs = inputs
+            logits = np.full((1, 4, 3), -9.0, np.float32)
+            for frame, label in enumerate((2, 0, 1, 1)):
+                logits[0, frame, label] = 9.0
+            return logits, np.array([3])
+
+    reader = object.__new__(readers.ParisaOCR02)
+    reader._session, reader._chars = Session(), {1: "\u0628", 2: "\u0627"}  # beh, alef
+    text, conf = reader.read(Image.new("L", (200, 128), 255))
+    assert text == "\u0628\u0627" and conf > 99  # right to left
+    assert reader._session.inputs["images"].shape == (1, 1, 64, 100) and reader._session.inputs["images"].max() == 0
+    reader.read(Image.new("L", (9000, 64), 255))
+    assert int(reader._session.inputs["widths"][0]) == 2400  # squeezed, as in its training

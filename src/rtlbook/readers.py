@@ -132,13 +132,14 @@ class ParisaOCR:
             out_confs.append(confs[k])
         return out_chars, out_confs
 
-    def read(self, image: Image.Image) -> tuple[str, float | None]:
+    def _probs(self, image: Image.Image):
+        """The line through the model: probabilities, classes x frames (class 0 the CTC blank); None for a sliver."""
         import numpy as np
 
         g = image.convert("L").convert("RGB")
         w = int(g.width * self.HEIGHT / g.height)
         if w < 1:
-            return "", None
+            return None
         n = w + 2 * self.PAD
         line = np.full((self.HEIGHT, n, 3), 255, np.uint8)
         line[:, self.PAD:self.PAD + w] = np.asarray(g.resize((w, self.HEIGHT), Image.LANCZOS))
@@ -146,7 +147,12 @@ class ParisaOCR:
         x[:, :n] = 1 - line / 255
         probs, olens = self._session.run(None, {"image": x.transpose(2, 0, 1)[None],
                                                 "lens": np.array([n], np.int64)})
-        p = probs[0, :, :int(olens[0])]
+        return probs[0, :, :int(olens[0])]
+
+    def read(self, image: Image.Image) -> tuple[str, float | None]:
+        p = self._probs(image)
+        if p is None:
+            return "", None
         chars, confs, spans, prev = [], [], [], 0
         for f, (label, c) in enumerate(zip(p.argmax(0).tolist(), p.max(0).tolist())):
             if label and label != prev:
@@ -164,6 +170,49 @@ class ParisaOCR:
             return "", None
         return (_canonical(" ".join(t for t, _ in words)),
                 self.tesseract_scale(round(sum(c for _, c in words) / len(words), 1)))
+
+
+class ParisaOCR02(ParisaOCR):
+    """ParisaOCR 0.8.0's reading model, 0.2 (Apache-2.0, Ali Javadi), measured against 0.1 and not used by convert: a
+    CNN + transformer read by CTC, 5.8M parameters, 8-bit ONNX as its package ships it (the readers image). Its own
+    steps for a line (parisaocr/onnx_reader.py): grey, 64 pixels high, bilinear, ink 1, no margin added, at most 2400
+    wide (a longer line is squeezed). It writes a real ZWNJ. Decoding, reading order and clean-up as 0.1's, the same
+    code in its package too. Confidence: put on Tesseract's scale by 0.1's line, not tuned for it."""
+
+    NAME = "parisaocr fa-0.2 onnx"
+    HEIGHT, MIN_WIDTH, MAX_WIDTH = 64, 8, 2400
+
+    def __init__(self, lang: str = "fas", folder: Path | None = None):
+        import onnxruntime as ort
+
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = int(os.environ.get("RTLBOOK_READER_THREADS")
+                                           or os.environ.get("OMP_THREAD_LIMIT", "0"))
+        options.inter_op_num_threads = 1
+        self._session = ort.InferenceSession(str((folder or self.folder()) / "parisaocr-fa-0.2.onnx"), options,
+                                             providers=["CPUExecutionProvider"])
+        alphabet = json.loads(self._session.get_modelmeta().custom_metadata_map["alphabet"])
+        self._chars = dict(enumerate(alphabet, 1))
+        self.name = self.NAME
+
+    @staticmethod
+    def folder() -> Path:
+        return Path(os.environ.get("RTLBOOK_MODELS", "/opt/models")) / "parisaocr-02"
+
+    @classmethod
+    def named(cls, lang: str) -> str:
+        return cls.NAME  # its file carries no name of its own
+
+    def _probs(self, image: Image.Image):
+        import numpy as np
+
+        g = image.convert("L")
+        w = max(self.MIN_WIDTH, min(self.MAX_WIDTH, round(g.width * self.HEIGHT / g.height)))
+        x = 1 - np.asarray(g.resize((w, self.HEIGHT), Image.BILINEAR), np.float32) / 255
+        logits, frames = self._session.run(None, {"images": x[None, None], "widths": np.array([w], np.int64)})
+        z = logits[0, :int(frames[0])]
+        z = np.exp(z - z.max(-1, keepdims=True))
+        return (z / z.sum(-1, keepdims=True)).T
 
 
 def _reading_order_words(display: str, confs: list[float], placeholder: str) -> list[tuple[str, float]]:
@@ -288,6 +337,7 @@ READERS = {  # each made for the book's OCR language(s), which only Tesseract us
     "ketab-v8": lambda lang: Ketab(version="v8"),
     "tesseract": Tesseract,
     "parisaocr": ParisaOCR,
+    "parisaocr-02": ParisaOCR02,
 }
 
 
