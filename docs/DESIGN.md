@@ -147,7 +147,8 @@ can be appended after the text (`--back-matter`, `rtlbook append`).
 - `make regress` converts the regression's books (`bench/regress/<book>/`) and shows every paragraph changed;
   snapshot tests run it from their saved pages in `make test`.
 - The full regression reads the books with public scans from their PDFs, a CI job each, on every push and release:
-  more letters or words wrong fails it; word gaps and slowdowns are noted. Release records: `bench/releases/`.
+  more letters or words wrong (Three Drops and Stray Dog: letters only) fails it; word gaps, paragraph breaks and
+  slowdowns are noted. Release records: `bench/releases/`.
 - `regress --readers` compares readers on the same books (`bench/readers/`).
 
 ### 4.11 A person's corrections

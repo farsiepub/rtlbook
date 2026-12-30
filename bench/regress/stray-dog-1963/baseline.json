@@ -1,7 +1,7 @@
 {
  "pdf": "input/public-domain/stray-dog-1963.pdf",
  "pages": "9-167",
- "version": "0.27.0-53-g573eff9",
+ "version": "0.28.0-3-g66dd138",
  "counts": {
   "pages": 159,
   "paragraphs": 392,
@@ -17,7 +17,14 @@
   "slivers_dropped": 0,
   "epubcheck_ok": true
  },
- "score": null,
+ "score": {
+  "cer": 0.0001,
+  "char_errors": 13,
+  "ref_chars": 128116,
+  "breaks_missed": 8,
+  "breaks_extra": 9,
+  "ref_breaks": 390
+ },
  "paragraphs": [
   "15bb14ff9dbb",
   "b486d6245697",

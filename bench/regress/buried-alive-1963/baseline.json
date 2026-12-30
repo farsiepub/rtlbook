@@ -1,7 +1,7 @@
 {
  "pdf": "input/public-domain/buried-alive-1963.pdf",
  "pages": "9-126",
- "version": "0.27.0-53-g573eff9",
+ "version": "0.28.0-3-g66dd138",
  "counts": {
   "pages": 118,
   "paragraphs": 361,
@@ -23,7 +23,10 @@
   "ref_chars": 90802,
   "wer": 0.0878,
   "word_errors": 2074,
-  "ref_words": 23626
+  "ref_words": 23626,
+  "breaks_missed": 20,
+  "breaks_extra": 25,
+  "ref_breaks": 355
  },
  "paragraphs": [
   "09cbe55f4bc9",

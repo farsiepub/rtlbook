@@ -165,13 +165,6 @@ The full regression records gaps wrong per book; a rise is a note. **Decide afte
 Seen: a 1977 children's book has 9.3% of gaps wrong (Buried Alive 4.5%), nearly all after a letter that doesn't join
 the next; only word knowledge helps (`--words`).
 
-### Two more books scored by letters (after 0.28.0)
-Three Drops and Stray Dog, as Buried Alive is, with no new book or page: today the regression shows what changed in
-them, not whether it got better. **Checked text:** FarsiEPUB's corrected texts of the same scans, letters only: their
-spacing and punctuation came from this engine, so words and gaps aren't scored with them. Stray Dog's Wikisource text
-is of the same printing and could check spacing, but is CC BY-SA: a checker, never kept here. Three Drops' is of
-another printing.
-
 ### The regression by line (open, 2026-12-20)
 Compare `lines.json` instead of paragraphs, and report the lines that changed and at which step.
 

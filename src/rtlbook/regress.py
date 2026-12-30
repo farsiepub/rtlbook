@@ -64,6 +64,7 @@ class Book:
     sha256: str | None = None
     reference_sha256: str | None = None  # the checked text's file, pinned: a changed one is a new baseline
     language: str = "fa"  # the book's language, as its readers are compared (compare_readers)
+    letters_only: bool = False  # its checked text's words and gaps came from this engine: only its letters are scored
 
     @property
     def public(self) -> bool:
@@ -95,7 +96,7 @@ def books(only: list[str] | None = None) -> list[Book]:
     """The public-domain books (each folder of SAVED with a BOOK, by name; a checked text named there is a file in
     the folder, or an address), then the local list's."""
     book = lambda name, b, ref: Book(name, Path(b["pdf"]), b.get("pages"), ref, b.get("url"), b.get("sha256"),
-                                     b.get("reference_sha256"), b.get("language", "fa"))
+                                     b.get("reference_sha256"), b.get("language", "fa"), b.get("scored") == "letters")
     found = []
     for path in sorted(SAVED.glob(f"*/{BOOK}")):
         b = json.loads(path.read_text("utf-8"))
@@ -268,7 +269,9 @@ def reference_text(book: Book) -> str | None:
     path = reference_file(book)
     if path is None:
         return None
-    return epub_text(path.read_bytes()) if path.suffix == ".epub" else path.read_text("utf-8")
+    if path.suffix == ".epub":
+        return epub_text(path.read_bytes())
+    return path.read_text("utf-8").split(f"\n\n{NOTES}")[0]  # its notes aren't scored, as the output's (text_only)
 
 
 def reference_sha256(book: Book) -> str | None:
@@ -281,15 +284,91 @@ def reference_sha256(book: Book) -> str | None:
 
 
 def score(book: Book, paras: list[str]) -> dict | None:
-    """Letters and words wrong against the book's checked text (rtlbook eval's measure); None without one."""
+    """Letters and words wrong against the book's checked text (rtlbook eval's measure), letters alone when only they
+    were checked (Book.letters_only), and its paragraph breaks (paragraph_breaks); None without one."""
     from rtlbook import evaluate
 
     ref = reference_text(book)
     if ref is None:
         return None
-    r = evaluate.compare(ref, evaluate.read_text("\n\n".join(text_only(paras))))
+    paras = covered(ref, text_only(paras))
+    r = evaluate.compare(ref, evaluate.read_text("\n\n".join(paras)), by_line=False)
     return {"cer": round(r.cer, 4), "char_errors": r.char_errors, "ref_chars": r.ref_chars,
-            "wer": round(r.wer, 4), "word_errors": r.word_errors, "ref_words": r.ref_words}
+            **({} if book.letters_only else
+               {"wer": round(r.wer, 4), "word_errors": r.word_errors, "ref_words": r.ref_words}),
+            **paragraph_breaks(ref, paras)}
+
+
+ANCHOR = 10  # words in a row the same in both texts: the checked text itself, not its title on a title page
+
+
+def covered(reference: str, paras: list[str]) -> list[str]:
+    """The output's paragraphs the checked text covers: without those before its first and after its last (title and
+    contents pages, a publisher's name), which it doesn't have. Between them nothing is left out. Each end is the
+    paragraph from which the output is nearest to the checked text, so a first page lost still counts as wrong."""
+    from rtlbook import evaluate
+
+    ref, hyp = evaluate.words(reference), [evaluate.words(evaluate.read_text(p)) for p in paras]
+    flat = [w for ws in hyp for w in ws]
+    same = [b for b in difflib.SequenceMatcher(None, ref, flat, autojunk=False).get_matching_blocks() if b.size >= ANCHOR]
+    if not same:
+        return paras
+    starts = [0]
+    for ws in hyp:
+        starts.append(starts[-1] + len(ws))
+    away = lambda a, b: evaluate._char_edits("".join(a), "".join(b))[0]
+    first, last = same[0], same[-1]
+    a, b = last.a + last.size, last.b + last.size
+    i = min((k for k in range(len(paras)) if starts[k] <= first.b),
+            key=lambda k: (away(ref[:first.a], flat[starts[k]:first.b]), -k))
+    j = min((k for k in range(1, len(paras) + 1) if starts[k] >= b), key=lambda k: (away(ref[a:], flat[b:starts[k]]), k))
+    return paras[i:j]
+
+
+def paragraph_breaks(reference: str, paras: list[str]) -> dict:
+    """Paragraph breaks against the checked text's: missed (it has one, the output doesn't), extra (the other way) and
+    how many it has. Compared by the letters around them, so a word misread or split there doesn't matter. Watched,
+    never failed (check())."""
+    from rtlbook import evaluate
+
+    def letters(ps: list[str]) -> tuple[list[str], list[int], set[int]]:
+        """The words, the letters before each, and the letters before each paragraph but the first"""
+        ws, at, breaks, n = [], [], set(), 0
+        for p in ps:
+            found = evaluate.words(evaluate.read_text(p))
+            if found and n:
+                breaks.add(n)
+            for w in found:
+                ws.append(w)
+                at.append(n)
+                n += len(w)
+        return ws, at + [n], breaks
+
+    (rw, ra, rb), (hw, ha, hb) = letters(reference.split("\n\n")), letters(paras)
+    here: dict[int, set[int]] = {}  # letters before a place in the checked text: before the same place in the output
+    for op, a1, a2, b1, b2 in difflib.SequenceMatcher(None, rw, hw, autojunk=False).get_opcodes():
+        here.setdefault(ra[a1], set()).add(ha[b1])
+        here.setdefault(ra[a2], set()).add(ha[b2])
+        if op == "equal":
+            for k in range(a2 - a1):
+                here.setdefault(ra[a1 + k], set()).add(ha[b1 + k])
+        else:
+            x, y = "".join(rw[a1:a2]), "".join(hw[b1:b2])
+            for m in difflib.SequenceMatcher(None, x, y, autojunk=False).get_matching_blocks():
+                for k in range(m.size + 1):  # the place after its last letter too
+                    here.setdefault(ra[a1] + m.a + k, set()).add(ha[b1] + m.b + k)
+    matched = {r: here.get(r, set()) & hb for r in rb}
+    return {"breaks_missed": sum(not m for m in matched.values()),
+            "breaks_extra": len(hb - set().union(*matched.values())), "ref_breaks": len(rb)}
+
+
+def score_line(now: dict, was: dict | None = None) -> str:
+    """A score in words, after `was` when given; without words for a book scored by its letters"""
+    before = lambda k, d: f"{was[k]:.{d}%} → " if was and k in was else ""
+    return (f"letters wrong {before('cer', 2)}{now['cer']:.2%} ({now['char_errors']} of {now['ref_chars']})"
+            + (f", words wrong {before('wer', 1)}{now['wer']:.1%}" if "wer" in now else "")
+            + (f", paragraph breaks missed {now['breaks_missed']}, extra {now['breaks_extra']} (of {now['ref_breaks']})"
+               if "ref_breaks" in now else ""))
 
 
 def save(book: Book, counts: dict, paras: list[str]) -> None:
@@ -333,7 +412,7 @@ class Result:
         if not self.score or not self.score[0]:
             return False
         was, now = self.score
-        return now["char_errors"] > was["char_errors"] or now["word_errors"] > was["word_errors"]
+        return any(now[k] > was[k] for k in ("char_errors", "word_errors") if k in now and k in was)
 
 
 def compare(book: Book, counts: dict, paras: list[str]) -> Result:
@@ -403,6 +482,7 @@ def from_scans(found: list[Book]) -> list[Book]:
     return [b for b in found if b.url]
 
 
+PARAGRAPHS = {"breaks_missed": "paragraph breaks missed", "breaks_extra": "paragraph breaks extra"}  # each watched
 BREAKS = {"half_for_space": "half-spaces where the checked text has a space",
           "space_for_half": "spaces where the checked text has a half-space"}  # bench.breaks, each watched
 
@@ -414,13 +494,15 @@ def total(books: dict) -> dict | None:
     s = [b for b in books.values() if b.get("score")]
     if not s:
         return None
-    chars, words = sum(b["score"]["ref_chars"] for b in s), sum(b["score"]["ref_words"] for b in s)
-    c_err, w_err = sum(b["score"]["char_errors"] for b in s), sum(b["score"]["word_errors"] for b in s)
+    chars, c_err = sum(b["score"]["ref_chars"] for b in s), sum(b["score"]["char_errors"] for b in s)
+    worded = [b["score"] for b in s if "ref_words" in b["score"]]  # not those scored by their letters alone
+    words, w_err = sum(x["ref_words"] for x in worded), sum(x["word_errors"] for x in worded)
     pages = sum(b["page_count"] for b in books.values())
     gapped = [b for b in s if "spacing_gaps" in b]
     g_err, g = sum(b["spacing_errors"] for b in gapped), sum(b["spacing_gaps"] for b in gapped)
     return {"books": len(books), "pages": pages, "char_errors": c_err, "ref_chars": chars,
-            "cer": round(c_err / chars, 4), "word_errors": w_err, "ref_words": words, "wer": round(w_err / words, 4),
+            "cer": round(c_err / chars, 4),
+            **({"word_errors": w_err, "ref_words": words, "wer": round(w_err / words, 4)} if words else {}),
             **({"spacing_errors": g_err, "spacing_gaps": g, "spacing_wrong": round(g_err / g, 4)} if g else {}),
             **{k: sum(b[k] for b in gapped if k in b) for k in BREAKS if any(k in b for b in gapped)}}
 
@@ -510,8 +592,11 @@ def check(now: dict, releases: list[dict]) -> tuple[list[str], list[str], list[s
         s = b.get("score")
         if s and was:
             for k, what in (("char_errors", "letters"), ("word_errors", "words")):
-                if s[k] > was[k]:
+                if k in s and k in was and s[k] > was[k]:
                     failures.append(f"{name}: more {what} wrong, {was[k]} -> {s[k]}")
+            for k, what in PARAGRAPHS.items():
+                if k in s and k in was and s[k] > was[k]:
+                    notes.append(f"{name}: more {what}, {was[k]} -> {s[k]} (watched, not failed)")
         elif not s and b.get("reference"):
             failures.append(f"{name}: not scored (its checked text couldn't be read)")
         refs = [(last, SLOWER, "the last release")] + ([(drift, DRIFT, "the drift reference")] if drift is not last else [])
@@ -832,16 +917,16 @@ def run(o: Options, say: Callable[[str], None] = print) -> int:
             say(f"  baseline saved: {len(paras)} paragraphs, {book.baseline}")
             s = json.loads(book.baseline.read_text("utf-8")).get("score")
             if s:
-                say(f"  against its checked text: letters wrong {s['cer']:.2%} ({s['char_errors']} of "
-                    f"{s['ref_chars']}), words wrong {s['wer']:.1%}")
+                say(f"  against its checked text: {score_line(s)}")
             continue
         if o.bench:
             benched[book.name] = {**bench_record(book, paras, measure), "cpu": cpu_model(), "cpus": cpus()}
             b = benched[book.name]
             say(f"  {b['seconds_a_page']} s a page ({b['jobs']} at a time), peak {b['peak_mb']} MB, {b['lines']} lines, "
                 f"{b['words']} words, {b['low_confidence_pages']} pages below 80"
-                + (f"; letters wrong {b['score']['cer']:.2%}, words wrong {b['score']['wer']:.1%}, "
-                   f"word gaps wrong {b['spacing_wrong']:.1%} ({b['half_for_space']} half-spaces for spaces, {b['space_for_half']} spaces for half-spaces)" if b["score"] else ""))
+                + (f"; {score_line(b['score'])}" if b["score"] else "")
+                + (f", word gaps wrong {b['spacing_wrong']:.1%} ({b['half_for_space']} half-spaces for spaces, "
+                   f"{b['space_for_half']} spaces for half-spaces)" if "spacing_wrong" in b else ""))
         r = compare(book, counts, paras)
         results.append(r)
         if r.missing:
@@ -855,10 +940,7 @@ def run(o: Options, say: Callable[[str], None] = print) -> int:
         if r.score and r.score[1]:
             was, now = r.score
             colour = "red" if r.worse else "green"
-            say(f"  [{colour}]against its checked text:[/] letters wrong "
-                + (f"{was['cer']:.2%} → " if was else "") + f"{now['cer']:.2%} ({now['char_errors']} of "
-                f"{now['ref_chars']}), words wrong " + (f"{was['wer']:.1%} → " if was else "")
-                + f"{now['wer']:.1%}")
+            say(f"  [{colour}]against its checked text:[/] {score_line(now, was)}")
     if o.save_pages or o.save:
         return 1 if failed else 0
     page = WORK / "report.html"
@@ -918,20 +1000,22 @@ LEANS = ("A checked text made from one reader's output, then checked by a person
 
 
 def reader_books(only: list[str] | None = None) -> list[Book]:
-    """The books readers are compared on: those with a checked text and a scan to fetch; a book named, any."""
+    """The books readers are compared on: those with a checked text and a scan to fetch, but not one scored by its
+    letters alone, whose text leans toward the reader it came from; a book named, any."""
     found = books(only)
-    return found if only else [b for b in found if b.url and b.reference]
+    return found if only else [b for b in found if b.url and b.reference and not b.letters_only]
 
 
 def spacing_score(book: Book, paras: list[str]) -> dict | None:
     """Word gaps wrong (spaces, half-spaces) against the book's checked text, and of them the breaks of the wrong kind
-    (bench.breaks: a half-space for a space, a space for a half-space); None without a checked text."""
+    (bench.breaks: a half-space for a space, a space for a half-space); None without a checked text, or when only its
+    letters were checked."""
     from rtlbook import bench, evaluate
 
-    ref = reference_text(book)
+    ref = None if book.letters_only else reference_text(book)
     if ref is None:
         return None
-    found = bench.gap_errors_long(ref, evaluate.read_text("\n\n".join(text_only(paras))))
+    found = bench.gap_errors_long(ref, evaluate.read_text("\n\n".join(covered(ref, text_only(paras)))))
     errors, gaps = sum(found.values()), sum(bool(g) for g in bench._gapped(ref)[1][:-1])
     return {"spacing_wrong": round(errors / max(1, gaps), 4), "spacing_errors": errors, "spacing_gaps": gaps,
             **bench.breaks(found)}
@@ -992,8 +1076,8 @@ def compare_readers(names: list[str], only: list[str] | None = None, jobs: int =
             b = {**bench_record(book, paras, measure), "language": book.language}
             rec["books"][book.name] = b
             say(f"  {b['seconds_a_page']} s a page ({b['jobs']} at a time), peak {b['peak_mb']} MB, read by "
-                f"{b['read_by']}" + (f"; letters wrong {b['score']['cer']:.2%}, words wrong {b['score']['wer']:.1%}, "
-                                     f"word gaps wrong {b['spacing_wrong']:.1%}" if b["score"] else ""))
+                f"{b['read_by']}" + (f"; {score_line(b['score'])}" if b["score"] else "")
+                + (f", word gaps wrong {b['spacing_wrong']:.1%}" if "spacing_wrong" in b else ""))
         if not rec["books"]:
             continue
         path = (READER_RECORDS if complete else READER_WORK) / f"{name}.json"

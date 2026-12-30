@@ -332,6 +332,53 @@ def test_the_full_regression_reads_every_book_with_a_public_scan_and_adds_them_u
     assert (t["half_for_space"], t["space_for_half"]) == (3, 20)
 
 
+STORY = ["## باران", "آن روز باد آمد و باران زد و ما همه در خانه ماندیم.", "گفت: برویم.", "شب که شد چراغ را روشن کردیم و کنار "
+         "پنجره نشستیم و حرف زدیم.", "پایان"]
+
+
+def test_a_book_scored_by_its_letters_alone(tmp_path):
+    """`scored: letters`: a spoiled letter is worse, a changed space isn't, no words or gaps are counted; its title and
+    contents pages, which the checked text doesn't have, are left out, and a paragraph lost isn't."""
+    text = tmp_path / "reference.txt"
+    text.write_text("\n\n".join(STORY).replace("## ", "") + f"\n\n{rg.NOTES}\n\nیادداشتی", "utf-8")
+    book = rg.Book("a", Path("input/public-domain/a.pdf"), reference=str(text), letters_only=True)
+    front, back = ["باران", "تهران ۱۳۴۱", "فهرست", "باران ۵"], ["چاپخانه"]
+    clean = rg.score(book, front + STORY + back)
+    assert clean["char_errors"] == 0 and "word_errors" not in clean and rg.spacing_score(book, STORY) is None
+    assert rg.covered(rg.reference_text(book), front + STORY + back) == STORY
+    worse = lambda paras: rg.Result(book, {}, 0, [], score=(clean, rg.score(book, front + paras + back))).worse
+    assert worse([p.replace("خانه", "خابه") for p in STORY])
+    assert not worse([p.replace("باد آمد", "بادآمد") for p in STORY])
+    assert worse(STORY[:2] + STORY[3:]) and worse(STORY[1:]) and worse(STORY[:-1])
+    whole = rg.Book("a", book.pdf, reference=str(text))
+    assert rg.score(whole, STORY)["word_errors"] == 0 and rg.spacing_score(whole, STORY)["spacing_errors"] == 0
+
+
+def test_paragraph_breaks_missed_and_extra():
+    breaks = lambda paras: tuple(rg.paragraph_breaks("\n\n".join(STORY).replace("## ", ""), paras).values())
+    assert breaks(STORY) == (0, 0, 4)
+    assert breaks([*STORY[:1], " ".join(STORY[1:3]), *STORY[3:]]) == (1, 0, 4)
+    first, rest = STORY[3].split(" و ", 1)
+    assert breaks([*STORY[:3], first, "و " + rest, *STORY[4:]]) == (0, 1, 4)
+    assert breaks([*STORY[:2], "گقت: بر ویم.", *STORY[3:]]) == (0, 0, 4)  # a misread and a split word beside a break
+
+
+def test_books_scored_by_their_letters_in_the_verdict_and_the_total():
+    """More letters wrong fails, more paragraph breaks wrong is a note; the total's words are the other books'."""
+    dog = lambda c, m: {"pdf": "input/public-domain/a.pdf", "page_count": 1, "seconds_a_page": 1.0, "peak_mb": 1,
+                        "reference": "r.txt", "score": {"char_errors": c, "ref_chars": 1000, "breaks_missed": m,
+                                                        "breaks_extra": 0, "ref_breaks": 40}}
+    run = lambda b: {"version": "1.0.0", "cpu": "x", "cpus": 2, "books": {"a": b}}
+    assert rg.check(run(dog(10, 5)), [run(dog(10, 5))]) == ([], [], [])
+    assert rg.check(run(dog(11, 5)), [run(dog(10, 5))])[0] == ["a: more letters wrong, 10 -> 11"]
+    failures, _, notes = rg.check(run(dog(10, 6)), [run(dog(10, 5))])
+    assert failures == [] and notes == ["a: more paragraph breaks missed, 5 -> 6 (watched, not failed)"]
+    words = {**dog(5, 0), "score": {"char_errors": 5, "ref_chars": 1000, "word_errors": 20, "ref_words": 200}}
+    assert "wer" not in rg.total({"a": dog(10, 5)})
+    t = rg.total({"a": dog(10, 5), "b": words})
+    assert (t["char_errors"], t["ref_chars"], t["word_errors"], t["ref_words"]) == (15, 2000, 20, 200)
+
+
 def test_the_books_table_is_the_folders():
     """bench/regress/README.md's table of the books says what the folders hold: every book, its pages, whether its
     scan is fetched and whether it has a checked text; and every folder there is a whole book."""
@@ -394,7 +441,7 @@ def test_comparing_readers_writes_only_their_records(tmp_path, monkeypatch):
 
     assert {p: p.read_bytes() for p in kept} == kept
     names = [b.name for b in rg.reader_books()]
-    assert "buried-alive-1963" in names and all(b.url and b.reference for b in rg.reader_books())
+    assert "buried-alive-1963" in names and all(b.url and b.reference and not b.letters_only for b in rg.reader_books())
     assert [(n, s, w, r) for n, s, w, r in seen] == [(n, pdf, tmp_path / "work" / r, r)
                                                      for r in ("parisaocr", "ketab") for n in names]
     rec = json.loads((tmp_path / "records" / "ketab.json").read_text("utf-8"))

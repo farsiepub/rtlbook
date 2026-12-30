@@ -197,8 +197,9 @@ def _letter_lines(text: str, keep_marks: bool) -> list[list[str]]:
     return [ws for line in text.splitlines() if (ws := words(line, keep_marks))]
 
 
-def compare(reference: str, ocr: str, keep_marks: bool = False, trim: bool | None = None) -> Result:
-    """trim: None = automatically when the reference is clearly longer than the OCR text (by 20%+)
+def compare(reference: str, ocr: str, keep_marks: bool = False, trim: bool | None = None, by_line: bool = True) -> Result:
+    """by_line: also match line by line (_line_scores), which takes minutes on a book of long paragraphs.
+    trim: None = automatically when the reference is clearly longer than the OCR text (by 20%+)
     and 10+ of its words lie outside what the OCR covers, e.g. a whole poem for a page that shows
     only its end. A reference of the same length is never trimmed: badly misread lines at the
     start or end of a page would otherwise look like extra reference text."""
@@ -217,7 +218,8 @@ def compare(reference: str, ocr: str, keep_marks: bool = False, trim: bool | Non
         if pos < b and pos + len(ws) > a:
             ref_lines.append("".join(ws))
         pos += len(ws)
-    _line_scores(ref_lines, ["".join(ws) for ws in _letter_lines(ocr, keep_marks)], res)
+    if by_line:
+        _line_scores(ref_lines, ["".join(ws) for ws in _letter_lines(ocr, keep_marks)], res)
     res.ref_words = len(ref)
     res.ref_chars = sum(len(w) for w in ref)
     pool = collections.Counter(hyp)

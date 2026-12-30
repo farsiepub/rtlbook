@@ -51,12 +51,12 @@ elif mode in ("table", "mdtable"):
     for name, b in books.items():
         s = b["score"]
         reads = b.get("readings")
-        rows.append([name, f"{s['cer']:.2%}" if s else "—", f"{s['wer']:.1%}" if s else "—",
+        rows.append([name, f"{s['cer']:.2%}" if s else "—", f"{s['wer']:.1%}" if s and "wer" in s else "—",
                      f"{b['seconds_a_page']}" + (f" ({', '.join(str(r['seconds_a_page']) for r in reads)})" if reads else ""),
                      str(b["peak_mb"]), f"{b['low_confidence_pages']} of {b['page_count']}", count(b, "lines"),
                      count(b, "words")])
     if t and t["books"] > 1:
-        rows.append(["together", f"{t['cer']:.2%}", f"{t['wer']:.1%}", "", "", "", "", ""])
+        rows.append(["together", f"{t['cer']:.2%}", f"{t['wer']:.1%}" if "wer" in t else "—", "", "", "", "", ""])
     cols = ["Book", "Letters wrong", "Words wrong", "s/page", "Peak MB", "Below 80", "Lines", "Words"]
     if mode == "mdtable":
         print(f"**Full regression**: {head}\n")
@@ -85,13 +85,15 @@ else:
     if md:
         print()
     if t and t["books"] > 1:
-        print(f"{item}together, {t['books']} books, {t['pages']} pages: letters wrong {t['cer']:.2%}, words wrong "
-              f"{t['wer']:.1%} (the scored ones)")
+        print(f"{item}together, {t['books']} books, {t['pages']} pages: letters wrong {t['cer']:.2%}"
+              + (f", words wrong {t['wer']:.1%}" if "wer" in t else "") + " (the scored ones)")
     for name, b in books.items():
         s = b["score"]
         reads = b.get("readings")
         twice = f" (read twice: {', '.join(str(r['seconds_a_page']) for r in reads)})" if reads else ""
-        right = f"letters wrong {s['cer']:.2%}, words wrong {s['wer']:.1%}" if s else "not scored (no checked text)"
+        right = (f"letters wrong {s['cer']:.2%}" + (f", words wrong {s['wer']:.1%}" if "wer" in s else "")
+                 + (f", paragraph breaks missed {s['breaks_missed']}, extra {s['breaks_extra']}" if "ref_breaks" in s else "")
+                 if s else "not scored (no checked text)")
         print(f"{item}{name}: {right}, {b['seconds_a_page']} s a page{twice}, peak {b['peak_mb']} MB, "
               f"{count(b, 'lines')} lines, {count(b, 'words')} words, {b['low_confidence_pages']} of "
               f"{b['page_count']} pages below 80")
