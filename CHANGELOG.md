@@ -23,8 +23,8 @@ languages.
 - **The script check tells Arabic from Farsi,** by the letters read on two to six pages, which the conversion then uses.
 - **For programs that call the engine:** `conversion.language` and `conversion.Language` are now `languages.rules` and
   `languages.Rules`. In the `start` event and `report.json`, a book in another alphabet has the script `Other` (it was
-  `Latin`, `Hebrew`…), and `report.json`'s script pages hold letter counts. Both have a new
-  field, `language`: `fas`, `ara` (probably Arabic) or null. A check that fails no longer stops the conversion before
+  `Latin`, `Hebrew`…), and `report.json`'s script pages hold letter counts. New in both
+  is `language` (`script.language` in the report): `fas`, `ara` (probably Arabic) or null. A check that fails no longer stops the conversion before
   `start`.
 
 ## 0.28.0 (2026-12-30)
