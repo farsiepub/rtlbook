@@ -47,6 +47,19 @@ def test_each_finder_has_its_own_limits(monkeypatch):
     assert boxes("v6") == [(500, 100, 1600, 594)] and boxes("t") == []
 
 
+def test_a_line_beside_a_picture_stays_a_line():
+    """A watermark's box over half the page, or one low enough to be a line by the finder's limits, takes no line of text
+    into its row; a title in very large type found in two pieces is still one row."""
+    box = lambda x0, y0, x1, y1: [ocr.Word("", x0, x1, y0, y1, 0.0)]
+    text = [box(300, 400 + 140 * k, 2100, 490 + 140 * k) for k in range(12)]
+    short = box(1700, 1000, 2100, 1090)  # beside the picture, at its middle
+    for picture in (box(200, 500, 1600, 1600), box(200, 700, 1600, 1400)):
+        found = ppocr.rows([*text[:3], *text[9:], short, picture])
+        assert short in found and picture in found and len(found) == 8
+    title = [box(1200, 2300, 2000, 2790), box(300, 2320, 1100, 2800)]
+    assert ppocr.rows(text + title)[-1] == title[0] + title[1]
+
+
 def test_an_empty_page_has_no_lines():
     page = Image.new("L", (2480, 3508), 255)
     assert finders.get("ppocrv6-small").find(page, None, page) == []

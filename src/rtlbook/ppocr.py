@@ -102,17 +102,25 @@ def _grown(quad, ratio: float):
 
 
 SIDE_OVERLAP = 0.2  # boxes of one row overlap at most this share of the narrower one's width
+PICTURE = 4  # a box over this many usual box heights high is a picture or very large type: ...
+BESIDE = 0.5  # ...only boxes at least this share of its height are on its row, never a line of text beside it
 
 
 def rows(pieces: list[list[ocr.Word]]) -> list[list[ocr.Word]]:
     """Boxes standing side by side at one height joined into a row, right to left. Two whole lines, one under the
     other, are never one row, however much their upright boxes share on a tilted page (finders._rows_joined, for a
-    strip of one line, joins those)."""
+    strip of one line, joins those). Nor are a picture (a watermark over the page) and the text beside it: joined, the
+    line would be left out with it, as too high."""
+    tall = lambda b: b[3] - b[1]
+    usual = statistics.median(tall(finders._box(p)) for p in pieces) if pieces else 0
     out: list[list[ocr.Word]] = []
     for piece in sorted(pieces, key=lambda f: finders._box(f)[1]):
         x0, y0, x1, y1 = finders._box(piece)
         for row in reversed(out):
             r0, top, r1, bottom = finders._box(row)
+            low, high = sorted((y1 - y0, bottom - top))
+            if high > PICTURE * usual and low < BESIDE * high:
+                continue
             level = top <= (y0 + y1) / 2 <= bottom or y0 <= (top + bottom) / 2 <= y1
             if level and all(min(x1, w.x1) - max(x0, w.x0) <= SIDE_OVERLAP * min(x1 - x0, w.x1 - w.x0) for w in row):
                 row[:] = sorted(row + piece, key=lambda w: -w.x1)
