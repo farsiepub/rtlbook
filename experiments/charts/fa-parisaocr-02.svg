@@ -1,80 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="378" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="378" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
 <style>text { fill: #1f2328 } .label, .caption { fill: #59636e } .c2 { fill: #f2a600 } @media (prefers-color-scheme: dark) { .c2 { fill: #d28e05 } } @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>
 <text x="0" y="18" font-size="14" font-weight="600">ParisaOCR fa-0.2 against fa-0.1, with each finder&#x27;s lines</text>
 <text x="0.0" y="66" font-weight="600">Words wrong (lower is better)</text>
 <text class="label" x="0.0" y="101" font-size="12">Tesseract&#x27;s lines</text>
-<text class="label" x="112.0" y="120.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="122.0" y="113" width="109.8" height="14" rx="2" fill="#2f6fb0"/>
-<text x="237.8" y="120.0" dy="0.35em" font-weight="600">2,078</text>
-<text class="label" x="112.0" y="144.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="122.0" y="137" width="114.7" height="14" rx="2" class="c2"/>
-<text x="242.7" y="144.0" dy="0.35em">2,171</text>
-<line x1="122.0" x2="122.0" y1="108" y2="156" stroke="#8c959f"/>
+<text class="label" x="120.0" y="120.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="130.0" y="113" width="212.5" height="14" rx="2" fill="#2f6fb0"/>
+<text x="348.5" y="120.0" dy="0.35em" font-weight="600">2,078</text>
+<text class="label" x="120.0" y="144.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
+<rect x="130.0" y="137" width="222.0" height="14" rx="2" class="c2"/>
+<text x="358.0" y="144.0" dy="0.35em">2,171</text>
+<line x1="130.0" x2="130.0" y1="108" y2="156" stroke="#8c959f"/>
 <text class="label" x="0.0" y="187" font-size="12">PP-OCRv5 mobile&#x27;s lines</text>
-<text class="label" x="112.0" y="206.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="122.0" y="199" width="109.5" height="14" rx="2" fill="#2f6fb0"/>
-<text x="237.5" y="206.0" dy="0.35em" font-weight="600">2,074</text>
-<text class="label" x="112.0" y="230.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="122.0" y="223" width="113.6" height="14" rx="2" class="c2"/>
-<text x="241.6" y="230.0" dy="0.35em">2,151</text>
-<line x1="122.0" x2="122.0" y1="194" y2="242" stroke="#8c959f"/>
+<text class="label" x="120.0" y="206.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="130.0" y="199" width="212.1" height="14" rx="2" fill="#2f6fb0"/>
+<text x="348.1" y="206.0" dy="0.35em" font-weight="600">2,074</text>
+<text class="label" x="120.0" y="230.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
+<rect x="130.0" y="223" width="220.0" height="14" rx="2" class="c2"/>
+<text x="356.0" y="230.0" dy="0.35em">2,151</text>
+<line x1="130.0" x2="130.0" y1="194" y2="242" stroke="#8c959f"/>
 <text class="label" x="0.0" y="273" font-size="12">PP-OCRv6 small&#x27;s lines</text>
-<text class="label" x="112.0" y="292.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="122.0" y="285" width="109.8" height="14" rx="2" fill="#2f6fb0"/>
-<text x="237.8" y="292.0" dy="0.35em" font-weight="600">2,078</text>
-<text class="label" x="112.0" y="316.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="122.0" y="309" width="111.0" height="14" rx="2" class="c2"/>
-<text x="239.0" y="316.0" dy="0.35em">2,102</text>
-<line x1="122.0" x2="122.0" y1="280" y2="328" stroke="#8c959f"/>
-<text x="370.7" y="66" font-weight="600">Words joined (lower is better)</text>
-<text class="label" x="370.7" y="101" font-size="12">Tesseract&#x27;s lines</text>
-<text class="label" x="482.7" y="120.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="492.7" y="113" width="60.8" height="14" rx="2" fill="#2f6fb0"/>
-<text x="559.5" y="120.0" dy="0.35em" font-weight="600">62</text>
-<text class="label" x="482.7" y="144.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="492.7" y="137" width="114.7" height="14" rx="2" class="c2"/>
-<text x="613.4" y="144.0" dy="0.35em">117</text>
-<line x1="492.7" x2="492.7" y1="108" y2="156" stroke="#8c959f"/>
-<text class="label" x="370.7" y="187" font-size="12">PP-OCRv5 mobile&#x27;s lines</text>
-<text class="label" x="482.7" y="206.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="492.7" y="199" width="61.7" height="14" rx="2" fill="#2f6fb0"/>
-<text x="560.4" y="206.0" dy="0.35em" font-weight="600">63</text>
-<text class="label" x="482.7" y="230.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="492.7" y="223" width="101.9" height="14" rx="2" class="c2"/>
-<text x="600.6" y="230.0" dy="0.35em">104</text>
-<line x1="492.7" x2="492.7" y1="194" y2="242" stroke="#8c959f"/>
-<text class="label" x="370.7" y="273" font-size="12">PP-OCRv6 small&#x27;s lines</text>
-<text class="label" x="482.7" y="292.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="492.7" y="285" width="59.8" height="14" rx="2" fill="#2f6fb0"/>
-<text x="558.5" y="292.0" dy="0.35em" font-weight="600">61</text>
-<text class="label" x="482.7" y="316.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="492.7" y="309" width="80.4" height="14" rx="2" class="c2"/>
-<text x="579.1" y="316.0" dy="0.35em">82</text>
-<line x1="492.7" x2="492.7" y1="280" y2="328" stroke="#8c959f"/>
-<text x="741.3" y="66" font-weight="600">Notes linked (higher is better)</text>
-<text class="label" x="741.3" y="101" font-size="12">Tesseract&#x27;s lines</text>
-<text class="label" x="853.3" y="120.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="863.3" y="113" width="101.7" height="14" rx="2" fill="#2f6fb0"/>
-<text x="971.0" y="120.0" dy="0.35em" font-weight="600">157</text>
-<text class="label" x="853.3" y="144.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="863.3" y="137" width="114.7" height="14" rx="2" class="c2"/>
-<text x="984.0" y="144.0" dy="0.35em">177</text>
-<line x1="863.3" x2="863.3" y1="108" y2="156" stroke="#8c959f"/>
-<text class="label" x="741.3" y="187" font-size="12">PP-OCRv5 mobile&#x27;s lines</text>
-<text class="label" x="853.3" y="206.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="863.3" y="199" width="106.9" height="14" rx="2" fill="#2f6fb0"/>
-<text x="976.1999999999999" y="206.0" dy="0.35em" font-weight="600">165</text>
-<text class="label" x="853.3" y="230.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="863.3" y="223" width="111.4" height="14" rx="2" class="c2"/>
-<text x="980.6999999999999" y="230.0" dy="0.35em">172</text>
-<line x1="863.3" x2="863.3" y1="194" y2="242" stroke="#8c959f"/>
-<text class="label" x="741.3" y="273" font-size="12">PP-OCRv6 small&#x27;s lines</text>
-<text class="label" x="853.3" y="292.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
-<rect x="863.3" y="285" width="101.1" height="14" rx="2" fill="#2f6fb0"/>
-<text x="970.4" y="292.0" dy="0.35em" font-weight="600">156</text>
-<text class="label" x="853.3" y="316.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
-<rect x="863.3" y="309" width="108.8" height="14" rx="2" class="c2"/>
-<text x="978.0999999999999" y="316.0" dy="0.35em">168</text>
-<line x1="863.3" x2="863.3" y1="280" y2="328" stroke="#8c959f"/>
-<text class="caption" x="0" y="372" font-size="12">Words: Buried Alive 1963, of 23,626. Notes: Golestan 1937, pages 30–60. Blue and bold: what the engine uses today.</text>
+<text class="label" x="120.0" y="292.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="130.0" y="285" width="212.5" height="14" rx="2" fill="#2f6fb0"/>
+<text x="348.5" y="292.0" dy="0.35em" font-weight="600">2,078</text>
+<text class="label" x="120.0" y="316.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
+<rect x="130.0" y="309" width="214.9" height="14" rx="2" class="c2"/>
+<text x="350.9" y="316.0" dy="0.35em">2,102</text>
+<line x1="130.0" x2="130.0" y1="280" y2="328" stroke="#8c959f"/>
+<text x="486.0" y="66" font-weight="600">Words joined (lower is better)</text>
+<text class="label" x="486.0" y="101" font-size="12">Tesseract&#x27;s lines</text>
+<text class="label" x="606.0" y="120.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="616.0" y="113" width="117.6" height="14" rx="2" fill="#2f6fb0"/>
+<text x="739.6" y="120.0" dy="0.35em" font-weight="600">62</text>
+<text class="label" x="606.0" y="144.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
+<rect x="616.0" y="137" width="222.0" height="14" rx="2" class="c2"/>
+<text x="844.0" y="144.0" dy="0.35em">117</text>
+<line x1="616.0" x2="616.0" y1="108" y2="156" stroke="#8c959f"/>
+<text class="label" x="486.0" y="187" font-size="12">PP-OCRv5 mobile&#x27;s lines</text>
+<text class="label" x="606.0" y="206.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="616.0" y="199" width="119.5" height="14" rx="2" fill="#2f6fb0"/>
+<text x="741.5" y="206.0" dy="0.35em" font-weight="600">63</text>
+<text class="label" x="606.0" y="230.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
+<rect x="616.0" y="223" width="197.3" height="14" rx="2" class="c2"/>
+<text x="819.3" y="230.0" dy="0.35em">104</text>
+<line x1="616.0" x2="616.0" y1="194" y2="242" stroke="#8c959f"/>
+<text class="label" x="486.0" y="273" font-size="12">PP-OCRv6 small&#x27;s lines</text>
+<text class="label" x="606.0" y="292.0" dy="0.35em" text-anchor="end" font-weight="600">ParisaOCR fa-0.1</text>
+<rect x="616.0" y="285" width="115.7" height="14" rx="2" fill="#2f6fb0"/>
+<text x="737.7" y="292.0" dy="0.35em" font-weight="600">61</text>
+<text class="label" x="606.0" y="316.0" dy="0.35em" text-anchor="end">ParisaOCR fa-0.2</text>
+<rect x="616.0" y="309" width="155.6" height="14" rx="2" class="c2"/>
+<text x="777.6" y="316.0" dy="0.35em">82</text>
+<line x1="616.0" x2="616.0" y1="280" y2="328" stroke="#8c959f"/>
+<text class="caption" x="0" y="372" font-size="12">Buried Alive 1963, of 23,626 words. Blue and bold: what the engine uses today.</text>
 </svg>

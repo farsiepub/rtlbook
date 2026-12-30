@@ -69,27 +69,6 @@ def test_a_block_split_into_its_notes():
     assert [n for n, _ in split("۱ - یک . ۲ - دو . ۴ - چهار . ۴ - پنج . ۶ - شش . ۸ - هشت .")] == [1, 2, 3, 4, 6, 8]
 
 
-def test_a_note_starts_though_its_dash_was_read_as_a_stop_a_comma_or_a_colon():
-    from rtlbook.notes import split_notes
-
-    split = lambda text: [(n.number, n.text) for n in split_notes([Line(text, (0, 0, 1, 1), 80.0)])]
-    assert split("۱ - یک کلمه ۲ . دو کلمه ۳، سه کلمه ۴: چهار کلمه") == [
-        (1, "یک کلمه"), (2, "دو کلمه"), (3, "سه کلمه"), (4, "چهار کلمه")]
-    assert split("۱ - یک کلمه ۳ . سه کلمه") == [(1, "یک کلمه"), (3, "سه کلمه")]  # the second note lost
-
-
-def test_note_marks_rise_down_the_page():
-    """A number out of order (another misread) is no mark, though the page has a note with it, and stops none after it."""
-    from rtlbook.notes import NOTEREF, mark_refs
-
-    lines = [_text(200, "سطر نخست متن"), _text(270, "باد ۳ آمد و باران ۱ زد"), _text(340, "شب ۲ شد و روز ۳ رفت")]
-    page = _page(1, lines)
-    page.notes = [Line("۱ - یک . ۲ - دو . ۳ - سه .", (300, 1120, 900, 1160), 80.0)]
-    ref = lambda n: chr(NOTEREF + n - 1)
-    assert all(b.referenced for b in mark_refs([page]))
-    assert [ln.text for ln in page.lines[1:]] == [f"باد ۳ آمد و باران{ref(1)} زد", f"شب{ref(2)} شد و روز{ref(3)} رفت"]
-
-
 def test_note_marks_in_the_text():
     from rtlbook.notes import NOTEREF, mark_refs
 

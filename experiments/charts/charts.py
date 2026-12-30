@@ -33,22 +33,18 @@ CHARTS = {
     "fa-line-finders": lambda: panels("Line finders, Farsi", [
         one("Letters wrong, of 90,802 (lower is better)", FINDERS, (365, 352, 334)),
         one("Lines with a letter cut at the edge (lower is better)", FINDERS, (23, 51, 2)),
-        one("Note marks right, of 30 (higher is better)", FINDERS, (26, 23, 23), top=30),
         one("Seconds a page to find lines (lower is better)", FINDERS, (0.17, 0.22, 0.33), "{:.2f}"),
-    ], "Tesseract", COLOURS, ["Letters: Buried Alive 1963. Cut letters: three prose books. Note marks: Golestan's five marked pages. "
-                              + TODAY]),
+    ], "Tesseract", COLOURS, ["Letters: Buried Alive 1963. Cut letters: three prose books. Seconds: 12 pages of four scanned books. "
+                              + TODAY], columns=3, width=1120),
     "fa-margins": lambda: panels("Margins around a line, with PP-OCRv6 small's lines", [
         one("Letters wrong (lower is better)", MARGINS, (365, 334, 370, 370)),
         one("Words wrong (lower is better)", MARGINS, (2078, 2078, 2101, 2105)),
-        one("Note marks right, of 30 (higher is better)", MARGINS, (26, 23, 20, 20), top=30),
     ], MARGINS[0], {**COLOURS, **dict.fromkeys(MARGINS[1:], COLOURS["PP-OCRv6 small"])},
-        ["Letters and words: Buried Alive 1963, of 90,802 and 23,626. Note marks: Golestan's five marked pages. " + TODAY],
-        columns=3, label=142, width=1080),
+        ["Buried Alive 1963, of 90,802 letters and 23,626 words. " + TODAY], label=142),
     "fa-parisaocr-02": lambda: panels("ParisaOCR fa-0.2 against fa-0.1, with each finder's lines", [
         by_finder("Words wrong (lower is better)", (2078, 2171), (2074, 2151), (2078, 2102)),
         by_finder("Words joined (lower is better)", (62, 117), (63, 104), (61, 82)),
-        by_finder("Notes linked (higher is better)", (157, 177), (165, 172), (156, 168)),
-    ], "ParisaOCR fa-0.1", COLOURS, ["Words: Buried Alive 1963, of 23,626. Notes: Golestan 1937, pages 30–60. " + TODAY], columns=3, label=122, width=1040),
+    ], "ParisaOCR fa-0.1", COLOURS, ["Buried Alive 1963, of 23,626 words. " + TODAY]),
     "fa-pg-ocr-persian": lambda: panels("PG-OCR Persian v1 against ParisaOCR fa-0.1, through the engine", [
         one("Letters wrong (lower is better)", FARSI, (365, 391)),
         one("Words wrong (lower is better)", FARSI, (2078, 2133)),

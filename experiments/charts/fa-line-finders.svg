@@ -1,49 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="354" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="208" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
 <style>text { fill: #1f2328 } .label, .caption { fill: #59636e } .c0 { fill: #00b894 } .c1 { fill: #f47230 } @media (prefers-color-scheme: dark) { .c0 { fill: #00a888 } .c1 { fill: #e76624 } } @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>
 <text x="0" y="18" font-size="14" font-weight="600">Line finders, Farsi</text>
 <text x="0.0" y="66" font-weight="600">Letters wrong, of 90,802 (lower is better)</text>
 <text class="label" x="120.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="130.0" y="91" width="222.0" height="14" rx="2" fill="#2f6fb0"/>
-<text x="358.0" y="98.0" dy="0.35em" font-weight="600">365</text>
+<rect x="130.0" y="91" width="133.3" height="14" rx="2" fill="#2f6fb0"/>
+<text x="269.3" y="98.0" dy="0.35em" font-weight="600">365</text>
 <text class="label" x="120.0" y="122.0" dy="0.35em" text-anchor="end">PP-OCRv5 mobile</text>
-<rect x="130.0" y="115" width="214.1" height="14" rx="2" class="c0"/>
-<text x="350.1" y="122.0" dy="0.35em">352</text>
+<rect x="130.0" y="115" width="128.6" height="14" rx="2" class="c0"/>
+<text x="264.6" y="122.0" dy="0.35em">352</text>
 <text class="label" x="120.0" y="146.0" dy="0.35em" text-anchor="end">PP-OCRv6 small</text>
-<rect x="130.0" y="139" width="203.1" height="14" rx="2" class="c1"/>
-<text x="339.1" y="146.0" dy="0.35em">334</text>
+<rect x="130.0" y="139" width="122.0" height="14" rx="2" class="c1"/>
+<text x="258.0" y="146.0" dy="0.35em">334</text>
 <line x1="130.0" x2="130.0" y1="86" y2="158" stroke="#8c959f"/>
-<text x="486.0" y="66" font-weight="600">Lines with a letter cut at the edge (lower is better)</text>
-<text class="label" x="606.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="616.0" y="91" width="100.1" height="14" rx="2" fill="#2f6fb0"/>
-<text x="722.1" y="98.0" dy="0.35em" font-weight="600">23</text>
-<text class="label" x="606.0" y="122.0" dy="0.35em" text-anchor="end">PP-OCRv5 mobile</text>
-<rect x="616.0" y="115" width="222.0" height="14" rx="2" class="c0"/>
-<text x="844.0" y="122.0" dy="0.35em">51</text>
-<text class="label" x="606.0" y="146.0" dy="0.35em" text-anchor="end">PP-OCRv6 small</text>
-<rect x="616.0" y="139" width="8.7" height="14" rx="2" class="c1"/>
-<text x="630.7" y="146.0" dy="0.35em">2</text>
-<line x1="616.0" x2="616.0" y1="86" y2="158" stroke="#8c959f"/>
-<text x="0.0" y="212" font-weight="600">Note marks right, of 30 (higher is better)</text>
-<text class="label" x="120.0" y="244.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="130.0" y="237" width="192.4" height="14" rx="2" fill="#2f6fb0"/>
-<text x="328.4" y="244.0" dy="0.35em" font-weight="600">26</text>
-<text class="label" x="120.0" y="268.0" dy="0.35em" text-anchor="end">PP-OCRv5 mobile</text>
-<rect x="130.0" y="261" width="170.2" height="14" rx="2" class="c0"/>
-<text x="306.2" y="268.0" dy="0.35em">23</text>
-<text class="label" x="120.0" y="292.0" dy="0.35em" text-anchor="end">PP-OCRv6 small</text>
-<rect x="130.0" y="285" width="170.2" height="14" rx="2" class="c1"/>
-<text x="306.2" y="292.0" dy="0.35em">23</text>
-<line x1="130.0" x2="130.0" y1="232" y2="304" stroke="#8c959f"/>
-<text x="486.0" y="212" font-weight="600">Seconds a page to find lines (lower is better)</text>
-<text class="label" x="606.0" y="244.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
-<rect x="616.0" y="237" width="114.4" height="14" rx="2" fill="#2f6fb0"/>
-<text x="736.4" y="244.0" dy="0.35em" font-weight="600">0.17</text>
-<text class="label" x="606.0" y="268.0" dy="0.35em" text-anchor="end">PP-OCRv5 mobile</text>
-<rect x="616.0" y="261" width="148.0" height="14" rx="2" class="c0"/>
-<text x="770.0" y="268.0" dy="0.35em">0.22</text>
-<text class="label" x="606.0" y="292.0" dy="0.35em" text-anchor="end">PP-OCRv6 small</text>
-<rect x="616.0" y="285" width="222.0" height="14" rx="2" class="c1"/>
-<text x="844.0" y="292.0" dy="0.35em">0.33</text>
-<line x1="616.0" x2="616.0" y1="232" y2="304" stroke="#8c959f"/>
-<text class="caption" x="0" y="348" font-size="12">Letters: Buried Alive 1963. Cut letters: three prose books. Note marks: Golestan&#x27;s five marked pages. Blue and bold: what the engine uses today.</text>
+<text x="397.3" y="66" font-weight="600">Lines with a letter cut at the edge (lower is better)</text>
+<text class="label" x="517.3" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
+<rect x="527.3" y="91" width="60.1" height="14" rx="2" fill="#2f6fb0"/>
+<text x="593.4" y="98.0" dy="0.35em" font-weight="600">23</text>
+<text class="label" x="517.3" y="122.0" dy="0.35em" text-anchor="end">PP-OCRv5 mobile</text>
+<rect x="527.3" y="115" width="133.3" height="14" rx="2" class="c0"/>
+<text x="666.5999999999999" y="122.0" dy="0.35em">51</text>
+<text class="label" x="517.3" y="146.0" dy="0.35em" text-anchor="end">PP-OCRv6 small</text>
+<rect x="527.3" y="139" width="5.2" height="14" rx="2" class="c1"/>
+<text x="538.5" y="146.0" dy="0.35em">2</text>
+<line x1="527.3" x2="527.3" y1="86" y2="158" stroke="#8c959f"/>
+<text x="794.7" y="66" font-weight="600">Seconds a page to find lines (lower is better)</text>
+<text class="label" x="914.7" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract</text>
+<rect x="924.7" y="91" width="68.7" height="14" rx="2" fill="#2f6fb0"/>
+<text x="999.4000000000001" y="98.0" dy="0.35em" font-weight="600">0.17</text>
+<text class="label" x="914.7" y="122.0" dy="0.35em" text-anchor="end">PP-OCRv5 mobile</text>
+<rect x="924.7" y="115" width="88.9" height="14" rx="2" class="c0"/>
+<text x="1019.6" y="122.0" dy="0.35em">0.22</text>
+<text class="label" x="914.7" y="146.0" dy="0.35em" text-anchor="end">PP-OCRv6 small</text>
+<rect x="924.7" y="139" width="133.3" height="14" rx="2" class="c1"/>
+<text x="1064.0" y="146.0" dy="0.35em">0.33</text>
+<line x1="924.7" x2="924.7" y1="86" y2="158" stroke="#8c959f"/>
+<text class="caption" x="0" y="202" font-size="12">Letters: Buried Alive 1963. Cut letters: three prose books. Seconds: 12 pages of four scanned books. Blue and bold: what the engine uses today.</text>
 </svg>
