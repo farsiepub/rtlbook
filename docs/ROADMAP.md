@@ -143,11 +143,13 @@ numerals, R2); no public-domain book for R1 yet.
 hid the sunk opening pages), and calligraphic title pages (only the contents page could name them, by page number).
 
 ### Section breaks are lost (open, 2026-12-17)
-Two marks of a scene break come out as nothing: *a row of evenly spaced dots* (Buried Alive p. 17, Stray Dog 1963
+Three marks of a scene break are lost: *a row of evenly spaced dots* (Buried Alive p. 17, Stray Dog 1963
 p. 61; under the lost-row recovery's half-line minimum) and *a small centred ornament* (Buried Alive pp. 100, 105,
-110; read as nonsense and kept: neither sliver nor speck). Letter-only comparisons don't see it.
+110; read as nonsense and kept: neither sliver nor speck); *a centred row of three stars* (Three Drops 1962 pp. 164, 168,
+170, 174, 176; read as Latin letters or left out). Letter-only comparisons don't see it.
 **Approach:** rules: a gap well over the usual spacing with evenly spaced dots, or a small cluster near the centre
-with no known letters; output `<hr>` shown as a small centred mark, never text (the maintainer's choice).
+with no known letters; output `<hr>` shown as a small centred mark, never text (the maintainer's choice). A line corrected to `***`
+(`--corrections`) becomes one too: today it's a paragraph at the right edge.
 **Measure:** Wikisource's * * * against breaks found on the regression's and three library books.
 
 ### Word gaps: watched, not yet failed (open, 2026-12-17)
