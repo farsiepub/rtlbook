@@ -55,6 +55,10 @@ figures: [experiments](../experiments/README.md).
 - **The line finder:** build PP-OCRv6 small into the engine, Tesseract asked where it finds no line; the full
   regression in CI decides ([trial](../experiments/fa.md#line-finders)). If it goes in, Tesseract's repairs may be
   unneeded. The margins around a line stay as they are ([trial](../experiments/fa.md#margins-around-a-line)).
+- **One path for every PDF (after 0.28.0):** exported PDFs through the line finder and reader, as scans are, unless
+  that is clearly less accurate, or more than about twice as slow as Tesseract's whole page (being measured on
+  *Tomorrow*). It removes Inspect's fork (DESIGN.md §4.1) and most of Tesseract; the script check, Tesseract's too,
+  then needs replacing.
 - **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after
   0.28.0, which doesn't wait for it. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and
   fa-0.2: letters, words and word gaps wrong, notes found and linked. One that no longer helps may go; the newer model
@@ -99,6 +103,12 @@ figures: [experiments](../experiments/README.md).
 
 ## 4. Next
 
+### Arabic (after 0.28.0)
+In this order ([trial](../experiments/ar.md#readers)); the README says "Being evaluated" until whole books are checked:
+1. **An Arabic profile:** the Persian letter unification and the hamza-to-comma repair off, Persian's output unchanged.
+2. **PG-OCR Arabic v1 as its reader,** Waraqa v1 the backup.
+3. **Titles, notes, paragraphs.**
+
 ### Two-page spreads (open, 2026-12-16)
 A PDF page holding two book pages side by side is read as one: the two pages' lines at one height are taken for
 couplets (prose becomes hundreds of poems) and read interleaved. Seen on a scan people converted with FarsiEPUB.
@@ -137,6 +147,12 @@ The full regression records gaps wrong per book; a rise is a note. **Decide afte
 (with a reason to accept one) if it tracks real spacing changes; otherwise keep watching, or fail on spaces only.
 Seen: a 1977 children's book has 9.3% of gaps wrong (Buried Alive 4.5%), nearly all after a letter that doesn't join
 the next; only word knowledge helps (`--words`).
+
+### A footnote book for the regression (after 0.28.0)
+Hedayat's *Neyrangestan*, third printing, Amir Kabir 1342 (1963): Commons' `Neyrangestaan.pdf`, 202 pages, SHA-256
+`7c580dec752f52b395a80f185cc2de013a305f4d7f7b22754e599a254ff3dab9`, proofread on Persian Wikisource. PDF pages 22–41,
+73–75 and 174–188 have 56 notes, two carried over to the next page, and no verse. **Needs:** `book.json` to take several
+page ranges (one today). First its scan hosted and its text checked against the scan, each on the maintainer's yes.
 
 ### The regression by line (open, 2026-12-20)
 Compare `lines.json` instead of paragraphs, and report the lines that changed and at which step.
@@ -188,11 +204,8 @@ book is scored, noting that a text made from one reader's output leans toward it
 
 ## 5. Later
 - Typewritten books (none found yet).
-- Arabic, Urdu and Hebrew as configuration. **Arabic trial (2026-12-11):** Gibran's دمعة وابتسامة (1914), 20 pages
-  against Wikisource, no code changes: letters / words wrong, Tesseract `ara` 12.9% / 43%, ParisaOCR 7.3% / 27%
-  (10.0% / 38% counting what Arabic keeps apart). Reading isn't the gap; the Persian clean-up is (ي/ك/ى, digits).
-  Next: a language profile, Persian's output unchanged; a second Arabic book. Each language adds regression books;
-  move saved pages out of git past ~100 MB.
+- Urdu and Hebrew as configuration, after Arabic (§4). Each language adds regression books; move saved pages out of git
+  past ~100 MB.
 - Side outputs: searchable PDF, Markdown/HTML/DOCX, hOCR/ALTO; fixed-layout EPUB where reflow fails.
 - Narrated EPUBs (media overlays): a Farsi TTS voice or an aligned recording; unwritten vowels and the ezafe make
   voices misread. Try DAISY Pipeline 2's enhancer and Storyteller first.

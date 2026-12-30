@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="232" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
-<style>text { fill: #1f2328 } .label, .caption { fill: #59636e } .c6 { fill: #f47230 } .c7 { fill: #f47230 } .c8 { fill: #f47230 } @media (prefers-color-scheme: dark) { .c6 { fill: #e76624 } .c7 { fill: #e76624 } .c8 { fill: #e76624 } } @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>
+<style>text { fill: #1f2328 } .label, .caption { fill: #59636e } .c8 { fill: #f47230 } .c9 { fill: #f47230 } .c10 { fill: #f47230 } @media (prefers-color-scheme: dark) { .c8 { fill: #e76624 } .c9 { fill: #e76624 } .c10 { fill: #e76624 } } @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>
 <text x="0" y="18" font-size="14" font-weight="600">Margins around a line, with PP-OCRv6 small&#x27;s lines</text>
 <text x="0.0" y="66" font-weight="600">Letters wrong (lower is better)</text>
 <text class="label" x="132.0" y="98.0" dy="0.35em" text-anchor="end" font-weight="600">Tesseract, today&#x27;s</text>
 <rect x="142.0" y="91" width="207.2" height="14" rx="2" fill="#2f6fb0"/>
 <text x="355.2" y="98.0" dy="0.35em" font-weight="600">365</text>
 <text class="label" x="132.0" y="122.0" dy="0.35em" text-anchor="end">v6, today&#x27;s</text>
-<rect x="142.0" y="115" width="189.6" height="14" rx="2" class="c6"/>
+<rect x="142.0" y="115" width="189.6" height="14" rx="2" class="c8"/>
 <text x="337.6" y="122.0" dy="0.35em">334</text>
 <text class="label" x="132.0" y="146.0" dy="0.35em" text-anchor="end">v6, wider, painted</text>
-<rect x="142.0" y="139" width="210.0" height="14" rx="2" class="c7"/>
+<rect x="142.0" y="139" width="210.0" height="14" rx="2" class="c9"/>
 <text x="358.0" y="146.0" dy="0.35em">370</text>
 <text class="label" x="132.0" y="170.0" dy="0.35em" text-anchor="end">v6, wider</text>
-<rect x="142.0" y="163" width="210.0" height="14" rx="2" class="c8"/>
+<rect x="142.0" y="163" width="210.0" height="14" rx="2" class="c10"/>
 <text x="358.0" y="170.0" dy="0.35em">370</text>
 <line x1="142.0" x2="142.0" y1="86" y2="182" stroke="#8c959f"/>
 <text x="486.0" y="66" font-weight="600">Words wrong (lower is better)</text>
@@ -20,13 +20,13 @@
 <rect x="628.0" y="91" width="207.3" height="14" rx="2" fill="#2f6fb0"/>
 <text x="841.3" y="98.0" dy="0.35em" font-weight="600">2,078</text>
 <text class="label" x="618.0" y="122.0" dy="0.35em" text-anchor="end">v6, today&#x27;s</text>
-<rect x="628.0" y="115" width="207.3" height="14" rx="2" class="c6"/>
+<rect x="628.0" y="115" width="207.3" height="14" rx="2" class="c8"/>
 <text x="841.3" y="122.0" dy="0.35em">2,078</text>
 <text class="label" x="618.0" y="146.0" dy="0.35em" text-anchor="end">v6, wider, painted</text>
-<rect x="628.0" y="139" width="209.6" height="14" rx="2" class="c7"/>
+<rect x="628.0" y="139" width="209.6" height="14" rx="2" class="c9"/>
 <text x="843.6" y="146.0" dy="0.35em">2,101</text>
 <text class="label" x="618.0" y="170.0" dy="0.35em" text-anchor="end">v6, wider</text>
-<rect x="628.0" y="163" width="210.0" height="14" rx="2" class="c8"/>
+<rect x="628.0" y="163" width="210.0" height="14" rx="2" class="c10"/>
 <text x="844.0" y="170.0" dy="0.35em">2,105</text>
 <line x1="628.0" x2="628.0" y1="86" y2="182" stroke="#8c959f"/>
 <text class="caption" x="0" y="226" font-size="12">Buried Alive 1963, of 90,802 letters and 23,626 words. Blue and bold: what the engine uses today.</text>

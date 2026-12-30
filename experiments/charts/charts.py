@@ -13,12 +13,14 @@ COLOURS = {  # a model's colour in every chart, light and dark mode; the one in 
     "PP-OCRv5 Arabic": ("#008a17", "#0aac23"),
     "Waraqa v1": ("#ee7fac", "#e24d8b"),
     "PG-OCR Persian": ("#ec4647", "#eb6263"),
+    "PG-OCR Arabic v1": ("#6a4ce2", "#9887ef"),
+    "Waraqa Turath H96": ("#8a6d00", "#a08018"),
 }
 TODAY = "Blue and bold: what the engine uses today."
 FINDERS = ("Tesseract", "PP-OCRv5 mobile", "PP-OCRv6 small")
 FARSI = ("ParisaOCR fa-0.1", "PG-OCR Persian")
 MARGINS = ("Tesseract, today's", "v6, today's", "v6, wider, painted", "v6, wider")
-ARABIC = ("Tesseract", "PP-OCRv5 Arabic", "Waraqa v1", "ParisaOCR fa-0.1")
+ARABIC = ("Tesseract", "PP-OCRv5 Arabic", "PG-OCR Arabic v1", "Waraqa v1", "Waraqa Turath H96", "ParisaOCR fa-0.1")
 
 
 def one(title, names, values, show="{:,}", top=None):
@@ -51,14 +53,16 @@ CHARTS = {
         one("Word gaps wrong (lower is better)", FARSI, (1097, 1128)),
     ], "ParisaOCR fa-0.1", COLOURS, ["Buried Alive 1963, of 90,802 letters and 23,626 words; PG-OCR's confidence matched to fa-0.1's on this "
                                      "same book. " + TODAY], columns=3, label=122, width=1040),
-    "ar-readers": lambda: panels("Words wrong, %, Arabic (lower is better)", [
-        one(book, ARABIC, values, "{:.1f}", 70) for book, values in (
-            ("Gibran 1908, scan", (46.3, 41.5, 22.9, 64.1)),
-            ("Zaydan 1923, scan", (44.1, 43.3, 20.3, 68.4)),
-            ("Taha Hussein 1926, scan", (34.5, 29.9, 13.2, 54.9)),
-            ("al-Jahiz, Hindawi 2021, exported", (17.8, 16.8, 4.5, 46.9)),
-            ("Morocco's constitution 1996, exported", (0.8, 1.1, 1.8, 49.6)))
-    ], "Tesseract", COLOURS, ["One scale for all five. Blue and bold: what the engine starts with in Arabic. Grey: a Farsi model."]),
+    "ar-readers": lambda: panels("Line readers, Arabic: words wrong by book, and speed", [
+        *(one(f"{book}: words wrong, % (lower is better)", ARABIC, values, "{:.1f}", 70) for book, values in (
+            ("Gibran 1908, scan", (46.3, 41.5, 17.9, 22.9, 19.7, 64.1)),
+            ("Zaydan 1923, scan", (44.1, 43.3, 17.7, 20.3, 19.9, 68.4)),
+            ("Taha Hussein 1926, scan", (34.5, 29.9, 9.6, 13.2, 13.1, 54.9)),
+            ("al-Jahiz 2021, exported", (17.8, 16.8, 4.6, 4.5, 4.7, 46.9)),
+            ("Constitution 1996, exported", (0.8, 1.1, 0.1, 1.8, 0.8, 49.6)))),
+        one("Seconds a page to read, 1 thread (lower is better)", ARABIC, (1.35, 1.71, 5.27, 2.55, 8.09, 5.76), "{:.2f}"),
+    ], "Tesseract", COLOURS, ["The five books share one scale. Blue and bold: what the engine starts with in Arabic. Grey: a Farsi model."],
+        label=142, width=940),
 }
 
 if __name__ == "__main__":
