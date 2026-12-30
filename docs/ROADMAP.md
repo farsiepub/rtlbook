@@ -57,22 +57,22 @@ Each has its item under §4. Text clean-up, structure, the EPUB and validation h
   and linked. One that no longer helps may go; the newer model may replace today's if it does as well with fewer. No
   new repair for one book or one model. Layout (titles, paragraphs, running heads, linking notes) isn't part of it.
   1. Words run together split (`joined.py`).
-  2. Half-spaces made before endings and after prefixes (`halfspace.py`). Where the print sets a full space this is
-     today's spelling, the Persian profile's, and stays; only the half-spaces the reader got wrong count as a repair.
-  3. A whole book's commas read as » or ء (`detect_comma_misreads`; made for Tesseract).
-  4. A Latin comma between Persian words made ، (`_latin_to_persian_commas`).
-  5. A » that closes nothing made ، (`fix_unopened_guillemets`; made for Tesseract).
-  6. A closing parenthesis read as an opening one (`fix_mirrored_parens`).
-  7. A note's number misread: ه for ۵, ا for ۱, a stop, colon, comma or ۰ for its dash or none, numbers put back in
+  2. A whole book's commas read as » or ء (`detect_comma_misreads`; made for Tesseract).
+  3. A Latin comma between Persian words made ، (`_latin_to_persian_commas`).
+  4. A » that closes nothing made ، (`fix_unopened_guillemets`; made for Tesseract).
+  5. A closing parenthesis read as an opening one (`fix_mirrored_parens`).
+  6. A note's number misread: ه for ۵, ا for ۱, a stop, colon, comma or ۰ for its dash or none, numbers put back in
      order (`split_notes`).
-  8. Letters unified (Arabic ی and ک, tatweel, the ezafe after heh), in the reader's own clean-up and again in the
+  7. Letters unified (Arabic ی and ک, tatweel, the ezafe after heh), in the reader's own clean-up and again in the
      engine's (`_canonical`, `normalize_letters`): is the second still needed?
 
   Measured apart, since they set old print's typesetting right whatever the model: spaces before closing marks and
-  after « (`close_marks`), « repeated at each line, digits in one style. `--words` (a list deciding the reader's unsure
-  gaps) is off by default: measured on, not off.
+  after « (`close_marks`), « repeated at each line, digits in one style. `--words` (a list deciding the reader's
+  unsure gaps) is off by default: measured on, not off. Making half-spaces (`halfspace.py`) is Persian spelling, not a
+  repair, and stays. A half-space a model writes between two words is its reading mistake: counted against it on its
+  own (half-spaces for spaces), with no rule to undo it.
 - **Where the code doesn't keep to DESIGN.md's two aims yet** (models replaceable; the engine doesn't do their job):
-  - The comma, quote, parenthesis and note-number repairs (3 to 7 above) run on every reader's text, without a switch
+  - The comma, quote, parenthesis and note-number repairs (2 to 6 above) run on every reader's text, without a switch
     each.
   - The engine's confidence scale is Tesseract's, and limits tuned to it are spread over the layout code (`layout.py`,
     `headings.py`, `text.py`, `furniture.py`, `frontmatter.py`, `verse.py`).

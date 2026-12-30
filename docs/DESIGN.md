@@ -49,9 +49,10 @@ and handles its habits.
 
 **The engine doesn't do a model's job.** Reading (letters, spaces, half-spaces, note digits) is the reader's, finding
 lines the finder's. The engine does what needs the whole page or book: titles, paragraphs, running heads, notes linked
-to their marks, chapters. A language's spelling and typesetting conventions are its profile's
-(`conversion.Language`). When a model does badly, a better model is looked for first. A repair of its output is the
-exception, and it:
+to their marks, chapters. A language's spelling and typesetting conventions are its profile's (`conversion.Language`):
+making Persian's half-spaces from printed spaces (`halfspace.py`) is spelling, on any reader's text, while a
+half-space a model writes between two words is its reading mistake. When a model does badly, a better model is looked
+for first. A repair of its output is the exception, and it:
 - helps across the regression books, not on one;
 - says which weakness of which model it makes up for;
 - can be switched off on its own;
