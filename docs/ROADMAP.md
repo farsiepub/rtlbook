@@ -106,11 +106,26 @@ figures: [experiments](../experiments/README.md).
 
 ## 4. Next
 
-### Arabic (after 0.28.0)
-In this order ([trial](../experiments/ar.md#readers)); the README says "Being evaluated" until whole books are checked:
-1. **An Arabic profile:** the Persian letter unification and the hamza-to-comma repair off, Persian's output unchanged.
-2. **PG-OCR Arabic v1 as its reader,** Waraqa v1 the backup.
-3. **Titles, notes, paragraphs.**
+### One settings table per language (first after 0.28.0)
+Extend `conversion.Language` so that every language-specific step asks it and none assumes Farsi. The steps stay in
+their stages, only the settings are in one place; a language not filled in has every such step off. The settings:
+- **Letters and digits:** letters unified, the ezafe after heh; digits in the text, and in the numbers the engine writes
+  itself (numbered titles, notes, the page list).
+- **Repairs:** a hamza, » or Latin comma made ،; letters read for digits (ه for ۵, ا for ۱).
+- **Words:** joined words split and `--words`, with their lists; half-spaces; a verb broken after می-.
+- **Wording:** chapter words and ordinals; what marks a title, an author and a credits line; the EPUB's own words
+  (فهرست, متن, صفحهٔ).
+- **Scoring:** `eval` and the regression count Arabic's letters as Persian's, which would hide this very fault.
+- **Models:** the default line finder and reader. One image holds all languages, each loading only its own models
+  (decided 2026-12-30). A reader's own clean-up (ParisaOCR's Persian letters) stays in that reader.
+
+Today `normalize_letters` runs on every language: body, notes, front matter, contents and comma detection all reach it,
+most through `normalize_text`. **Tests:** correct Arabic sentences, hamza included, come out unchanged; Farsi's output
+stays the same in the regression.
+
+### Arabic (after the settings table)
+PG-OCR Arabic v1 as its reader, Waraqa v1 the backup ([trial](../experiments/ar.md#readers)); then titles, notes and
+paragraphs. The README says "Being evaluated" until whole books are checked.
 
 ### Two-page spreads (open, 2026-12-16)
 A PDF page holding two book pages side by side is read as one: the two pages' lines at one height are taken for
