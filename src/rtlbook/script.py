@@ -61,6 +61,7 @@ def parse_osd(output: str) -> str | None:
 class ScriptCheck:
     expected: str | None  # from the OCR language; None: not checked
     seen: dict[int, str | None] = field(default_factory=dict)  # page number → script (None: no answer)
+    language = None  # not told: Farsi and Arabic are one script to it
 
     @property
     def found(self) -> str | None:
@@ -144,6 +145,11 @@ class Letters:
         """Arabic script, but nearly without the letters only Farsi has."""
         arabic, _, farsi = self._sums
         return self.found == "Arabic" and farsi < FARSI_SHARE * arabic
+
+    @property
+    def language(self) -> str | None:
+        """"fas" (or another language with its letters, such as Urdu), "ara" (probably), or None: not told."""
+        return None if self.found != "Arabic" else "ara" if self.not_farsi else "fas"
 
     @property
     def mismatch(self) -> bool:

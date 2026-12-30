@@ -72,7 +72,8 @@ class Settings:
 
 
 # on_event(kind, **fields), in this order: doctype (kinds), script (check; when checked), start (pages, document,
-# script, script_expected), ocr (total), message (text, style) and page (page, done, total, cached) as they come,
+# script, script_expected, language: "fas", "ara" or None, script.Letters.language), ocr (total), message (text,
+# style) and page (page, done, total, cached) as they come,
 # ocr_done, title (title, title_from, author, author_from)
 OnEvent = Callable[..., None]
 
@@ -202,19 +203,27 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
             timed.append(page.stages)
 
     t0 = time.perf_counter()
-    scripts = check_script_of(pdf_path, numbers, settings, work / "pages", max(1, jobs), digest,
-                              read_for_check) if check_script else script.ScriptCheck(None)
+    scripts = script.ScriptCheck(None)
+    check_failed = None
+    if check_script:
+        try:
+            scripts = check_script_of(pdf_path, numbers, settings, work / "pages", max(1, jobs), digest, read_for_check)
+        except Exception as e:  # no answer; what is really wrong stops the OCR, after `start` has been told
+            check_failed = type(e).__name__
+            scripts = script.ScriptCheck(script.expected_script(lang))
     timings["script"] = time.perf_counter() - t0
     if check_script:
         on_event("script", check=scripts)
     on_event("start", pages=len(numbers), document=document_type(kinds).kind,
-             script=scripts.found, script_expected=scripts.expected)
+             script=scripts.found, script_expected=scripts.expected, language=scripts.language)
     rules = languages.rules(lang)  # the language settled, once: every step after the reading goes by these
 
     t0 = time.perf_counter()
     cached = 0
     finished = 0
     on_event("ocr", total=len(numbers))
+    if check_failed:
+        on_event("message", text=f"The language check failed ({check_failed}): going on without it", style="yellow")
 
     def done(page, from_cache: bool) -> None:
         nonlocal cached, finished
@@ -340,7 +349,8 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
         "half_spaces_unsure": unsure if halves is not None else None,  # -tar joined: page, box, words around it
         "half_spaces_skipped": skipped if halves is not None and fixes else None,  # in corrected lines: as unsure's
         "corrections": corrected,
-        "script": {"expected": scripts.expected, "found": scripts.found, "pages": scripts.seen} if check_script else None,
+        "script": {"expected": scripts.expected, "found": scripts.found, "language": scripts.language,
+                   "pages": scripts.seen} if check_script else None,
         "warning": confidence_message(mean_conf),
         "paragraphs": len(paras),
         "headings": sum(p.heading for p in paras),

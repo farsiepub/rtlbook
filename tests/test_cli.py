@@ -16,7 +16,7 @@ def test_convert_reports_progress_as_json_lines(tmp_path):
                                       "-o", str(tmp_path / "book.epub"), "-j", "2"])
     events = [json.loads(line) for line in result.stderr.splitlines() if line.startswith("{")]
     assert events[0] == {"event": "start", "pages": 2, "document": "exported",
-                         "script": "Arabic", "script_expected": "Arabic"}
+                         "script": "Arabic", "script_expected": "Arabic", "language": "fas"}
     pages = [e for e in events if e["event"] == "page"]
     assert [e["done"] for e in pages] == [1, 2] and {e["page"] for e in pages} == {2, 3}
     assert all(e["total"] == 2 for e in pages)
