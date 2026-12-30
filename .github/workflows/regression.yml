@@ -6,7 +6,7 @@ name: Full regression
 on:
   workflow_call:
     inputs:
-      code: # build's hash of every file but docs/ and the .md files
+      code: # build's hash of every file but docs/, experiments/ and the .md files
         required: true
         type: string
       books: # build's list of the books with a public scan, as JSON
