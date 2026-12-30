@@ -93,6 +93,9 @@ def _margins(pages: list[Page]) -> tuple[float, float] | None:
 
 
 SPARSE_PAGE = 0.25  # a page with less than this share of the book's typical word count: title, credits, contents
+PROSE_LINES = 3  # ...unless it has this many full lines of text: at least...
+PROSE_WIDTH = 0.75  # ...this share of the text column wide...
+PROSE_LETTERS = 0.6  # ...with this share of the letters such lines usually have (a contents row is wide with dots)
 BIG_TYPE_DENSITY = 1.6  # a big-type heading's letters are big too (furniture.BIG_TYPE): few letters per line-height of width (body text ~2.5;
                         # two body lines merged into one tall box keep the body density)
 HEADING_MIN_CONF = 60  # large-type headings read below this are usually OCR of an illustration
@@ -118,13 +121,23 @@ def _layout_heading(ln: Line, text: str, gap: float | None, line_h: float, page:
 
 def sparse_pages(pages: list[Page]) -> set[int]:
     """Pages with far fewer words than the book's typical page: title, credits, contents, chapter
-    title pages. Their lines aren't joined into paragraphs, nor into the next page's text."""
+    title pages. Their lines aren't joined into paragraphs, nor into the next page's text. Not the short last page of
+    a story or a chapter: it has full lines of text (PROSE_LINES)."""
     counts = {p.number: sum(len(ln.text.split()) for ln in p.lines) for p in pages}
     full = sorted(c for c in counts.values() if c)
     if len(full) < 3:
         return set()
     typical = full[len(full) // 2]
-    return {n for n, c in counts.items() if c < SPARSE_PAGE * typical}
+    few = {n for n, c in counts.items() if c < SPARSE_PAGE * typical}
+    margins = _margins(pages)
+    if not few or not margins:
+        return few
+    letters = lambda ln: len(LETTERS.findall(ln.text))
+    wide = lambda p: [ln for ln in p.lines if ln.bbox[2] - ln.bbox[0] >= PROSE_WIDTH * margins[1] * p.width]
+    usual = statistics.median([letters(ln) for p in pages for ln in wide(p)] or [0])
+    prose = {p.number for p in pages if p.number in few
+             and sum(letters(ln) >= PROSE_LETTERS * usual for ln in wide(p)) >= PROSE_LINES}
+    return few - prose
 
 
 def _line_pitch(pages: list[Page]) -> float | None:

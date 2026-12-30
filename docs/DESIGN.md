@@ -57,7 +57,8 @@ Grayscale and Otsu binarization; optional edge crop.
 ### 4.4 Layout and reading order
 - Lines are found by Tesseract's layout (single column, `--psm 4`); rows of ink it lost are found again alone, and
   so are lines under a page's foot rule. Two-column verse is split at wide gaps that line up down the page.
-- Slivers and specks (letters' tails, frame pieces) are dropped; lines side by side read as one row, right to left.
+- Slivers and specks (letters' tails, frame pieces) are dropped, and so is a mark taller than a line, about as wide as
+  high, alone in its row and unreadable (a scan's stamp, a bit of a drawing); lines side by side read as one row, right to left.
 - Running heads and footers, also those that change by chapter, are left out; a row far below where pages start (a
   story's sunk title) is never taken for one.
 - Footnotes: a page's foot is its note block when two of three signs agree (a rule, smaller type, a note's number);
@@ -95,7 +96,7 @@ Section:   title, paragraphs[] → one XHTML file
 ### 4.8 Structure
 Headings: فصل with an ordinal, a short line in large type, a short numbered title, a short centred line sunk at the
 top of its page (over text, or alone there). Books without headings are cut
-into ~20-page sections. Title, credits and contents pages keep their lines apart; the contents page repairs headings.
+into ~20-page sections. Title, credits and contents pages (few words, and not three full lines of text) keep their lines apart; the contents page repairs headings.
 A contents page is also known by its layout, however long: rows of a title, sometimes a name, and a page number, most
 of the numbers rising. Each row is a line of its own. The shift from the print's page numbers to the PDF's is the one
 most titles agree on; each title found on its page becomes a heading, a misread number placed between its neighbours.

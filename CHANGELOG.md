@@ -14,6 +14,12 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
   has another line above it), and nothing wrong there; no new heading in eight other novels and stories. In the whole
   of Golestan (221 pages) it also took two opening invocations. Letters and words wrong as in 0.27.0. A title keeps its
   text as read.
+- **A scan's stamp is no longer text.** A mark at least 1.5 usual line heights high, about as wide as high, alone in
+  its row and read with almost no confidence is left out, like slivers and specks. Buried Alive's round stamp was read
+  as a nonsense word on 7 pages, whichever reader read them. A mark read as a digit stays (a large chapter number).
+- **A story's short last page is prose.** A page with few words is taken for a title or contents page, its lines kept
+  apart; now not when it has three full lines of text or more. Four stories' last paragraphs in the regression's
+  collections (Buried Alive 2, Stray Dog 1, Three Drops 1) were cut into their lines, and are whole.
 
 ## 0.27.0 (2026-12-25)
 The titles on a book's contents pages become its headings, though nothing in the text sets them apart.

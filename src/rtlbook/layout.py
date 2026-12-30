@@ -51,6 +51,9 @@ ROW_MIDDLE = 0.3  # ...or sits in a row of text (_in_a_row)
 LINE_START = 0.01  # ...or starts where the column's lines do (its right edge, within this share of its width): a
                    # paragraph's short last line whose box Tesseract's layout cut short is read badly, but it ends the
                    # paragraph
+STAMP_H = 1.5  # a mark at least this many usual line heights high...
+STAMP_SHAPE = (0.7, 1.4)  # ...about as wide as high (its width over its height), read as badly and alone in its row: a
+                          # stamp, an ornament or a bit of a drawing. A line of text is long; a short word is read well
 _DIGIT = re.compile(r"\d")  # ...unless it has digits: a page number is short (digits have no tails) and often read badly
 
 
@@ -70,8 +73,18 @@ def _inside(ln: Line, others: list[Line]) -> bool:
                and min(o.bbox[3], ln.bbox[3]) - max(o.bbox[1], ln.bbox[1]) > 0.5 * h for o in others)
 
 
+def _stamp(ln: Line, others: list[Line], usual: float) -> bool:
+    """A picture found as a line, known by its shape (STAMP_H, STAMP_SHAPE), with no line beside it: a round stamp a
+    scan's maker put on its pages, a drawing's part, scratches at a page's edge. The caller asks for its bad reading."""
+    x0, y0, x1, y1 = ln.bbox
+    w, h = x1 - x0, y1 - y0
+    beside = lambda o: min(y1, o.bbox[3]) - max(y0, o.bbox[1]) > ROW_MIDDLE * min(h, o.bbox[3] - o.bbox[1])
+    return (h >= STAMP_H * usual and STAMP_SHAPE[0] <= w / h <= STAMP_SHAPE[1]
+            and not any(o is not ln and beside(o) for o in others))
+
+
 def drop_slivers(pages: list[Page]) -> int:
-    """Take slivers and specks out of the pages' lines; how many. Tesseract's layout sometimes finds the tails of a
+    """Take slivers, specks and stamps (_stamp) out of the pages' lines; how many. Tesseract's layout sometimes finds the tails of a
     line's letters, a dotted rule, the pieces of a page's ornamental frame or a smudge as lines of their own, and the
     reader makes words of them. Such a line is small and read with little confidence, and lies between the rows of
     text, outside the text column (a frame beside it) or within another line's box (letters it has, found twice); one
@@ -88,9 +101,11 @@ def drop_slivers(pages: list[Page]) -> int:
         outside = lambda ln: column is not None and (ln.bbox[2] <= column[0] or ln.bbox[0] >= column[1])
         starts_a_line = lambda ln: column is not None and abs(ln.bbox[2] - column[1]) < LINE_START * (column[1] - column[0])
         kept = [ln for ln in p.lines if not (
-            (ln.bbox[3] - ln.bbox[1] < SLIVER_H * usual or ln.bbox[2] - ln.bbox[0] < usual)
-            and ln.conf is not None and ln.conf < SLIVER_CONF and not _DIGIT.search(ln.text) and not starts_a_line(ln)
-            and (outside(ln) or _inside(ln, p.lines) or not _in_a_row(ln, p.lines)))]
+            ln.conf is not None and ln.conf < SLIVER_CONF and not _DIGIT.search(ln.text) and (
+                _stamp(ln, p.lines, usual)
+                or (ln.bbox[3] - ln.bbox[1] < SLIVER_H * usual or ln.bbox[2] - ln.bbox[0] < usual)
+                and not starts_a_line(ln)
+                and (outside(ln) or _inside(ln, p.lines) or not _in_a_row(ln, p.lines))))]
         dropped += len(p.lines) - len(kept)
         p.lines = kept
     return dropped
