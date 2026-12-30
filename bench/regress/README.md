@@ -31,7 +31,6 @@ short story), each with its README; nothing of the regression's goes there.
 | `tomorrow-2006` | فردا (Tomorrow), Sadegh Hedayat; a 2006 retyping, no editor (an exported PDF, not a scan) | all 11 | — | `tests/data/tomorrow/reference.txt` (since 2026-12-16; [README](tomorrow-2006/README.md)) | author d. 1951 |
 | `three-drops-1962` | سه قطره خون (Three Drops of Blood), Hedayat; 6th printing, Tehran 1341 (1962), Amir Kabir | all 177 | yes | — | author d. 1951; a reprint, no editor |
 | `blind-owl-1936` | بوف کور (The Blind Owl), Hedayat; first edition, Bombay 1315 (1936), handwritten | 1–40 | yes | — | author d. 1951; no editor |
-| `golestan-1937` | گلستان (Golestan), Saadi; Foroughi's edition, Tehran 1316 (1937), Beroukhim | 30–60 | — | — | Saadi; editor Foroughi d. 1942 |
 | `buried-alive-1963` | زنده بگور (Buried Alive), Hedayat; 6th printing, Tehran 1342 (1963), Amir Kabir | 9–126 | yes | [`reference.txt`](buried-alive-1963/README.md) | author d. 1951; a reprint, no editor |
 | `stray-dog-1963` | سگ ولگرد (Stray Dog), Hedayat; 7th printing, Tehran 1342 (1963), Amir Kabir | 9–167 | yes | — | author d. 1951; a reprint, no editor |
 
@@ -47,7 +46,7 @@ What each one costs:
 
 - **Time in CI**, by its pages when it is read from its PDF (about 2 seconds a page on CI's 2 CPUs; the regression
   job stops at 90 minutes).
-- **Size in git:** its saved pages are OCR text here (six books: 542 files, 3.7 MB), written again whenever the OCR
+- **Size in git:** its saved pages are OCR text here (five books: 510 files, 3.5 MB), written again whenever the OCR
   changes (`OCR_REVISION`).
 - **Looking:** one more book's changed paragraphs to read whenever the OCR changes.
 - **The public-domain check** above, before its pages are committed.

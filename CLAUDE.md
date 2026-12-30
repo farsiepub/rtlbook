@@ -14,7 +14,7 @@ decisions in full: `git show 9fb3150:docs/HISTORY.md`, troubleshooting notes: `g
   `input/` (`input/public-domain/` for public-domain scans, `input/test/` for the rest, records in `input/BOOKS.md`).
   Tests: `make test` (tests needing PDFs in `input/` run when they are there).
 - **Full regressions run in CI, not on the Mac:** push the branch (once the maintainer says yes) and read the run's
-  report. Locally: `make test`, one book or a few pages while working, and what CI can't read (Golestan).
+  report. Locally: `make test`, one book or a few pages while working, and what CI can't read (Tomorrow).
 - **Sandbox** off since 2026-12-17 (`"enabled": false` in the committed `.claude/settings.json`, its rules kept:
   turning it back on is that one value); it blocked more than it helped (a proxy cutting downloads short, keys
   hidden). If it's turned back on, add once to `~/.claude/settings.json` on a new Mac (merged; repositories side by

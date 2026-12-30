@@ -67,8 +67,8 @@ NOTES_AT_MOST = {"notes_extra": 0, "marks_wrong_word": 0, "marks_extra": 0}
 
 
 def test_footnotes_meet_baseline():
-    """Notes found and marks tied to their words, on pages marked by hand: what nothing else measures (the
-    snapshot tests hold Golestan's pages 30-60 only). Needs the scan in input/public-domain/ (not in git, nor in CI),
+    """Notes found and marks tied to their words, on pages marked by hand: what nothing else measures.
+    Needs the scan in input/public-domain/ (not in git, nor in CI),
     and reads five pages, about half a minute."""
     from rtlbook import bench
 

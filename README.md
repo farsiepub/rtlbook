@@ -144,7 +144,7 @@ and words that the output gets wrong, a checked text being one a person has comp
 whole 1963 printing, 0.43% of letters and 8.8% of words; hand-checked pages of a 1932 printing, 0.3% of letters; an
 exported story, 0.5%.
 
-- **On every push:** the tests, and six public-domain books rebuilt from their saved OCR, where any changed
+- **On every push:** the tests, and five public-domain books rebuilt from their saved OCR, where any changed
   paragraph fails.
 - **On every push and every release:** the full regression reads four scans from their PDFs, each in its own job,
   and compares the result with the last release; more errors stop a release. Code it already passed on (a tag on a
