@@ -62,7 +62,7 @@ figures: [experiments](../experiments/README.md).
   - Known cost: fewer note marks read, so fewer notes linked (*Neyrangestan*: 33 of 56, 39 with Tesseract's lines); the
     notes themselves are kept. Tighter cuts don't help ([trial](../experiments/fa.md#line-finders)).
 - **One path for every PDF:** exported Farsi PDFs go through the line finder and reader since 0.29.0, and their script
-  check reads letters ([trials](../experiments/fa.md#exported-pdfs)). Left: the whole converter tried with it, then
+  check reads letters ([trials](../experiments/fa.md#exported-pdfs)). Left:
   Tesseract leaves the engine entirely (about 50 MB, and one more program to keep up), once other languages have a
   reader and a check of their own. The Farsi word list taken from Tesseract's file
   (`joined.py`) stays, as a plain file with its licence. *Neyrangestan*'s note links no
@@ -70,6 +70,21 @@ figures: [experiments](../experiments/README.md).
   first, or lose that way to more of them.
   **In the same commit** (and whenever a default finder or reader changes): README's "Supported languages", its two Farsi
   rows made one, and [experiments](../experiments/README.md#by-model)' "By model".
+- **The word lists for joined words (after 0.29.0).** `joined.py` uses two, Tesseract's Farsi list and Lilak; there is still
+  no reliable Farsi dictionary. A first look (2026-12-30) at about 133,000 words of three letters or more from proofread
+  books: how many a list knows, and how many wrongly joined pairs it takes for a word.
+
+  | List | Words known | Wrong pairs taken |
+  |---|---|---|
+  | Today's two | 88.8% | 0.7% |
+  | [Uppsala corpus list](https://github.com/samanvp/persian-lexicon), 66,000 words, alone | 89.0% | 0.6% |
+  | Hazm's alone | 74.3% | 1.2% |
+  | Today's two and Hazm's | 92.9% | 1.5% |
+  | [Persian-Words-Database](https://github.com/shahind/Persian-Words-Database), 411,000 words | 97.2% | 4.7% |
+
+  The Uppsala list could replace both, and one of them comes from Tesseract. First its corpus's own licence (the repository
+  is MIT), then the regression's books. The largest is partly from the Moin dictionary, so its licence is doubtful.
+  ParisaOCR ships no list; Soheildict was looked at before, without much luck.
 - **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after
   0.28.0, which doesn't wait for it. First of all: the note marks each model reads in *Neyrangestan*, from PP-OCRv6's
   lines. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and
