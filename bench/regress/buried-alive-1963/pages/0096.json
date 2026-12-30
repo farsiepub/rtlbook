@@ -3,20 +3,19 @@
  "route": "ocr",
  "width": 2197,
  "height": 3301,
- "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "tesseract 5.3.0 fas", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
  "seconds": 0,
  "rules": [[289, 359, 1908, 366], [289, 459, 1907, 467]],
  "lines": [
-  {"text": "۱۰۰زنده بگور", "bbox": [998, 376, 1830, 436], "conf": 90.0, "heading": false, "id": null},
-  {"text": "مشدی رجب - نه من نمرده‌ام . هنوز رویم خاک نریخته", "bbox": [339, 520, 1704, 599], "conf": 96.0, "heading": false, "id": null},
-  {"text": "بودند ... که بهوش آمدم ... گور کن غش کرد، بلند شدم ..", "bbox": [366, 613, 1851, 701], "conf": 99.0, "heading": false, "id": null},
-  {"text": "دویدم ! خودم را رسانیدم به خانه یوز باشی ... عبای او را گرفتم", "bbox": [339, 728, 1855, 823], "conf": 100.0, "heading": false, "id": null},
-  {"text": "با درشکه مرا بخانه آورد . خودش هم در حیاط است .", "bbox": [633, 839, 1850, 939], "conf": 99.0, "heading": false, "id": null},
-  {"text": "منیژه - اینهم ... اینهم ماشاالله از کار کردن آشیخ علی ! سه", "bbox": [339, 954, 1704, 1051], "conf": 93.0, "heading": false, "id": null},
-  {"text": "ساعت مرده را بزمین گذاشت ! قلیان .. یکی بمن قلیان برساند ...", "bbox": [346, 1067, 1853, 1155], "conf": 100.0, "heading": false, "id": null},
-  {"text": "اوه زنده بگور ... زنده بگور !", "bbox": [1168, 1182, 1851, 1262], "conf": 100.0, "heading": false, "id": null},
-  {"text": "تهران ۱۲ آبان ماه ۱۳۰۹", "bbox": [431, 1288, 981, 1353], "conf": 100.0, "heading": false, "id": null},
-  {"text": "شگهی", "bbox": [1015, 1563, 1176, 1724], "conf": 0.0, "heading": false, "id": null}
+  {"text": "۱۰۰زنده بگور", "bbox": [978, 358, 1840, 457], "conf": 87.0, "heading": false, "id": null},
+  {"text": "مشدی رجب - نه من نمرده‌ام . هنوز رویم خاک نریخته", "bbox": [326, 502, 1720, 605], "conf": 94.0, "heading": false, "id": null},
+  {"text": "بودند ... که بهوش آمدم ... گور کن غش کرد، بلند شدم ...", "bbox": [330, 612, 1867, 712], "conf": 99.0, "heading": false, "id": null},
+  {"text": "دویدم ! خودم را رسانیدم به خانه یوز باشی ... عبای او را گرفتم", "bbox": [326, 726, 1864, 829], "conf": 97.0, "heading": false, "id": null},
+  {"text": "با درشکه مرا بخانه آورد . خودش هم در حیاط است .", "bbox": [614, 835, 1864, 942], "conf": 99.0, "heading": false, "id": null},
+  {"text": "منیژه - اینهم ... اینهم ماشاالله از کار کردن آشیخ علی ! سه", "bbox": [329, 949, 1717, 1056], "conf": 97.0, "heading": false, "id": null},
+  {"text": "ساعت مرده را بزمین گذاشت ! قلیان .. یکی بمن قلیان برساند ...", "bbox": [333, 1066, 1867, 1166], "conf": 99.0, "heading": false, "id": null},
+  {"text": "اوه زنده بگور ... زنده بگور !", "bbox": [1150, 1179, 1861, 1272], "conf": 100.0, "heading": false, "id": null},
+  {"text": "تهران ۱۲ آبان ماه ۱۳۰۹", "bbox": [415, 1272, 996, 1365], "conf": 100.0, "heading": false, "id": null}
  ],
  "notes": []
 }

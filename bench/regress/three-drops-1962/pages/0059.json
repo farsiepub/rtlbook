@@ -3,16 +3,16 @@
  "route": "ocr",
  "width": 2161,
  "height": 3301,
- "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "tesseract 5.3.0 fas", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
  "seconds": 0,
  "rules": [[303, 352, 1849, 360], [321, 453, 1858, 461]],
  "lines": [
-  {"text": "۶۲سه قطره خون", "bbox": [942, 386, 1783, 434], "conf": 82.0, "heading": false, "id": null},
-  {"text": "طوطی خیره شده بود . ناگاه طوطی بالحن داشی - بالحن خراشیده‌ای", "bbox": [328, 495, 1813, 576], "conf": 95.0, "heading": false, "id": null},
-  {"text": "گفت :", "bbox": [1667, 613, 1813, 675], "conf": 98.0, "heading": false, "id": null},
-  {"text": "«مرجان . .. مرجان . .. تو مرا کشتی . .. به که بگویم .. .", "bbox": [334, 724, 1664, 820], "conf": 97.0, "heading": false, "id": null},
-  {"text": "مرجان . . . عشق تو . . . مرا کشت .»", "bbox": [1010, 843, 1815, 920], "conf": 98.0, "heading": false, "id": null},
-  {"text": "اشک از چشمهای مرجان سرازیر شد .", "bbox": [860, 961, 1665, 1030], "conf": 100.0, "heading": false, "id": null}
+  {"text": "۶۲سه قطره خون", "bbox": [918, 361, 1803, 454], "conf": 89.0, "heading": false, "id": null},
+  {"text": "طوطی خیره شده بود . ناگاه طوطی بالحن داشی - بالحن خراشیده ای", "bbox": [317, 485, 1830, 588], "conf": 92.0, "heading": false, "id": null},
+  {"text": "گفت :", "bbox": [1644, 598, 1827, 698], "conf": 90.0, "heading": false, "id": null},
+  {"text": "«مرجان ... مرجان ... تو مرا کشتی ... به که بگویم ...", "bbox": [317, 705, 1689, 836], "conf": 97.0, "heading": false, "id": null},
+  {"text": "مرجان . . . عشق تو . . . مرا کشت .»", "bbox": [993, 839, 1823, 928], "conf": 99.0, "heading": false, "id": null},
+  {"text": "اشک از چشمهای مرجان سرازیر شد .", "bbox": [847, 942, 1679, 1046], "conf": 100.0, "heading": false, "id": null}
  ],
  "notes": []
 }

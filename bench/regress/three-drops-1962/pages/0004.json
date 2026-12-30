@@ -3,11 +3,11 @@
  "route": "ocr",
  "width": 2161,
  "height": 3301,
- "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "tesseract 5.3.0 fas", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
  "seconds": 0,
  "rules": [[432, 2816, 1729, 2822]],
  "lines": [
-  {"text": "چاپ این کتاب در شهریور ۱۳۴۱ در چاپخانه بهمن بپایان رسید", "bbox": [515, 2840, 1651, 2901], "conf": 98.0, "heading": false, "id": null}
+  {"text": "چاپ این کتاب در شهریور ۱۳۴۱ در چاپخانه بهمن بپایان رسید", "bbox": [496, 2826, 1665, 2916], "conf": 99.0, "heading": false, "id": null}
  ],
  "notes": []
 }

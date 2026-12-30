@@ -3,15 +3,15 @@
  "route": "ocr",
  "width": 2161,
  "height": 3301,
- "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "tesseract 5.3.0 fas", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
  "seconds": 0,
  "rules": [[291, 351, 1869, 357], [291, 448, 1870, 454]],
  "lines": [
-  {"text": "مردی که نفسش را کشت ۱۴۹", "bbox": [365, 373, 1326, 429], "conf": 76.0, "heading": false, "id": null},
-  {"text": "دو روز گذشت و میرزا حسینعلی‌سرکارش بمدرسه نرفت. روزسوم", "bbox": [341, 502, 1675, 586], "conf": 96.0, "heading": false, "id": null},
-  {"text": "در روزنامه نوشتند :", "bbox": [1412, 636, 1824, 697], "conf": 99.0, "heading": false, "id": null},
-  {"text": "«آقای میرزا حسینعلی از معلمین جوان جدی بعلت نا معلومی", "bbox": [340, 743, 1676, 825], "conf": 100.0, "heading": false, "id": null},
-  {"text": "انتحار کرده است .»", "bbox": [1399, 864, 1823, 938], "conf": 99.0, "heading": false, "id": null}
+  {"text": "مردی که نفسش را کشت۱۴۹", "bbox": [344, 354, 1341, 451], "conf": 97.0, "heading": false, "id": null},
+  {"text": "دو روز گذشت و میرزا حسینعلی سرکارش بمدرسه نرفت. روزسوم", "bbox": [327, 492, 1689, 602], "conf": 99.0, "heading": false, "id": null},
+  {"text": "در روزنامه نوشتند :", "bbox": [1395, 619, 1837, 712], "conf": 90.0, "heading": false, "id": null},
+  {"text": "«آقای میرزا حسینعلی از معلمین جوان جدی بعلت نا معلومی", "bbox": [323, 725, 1692, 850], "conf": 100.0, "heading": false, "id": null},
+  {"text": "انتحار کرده است .»", "bbox": [1377, 849, 1841, 956], "conf": 99.0, "heading": false, "id": null}
  ],
  "notes": []
 }

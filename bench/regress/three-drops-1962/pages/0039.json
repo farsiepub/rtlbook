@@ -3,19 +3,19 @@
  "route": "ocr",
  "width": 2161,
  "height": 3301,
- "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "tesseract 5.3.0 fas", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
  "seconds": 0,
  "rules": [[292, 354, 1852, 359], [302, 454, 1868, 460]],
  "lines": [
-  {"text": "گرداب۴۱", "bbox": [364, 375, 1149, 436], "conf": 88.0, "heading": false, "id": null},
-  {"text": "هیچ آقا ، سرشب بود که او را به خانه مان آوردند. راه را گم", "bbox": [338, 501, 1683, 592], "conf": 100.0, "heading": false, "id": null},
-  {"text": "کرده بود . از سوز سرما سینه پهلو کرد . تا آن دمیکه مرد همه اش", "bbox": [339, 624, 1837, 704], "conf": 100.0, "heading": false, "id": null},
-  {"text": "شما را صدا میزد. دیروز اورا بردیم شاه عبدالعظیم، همان پهلوی قبر بهرام", "bbox": [339, 760, 1836, 840], "conf": 100.0, "heading": false, "id": null},
-  {"text": "میرزا او را بخاک سپردیم . »", "bbox": [1242, 883, 1839, 965], "conf": 98.0, "heading": false, "id": null},
-  {"text": "همایون خیره به مشدی علی نگاه‌میکرد، به اینجا که رسیدجعبهٔ", "bbox": [343, 992, 1689, 1074], "conf": 97.0, "heading": false, "id": null},
-  {"text": "عروسک از زیر بغلش افتاد . بعد مانند دیوانه‌ها یخهٔ پالتوش را بالاکشید", "bbox": [343, 1126, 1840, 1201], "conf": 95.0, "heading": false, "id": null},
-  {"text": "و با گامهای بلند بطرف گاراژ رفت . چون دیگر از بستن چمدان منصرف", "bbox": [344, 1237, 1844, 1324], "conf": 100.0, "heading": false, "id": null},
-  {"text": "شد و با اتومبیل عصر میتوانست هر چه زودتر حرکت بکند .", "bbox": [582, 1374, 1845, 1448], "conf": 100.0, "heading": false, "id": null}
+  {"text": "گرداب۴۱", "bbox": [344, 351, 1178, 464], "conf": 75.0, "heading": false, "id": null},
+  {"text": "هیچ آقا ، سرشب بود که او را به خانه مان آوردند. راه را گم", "bbox": [331, 492, 1695, 595], "conf": 100.0, "heading": false, "id": null},
+  {"text": "کرده بود . از سوز سرما سینه پهلو کرد . تا آن دمیکه مرد همه اش", "bbox": [327, 612, 1844, 719], "conf": 100.0, "heading": false, "id": null},
+  {"text": "شما را صدا میزد. دیروز او را بردیم شاه عبدالعظیم، همان پهلوی قبر بهرام", "bbox": [324, 743, 1847, 853], "conf": 99.0, "heading": false, "id": null},
+  {"text": "میرزا او را بخاک سپردیم . »", "bbox": [1225, 870, 1851, 973], "conf": 98.0, "heading": false, "id": null},
+  {"text": "همایون خیره به مشدی علی نگاه میکرد، به اینجا که رسیدجعبهٔ", "bbox": [331, 987, 1702, 1087], "conf": 98.0, "heading": false, "id": null},
+  {"text": "عروسک از زیر بغلش افتاد . بعد مانند دیوانه‌ها یخهٔ پالتوش را بالا کشید", "bbox": [338, 1117, 1847, 1210], "conf": 92.0, "heading": false, "id": null},
+  {"text": "و با گامهای بلند بطرف گاراژ رفت . چون دیگر از بستن چمدان منصرف", "bbox": [330, 1227, 1854, 1341], "conf": 99.0, "heading": false, "id": null},
+  {"text": "شد و با اتومبیل عصر میتوانست هر چه زودتر حرکت بکند .", "bbox": [574, 1369, 1854, 1458], "conf": 100.0, "heading": false, "id": null}
  ],
  "notes": []
 }

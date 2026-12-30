@@ -3,19 +3,18 @@
  "route": "ocr",
  "width": 2197,
  "height": 3301,
- "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "tesseract 5.3.0 fas", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
  "seconds": 0,
  "rules": [[295, 357, 1901, 363], [295, 458, 1902, 465]],
  "lines": [
-  {"text": "حاجی مراد۴۷", "bbox": [369, 379, 1213, 438], "conf": 88.0, "heading": false, "id": null},
-  {"text": "به ابرویش نیامد ، وقتیکه تمام شد دستمال ابریشمی بزرگی از", "bbox": [346, 501, 1845, 589], "conf": 100.0, "heading": false, "id": null},
-  {"text": "جیب در آورد عرق روی پیشانی خودش را پاک کرد ، عبای زرد", "bbox": [344, 616, 1852, 705], "conf": 100.0, "heading": false, "id": null},
-  {"text": "را برداشته روی دوش انداخت ، گوشهٔ آن بزمین کشیده میشد .", "bbox": [349, 726, 1854, 819], "conf": 98.0, "heading": false, "id": null},
-  {"text": "سر بزیر روانه خانه شد و کوشش میکرد پایش را آهسته‌تر روی", "bbox": [344, 837, 1853, 927], "conf": 98.0, "heading": false, "id": null},
-  {"text": "زمین بگذارد تا صدای غژغژ کفش خودش را خفه بکند .", "bbox": [567, 951, 1855, 1038], "conf": 99.0, "heading": false, "id": null},
-  {"text": "دو روز بعد حاجی زنش را طلاق داد !", "bbox": [889, 1083, 1704, 1150], "conf": 100.0, "heading": false, "id": null},
-  {"text": "پاریس ۴ تیر ماه ۱۳۰۹", "bbox": [434, 1191, 902, 1252], "conf": 100.0, "heading": false, "id": null},
-  {"text": "شگهی", "bbox": [1016, 1568, 1175, 1729], "conf": 0.0, "heading": false, "id": null}
+  {"text": "حاجی مراد ۴۷", "bbox": [347, 354, 1236, 461], "conf": 99.0, "heading": false, "id": null},
+  {"text": "به ابرویش نیامد ، وقتیکه تمام شد دستمال ابریشمی بزرگی از", "bbox": [333, 495, 1864, 598], "conf": 100.0, "heading": false, "id": null},
+  {"text": "جیب در آورد عرق روی پیشانی خودش را پاک کرد ، عبای زرد", "bbox": [333, 615, 1861, 715], "conf": 100.0, "heading": false, "id": null},
+  {"text": "را برداشته روی دوش انداخت ، گوشهٔ آن بزمین کشیده میشد .", "bbox": [333, 722, 1867, 825], "conf": 95.0, "heading": false, "id": null},
+  {"text": "سر بزیر روانه خانه شد و کوشش میکرد پایش را آهسته‌تر روی", "bbox": [333, 832, 1868, 939], "conf": 95.0, "heading": false, "id": null},
+  {"text": "زمین بگذارد تا صدای غژغژ کفش خودش را خفه بکند .", "bbox": [549, 949, 1867, 1049], "conf": 99.0, "heading": false, "id": null},
+  {"text": "دو روز بعد حاجی زنش را طلاق داد !", "bbox": [872, 1066, 1717, 1162], "conf": 100.0, "heading": false, "id": null},
+  {"text": "پاریس ۴ تیر ماه ۱۳۰۹", "bbox": [418, 1172, 917, 1269], "conf": 100.0, "heading": false, "id": null}
  ],
  "notes": []
 }

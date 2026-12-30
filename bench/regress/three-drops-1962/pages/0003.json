@@ -3,13 +3,15 @@
  "route": "ocr",
  "width": 2161,
  "height": 3301,
- "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "tesseract 5.3.0 fas", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
  "seconds": 0,
  "rules": [],
  "lines": [
-  {"text": "صادق هدایت", "bbox": [886, 555, 1297, 653], "conf": 100.0, "heading": false, "id": null},
-  {"text": "چاپ ششم", "bbox": [988, 1423, 1190, 1495], "conf": 100.0, "heading": false, "id": null},
-  {"text": "تهران - ۱۳۴۱", "bbox": [937, 2148, 1256, 2213], "conf": 96.0, "heading": false, "id": null}
+  {"text": "صادق هدایت", "bbox": [861, 530, 1320, 671], "conf": 100.0, "heading": false, "id": null},
+  {"text": "سه قطره خون", "bbox": [227, 731, 1944, 1270], "conf": 99.0, "heading": false, "id": null},
+  {"text": "چاب ششم", "bbox": [961, 1398, 1214, 1521], "conf": 92.0, "heading": false, "id": null},
+  {"text": "تهران - ۱۳۴۱", "bbox": [912, 2117, 1276, 2240], "conf": 97.0, "heading": false, "id": null},
+  {"text": "ز سمیاب اش اسعابیزدی", "bbox": [905, 2751, 1327, 2895], "conf": 0.0, "heading": false, "id": null}
  ],
  "notes": []
 }
