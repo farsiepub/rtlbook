@@ -75,7 +75,14 @@ Each has its item under §4. Text clean-up, structure, the EPUB and validation h
   keeping tight print's word gaps and small raised note numbers. `models/v7.onnx` at tag v1.8.1, SHA-256
   `322291160d4137ac84399aef269410b11c4aa2afb4169f44c7ed7e3ab5415188`. So far measured only on 109 lines of the 1932
   book (2026-12-14): 0.95% letters wrong without spaces and 13.5% word gaps, v10 0.80% and 13.5%, ParisaOCR fa-0.1
-  0.60% and 5.2%; never on whole books or on notes.
+  0.60% and 5.2%; never on whole books or on notes. A quick check first, on Buried Alive and Golestan's five
+  hand-marked pages only, and dropped if it's behind there.
+- **Not used: a layout model (tried 2026-12-14).** Ketab OCR's (1.8.1, `book/layout.onnx`, 172 MB, a fine-tune of
+  Docling's Heron), which marks headings, notes, pictures and tables: 2–6 s a page on one thread, and no better than
+  the engine's rules on notes or couplets (Ketab's own pipeline found 6 of 29 notes by number on Golestan's five
+  hand-marked pages, its reading of the numbers included); it found one heading Tesseract's layout lost. Titles and
+  running heads over whole books weren't measured. Look again if titles or notes are still a main weakness after the
+  line finder, or when a smaller, faster model appears.
 - **Where the code doesn't keep to DESIGN.md's two aims yet** (models replaceable; the engine doesn't do their job):
   - The comma, quote, parenthesis and note-number repairs (2 to 6 above) run on every reader's text, without a switch
     each.
