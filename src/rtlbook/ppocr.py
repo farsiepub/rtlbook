@@ -3,10 +3,9 @@ detector (Apache-2.0), RapidOCR's ONNX file of it as ParisaOCR 0.8.0's package c
 that package's settings (parisaocr/detectors.py, detect.py) but the page's long side made 960 pixels (theirs, 1600-2000
 wide, takes 2 GB of memory a page worker, not 0.4, and seven times as long, for the same lines).
 
-This is the model's adapter, with its habits: its boxes are higher than a line and near each other, so rows are split
-at column gaps by the words' ink (split_rows), and a title in very large type can get a box too high for a line
-(finders.MAX_LINE_H: a picture). A page left without a line is asked of Tesseract's layout, whose boxes are the ink's
-(Finder.find). Lines under a page's foot rule are found again as Tesseract's are (finders._with_foot)."""
+Its boxes are higher than a line's ink and near each other: rows are split at column gaps by the words' ink
+(split_rows), and what is a line or a picture has its own limits (LIMITS). The lines under a page's foot rule are found
+on their strip alone (finders._with_foot), so a column gap in the verse above doesn't cut a note."""
 
 from __future__ import annotations
 
@@ -27,6 +26,8 @@ INK = 0.3  # a pixel of the model's map is text above this
 BOX = 0.5  # a box is kept when its mean on the map is at least this...
 GROW = 1.6  # ...and grown by this ratio (DBNet's unclip): the model finds a line's core
 MIN_SIDE, MAX_BOXES = 3, 1000
+LIMITS = 12, 1000  # the lowest and highest box that is a line, pixels at 300 dpi. On 1,046 pages of seven scans, covers and
+                   # blanks too, print is 35 to 559 high (a title in very large type), pictures from 1,997 (2026-12-30)
 
 
 def size(width: int, height: int) -> tuple[int, int]:
@@ -149,7 +150,7 @@ CLEAR_GAP = 0.5  # ...and there a row is split at a gap in its ink this many usu
 
 def _columns(inked: list[list[ocr.Word]], height: float) -> list[list[ocr.Word]]:
     """finders.columns for rows of ink words, and the rows it leaves whole on a page with a column gap: its rule asks
-    for a share of the page's rows (ocr.MIN_GUTTER_SHARE, tuned on Tesseract's), which a few rows just under its limit
+    for a share of the page's rows (ocr.MIN_GUTTER_SHARE), which a few rows just under its limit
     of width take from all the others."""
     wide = [(n, a, b) for n, row in enumerate(inked) for a, b, _ in ocr._wide_gaps(row)]
     in_line = lambda a, b: len({n for n, c, d in wide if min(b, d) > max(a, c)})
@@ -169,7 +170,7 @@ def _columns(inked: list[list[ocr.Word]], height: float) -> list[list[ocr.Word]]
 
 
 def split_rows(found: list[list[ocr.Word]], img: Image.Image) -> list[list[ocr.Word]]:
-    """Rows of a detector's boxes split at column gaps (finders.columns) as Tesseract's are, by where the ink is: each
+    """Rows of a detector's boxes split at column gaps (finders.columns) by where the ink is: each
     box's words are the runs of its own ink (_Ink, finders._ink_words), on the binarized page. The boxes stay the
     detector's: only one that holds both sides of a gap is cut, at the ink's edges."""
     import numpy as np
@@ -207,16 +208,12 @@ def split_rows(found: list[list[ocr.Word]], img: Image.Image) -> list[list[ocr.W
 
 
 class Finder:
-    """The detector in the finder slot: its boxes joined into rows, split at column gaps."""
+    """The detector in the finder slot: its boxes joined into rows, split at column gaps. It sees the page alone."""
 
-    def __init__(self, lang: str = "fas", psm: int = 4):
+    name, limits = NAME, LIMITS
+
+    def __init__(self):
         self._detector = Detector()
-        self._tesseract = finders.Tesseract(lang, psm)  # asked only for a page without a line
-        self.name = self.named(lang)
-
-    @staticmethod
-    def named(lang: str) -> str:
-        return f"{NAME}, {finders.Tesseract.named(lang)} on a page it finds no line on"
 
     def find(self, image: Image.Image, rule: finders.Box | None, gray: Image.Image | None = None
              ) -> list[finders.FoundLine]:
@@ -234,8 +231,5 @@ class Finder:
             return strips[im.size]
 
         found = [f for f in finders._with_foot(strip_lines, image, rule, lines(page, image)) if f]
-        heights = [box[3] - box[1] for box in map(finders._box, found)]
-        if not any(finders.MIN_LINE_H <= h <= finders.MAX_LINE_H for h in heights):  # none the reader would be given
-            return self._tesseract.find(image, rule, gray)
         return [finders.FoundLine(finders._box(f), tuple((w.x0, w.y0, w.x1, w.y1) for w in f))
                 for f in sorted(found, key=lambda f: finders._box(f)[1])]

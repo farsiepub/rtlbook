@@ -21,10 +21,13 @@ class FoundLine:
 
 
 class Finder(Protocol):
-    """What finds a page's lines. Optional: `pad`, (above and below, at each end) in pixels at 300 dpi around a line
+    """What finds a page's lines. `limits`: the lowest and the highest box, in pixels at 300 dpi, it means as a line; the
+    pipeline drops the others (specks, pictures) before the reader. Each finder's own: one's boxes are the ink's,
+    another's grown around it. Optional: `pad`, (above and below, at each end) in pixels at 300 dpi around a line
     cut for reading, for a finder whose boxes are tight or already grown; pipeline.LINE_PAD (Tesseract's) if unset."""
 
     name: str
+    limits: tuple[int, int]
 
     def find(self, image: Image.Image, rule: Box | None, gray: Image.Image | None = None) -> list[FoundLine]:
         """The lines of a binarized page, top to bottom, each split at column gaps (`columns`); `rule`: the rule above
@@ -40,7 +43,7 @@ def columns(rows: list[list[ocr.Word]]) -> list[list[ocr.Word]]:
     return ocr.split_columns(rows)
 
 
-MIN_LINE_H, MAX_LINE_H = 12, 400  # pixels at 300 dpi: a shorter "line" is a speck, a taller one a picture
+MIN_LINE_H, MAX_LINE_H = 12, 400  # Tesseract's `limits`: a shorter "line" is a speck, a taller one a picture
 
 
 FOOT_PSMS = (4, 6)  # the strip under the foot rule, cut out alone, read as a column of lines and as one block of text
@@ -213,6 +216,8 @@ class Tesseract:
     """Tesseract's layout analysis alone, without reading (`ocr.layout_words`, in the page mode `psm`), with the lines
     it lost found again, split at column gaps and those under the foot rule found again (`find_words`)."""
 
+    limits = MIN_LINE_H, MAX_LINE_H
+
     def __init__(self, lang: str = "fas", psm: int = 4):
         self.lang, self.psm = lang, psm
         self.name = self.named(lang)
@@ -227,18 +232,19 @@ class Tesseract:
 
 
 class PPOCRv6Small:
-    """PP-OCRv6 small (ppocr.Finder), imported only when used; it names itself without loading its model."""
+    """PP-OCRv6 small (ppocr.Finder), imported only when used; it names itself without loading its model. It needs
+    neither the language nor the page mode."""
 
     def __new__(cls, lang: str = "fas", psm: int = 4) -> Finder:
         from rtlbook import ppocr
 
-        return ppocr.Finder(lang, psm)
+        return ppocr.Finder()
 
     @staticmethod
     def named(lang: str) -> str:
         from rtlbook import ppocr
 
-        return ppocr.Finder.named(lang)
+        return ppocr.NAME
 
 
 DEFAULT = "ppocrv6-small"

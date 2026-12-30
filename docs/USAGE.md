@@ -30,7 +30,7 @@ Useful `convert` options:
 | `--min-line-conf 40` | Drop OCR lines below this confidence |
 | `--reader tesseract` | Read every PDF's lines with Tesseract: five times faster on a scan, many more letters wrong (default `auto`: a scan's lines by ParisaOCR, an exported PDF's whole pages by Tesseract; `page`: whole pages always) |
 | `--scan-reader tesseract` | With `--reader auto`: Tesseract for a scan's lines only |
-| `--finder tesseract` | Find a scan's lines with Tesseract's layout analysis (default `ppocrv6-small`: a text detector, Tesseract asked only for a page it finds no line on) |
+| `--finder tesseract` | Find a scan's lines with Tesseract's layout analysis (default `ppocrv6-small`, a text detector) |
 | `--no-split-joined` | Keep words run together as read (scans only; see below) |
 | `--verse` | A book of verse set flush right, one half-line a line: lines, stanzas and poem titles kept (see below) |
 | `--words FILE` | A word list that decides the gaps ParisaOCR is unsure of (scans only; see below) |

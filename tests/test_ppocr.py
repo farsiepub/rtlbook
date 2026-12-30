@@ -1,5 +1,4 @@
-"""PP-OCRv6 small as the line finder (ppocr.py): its place in the finder slot, Tesseract asked for a page it finds no line
-on, and its boxes made rows."""
+"""PP-OCRv6 small as the line finder (ppocr.py): its place in the finder slot, its own limits, and its boxes made rows."""
 import pytest
 from PIL import Image, ImageDraw, ImageFont
 
@@ -9,7 +8,7 @@ from rtlbook import finders, ocr, pipeline, ppocr
 def test_it_is_the_default_and_tesseract_can_be_chosen():
     scan = pipeline.OcrSettings(reader="parisaocr")
     assert scan.finder == "ppocrv6-small" and set(finders.FINDERS) == {"ppocrv6-small", "tesseract"}
-    assert pipeline.describe(scan)["lines_found_by"].startswith(ppocr.NAME)
+    assert pipeline.describe(scan)["lines_found_by"] == ppocr.NAME
     chosen = pipeline.OcrSettings(reader="parisaocr", finder="tesseract")
     assert pipeline.describe(chosen)["lines_found_by"].startswith("tesseract")
     assert pipeline.cache_key(scan) != pipeline.cache_key(chosen)  # a page one found isn't the other's
@@ -17,8 +16,7 @@ def test_it_is_the_default_and_tesseract_can_be_chosen():
 
 def test_it_names_itself_without_its_model(monkeypatch):
     monkeypatch.setattr(ppocr, "Detector", lambda: pytest.fail("the model was loaded"))
-    name = finders.describe("ppocrv6-small", "fas")
-    assert ppocr.NAME in name and finders.describe("tesseract", "fas") in name  # another Tesseract: read again
+    assert finders.describe("ppocrv6-small", "fas") == finders.describe("ppocrv6-small", "ara") == ppocr.NAME
 
 
 def test_a_whole_page_read_by_tesseract_has_no_finder():
@@ -26,41 +24,27 @@ def test_a_whole_page_read_by_tesseract_has_no_finder():
     assert pipeline.describe(page)["lines_found_by"].startswith("tesseract") and "finder" not in pipeline.cache_key(page)
 
 
-class Boxes:
-    """The detector, answering with the same boxes for any page."""
+def test_each_finder_has_its_own_limits(monkeypatch):
+    """A title in very large type, 494 pixels high as a detector's grown box: a line by its finder's limits, a picture by
+    Tesseract's; a drawing over most of the page is a picture by both."""
+    class Same:
+        name = "same"
 
-    def __init__(self, *boxes):
-        self._boxes = list(boxes)
+        def __init__(self, limits):
+            self.limits = limits
 
-    def boxes(self, gray):
-        return self._boxes
+        def find(self, image, rule, gray=None):
+            return [finders.FoundLine((500, 100, 1600, 594)), finders.FoundLine((300, 700, 1900, 2700))]
 
+    class Reader:
+        def read(self, image):
+            return "x", 90.0
 
-LINE = finders.FoundLine((400, 300, 800, 380), ((400, 300, 800, 380),))
-
-
-def found(monkeypatch, *boxes):
-    """What the finder gives a page the detector sees `boxes` on, and how often Tesseract was asked."""
-    asked = []
-    monkeypatch.setattr(ppocr, "Detector", lambda: Boxes(*boxes))
-    monkeypatch.setattr(finders.Tesseract, "find", lambda self, *a: asked.append(self.lang) or [LINE])
-    page = Image.new("L", (1200, 1600), 255)
-    ImageDraw.Draw(page).rectangle((400, 300, 799, 379), fill=0)
-    return finders.get("ppocrv6-small", "ara").find(page, None, page), asked
-
-
-def test_tesseract_is_asked_for_a_page_without_a_line(monkeypatch):
-    assert found(monkeypatch) == ([LINE], ["ara"])
-
-
-def test_tesseract_is_asked_when_the_only_box_is_too_high_for_a_line(monkeypatch):
-    # a title page in very large type: the grown box is taller than MAX_LINE_H, which the pipeline takes for a picture
-    assert found(monkeypatch, (300, 100, 900, 101 + finders.MAX_LINE_H)) == ([LINE], ["ara"])
-
-
-def test_tesseract_is_not_asked_where_there_is_a_line(monkeypatch):
-    lines, asked = found(monkeypatch, (390, 290, 810, 390))
-    assert [ln.box for ln in lines] == [(390, 290, 810, 390)] and asked == []
+    page = Image.new("L", (2200, 3300), 255)
+    monkeypatch.setattr(pipeline, "_READERS", {"r": Reader()})
+    monkeypatch.setattr(pipeline, "_FINDERS", {"v6": Same(ppocr.Finder.limits), "t": Same(finders.Tesseract.limits)})
+    boxes = lambda f: [ln.bbox for ln in pipeline.read_lines(page, page, {"reader": "r", "finder": f, "dpi": 300})]
+    assert boxes("v6") == [(500, 100, 1600, 594)] and boxes("t") == []
 
 
 def test_an_empty_page_has_no_lines():

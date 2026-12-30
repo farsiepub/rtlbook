@@ -45,7 +45,8 @@ steps run in `book.py`, in the order drawn; `conversion.run` is `convert` withou
 a page's image in, its lines' boxes out; `readers.py`: a line's image in, its text and confidence out). Either can be
 swapped, or a new version tried beside the old one, without touching the layout code or the other model. Only a
 model's own adapter knows which model it is: it names and versions it, puts its confidence on the engine's one scale,
-and handles its habits.
+and handles its habits (which boxes are lines and which pictures, too: `limits`). The handoff goes one way: the
+finder's boxes to the engine, a line's image to the reader, nothing back, and neither knows which the other is.
 A model is chosen on its results and used on its own licence (Apache-2.0 or as open) (2026-12-29).
 
 **The engine doesn't do a model's job.** Reading (letters, spaces, half-spaces, note digits) is the reader's, finding
@@ -74,9 +75,8 @@ Pages render at 300 DPI with `pypdfium2`.
 Grayscale and Otsu binarization; optional edge crop.
 
 ### 4.4 Layout and reading order
-- A scan's lines are found by PP-OCRv6 small, a text detector, its boxes side by side joined into rows (`ppocr.py`); a
-  page it finds no line on (or only boxes too high for one) is asked of Tesseract's layout. With `--finder tesseract`,
-  and on exported PDFs, Tesseract's layout finds them (single column, `--psm 4`), and rows of ink it lost are found
+- A scan's lines are found by PP-OCRv6 small, a text detector, its boxes side by side joined into rows (`ppocr.py`).
+  With `--finder tesseract`, and on exported PDFs, Tesseract's layout finds them (single column, `--psm 4`), and rows of ink it lost are found
   again alone. With either, lines under a page's foot rule are found again, and two-column verse is split at wide gaps
   that line up down the page.
 - Slivers and specks (letters' tails, frame pieces) are dropped, and so is a mark taller than a line, about as wide as

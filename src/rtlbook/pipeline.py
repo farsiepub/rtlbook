@@ -24,7 +24,6 @@ OCR_REVISION = 2  # raised by any change to what a page's OCR finds or reads, he
                   # threshold, a constant, a step): every cached and saved page is read again (DESIGN.md §3). A new
                   # Tesseract, its language models or a reader's model need none: cache_key holds the version, the
                   # models' digest and the reader's name (a ParisaOCR fine-tuned again is exported under a new name)
-MIN_LINE_H, MAX_LINE_H = finders.MIN_LINE_H, finders.MAX_LINE_H  # a shorter "line" is a speck, a taller one a picture
 
 
 @dataclass(frozen=True)
@@ -118,13 +117,14 @@ def read_lines(gray, img, settings: dict, rule: tuple[int, int, int, int] | None
     reader, finder = _READERS[name], _FINDERS[finder_name]
     scale = settings["dpi"] / 300
     py, px = (round(p * scale) for p in getattr(finder, "pad", LINE_PAD))
+    lowest, highest = (h * scale for h in finder.limits)
     lines = []
     start = time.perf_counter()
     found_lines = finder.find(img, rule, gray)
     found_at = time.perf_counter()
     for found in found_lines:
         x0, y0, x1, y1 = found.box
-        if not MIN_LINE_H * scale <= y1 - y0 <= MAX_LINE_H * scale:
+        if not lowest <= y1 - y0 <= highest:
             continue
         text, conf = reader.read(gray.crop((max(0, x0 - px), max(0, y0 - py), min(gray.width, x1 + px),
                                             min(gray.height, y1 + py))))

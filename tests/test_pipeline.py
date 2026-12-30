@@ -141,7 +141,7 @@ def test_a_page_is_read_through_a_finder_registered_in_the_slot(monkeypatch):
     from rtlbook import finders, readers
 
     class Boxes:
-        name = "boxes 1.0"
+        name, limits = "boxes 1.0", (12, 400)
 
         def __init__(self, lang, psm): pass
 
@@ -189,8 +189,7 @@ def test_the_cache_keys_whole_pages_keep_and_a_scans_name_its_finder(monkeypatch
               "lines_found_by": "tesseract 5.3.0 fas", "tesseract_models": "7bad54865291"}
     assert pl.cache_key(pl.OcrSettings()) == {**before, "reader": "page",
                                                "read_by": "tesseract 5.3.0 fas, whole pages"}
-    detector = {**before, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0), tesseract 5.3.0 fas on a page it "
-                                            "finds no line on"}
+    detector = {**before, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)"}
     assert pl.cache_key(pl.OcrSettings(reader="tesseract")) == {**detector, "reader": "tesseract",
                                                                 "read_by": "tesseract 5.3.0 fas"}
     assert pl.cache_key(pl.OcrSettings(reader="parisaocr")) == {**detector, "reader": "parisaocr",

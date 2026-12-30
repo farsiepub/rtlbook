@@ -22,13 +22,13 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
   collections (Buried Alive 2, Stray Dog 1, Three Drops 1) were cut into their lines, and are whole. So is the page The
   Blind Owl's text opens on, under a drawing, and its title there is now a heading.
 
-- **A scan's lines are found by a text detector,** PP-OCRv6 small (`ppocr.py`), instead of Tesseract's layout, which
-  is asked only for a page it finds no line on, or only boxes too high for one (a title in very large type); `--finder
-  tesseract` brings today's back, and exported PDFs are read as before. Buried Alive: letters wrong 365 -> 327, words
-  2,078 -> 2,079, word gaps 1,097 -> 1,114; five titles in the regression's collections are read right that weren't.
-  Lines on tilted and curved pages are no longer cut in pieces. Finding takes 0.33 s a page on one core, not 0.17, and
-  a conversion with two page workers 814 MB, not 503. Known loss: 3 of 30 hand-marked note marks more go unread:
-  ParisaOCR misreads them in the new cuts. Scans are read again once.
+- **A scan's lines are found by a text detector,** PP-OCRv6 small (`ppocr.py`), instead of Tesseract's layout;
+  `--finder tesseract` brings that back, and exported PDFs are read as before. Buried Alive: letters wrong 365 -> 327,
+  words 2,078 -> 2,077, word gaps 1,097 -> 1,113; five titles in the regression's collections are read right that
+  weren't, and a title in very large type is no longer taken for a picture (each finder now has its own height
+  limits). Lines on tilted and curved pages are no longer cut in pieces. Finding takes 0.33 s a page on one core, not
+  0.17, and a conversion with two page workers 814 MB, not 503. Known loss: 3 of 30 hand-marked note marks more go
+  unread: ParisaOCR misreads them in the new cuts. Scans are read again once.
 
 ## 0.27.0 (2026-12-25)
 The titles on a book's contents pages become its headings, though nothing in the text sets them apart.
