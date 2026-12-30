@@ -67,6 +67,16 @@ def test_notes_without_a_rule_are_known_by_their_spacing_when_their_boxes_are_as
     assert find_notes(pages) == 1 and len(pages[0].notes) == 3  # from its first numbered line on
 
 
+def test_a_page_all_in_small_type_is_a_list_and_no_note():
+    def pages(*above):
+        small = [_text(330 + 45 * i, f"{'۱۲۳۴۵۶۷۸۹'[i % 9]} - نام یک کتاب و نویسنده آن", h=36) for i in range(18)]
+        return [_page(1, [*above, *small])] + [_page(n, [_text(200 + 70 * i) for i in range(13)]) for n in (2, 3)]
+
+    assert find_notes(pages()) == 0
+    assert find_notes(pages(_text(40, "فهرست کتابها"))) == 0  # its running head, in the text's size
+    assert find_notes(pages(_text(180), _text(250))) == 1  # under the page's text they are notes
+
+
 def test_one_note_under_a_rule_is_known_by_its_narrow_letters():
     def page(last, x1=900, rules=((300, 1100, 900, 1104),)):  # as high as the text, no dash read after its number
         foot = [Line(last, (300, 1120, x1, 1170), 90.0)]

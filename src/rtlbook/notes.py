@@ -66,7 +66,8 @@ def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[in
          letter_w: float | None = None) -> list[Line]:
     """The page's footnote block, or nothing. Its top is the lowest rule with lines below it (below the running
     head's); without one, the topmost numbered line of the run of small or closely set lines at the page's foot (a
-    finder whose boxes are grown around the ink gives small type nearly the text's height; its spacing stays). Lines in
+    finder whose boxes are grown around the ink gives small type nearly the text's height; its spacing stays), when text
+    stands above that run: a page small from its top on, but for a running head, is a list or a table. Lines in
     `furniture` (ids: a footer repeated on many pages) are no part of it, and no sign of one."""
     lines = sorted((ln for ln in page.lines if id(ln) not in furniture), key=_middle)
     rules = [r for r in page.rules if r[1] > NOTES_BELOW * page.height and any(_middle(ln) > r[3] for ln in lines)]
@@ -84,6 +85,8 @@ def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[in
             run.insert(0, lines[i])
         first = next((i for i, ln in enumerate(run) if NUMBERED.match(ln.text)), None)
         block = run[first:] if first is not None else []
+        if all(_in_margin(ln, page) for ln in lines[:len(lines) - len(run)]):  # small type from its top to its foot:
+            return []  # a list or a table, no notes under a text
     if not block or len(block) == len(lines):
         return []
     numbered = any(NOTE_START.search(ln.text) for ln in block) or bool(rules) and _short_note(block, _page_edges(page))
