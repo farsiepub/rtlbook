@@ -41,7 +41,7 @@ and an item of a list. Against proofread Wikisource texts, partly of other print
 | places with wrong letters, Tesseract \| v6 | 73 \| 48 | 359 \| 339 | 2,138 \| 2,118 |
 | spaces and half-spaces, Tesseract \| v6 | 1,149 \| 1,173 | 2,061 \| 1,958 | 908 \| 878 |
 
-**Weak spots:** a publisher's stamp read as text, « before a dash read as a comma, some words split in two.
+**Weak spots:** a publisher's name in hand lettering, misread (Three Drops), « before a dash read as a comma, some words split in two.
 **Not checked:** by eye, the handwritten Blind Owl, unreadable with either.
 
 ### Joining cut lines
