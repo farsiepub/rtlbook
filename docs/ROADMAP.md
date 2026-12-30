@@ -39,7 +39,7 @@ Where the engine is weakest, in the order to work on it (2026-12-16; none is a r
 2. **Chapter headings in long books:** the text is right, the contents empty; titles sunk at the top of their page are
    found (DESIGN.md §4.8), the rest not.
 3. **Line finding's gaps:** half-height copies and pieces of lines, page frames cut into "lines", close verse lines
-   merged, a page's only line or a lone numeral lost, a short title cut in two (Buried Alive p. 39).
+   merged, a lone numeral lost.
 4. **Spacing:** compound words' half-spaces.
 5. **Layout:** couplets stacked in prose, notes running on to the next page, a boxed title taken for a footnote rule.
 6. **Readers' marks in scans.**
@@ -54,7 +54,8 @@ are reported apart and decide nothing, unless a change makes them much worse (20
 figures: [experiments](../experiments/README.md).
 - **The line finder:** done (2026-12-30): PP-OCRv6 small, in 0.28.0 (DESIGN.md §4.5,
   [trial](../experiments/fa.md#line-finders)). Tesseract's repairs checked (2026-12-30): none to turn off in 0.28.0; lost
-  rows found again and `MIN_GUTTER_SHARE` serve only `--finder tesseract` and go with it.
+  rows found again and `MIN_GUTTER_SHARE` serve only Tesseract's lines (exported PDFs, `--finder tesseract`) and go
+  with them.
   - Known weak spots, none blocking: a publisher's name in hand lettering, misread (Three Drops), an opening
     quotation mark before a dash read as a comma, some words split in two, a contents page's ditto marks kept in its
     entries.
@@ -101,9 +102,6 @@ figures: [experiments](../experiments/README.md).
     PG-OCR Persian v1 is read again, with the full regression in CI ([trial](../experiments/fa.md#pg-ocr-persian-v1)).
   - `--words` and its cache key ask for ParisaOCR by name (`pipeline.py`).
   - Specks and slivers of Tesseract's line finding are dropped in the layout code (`layout.py`), not in its finder.
-  - A gap between columns counts when it lines up on 20% of the page's lines (`MIN_GUTTER_SHARE`, `ocr.py`), a share
-    set on Tesseract's lines; a finder that cuts a page into more or fewer lines moves it (couplets
-    stay joined that a detector's lines would part).
 - **Still open:** speed (5.6 s a page on one M2 thread, 1.7 s at 2 CPUs on GitHub); the confidence map
   (100 − 10 × (100 − c)) rests on 22 training lines below 96: recheck on 1960s type.
 - **Next:** a checked text of 1932 type in the regression; the readers' comparison run in CI after each release (to
@@ -152,12 +150,6 @@ which have few such chapters. Big type at 1.35 brought noise. **Test on:** `meta
 numerals, R2); no public-domain book for R1 yet.
 **Out of a text rule's reach:** numerals line finding never found (a dozen in one scan; a watermark at every top also
 hid the sunk opening pages), and calligraphic title pages (only the contents page could name them, by page number).
-
-### A page whose only line the layout lost (open, 2026-12-16)
-Lost lines are found again from uncovered ink, measured by the page's found lines, so not on a page with none: Three
-Drops of Blood (1962) p. 146, a story's half-title, runs into the story before. Until fixed, a correction adds it.
-**Approach:** measure by the book's line height and the page's ink. **Cost:** an OCR change: every page read again,
-saved pages rewritten, a full regression.
 
 ### Section breaks are lost (open, 2026-12-17)
 Two marks of a scene break come out as nothing: *a row of evenly spaced dots* (Buried Alive p. 17, Stray Dog 1963

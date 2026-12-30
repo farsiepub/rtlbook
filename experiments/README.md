@@ -11,8 +11,8 @@ on, with model versions or checksums, so it can be repeated; the figures that de
 
 | Model | Part | Farsi | Arabic |
 |---|---|---|---|
-| Tesseract 5.3.0's layout | Finds lines | **In use** ([trial](fa.md#line-finders)) | **Starting finder** |
-| PP-OCRv6 small | Finds lines | Being built in, CI decides ([trial](fa.md#line-finders)) | – |
+| Tesseract 5.3.0's layout | Finds lines | Exported PDFs, and `--finder tesseract` ([trial](fa.md#line-finders)) | **Starting finder** |
+| PP-OCRv6 small | Finds lines | **In use**, scans ([trial](fa.md#line-finders)) | – |
 | PP-OCRv5 mobile | Finds lines | Not taken further ([trial](fa.md#line-finders)) | – |
 | ParisaOCR fa-0.1 | Reads | **In use**, scans ([trial](fa.md#parisaocr-fa-02)) | Not used ([trial](ar.md#readers)) |
 | ParisaOCR fa-0.2 | Reads | Not in 0.28.0 ([trial](fa.md#parisaocr-fa-02)) | – |

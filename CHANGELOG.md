@@ -5,11 +5,12 @@ publishes the engine's image and puts it on GitHub's Releases page. A version's 
 When the version changes is at the end, under "Versions and releases"; how to release, in the README.
 
 ## 0.28.0 (unreleased)
-A title sunk at the top of its opening page becomes a heading, whatever its words or type.
+A scan's lines are found by a text detector, paragraphs start where the print sets a line in, and a title sunk at the
+top of its opening page becomes a heading.
 
 - **Titles known by their place** (`headings.sunk_title`). A page's first line, set well below where the book's pages
   start, short, centred and with text under it (or alone on its page), is a heading. Only its place counts, so it holds
-  for any language and any reader. Measured: 25 titles in the regression's three story collections, which had none
+  for any language and any reader. Measured with Tesseract's lines: 25 titles in the regression's three story collections, which had none
   (Buried Alive 8 of 9, Stray Dog 8 of 8, Three Drops 9 of 11: two titles missed were never found as lines, the third
   has another line above it), and nothing wrong there; no new heading in eight other novels and stories. In a
   whole verse book (221 pages) it also took two opening invocations. Letters and words wrong as in 0.27.0. A title keeps its
@@ -24,10 +25,9 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
   apart; now not when it has three full lines of text or more. Four stories' last paragraphs in the regression's
   collections (Buried Alive 2, Stray Dog 1, Three Drops 1) were cut into their lines, and are whole. So is the page The
   Blind Owl's text opens on, under a drawing, and its title there is now a heading.
-
 - **Notes under a broken rule are found by their spacing too** (`notes.foot`). Without a rule found above them, they
   were known by their lines' height alone, and a detector's boxes are nearly as high for small type as for the text's.
-  In 38 pages of *Neyrangestan*, two pages' notes more; the regression's five books' notes are the same.
+  In 38 pages of *Neyrangestan*, two pages' notes more; the other books' notes are the same.
 - **The regression's books:** *Neyrangestan* (1963) joins for its footnotes, 38 pages; *The Blind Owl* (1936) leaves:
   handwritten, it is unreadable with any finder.
 - **A scan's lines are found by a text detector,** PP-OCRv6 small (`ppocr.py`), instead of Tesseract's layout;
@@ -42,7 +42,7 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
 - **Paragraphs start where the print sets a line in,** by the book's own indent, not where a line's words look like
   speech; a book without a clear indent goes by those words as before. Buried Alive, against its checked text: extra
   breaks 43 -> 25, missed 12 -> 15 (lines the print doesn't set in). Breaks also change in Three Drops, Stray Dog and
-  Tomorrow; letters, titles and notes don't. A turn of speech set in like a paragraph is a paragraph of its own.
+  Tomorrow, and in *Neyrangestan*, 10 added and 9 taken out; letters, titles and notes don't. A turn of speech set in like a paragraph is a paragraph of its own.
 
 ## 0.27.0 (2026-12-25)
 The titles on a book's contents pages become its headings, though nothing in the text sets them apart.

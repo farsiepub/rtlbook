@@ -47,7 +47,7 @@ covers the same where it can. Its row above says what it covers. What each one c
 
 - **Time in CI**, by its pages when it is read from its PDF (about 2 seconds a page on CI's 2 CPUs; the regression
   job stops at 90 minutes).
-- **Size in git:** its saved pages are OCR text here (five books: 522 files, 2.4 MB), written again whenever the OCR
+- **Size in git:** its saved pages are OCR text here (five books: 508 files, 2.1 MB), written again whenever the OCR
   changes (`OCR_REVISION`).
 - **Looking:** one more book's changed paragraphs to read whenever the OCR changes.
 - **The public-domain check** above, before its pages are committed.

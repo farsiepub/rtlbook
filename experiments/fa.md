@@ -29,8 +29,7 @@ Words wrong are level (2,078, 2,074, 2,078).
 **Decision (2026-12-30):** v6 small finds the lines of scans from 0.28.0; v5 isn't taken further. The detectors mend five
 titles and find all 23 lines of the tilted pages, where a person judging the scan preferred v6's reading in 24 lines and Tesseract's in
 13 (2026-12-30). A lost title page (Buried Alive 97) is back since v6 has its own height
-limits. Accepted: with v6's lines fa-0.1 misses a few more
-note marks, which fa-0.2 reads from the same cuts. A whole conversion takes 814 MB with v6, 503 with Tesseract.
+limits. A whole conversion takes 814 MB with v6, 503 with Tesseract.
 **Built in, with its own limits and the title rules that go with it:** Buried Alive 323 letters wrong, 2,074 words, 1,112 word gaps
 (Tesseract 365, 2,078, 1,097). All 801 changed lines of the three typeset books against the scan: v6 closer in 469, Tesseract in 285,
 neither in 36, unsure 11 (judged by the assistant, spacing mostly). Of the 25 changed titles, notes, lines and unsure places a person
@@ -56,7 +55,7 @@ As high as Tesseract's, the cuts don't bring the marks back: height isn't the ca
 Tesseract's lines are missed with all three v6 cuts. **Decision:** v6's cuts stay, the fewer links a known cost of 0.28.0. **Look again**
 with the next reading model, before Tesseract leaves the engine.
 **Weak spots:** a publisher's name in hand lettering, misread (Three Drops), « before a dash read as a comma, some words split in two.
-**Not checked:** by eye, the handwritten Blind Owl, unreadable with either.
+**Not checked:** by eye, the handwritten Blind Owl, unreadable with either (it left the regression for that).
 
 ### Joining cut lines
 *2026-12-29.* Tesseract's layout sometimes cuts a printed line in two, even through a word. Can the boxes be joined?
@@ -96,12 +95,13 @@ note marks in a small check.
 
 ### Paragraphs by their indent
 *2026-12-30.* Does the print's own indent start paragraphs better than a guess from words that open like speech?
-**Tested on:** the regression's five books, from their saved pages (v6 small, fa-0.1).
+**Tested on:** the regression's books and the handwritten Blind Owl, from their saved pages (v6 small, fa-0.1).
 Buried Alive against its checked text (356 paragraphs): extra breaks 43 to 25, missed 12 to 15. With a person's answers on its
 doubtful places nothing is extra or missed, but those answers mostly rest on the indent, which the rule itself looks at.
-Breaks added and taken out: Three Drops 59 and 18, Stray Dog 54 and 50, Tomorrow 7 and 8, the handwritten Blind Owl none. Letters,
+Breaks added and taken out: Three Drops 59 and 18, Stray Dog 54 and 50, Tomorrow 7 and 8, Blind Owl none. Letters,
 titles and notes are the same. The assistant looked at all 197 not judged before on the scans: 191 right, 6 unsure. A person, with
 the assistant's suggestions in view, backed the new rule in 9 of 10 random places; of the 6 unsure ones, the old in 5, 1 open.
+Neyrangestan, joined later: 10 added, 9 taken out, 18 right on the scan and 1 unsure, a couplet's second half set in (PDF 35).
 **Decision (2026-12-30):** in 0.28.0. A turn of speech set in like a paragraph is one. Accepted: a line set in though its sentence
 goes on starts a paragraph (Three Drops, PDF 68 and 149). A song's lines (Stray Dog, PDF 105) wait for verse in prose.
 **Not checked:** a book that sets its paragraphs apart by blank lines.
