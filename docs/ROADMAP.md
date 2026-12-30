@@ -68,8 +68,9 @@ The work that follows from the two aims (§1), in this order, each step measured
   4. A » that closes nothing made ، (`fix_unopened_guillemets`; made for Tesseract).
   5. A closing parenthesis read as an opening one (`fix_mirrored_parens`).
   6. A note's number misread: ه for ۵, ا for ۱, a stop, colon, comma or ۰ for its dash or none, numbers put back in
-     order (`split_notes`).
-  7. Letters unified (Arabic ی and ک, tatweel, the ezafe after heh), in the reader's own clean-up and again in the
+     order (`split_notes`); and a numbered title's ۱ read as ا (`numbered_title`).
+  7. A chapter word or ordinal a letter or two off put right (`match_heading`).
+  8. Letters unified (Arabic ی and ک, tatweel, the ezafe after heh), in the reader's own clean-up and again in the
      engine's (`_canonical`, `normalize_letters`): is the second still needed?
 
   Measured apart, since they set old print's typesetting right whatever the model: spaces before closing marks and
@@ -77,12 +78,13 @@ The work that follows from the two aims (§1), in this order, each step measured
   unsure gaps) is off by default: measured on, not off. Making half-spaces (`halfspace.py`) is Persian spelling, not a
   repair, and stays. A half-space a model writes between two words is its reading mistake: counted against it on its
   own (half-spaces for spaces), with no rule to undo it.
-  A third reader beside the two: Ketab OCR's v7 (Apache-2.0), which its author finds best on scanned books, at
-  keeping tight print's word gaps and small raised note numbers. `models/v7.onnx` at tag v1.8.1, SHA-256
-  `322291160d4137ac84399aef269410b11c4aa2afb4169f44c7ed7e3ab5415188`. So far measured only on 109 lines of the 1932
-  book (2026-12-14): 0.95% letters wrong without spaces and 13.5% word gaps, v10 0.80% and 13.5%, ParisaOCR fa-0.1
-  0.60% and 5.2%; never on whole books or on notes. A quick check first, on Buried Alive and Golestan's five
-  hand-marked pages only, and dropped if it's behind there.
+  A third reader beside the two, Ketab OCR's v7 (Apache-2.0; `models/v7.onnx` at tag v1.8.1, SHA-256
+  `322291160d4137ac84399aef269410b11c4aa2afb4169f44c7ed7e3ab5415188`), gets a quick check first, on Buried Alive and
+  Golestan's five hand-marked pages, and is dropped if it's behind there. On 109 lines of the 1932 book (2026-12-14)
+  it got 13.5% of word gaps wrong, fa-0.1 5.2%.
+- **Decided: the reader stays ParisaOCR fa-0.1 (2026-12-29).** fa-0.2 reads five times faster but joins words: 2,178
+  words wrong on Buried Alive against 2,085, with a word list 2,091 against 1,996; the full regression would fail it.
+  Look again after the line-finder trial, or when a new ParisaOCR model comes out.
 - **Where the code doesn't keep to the aims yet:**
   - The comma, quote, parenthesis and note-number repairs (2 to 6 above) run on every reader's text, without a switch
     each.
@@ -91,13 +93,11 @@ The work that follows from the two aims (§1), in this order, each step measured
   - `--words` and its cache key ask for ParisaOCR by name (`pipeline.py`).
   - Specks and slivers of Tesseract's line finding are dropped in the layout code (`layout.py`), not in its finder.
   - A gap between columns counts when it lines up on 20% of the page's lines (`MIN_GUTTER_SHARE`, `ocr.py`), a share
-    set on Tesseract's lines; a finder that cuts a page into more or fewer lines moves it.
-- **Not used: a layout model (tried 2026-12-14).** Ketab OCR's (1.8.1, `book/layout.onnx`, 172 MB, a fine-tune of
-  Docling's Heron), which marks headings, notes, pictures and tables: 2–6 s a page on one thread, and no better than
-  the engine's rules on notes or couplets (Ketab's own pipeline found 6 of 29 notes by number on Golestan's five
-  hand-marked pages, its reading of the numbers included); it found one heading Tesseract's layout lost. Titles and
-  running heads over whole books weren't measured. Look again if titles or notes are still a main weakness after the
-  line finder, or when a smaller, faster model appears.
+    set on Tesseract's lines; a finder that cuts a page into more or fewer lines moves it (on Golestan's pages 30–60
+    it leaves 27 couplets joined that a detector's lines would part).
+- **Not used: a layout model (2026-12-14).** Ketab OCR's, which marks headings, notes, pictures and tables: 172 MB, 2–6
+  s a page, and no better than the engine's rules on notes or couplets; titles and running heads weren't measured. Look
+  again if titles or notes are still a main weakness after the line finder, or when a smaller, faster model appears.
 - **Still open:** speed (5.6 s a page on one M2 thread, 1.7 s at 2 CPUs on GitHub); the confidence map
   (100 − 10 × (100 − c)) rests on 22 training lines below 96: recheck on 1960s type.
 - **Next:** a checked text of 1932 type in the regression; the readers' comparison run in CI after each release (to
