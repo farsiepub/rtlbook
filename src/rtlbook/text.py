@@ -34,6 +34,7 @@ _HEH_ZWNJ_HAMZA = re.compile("ه\u200c+\u0654")
 TERMINAL = tuple(".!?؟:…»\"'")
 # Dialogue line: "سارا- ..." / "من-..." / "سارا با لبخند- ..." / "- ..." / screenplay "علی : ..."
 DIALOGUE = re.compile(r"^(?:[-–—ـ]|[\u0600-\u06FF\u200c]+(?: [\u0600-\u06FF\u200c]+){0,2}\s?(?:[-–—ـ]|:\s))")
+LISTED = re.compile(r"^[0-9۰-۹٠-٩]{1,3}\s?[-–—ـ]")  # an entry of a numbered list, set at the margin: "۱۷ - ..."
 # A verb's prefix می / نمی with a dash at the line's end: the word goes on on the next line (a break, never punctuation)
 BROKEN_PREFIX = re.compile(r"(?<![\u0600-\u06FF\u200c])(ن?می)\s*[-–—ـ]$")
 
@@ -151,6 +152,38 @@ def _line_pitch(pages: list[Page]) -> float | None:
     return statistics.median(gaps) if len(gaps) >= 20 else None
 
 
+INDENT = (0.02, 0.2)  # a paragraph's indent is between these shares of the text column's width...
+INDENT_NEAR = 0.3  # ...and the book's lines at it are within this share of the indent itself
+INDENT_LINES = 5  # a book has one when at least this many lines are at it...
+INDENT_SHARE = 0.5  # ...and this share of all its lines starting inside the column by INDENT...
+INDENT_CLEAR = 0.5  # ...and it stands clear of the margin: at half of it start at most this share as many (a ragged edge)
+
+
+def _starts_in(ln: Line, column: tuple[float, float] | None) -> float | None:
+    """How far inside its text column a line starts (from the right edge), as a share of the column's width."""
+    return (column[1] - ln.bbox[2]) / (column[1] - column[0]) if column and column[1] > column[0] else None
+
+
+def book_indent(pages: list[Page]) -> float | None:
+    """How far the book sets a paragraph's first line in, as a share of its text column's width, taken from the book
+    itself: the distance most of the lines that start inside the column share. None for a book that sets its
+    paragraphs otherwise (a blank line between them, no indent), or has too few lines to tell, and for one whose right
+    edge is ragged (handwriting): its lines start at every distance, with no gap between the margin and an indent."""
+    inside = []
+    for p in pages:
+        edges = _page_edges(p)
+        if edges:
+            inside += [d for ln in p.lines if (d := _starts_in(ln, edges)) is not None]
+    found = [d for d in inside if INDENT[0] <= d <= INDENT[1]]
+    if len(found) < INDENT_LINES:
+        return None
+    at = lambda x: [d for d in found if abs(d - x) <= INDENT_NEAR * x]
+    best = statistics.median(at(max(found, key=lambda x: len(at(x)))))
+    half = sum(abs(d - best / 2) <= INDENT_NEAR * best / 2 for d in inside)
+    enough = len(at(best)) >= max(INDENT_LINES, INDENT_SHARE * len(found))
+    return best if enough and half <= INDENT_CLEAR * len(at(best)) else None
+
+
 def _ends_sentence(text: str) -> bool:
     return re.sub(f"[{PRIVATE_USE}\\s]+$", "", text).endswith(TERMINAL)
 
@@ -260,10 +293,10 @@ def build_paragraphs(
 ) -> list[Paragraph]:
     """Join visual lines into paragraphs, across page breaks.
 
-    A line continues the previous one unless it starts a dialogue turn or a heading, or the
-    previous line ended a sentence without running to the left margin (RTL line end), or
-    there is an unusually large vertical gap (blank line) before it. Lines on sparse pages
-    (title, credits, contents) stand alone.
+    A line continues the previous one unless it is set in by the book's own indent (book_indent; in a book without
+    one, unless it reads as a dialogue turn: DIALOGUE), opens an entry of a numbered list (LISTED) or a heading, or the
+    previous line ended a sentence without running to the left margin (RTL line end), or there is an unusually large
+    vertical gap (blank line) before it. Lines on sparse pages (title, credits, contents) stand alone.
 
     Headings: "فصل" + ordinal, a short line in large type, a short numbered title ("۲ـ غلام")
     with space above it, or a short centred line sunk at the top of its page (headings.sunk_title). A large-type title
@@ -297,6 +330,7 @@ def build_paragraphs(
     prev_sparse = False
     comma_fix = replace(detect_comma_misreads(pages), latin=True) if ocr_fixes else CommaFix()
     pitch = _line_pitch(pages)
+    indent = book_indent(pages)
     headers = running_headers(pages)
     line_h = usual_line_height(pages) or 0
     heads = section_heads(pages, line_h)
@@ -368,6 +402,13 @@ def build_paragraphs(
             continues_heading = (
                 is_heading and cur is not None and cur.heading and gap is not None and gap < 1.5 * line_h
             )
+            turn = DIALOGUE.match(re.sub(f"^[{PRIVATE_USE}]+", "", text)) is not None
+            if indent and (inside := _starts_in(ln, column)) is not None:  # the print shows its paragraphs
+                opens = ((abs(inside - indent) <= INDENT_NEAR * indent or LISTED.match(text))
+                         and not (prev_box and _same_row(prev_box, ln.bbox))  # the rest of a line read in two pieces
+                         and (turn or not (prev_apart and _set_apart(ln, edges))))  # verse keeps its lines
+            else:
+                opens = turn and (not checked or _ends_sentence(prev_text))
             if is_verse:  # a line of verse: a stanza goes on, unless a gap taller than a line or a new page ends it
                 starts_new = (cur is None or not stanza or first_on_page or gap is None or gap > line_h)
             elif stanza and not continues_heading:
@@ -383,7 +424,7 @@ def build_paragraphs(
                 or cur.heading
                 or is_heading
                 or at_end or cur.end  # a line set against the end side: a paragraph of its own
-                or (DIALOGUE.match(re.sub(f"^[{PRIVATE_USE}]+", "", text)) and (not checked or _ends_sentence(prev_text)))
+                or opens
                 or (not prev_full and _ends_sentence(prev_text))
                 or (pitch and prev_top is not None and ln.bbox[1] - prev_top > 2.2 * pitch)
             )
