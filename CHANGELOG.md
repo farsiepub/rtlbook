@@ -14,6 +14,9 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
   has another line above it), and nothing wrong there; no new heading in eight other novels and stories. In a
   whole verse book (221 pages) it also took two opening invocations. Letters and words wrong as in 0.27.0. A title keeps its
   text as read.
+- **Title and author guessed better** (`frontmatter.py`). A line half as large again as the one above it is the title,
+  the name above it the author; a cover read badly gives way to a front page read surely; a name alone on the cover is
+  the author when a page after it gives a title by that name; the city of publication is neither.
 - **A scan's stamp is no longer text.** A mark at least 1.5 usual line heights high, about as wide as high, alone in
   its row and read with almost no confidence is left out, like slivers and specks. Buried Alive's round stamp was read
   as a nonsense word on 7 pages, whichever reader read them. A mark read as a digit stays (a large chapter number).

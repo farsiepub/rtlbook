@@ -561,6 +561,47 @@ def test_a_line_that_mentions_a_header_is_kept():
     assert "دیروز تا نیمه خوانده" in text and text.count("داستان دوم") == 1
 
 
+def test_the_title_is_the_much_larger_line_the_name_above_it_the_author():
+    from rtlbook.frontmatter import guess_title_author
+
+    cover = _book([_row("نام نویسنده", 200, h=90), _row("نام کتاب", 400, h=200)])
+    assert guess_title_author(cover) == ("نام کتاب", "نام نویسنده")
+    alike = _book([_row("نام کتاب", 200, h=100), _row("نام نویسنده", 400, h=120)])  # near one size: the top one
+    assert guess_title_author(alike) == ("نام کتاب", "نام نویسنده")
+
+
+def test_the_title_comes_from_the_front_page_read_best():
+    from rtlbook.frontmatter import guess_title_author
+    from rtlbook.model import Page
+
+    front = lambda *readings: [Page(n, "ocr", width=1000, height=1400, lines=[_row(text, 400, h=160, conf=conf)])
+                               for n, (text, conf) in enumerate(readings, 1)]
+    body = [Page(p.number + 3, "ocr", width=1000, height=1400, lines=p.lines) for p in _book([])[1:]]
+    assert guess_title_author(front(("نام کتاو", 29.0), ("نام کتاب", 98.0)) + body)[0] == "نام کتاب"  # a drawn cover
+    assert guess_title_author(front(("نام کتاو", 55.0), ("نام کتاب", 70.0)) + body)[0] == "نام کتاب"  # none is sure
+    assert guess_title_author(front(("نام کتاب", 85.0), ("نیمه عنوان", 98.0)) + body)[0] == "نام کتاب"  # the first sure one
+
+
+def test_the_city_of_publication_is_neither_title_nor_author():
+    from rtlbook.frontmatter import guess_title_author
+
+    for city in ("تهران", "تبریز ۱۳۴۲", "« مشهد »", "اصفهان - ۱۳۱۱"):
+        assert guess_title_author(_book([_row("نام کتاب", 300, h=160), _row(city, 520)])) == ("نام کتاب", None)
+    named = _book([_row("شب‌های تهران", 300, h=160), _row("نام تهرانی", 520)])  # in a title or a name: kept
+    assert guess_title_author(named) == ("شب‌های تهران", "نام تهرانی")
+
+
+def test_a_name_alone_on_the_cover_is_the_author_of_the_title_after_it():
+    from rtlbook.frontmatter import guess_title_author
+    from rtlbook.model import Page
+
+    page = lambda n, *lines: Page(n, "ocr", width=1000, height=1400, lines=list(lines))
+    name, title = _row("نام نویسنده", 300, h=160), _row("نام کتاب", 300, h=160)
+    body = [page(p.number + 3, *p.lines) for p in _book([])[1:]]
+    assert guess_title_author([page(1, name), page(2, title, _row("نام‌نویسنده", 520)), *body]) == ("نام کتاب", "نام‌نویسنده")
+    assert guess_title_author([page(1, title), page(2, _row("بخش یکم", 300, h=160), _row("نامی دیگر", 520)), *body]) == ("نام کتاب", None)
+
+
 def test_title_page_labels_and_pen_names():
     from rtlbook.frontmatter import guess_title_author
 
