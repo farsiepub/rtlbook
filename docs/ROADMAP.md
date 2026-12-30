@@ -175,6 +175,13 @@ Hedayat's *Neyrangestan*, third printing, Amir Kabir 1342 (1963): Commons' `Neyr
 73–75 and 174–188 have 56 notes, two carried over to the next page, and no verse. **Needs:** `book.json` to take several
 page ranges (one today). First its scan hosted and its text checked against the scan, each on the maintainer's yes.
 
+### Two more books scored by letters (after 0.28.0)
+Three Drops and Stray Dog, as Buried Alive is, with no new book or page: today the regression shows what changed in
+them, not whether it got better. **Checked text:** FarsiEPUB's corrected texts of the same scans, letters only: their
+spacing and punctuation came from this engine, so words and gaps aren't scored with them. Stray Dog's Wikisource text
+is of the same printing and could check spacing, but is CC BY-SA: a checker, never kept here. Three Drops' is of
+another printing.
+
 ### The regression by line (open, 2026-12-20)
 Compare `lines.json` instead of paragraphs, and report the lines that changed and at which step.
 
