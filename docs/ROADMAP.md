@@ -77,9 +77,8 @@ figures: [experiments](../experiments/README.md).
   repair, and stays. A half-space a model writes between two words is its reading mistake: counted against it on its
   own (half-spaces for spaces), with no rule to undo it.
   A third reader beside the two, Ketab OCR's v7 (Apache-2.0; `models/v7.onnx` at tag v1.8.1, SHA-256
-  `322291160d4137ac84399aef269410b11c4aa2afb4169f44c7ed7e3ab5415188`), gets a quick check first, on Buried Alive and
-  Golestan's five hand-marked pages, and is dropped if it's behind there. On 109 lines of the 1932 book (2026-12-14)
-  it got 13.5% of word gaps wrong, fa-0.1 5.2%.
+  `322291160d4137ac84399aef269410b11c4aa2afb4169f44c7ed7e3ab5415188`), gets a quick check first, on Buried Alive, and is
+  dropped if it's behind there. On 109 lines of the 1932 book (2026-12-14) it got 13.5% of word gaps wrong, fa-0.1 5.2%.
 - **Where the code doesn't keep to the aims yet:**
   - The comma, quote, parenthesis and note-number repairs (2 to 6 above) run on every reader's text, without a switch
     each.
@@ -143,8 +142,8 @@ the next; only word knowledge helps (`--words`).
 Compare `lines.json` instead of paragraphs, and report the lines that changed and at which step.
 
 ### Verse layout (phase 3)
-- **Golestan comes back as a test when couplets are supported:** out of the regression since 2026-12-29, as most of it
-  is verse.
+- **Golestan comes back as a test, in the regression and with its hand-marked note pages, when couplets are
+  supported:** out since 2026-12-29, as most of it is verse.
 - **Couplets stacked and stepped in prose** (Golestan): kept as lines, not paired; a prototype paired them but
   missed one on a framed page.
 - **A couplet's number in the margin** (a numbered Masnavi): read into its half-line, which then spans the gutter;
