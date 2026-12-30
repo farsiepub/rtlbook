@@ -8,7 +8,7 @@
 #               line finding and cutting included, which the saved pages can't show, against the last release in
 #               bench/releases/. More letters or words wrong in a scored book fails it; a slowdown is only reported
 #               (GitHub's processors vary too much to compare speed). Each book in its own job, side by side, then
-#               merged into one ocr-bench.json: both in .github/workflows/regression.yml, one box on the run's page.
+#               merged into one ocr-bench.json: both in .github/workflows/regress-books.yml, one box on the run's page.
 #               A book that already passed on the same code (build's `code`: every file but docs/, experiments/ and .md,
 #               bench/releases/ included) is not read again: its result is kept in GitHub's cache, which a branch, and
 #               a tag, finds from main. So a tag on a commit main has passed waits only for the build and the tests.
@@ -126,9 +126,9 @@ jobs:
       - name: Tests, the snapshot tests among them
         run: docker run --rm -v "$PWD":/app -w /app --entrypoint python rtlbook:dev -m pytest -q -p no:cacheprovider tests
 
-  regression: # the books side by side, then merged: one box on the run's page (.github/workflows/regression.yml)
+  regression: # the books side by side, then merged: one box on the run's page (.github/workflows/regress-books.yml)
     needs: build
-    uses: ./.github/workflows/regression.yml
+    uses: ./.github/workflows/regress-books.yml
     with:
       code: ${{ needs.build.outputs.code }}
       books: ${{ needs.build.outputs.books }}
