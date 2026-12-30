@@ -57,6 +57,11 @@ when to raise which number), `make` (targets: build, test, core, …).
   The same holds for what FarsiEPUB asks for: a feature goes in only when any user of the engine would use it (an
   option, an output, a documented behaviour), judged on RTLBook's own terms; what only FarsiEPUB's way of working
   needs stays on its side.
+- **Models are replaceable, and the engine doesn't do their job** (DESIGN.md §1, in full §3). Nothing outside a
+  finder's or reader's own adapter depends on which model it is (its name, confidence scale or habits). Letters, spaces and note
+  digits read wrong, or lines found wrong: look for a better model before writing a fix. A repair goes in only if it
+  helps across the regression books, names the model and the weakness it makes up for, and has its own switch; when a
+  model changes, measure each repair again and remove those that no longer help.
 - **Versions:** each version goes in `CHANGELOG.md`; docs and experiments need none. The version is
   only the tag, written into the image when it's built (no bump, no version commit). To release: date the version's
   section, commit and push; once main's CI passed on its code (the full regression is the green light; the dated section is docs, so the run

@@ -51,6 +51,33 @@ Each has its item under §4. Text clean-up, structure, the EPUB and validation h
   frame out, finds each half-line of close verse; on pages 30, 54, 76 with ParisaOCR, 0.36% letters and 4.3% gaps
   wrong, no line lost, 0.4–2 s a page. It would go in the finder slot with today's column gaps and rules; the default
   stays Tesseract's until a book's score says otherwise.
+- **Which repairs of the reading are still needed (planned, 2026-12-29; after the line-finder trial, with the finder
+  that wins):** the engine shouldn't make up for what a model should do. Each repair below is turned off alone and
+  measured with ParisaOCR's fa-0.1 and fa-0.2 on the regression books: letters, words and word gaps wrong, notes found
+  and linked. One that no longer helps may go; the newer model may replace today's if it does as well with fewer. No
+  new repair for one book or one model. Layout (titles, paragraphs, running heads, linking notes) isn't part of it.
+  1. Words run together split (`joined.py`).
+  2. Half-spaces made before endings and after prefixes (`halfspace.py`). Where the print sets a full space this is
+     today's spelling, the Persian profile's, and stays; only the half-spaces the reader got wrong count as a repair.
+  3. A whole book's commas read as » or ء (`detect_comma_misreads`; made for Tesseract).
+  4. A Latin comma between Persian words made ، (`_latin_to_persian_commas`).
+  5. A » that closes nothing made ، (`fix_unopened_guillemets`; made for Tesseract).
+  6. A closing parenthesis read as an opening one (`fix_mirrored_parens`).
+  7. A note's number misread: ه for ۵, ا for ۱, a stop, colon, comma or ۰ for its dash or none, numbers put back in
+     order (`split_notes`).
+  8. Letters unified (Arabic ی and ک, tatweel, the ezafe after heh), in the reader's own clean-up and again in the
+     engine's (`_canonical`, `normalize_letters`): is the second still needed?
+
+  Measured apart, since they set old print's typesetting right whatever the model: spaces before closing marks and
+  after « (`close_marks`), « repeated at each line, digits in one style. `--words` (a list deciding the reader's unsure
+  gaps) is off by default: measured on, not off.
+- **Where the code doesn't keep to DESIGN.md's two aims yet** (models replaceable; the engine doesn't do their job):
+  - The comma, quote, parenthesis and note-number repairs (3 to 7 above) run on every reader's text, without a switch
+    each.
+  - The engine's confidence scale is Tesseract's, and limits tuned to it are spread over the layout code (`layout.py`,
+    `headings.py`, `text.py`, `furniture.py`, `frontmatter.py`, `verse.py`).
+  - `--words` and its cache key ask for ParisaOCR by name (`pipeline.py`).
+  - Specks and slivers of Tesseract's line finding are dropped in the layout code (`layout.py`), not in its finder.
 - **Still open:** whether the clean-up fixes aimed at Tesseract (`»` for `،`, `!` read as `ا`) still fire on
   ParisaOCR's text; speed (5.6 s a page on one M2 thread, 1.7 s at 2 CPUs on GitHub); the confidence map
   (100 − 10 × (100 − c)) rests on 22 training lines below 96: recheck on 1960s type.

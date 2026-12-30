@@ -7,6 +7,11 @@ traps (text layers, Tesseract, ONNX export, epubcheck, Docker on macOS): `git sh
 
 ## 1. Goal
 
+RTLBook turns scans and PDFs of right-to-left books into good EPUBs by joining the best available models with an
+engine that understands books. Two aims hold it together (§3). **Models are replaceable:** a better line finder or
+reader can take the place of today's without changing the rest. **The engine doesn't do a model's job:** it works on
+the page and the book, and a weak reading is met first with a better model, not another repair.
+
 A PDF of a book in a right-to-left language becomes a clean, reflowable EPUB 3 for reading systems built on Readium
 (Thorium). Persian first; Arabic, Urdu and Hebrew later, as configuration where possible. Support grows one kind of
 document at a time, each measured before the next:
@@ -36,11 +41,23 @@ Each page is read once and cached in the work folder (`pages/`), keyed by the OC
 found and read the lines (names and versions); a re-run with other text or EPUB options takes seconds. The book's
 steps run in `book.py`, in the order drawn; `conversion.run` is `convert` without its CLI.
 
-**Independent of reader and language.** The engine improves whatever model reads the lines. A fix goes where its
-cause is: layout and typesetting in the engine; a language's letters, marks and spacing in its profile
-(`conversion.Language`); one model's misreadings in its reader (`readers.py`) or its training. Not all of it is there
-yet: Tesseract's comma repairs run on every reader's text, and Persian's letters and chapter words are in the shared
-clean-up.
+**Models are replaceable.** The line finder and the line reader each sit behind one small interface (`finders.Finder`:
+a page's image in, its lines' boxes out; `readers.py`: a line's image in, its text and confidence out). Either can be
+swapped, or a new version tried beside the old one, without touching the layout code or the other model. Only a
+model's own adapter knows which model it is: it names and versions it, puts its confidence on the engine's one scale,
+and handles its habits.
+
+**The engine doesn't do a model's job.** Reading (letters, spaces, half-spaces, note digits) is the reader's, finding
+lines the finder's. The engine does what needs the whole page or book: titles, paragraphs, running heads, notes linked
+to their marks, chapters. A language's spelling and typesetting conventions are its profile's
+(`conversion.Language`). When a model does badly, a better model is looked for first. A repair of its output is the
+exception, and it:
+- helps across the regression books, not on one;
+- says which weakness of which model it makes up for;
+- can be switched off on its own;
+- is measured again whenever a model changes, and removed when it no longer helps.
+
+Not all of today's code keeps to this yet: ROADMAP.md, "Readers and finders".
 
 ## 4. Stages
 
