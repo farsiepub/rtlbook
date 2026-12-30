@@ -39,7 +39,8 @@ def _small(lines: list[Line], line_h: float, pitch: float | None) -> bool:
 
 def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[int] = frozenset()) -> list[Line]:
     """The page's footnote block, or nothing. Its top is the lowest rule with lines below it (below the running
-    head's); without one, the topmost numbered line of the run of small lines at the page's foot. Lines in
+    head's); without one, the topmost numbered line of the run of small or closely set lines at the page's foot (a
+    finder whose boxes are grown around the ink gives small type nearly the text's height; its spacing stays). Lines in
     `furniture` (ids: a footer repeated on many pages) are no part of it, and no sign of one."""
     lines = sorted((ln for ln in page.lines if id(ln) not in furniture), key=_middle)
     rules = [r for r in page.rules if r[1] > NOTES_BELOW * page.height and any(_middle(ln) > r[3] for ln in lines)]
@@ -47,11 +48,14 @@ def foot(page: Page, line_h: float, pitch: float | None, furniture: frozenset[in
         rule = max(rules, key=lambda r: r[1])
         block = [ln for ln in lines if _middle(ln) > rule[3]]
     else:
-        run = []
-        for ln in reversed(lines):
-            if ln.bbox[3] - ln.bbox[1] > NOTE_TYPE * line_h:
+        run: list[Line] = []
+        for i in range(len(lines) - 1, -1, -1):
+            pair = lines[i:i + 2] if run else lines[-2:]  # the line and the one under it (the last: the one above)
+            step = pair[-1].bbox[1] - pair[0].bbox[1]
+            close = bool(pitch) and 0.3 * line_h < step <= NOTE_TYPE * pitch  # as _small's: not two halves of one row
+            if lines[i].bbox[3] - lines[i].bbox[1] > NOTE_TYPE * line_h and not close:
                 break
-            run.insert(0, ln)
+            run.insert(0, lines[i])
         numbered = [i for i, ln in enumerate(run) if NUMBERED.match(ln.text)]
         block = run[numbered[0]:] if numbered else []
     if not block or len(block) == len(lines):

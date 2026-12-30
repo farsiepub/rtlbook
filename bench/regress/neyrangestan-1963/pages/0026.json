@@ -1,0 +1,19 @@
+{
+ "number": 26,
+ "route": "ocr",
+ "width": 2175,
+ "height": 3150,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "seconds": 0,
+ "rules": [[272, 275, 1902, 282], [422, 363, 1907, 371]],
+ "lines": [
+  {"text": "دیباچه ۲۷", "bbox": [291, 279, 1181, 374], "conf": 98.0, "heading": false, "id": null},
+  {"text": "چون تقسیم بندی این مجموعه بطور مطلق صورت نمیگرفت", "bbox": [313, 406, 1716, 532], "conf": 100.0, "heading": false, "id": null},
+  {"text": "چنانکه ممکن بود اغلب این افکار در چندین جا تکرار بشود", "bbox": [314, 538, 1868, 640], "conf": 100.0, "heading": false, "id": null},
+  {"text": "از این رو برای احتراز از تکرار در آخر کتاب یک جدول", "bbox": [317, 659, 1874, 761], "conf": 100.0, "heading": false, "id": null},
+  {"text": "راهنما اضافه میکنیم تا پیدا کردن مطالب آن آسان بشود .", "bbox": [472, 774, 1881, 886], "conf": 99.0, "heading": false, "id": null},
+  {"text": "تهران - ۱۶ فروردین ۱۳۱۱", "bbox": [407, 915, 1052, 1014], "conf": 95.0, "heading": false, "id": null},
+  {"text": "ص . هدایت", "bbox": [608, 1014, 932, 1102], "conf": 94.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

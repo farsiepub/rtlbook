@@ -1,0 +1,29 @@
+{
+ "number": 31,
+ "route": "ocr",
+ "width": 2175,
+ "height": 3150,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": true, "crop": 0.0, "reader": "parisaocr", "revision": 2, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx", "tesseract_models": "7bad54865291"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "زن آبستن", "bbox": [887, 653, 1324, 791], "conf": 100.0, "heading": false, "id": null},
+  {"text": "چله بری - برای آبستن شدن آب چهار گوشه حمام را", "bbox": [298, 896, 1738, 994], "conf": 99.0, "heading": false, "id": null},
+  {"text": "گرفته در پوست تخم مرغ میکنند و بسرشان میریزند.", "bbox": [576, 1017, 1900, 1136], "conf": 100.0, "heading": false, "id": null},
+  {"text": "هنگام گرفتن خورشید یا ماه زن آبستن هر جای تن خود", "bbox": [300, 1145, 1742, 1267], "conf": 100.0, "heading": false, "id": null},
+  {"text": "را بخاراند همان نقطه تن بچه را ماه میگیرد .", "bbox": [777, 1283, 1900, 1381], "conf": 100.0, "heading": false, "id": null},
+  {"text": "زن آبستن که سیب را با گونه اش گاز بزند روی لپ", "bbox": [304, 1401, 1751, 1513], "conf": 100.0, "heading": false, "id": null},
+  {"text": "بچه اش چال میافتد .", "bbox": [1401, 1536, 1900, 1634], "conf": 100.0, "heading": false, "id": null},
+  {"text": "اگر خوراک خوشبو بپزند باید بزن آبستن کمی بدهند", "bbox": [304, 1650, 1748, 1765], "conf": 100.0, "heading": false, "id": null},
+  {"text": "و گرنه چشم بچه زاغ میشود و مشغول ذمهٔ او خواهند شد .", "bbox": [489, 1785, 1900, 1893], "conf": 97.0, "heading": false, "id": null},
+  {"text": "هر گاه زن آبستن بکسی نگاه بکند و در همان لحظه", "bbox": [301, 1906, 1748, 2015], "conf": 100.0, "heading": false, "id": null},
+  {"text": "بچه در زهدانش تکان بخورد ( رو بآن کس بجنبد ) بچه بشکل", "bbox": [307, 2041, 1900, 2139], "conf": 99.0, "heading": false, "id": null},
+  {"text": "آن شخص خواهد شد .", "bbox": [1336, 2159, 1904, 2264], "conf": 100.0, "heading": false, "id": null},
+  {"text": "در آذربایجان معتقدند که هر گاه زن آبستن خوراکی از", "bbox": [301, 2294, 1745, 2405], "conf": 100.0, "heading": false, "id": null},
+  {"text": "کسی بگیرد بچه اش بشکل آن کس خواهد شد باین جهت", "bbox": [304, 2415, 1901, 2537], "conf": 100.0, "heading": false, "id": null},
+  {"text": "باید از گرفتن خوراکی از اشخاص ناشناس پرهیز بکنند .", "bbox": [495, 2546, 1900, 2658], "conf": 100.0, "heading": false, "id": null},
+  {"text": "زن نه ماهه که از زیر قطار شتر رد بشود سرده ماه", "bbox": [307, 2681, 1748, 2783], "conf": 100.0, "heading": false, "id": null},
+  {"text": "خواهد زائید .", "bbox": [1534, 2805, 1903, 2907], "conf": 99.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

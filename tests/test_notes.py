@@ -52,6 +52,21 @@ def test_two_signs_of_three():
     assert find_notes(pages) == 0
 
 
+def test_notes_without_a_rule_are_known_by_their_spacing_when_their_boxes_are_as_high_as_the_texts():
+    def page(step, first="۱ - نسخه دیگر .", top=1000):
+        texts = (first, "۲ - کلمه دیگر", "که در نسخه نیست .", "مانند آن .")
+        foot = [_text(top + step * i, t) for i, t in enumerate(texts)]
+        return [_page(1, [_text(200 + 70 * i) for i in range(11)] + foot)] + \
+            [_page(n, [_text(200 + 70 * i) for i in range(13)]) for n in (2, 3)]
+
+    pages = page(52)  # a detector's grown boxes: small type as high as the text, set closer
+    assert find_notes(pages) == 1
+    assert len(pages[0].notes) == 4 and len(pages[0].lines) == 11
+    assert find_notes(page(70, top=970)) == 0  # the text's own spacing: a list in the text
+    pages = page(52, first="یک سطر دیگر")
+    assert find_notes(pages) == 1 and len(pages[0].notes) == 3  # from its first numbered line on
+
+
 def test_a_block_split_into_its_notes():
     from rtlbook.notes import split_notes
 

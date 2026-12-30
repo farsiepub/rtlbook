@@ -25,14 +25,20 @@ A title sunk at the top of its opening page becomes a heading, whatever its word
   collections (Buried Alive 2, Stray Dog 1, Three Drops 1) were cut into their lines, and are whole. So is the page The
   Blind Owl's text opens on, under a drawing, and its title there is now a heading.
 
+- **Notes under a broken rule are found by their spacing too** (`notes.foot`). Without a rule found above them, they
+  were known by their lines' height alone, and a detector's boxes are nearly as high for small type as for the text's.
+  In 38 pages of *Neyrangestan*, two pages' notes more; the regression's five books' notes are the same.
+- **The regression's books:** *Neyrangestan* (1963) joins for its footnotes, 38 pages; *The Blind Owl* (1936) leaves:
+  handwritten, it is unreadable with any finder.
 - **A scan's lines are found by a text detector,** PP-OCRv6 small (`ppocr.py`), instead of Tesseract's layout;
   `--finder tesseract` brings that back, and exported PDFs are read as before. Buried Alive: letters wrong 365 -> 323,
   words 2,078 -> 2,074, word gaps 1,097 -> 1,112; looked at against the scans, the changed lines of three books are
   closer to the print in 469 places and further in 285, mostly in spacing. Five titles in the regression's collections
   are read right that weren't, and a title in very large type is no longer taken for a picture (each finder now has
-  its own height limits). Lines on tilted and curved pages are no longer cut in pieces. Finding takes 0.33 s a page on one core, not
-  0.17, and a conversion with two page workers 814 MB, not 503. Known loss: 3 of 30 hand-marked note marks more go
-  unread: ParisaOCR misreads them in the new cuts. Scans are read again once.
+  its own height limits). Lines on tilted and curved pages are no longer cut in pieces. Finding takes 0.33 s a page on
+  one core, not 0.17, and a conversion with two page workers 814 MB, not 503. Known cost: ParisaOCR reads fewer note
+  marks from the new lines, so fewer notes are linked (33 of 56 in 38 pages of *Neyrangestan*, not 39); no note is
+  lost by it. Scans are read again once.
 - **Paragraphs start where the print sets a line in,** by the book's own indent, not where a line's words look like
   speech; a book without a clear indent goes by those words as before. Buried Alive, against its checked text: extra
   breaks 43 -> 25, missed 12 -> 15 (lines the print doesn't set in). Breaks also change in Three Drops, Stray Dog and

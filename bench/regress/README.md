@@ -6,7 +6,7 @@ goes in one of these places, not in a new one.
 
 | In a book's folder | What | Written by | Rule |
 |---|---|---|---|
-| `book.json` | Its PDF's place (`pdf`), the pages read (`pages`; all without it), its scan's address (`url`, `sha256`; `source`, where it came from, a record never fetched) its checked text (`reference`: a file in the folder, or an address) and its language (`language`, `fa` without it; the readers' comparison groups by it) | hand | The folder's name is the book's name. [Adding a book](#adding-a-book) |
+| `book.json` | Its PDF's place (`pdf`), the pages read (`pages`, one range or several: `22-41,73-75`; all without it), its scan's address (`url`, `sha256`; `source`, where it came from, a record never fetched) its checked text (`reference`: a file in the folder, or an address) and its language (`language`, `fa` without it; the readers' comparison groups by it) | hand | The folder's name is the book's name. [Adding a book](#adding-a-book) |
 | `baseline.json` | Counts, score and paragraph fingerprints, never the text | `make regress SAVE=1` | Saved only after its review ([Reviewing a change](#reviewing-a-change)) |
 | `reference.txt` | Its checked text, when it has one, with a `README.md` saying what it is and its numbers | hand, from a person's check | In git, never fetched. Public domain only |
 | `source.json`, `pages/NNNN.json` | Its saved pages: what `convert` would read from the PDF (name, page count, each page's kind, digest), and each page's OCR result, one text line to a line so a diff reads line by line | `make regress-pages` | For the snapshot tests and wherever there is no PDF. Public domain only, never edited by hand; no scan or PDF is kept here |
@@ -30,9 +30,9 @@ short story), each with its README; nothing of the regression's goes there.
 |---|---|---|---|---|---|
 | `tomorrow-2006` | فردا (Tomorrow), Sadegh Hedayat; a 2006 retyping, no editor (an exported PDF, not a scan) | all 11 | — | `tests/data/tomorrow/reference.txt` (since 2026-12-16; [README](tomorrow-2006/README.md)) | author d. 1951 |
 | `three-drops-1962` | سه قطره خون (Three Drops of Blood), Hedayat; 6th printing, Tehran 1341 (1962), Amir Kabir | all 177 | yes | — | author d. 1951; a reprint, no editor |
-| `blind-owl-1936` | بوف کور (The Blind Owl), Hedayat; first edition, Bombay 1315 (1936), handwritten | 1–40 | yes | — | author d. 1951; no editor |
 | `buried-alive-1963` | زنده بگور (Buried Alive), Hedayat; 6th printing, Tehran 1342 (1963), Amir Kabir | 9–126 | yes | [`reference.txt`](buried-alive-1963/README.md) | author d. 1951; a reprint, no editor |
 | `stray-dog-1963` | سگ ولگرد (Stray Dog), Hedayat; 7th printing, Tehran 1342 (1963), Amir Kabir | 9–167 | yes | — | author d. 1951; a reprint, no editor |
+| `neyrangestan-1963` | نیرنگستان (Neyrangestan), Hedayat; 3rd printing, Tehran 1342 (1963), Amir Kabir; for its footnotes: 56 on 30 pages, two running on to the next page | 22–41,73–75,174–188 | yes | — | author d. 1951; a reprint, no editor's text on these pages (looked at, 2026-12-30) |
 
 **Scan fetched:** the book has a public scan (`url`), so the full regression reads it from its PDF in CI; the others
 are read from their PDFs only here (`make regress`), and from their saved pages in the snapshot tests. A book with a
@@ -47,7 +47,7 @@ covers the same where it can. Its row above says what it covers. What each one c
 
 - **Time in CI**, by its pages when it is read from its PDF (about 2 seconds a page on CI's 2 CPUs; the regression
   job stops at 90 minutes).
-- **Size in git:** its saved pages are OCR text here (five books: 510 files, 3.5 MB), written again whenever the OCR
+- **Size in git:** its saved pages are OCR text here (five books: 522 files, 2.4 MB), written again whenever the OCR
   changes (`OCR_REVISION`).
 - **Looking:** one more book's changed paragraphs to read whenever the OCR changes.
 - **The public-domain check** above, before its pages are committed.

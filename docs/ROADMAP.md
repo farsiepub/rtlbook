@@ -58,15 +58,19 @@ figures: [experiments](../experiments/README.md).
   - Known weak spots, none blocking: a publisher's name in hand lettering, misread (Three Drops), an opening
     quotation mark before a dash read as a comma, some words split in two, a contents page's ditto marks kept in its
     entries.
+  - Known cost: fewer note marks read, so fewer notes linked (*Neyrangestan*: 33 of 56, 39 with Tesseract's lines); the
+    notes themselves are kept. Tighter cuts don't help ([trial](../experiments/fa.md#line-finders)).
 - **One path for every PDF (after 0.28.0):** exported PDFs through the line finder and reader, as scans are, unless
   that is clearly less accurate, or more than about twice as slow as Tesseract's whole page (being measured on
   *Tomorrow*). Inspect's fork (DESIGN.md §4.1) goes, and Tesseract leaves the engine entirely (about 50 MB, and one
   more program to keep up). Its script check is replaced by reading the same sampled pages: the alphabet written, the
   share of پ چ ژ گ, and confidence only as a warning ([trial](../experiments/fa.md#the-script-check)); first tried on
   new PDFs with the final finder, then in the whole converter. The Farsi word list taken from Tesseract's file
-  (`joined.py`) stays, as a plain file with its licence.
+  (`joined.py`) stays, as a plain file with its licence. **Condition:** before Tesseract leaves, *Neyrangestan*'s note
+  links are measured again: `--finder tesseract` is the only way to get more of them, and goes with it.
 - **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after
-  0.28.0, which doesn't wait for it. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and
+  0.28.0, which doesn't wait for it. First of all: the note marks each model reads in *Neyrangestan*, from PP-OCRv6's
+  lines. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and
   fa-0.2: letters, words and word gaps wrong, notes found and linked. One that no longer helps may go; the newer model
   may replace today's if it does as well with fewer. No new repair for one book or one model. Layout (titles,
   paragraphs, running heads, linking notes) isn't part of it.
@@ -168,12 +172,6 @@ The full regression records gaps wrong per book; a rise is a note. **Decide afte
 (with a reason to accept one) if it tracks real spacing changes; otherwise keep watching, or fail on spaces only.
 Seen: a 1977 children's book has 9.3% of gaps wrong (Buried Alive 4.5%), nearly all after a letter that doesn't join
 the next; only word knowledge helps (`--words`).
-
-### A footnote book for the regression (after 0.28.0)
-Hedayat's *Neyrangestan*, third printing, Amir Kabir 1342 (1963): Commons' `Neyrangestaan.pdf`, 202 pages, SHA-256
-`7c580dec752f52b395a80f185cc2de013a305f4d7f7b22754e599a254ff3dab9`, proofread on Persian Wikisource. PDF pages 22–41,
-73–75 and 174–188 have 56 notes, two carried over to the next page, and no verse. **Needs:** `book.json` to take several
-page ranges (one today). First its scan hosted and its text checked against the scan, each on the maintainer's yes.
 
 ### Two more books scored by letters (after 0.28.0)
 Three Drops and Stray Dog, as Buried Alive is, with no new book or page: today the regression shows what changed in
