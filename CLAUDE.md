@@ -4,10 +4,10 @@ rtlbook converts PDF books in right-to-left languages (Persian first) into EPUB 
 readers (such as Thorium); device formats (Kindle, Kobo) are out of scope. This repo is public.
 
 Where things are: `README.md` (the short version, how to release), `docs/USAGE.md` (every option and command),
-`bench/README.md` (how the engine is measured), `docs/DESIGN.md` (the engine today, short, with its diagram;
-earlier decisions in full: `git show 9fb3150:docs/HISTORY.md`, troubleshooting notes: `git show
-22c957e:docs/LESSONS.md`), `docs/ROADMAP.md` (plans, in FarsiEPUB's shared sections), `CHANGELOG.md` (versions,
-when to raise which number), `make` (targets: build, test, core, …).
+`bench/README.md` (how the engine is measured), `docs/DESIGN.md` (the engine today, short, with its diagram; earlier
+decisions in full: `git show 9fb3150:docs/HISTORY.md`, troubleshooting notes: `git show 22c957e:docs/LESSONS.md`),
+`docs/ROADMAP.md` (plans, in FarsiEPUB's shared sections), `experiments/` (what was tried, by language),
+`CHANGELOG.md` (versions, when to raise which number), `make` (targets: build, test, core, …).
 
 ## Running things
 - Everything runs in Docker: `make build`, then the `./rtlbook` wrapper, which sees only this folder, so inputs go in
@@ -30,7 +30,7 @@ when to raise which number), `make` (targets: build, test, core, …).
   saved pages in `bench/regress/<book>/`: after an OCR change, `make regress-pages` too, in the same commit. The
   full regression (the books with public scans, from their PDFs, a job each) runs in CI on every push, more letters
   or words wrong failing it (a slowdown only reported, as GitHub's processors vary); code it already passed on (a
-  release's tag) reuses that result (below); a push of docs only (docs/, .md files) runs no CI.
+  release's tag) reuses that result (below); a push of docs only (docs/, experiments/, .md files) runs no CI.
 - **A regression book** is one folder, `bench/regress/<book>/` (`bench/regress/README.md` says what is kept where): nothing of
   a book goes anywhere else in git.
 - **Saved pages** (`bench/regress/<book>/pages/`) and a book's checked text (`reference.txt` there) are book text in
@@ -43,13 +43,14 @@ when to raise which number), `make` (targets: build, test, core, …).
 - **A regression book's scan** is fetched from FarsiEPUB's copy of it, named by its SHA-256 (`url` and `sha256` in
   its `book.json`; `source`, where it came from, is a record and never fetched; DESIGN.md 4.10). A new book gets all
   three; the copy is put there from FarsiEPUB's repository, before its `book.json` names it.
-- Experiments go in `output/poc/<NN>-<name>/` (git-ignored); keep outcomes, with numbers, in the commit that
-  acts on them and a line in `DESIGN.md`, never citing those folders.
-- `DESIGN.md` says in a few lines a stage how the engine works now; a change's reasons and numbers go in its
-  commit message and `CHANGELOG.md`, and a line in `DESIGN.md` when they decide how it works. Plans go in
-  `ROADMAP.md` and move to `DESIGN.md` when shipped. Diagram: `docs/diagrams/diagrams.py`, `make diagrams`.
-  Both are public: no private service or library plans, no admin or visitor details; naming and linking FarsiEPUB
-  (RTLBook is its product) is fine.
+- Experiments run in `output/poc/<NN>-<name>/` (git-ignored, never cited); each outcome, dropped ones included, is a
+  short entry in `experiments/<language>.md` (`experiments/README.md` says what it holds), which `DESIGN.md` links to
+  where it explains why.
+- `DESIGN.md` says in a few lines a stage how the engine works now; a change's reasons and numbers go in its commit
+  message and `CHANGELOG.md`, and a line in `DESIGN.md` when they decide how it works. Plans go in `ROADMAP.md` and
+  move to `DESIGN.md` when shipped, or to `experiments/` when only tried. Diagram: `docs/diagrams/diagrams.py`, `make
+  diagrams`. Both are public: no private service or library plans, no admin or visitor details; naming and linking
+  FarsiEPUB (RTLBook is its product) is fine.
 - **General rules, not one book's.** The engine follows what print has in common (a standard typesetting
   convention, or a layout seen in more than one book), never one PDF's habit: a single book's quirks (its sign-off
   lines, an odd font, digits it misreads) are fixed for that book with `convert --corrections` on FarsiEPUB's side,

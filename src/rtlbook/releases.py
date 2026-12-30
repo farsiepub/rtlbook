@@ -592,30 +592,87 @@ def readers_part(records: list[dict]) -> str:
 DEFAULT_BAR, OTHER_BAR = "#2f6fb0", "#8c959f"  # the default reader's bar and the others': legible on light and dark
 
 
+def _svg(width: float, height: float, title: str, body: list[str], caption: list[str], style: str = "") -> str:
+    """A static SVG for GitHub's pages (no script, no page around it): the title, the body and the caption's lines
+    under it. Its text follows the viewer's light or dark scheme."""
+    foot = height - 10 - 18 * len(caption)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+           'font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">',
+           f"<style>text {{ fill: #1f2328 }} .label, .caption {{ fill: #59636e }}{style} @media (prefers-color-scheme: dark) "
+           "{ text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>",
+           f'<text x="0" y="18" font-size="14" font-weight="600">{esc(title)}</text>', *body]
+    out += [f'<text class="caption" x="0" y="{foot + 22 + 18 * k}" font-size="12">{esc(line)}</text>'
+            for k, line in enumerate(caption)]
+    return "\n".join(out + ["</svg>"]) + "\n"
+
+
+def _bar_row(label: str, v: float, shown: str, strong: bool, x: float, y: float, row: float, span: float, paint: str) -> list[str]:
+    """A bar's row, its top at y: the label left of x, the bar from zero at x, the value at its end."""
+    w = round(v * span, 1)
+    weight = ' font-weight="600"' if strong else ""
+    return [f'<text class="label" x="{x - 10}" y="{y + row / 2}" dy="0.35em" text-anchor="end"{weight}>'
+            f"{esc(label)}</text>",
+            f'<rect x="{x}" y="{y + 5}" width="{w}" height="{row - 10}" rx="2" {paint}/>',
+            f'<text x="{x + w + 6}" y="{y + row / 2}" dy="0.35em"{weight}>{esc(shown)}</text>']
+
+
 def chart(title: str, rows: list[tuple[str, float, bool]], show: Callable[[float], str], caption: list[str]) -> str:
-    """A static horizontal bar chart as SVG, for GitHub's pages (no script, no page around it): a bar a row (label,
-    value, whether it is the default reader's: drawn in colour, the others grey, its label in bold), the value at the
-    bar's end, the caption's lines under it. Its text follows the viewer's light or dark scheme."""
+    """A horizontal bar chart (_svg): a bar a row (label, value, whether it is the default reader's: drawn in colour,
+    the others grey, its label in bold), the value at the bar's end."""
     width, left, row, top = 680, 250, 28, 32
     span = (width - left - 80) / (max([v for _, v, _ in rows] + [0]) or 1)
     bottom = top + row * len(rows)
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{bottom + 10 + 18 * len(caption)}" '
-           'font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">',
-           "<style>text { fill: #1f2328 } .label, .caption { fill: #59636e } @media (prefers-color-scheme: dark) "
-           "{ text { fill: #e6edf3 } .label, .caption { fill: #9198a1 } }</style>",
-           f'<text x="0" y="18" font-size="14" font-weight="600">{esc(title)}</text>']
+    out = []
     for k, (label, v, default) in enumerate(rows):
-        y, w = top + row * k, round(v * span, 1)
-        weight = ' font-weight="600"' if default else ""
-        out += [f'<text class="label" x="{left - 10}" y="{y + row / 2}" dy="0.35em" text-anchor="end"{weight}>'
-                f"{esc(label)}</text>",
-                f'<rect x="{left}" y="{y + 5}" width="{w}" height="{row - 10}" rx="2" '
-                f'fill="{DEFAULT_BAR if default else OTHER_BAR}"/>',
-                f'<text x="{left + w + 6}" y="{y + row / 2}" dy="0.35em"{weight}>{esc(show(v))}</text>']
+        out += _bar_row(label, v, show(v), default, left, top + row * k, row, span,
+                        f'fill="{DEFAULT_BAR if default else OTHER_BAR}"')
     out.append(f'<line x1="{left}" x2="{left}" y1="{top}" y2="{bottom}" stroke="#8c959f"/>')
-    out += [f'<text class="caption" x="0" y="{bottom + 22 + 18 * k}" font-size="12">{esc(line)}</text>'
-            for k, line in enumerate(caption)]
-    return "\n".join(out + ["</svg>"]) + "\n"
+    return _svg(width, bottom + 10 + 18 * len(caption), title, out, caption)
+
+
+@dataclass(frozen=True)
+class Panel:
+    """A small bar chart beside others (panels), one measure with its own scale from zero."""
+
+    title: str  # the measure, and whether lower or higher is better
+    groups: list[tuple[str, list[tuple[str, float]]]]  # (its name, "" for none; its rows: a model and its value)
+    show: str = "{:,}"  # a value as written at its bar's end
+    top: float | None = None  # the scale's end, when panels of one measure share it
+
+
+def panels(title: str, found: list[Panel], today: str, colours: dict[str, tuple[str, str]], caption: list[str],
+           columns: int = 2, label: int = 130, width: int = 900) -> str:
+    """Bar charts side by side (_svg), for an experiment's page (experiments/charts/charts.py): `today`, the model in use
+    for this job, in the engine's blue and bold, the others each in its own colour (light, dark), grey without one. Every
+    bar has its model's name beside it and its value at its end, so nothing is told by colour alone."""
+    row, gap, down, head, apart = 24, 72, 40, 34, 16  # a bar's row; between panels, across and down; a panel's title; groups
+    each = (width - gap * (columns - 1)) / columns
+    height = lambda p: head + sum(row * len(rows) + (22 if name else 0) for name, rows in p.groups) + apart * (len(p.groups) - 1)
+    out, y = [], 52
+    for at in range(0, len(found), columns):
+        line = found[at:at + columns]
+        for c, p in enumerate(line):
+            x0 = round(c * (each + gap), 1)
+            x, top = x0 + label, y + head
+            span = (each - label - 62) / (p.top or max(v for _, rows in p.groups for _, v in rows) or 1)
+            out.append(f'<text x="{x0}" y="{y + 14}" font-weight="600">{esc(p.title)}</text>')
+            for name, rows in p.groups:
+                if name:
+                    out.append(f'<text class="label" x="{x0}" y="{top + 15}" font-size="12">{esc(name)}</text>')
+                    top += 22
+                for k, (model, v) in enumerate(rows):
+                    paint = (f'fill="{DEFAULT_BAR}"' if model == today else
+                             f'class="c{list(colours).index(model)}"' if model in colours else f'fill="{OTHER_BAR}"')
+                    out += _bar_row(model, v, p.show.format(v), model == today, x, top + row * k, row, span, paint)
+                out.append(f'<line x1="{x}" x2="{x}" y1="{top}" y2="{top + row * len(rows)}" stroke="#8c959f"/>')
+                top += row * len(rows) + apart
+        y += max(map(height, line)) + down
+    used = [(k, pair) for k, (model, pair) in enumerate(colours.items())
+            if model != today and any(model == m for p in found for _, rows in p.groups for m, _ in rows)]
+    style = "".join(f" .c{k} {{ fill: {light} }}" for k, (light, _) in used)
+    dark = "".join(f" .c{k} {{ fill: {d} }}" for k, (_, d) in used)
+    return _svg(width, y - 8 + 18 * len(caption), title, out, caption,
+                style + (f" @media (prefers-color-scheme: dark) {{{dark} }}" if dark else ""))
 
 
 CHARTS = [(0, "letters-wrong", lambda v: f"{v:.2f}%"), (1, "words-wrong", lambda v: f"{v:.1f}%"),

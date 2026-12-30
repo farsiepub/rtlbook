@@ -1,10 +1,10 @@
 # rtlbook roadmap
 
 What isn't built yet; [DESIGN.md](DESIGN.md) says what is. When an item ships it goes into DESIGN.md in a few lines
-and into [CHANGELOG.md](../CHANGELOG.md), and leaves this file. Engine
-only. The sections follow FarsiEPUB's shared pattern (Vision · Where it stands · Now · Next · Later · Open decisions);
-[FarsiEPUB](https://farsiepub.org), which builds its library and converter on this engine, sets the order of work.
-Before this layout (2026-11-19): `git show 53c4483:docs/ROADMAP.md`.
+and into [CHANGELOG.md](../CHANGELOG.md), and leaves this file; one only tried goes into
+[experiments](../experiments/README.md). Engine only. The sections follow FarsiEPUB's shared pattern (Vision · Where
+it stands · Now · Next · Later · Open decisions); [FarsiEPUB](https://farsiepub.org), which builds its library and
+converter on this engine, sets the order of work. Before this layout (2026-11-19): `git show 53c4483:docs/ROADMAP.md`.
 
 ## 1. Vision
 
@@ -48,22 +48,19 @@ Where the engine is weakest, in the order to work on it (2026-12-16; none is a r
 Each has its item under §4. Text clean-up, structure, the EPUB and validation hold up.
 
 ### Replaceable models, and an engine that leaves reading to them
-The work that follows from the two aims (§1), in this order, each step measured alone on the regression's books. Prose,
-titles, notes and their marks, lines lost, time and memory decide; verse and couplets, not fully supported yet, are
-reported apart and decide nothing, unless a change makes them much worse (2026-12-29):
-- **The line finder (on trial):** Tesseract's layout against PP-OCRv5 mobile and PP-OCRv6 small, with the same reader
-  and margins, on tilted, curved and close-set verse pages too. Measured so far (2026-12-14): v5 mobile (Ketab OCR's
-  detector, ONNX, 4.8 MB, Apache-2.0) gives one clean box a printed line (1932 book: 24 lines where Tesseract gives
-  31–45), leaves a page frame out, finds each half-line of close verse; on pages 30, 54, 76 with ParisaOCR, 0.36%
-  letters and 4.3% gaps wrong, no line lost, 0.4–2 s a page. The default stays Tesseract's until whole books say
-  otherwise; a finder that wins may also make its repairs unneeded.
+The work that follows from the two aims (§1), in this order, each step measured alone on the regression's books.
+Prose, titles, notes and their marks, lines lost, time and memory decide; verse and couplets, not fully supported yet,
+are reported apart and decide nothing, unless a change makes them much worse (2026-12-29). What was tried, with its
+figures: [experiments](../experiments/README.md).
+- **The line finder:** choose between Tesseract's layout and PP-OCRv6 small
+  ([trial](../experiments/fa.md#line-finders)); a detector that wins may also make Tesseract's repairs unneeded.
 - **The margins around a line cut out for reading,** with the finder that wins: today a fixed 8 and 12 pixels, set
   with Tesseract's boxes; to try, a share of the page's line height, the neighbouring lines painted out.
-- **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder and margins chosen. Each
-  repair below is turned off alone and measured with ParisaOCR's fa-0.1 and fa-0.2: letters, words and word gaps
-  wrong, notes found and linked. One that no longer helps may go; the newer model may replace today's if it does as
-  well with fewer. No new repair for one book or one model. Layout (titles, paragraphs, running heads, linking notes)
-  isn't part of it.
+- **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder and margins chosen; all of
+  it after 0.28.0, which doesn't wait for it. Each repair below is turned off alone and measured with ParisaOCR's
+  fa-0.1 and fa-0.2: letters, words and word gaps wrong, notes found and linked. One that no longer helps may go; the
+  newer model may replace today's if it does as well with fewer. No new repair for one book or one model. Layout
+  (titles, paragraphs, running heads, linking notes) isn't part of it.
   1. Words run together split (`joined.py`).
   2. A whole book's commas read as » or ء (`detect_comma_misreads`; made for Tesseract).
   3. A Latin comma between Persian words made ، (`_latin_to_persian_commas`).
@@ -84,9 +81,7 @@ reported apart and decide nothing, unless a change makes them much worse (2026-1
   `322291160d4137ac84399aef269410b11c4aa2afb4169f44c7ed7e3ab5415188`), gets a quick check first, on Buried Alive and
   Golestan's five hand-marked pages, and is dropped if it's behind there. On 109 lines of the 1932 book (2026-12-14)
   it got 13.5% of word gaps wrong, fa-0.1 5.2%.
-- **Decided: the reader stays ParisaOCR fa-0.1 (2026-12-29).** fa-0.2 reads five times faster but joins words: 2,178
-  words wrong on Buried Alive against 2,085, with a word list 2,091 against 1,996; the full regression would fail it.
-  Look again after the line-finder trial, or when a new ParisaOCR model comes out.
+  PG-OCR Persian v1 (`loay/pg-ocr-persian-v1`, revision `5d74f08f`, Apache-2.0) gets the same quick check.
 - **Where the code doesn't keep to the aims yet:**
   - The comma, quote, parenthesis and note-number repairs (2 to 6 above) run on every reader's text, without a switch
     each.
@@ -97,9 +92,6 @@ reported apart and decide nothing, unless a change makes them much worse (2026-1
   - A gap between columns counts when it lines up on 20% of the page's lines (`MIN_GUTTER_SHARE`, `ocr.py`), a share
     set on Tesseract's lines; a finder that cuts a page into more or fewer lines moves it (on Golestan's pages 30–60
     it leaves 27 couplets joined that a detector's lines would part).
-- **Not used: a layout model (2026-12-14).** Ketab OCR's, which marks headings, notes, pictures and tables: 172 MB, 2–6
-  s a page, and no better than the engine's rules on notes or couplets; titles and running heads weren't measured. Look
-  again if titles or notes are still a main weakness after the line finder, or when a smaller, faster model appears.
 - **Still open:** speed (5.6 s a page on one M2 thread, 1.7 s at 2 CPUs on GitHub); the confidence map
   (100 − 10 × (100 − c)) rests on 22 training lines below 96: recheck on 1960s type.
 - **Next:** a checked text of 1932 type in the regression; the readers' comparison run in CI after each release (to

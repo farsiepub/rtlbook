@@ -46,6 +46,7 @@ a page's image in, its lines' boxes out; `readers.py`: a line's image in, its te
 swapped, or a new version tried beside the old one, without touching the layout code or the other model. Only a
 model's own adapter knows which model it is: it names and versions it, puts its confidence on the engine's one scale,
 and handles its habits.
+A model is chosen on its results and used on its own licence (Apache-2.0 or as open) (2026-12-29).
 
 **The engine doesn't do a model's job.** Reading (letters, spaces, half-spaces, note digits) is the reader's, finding
 lines the finder's. The engine does what needs the whole page or book: titles, paragraphs, running heads, notes linked
@@ -86,7 +87,7 @@ Grayscale and Otsu binarization; optional edge crop.
 Two slots: a **finder** finds a scan's lines (Tesseract's layout) and a **reader** reads each line cut out alone
 (ParisaOCR, run with ONNX Runtime; its confidence put on Tesseract's scale). Exported PDFs are read as whole pages by
 Tesseract 5 (`fas`). Pages are read in parallel, on the CPUs the container may use. Other readers (Ketab OCR, Bina)
-are compared in their own image, never shipped.
+are compared in their own image, never shipped. Why these: [experiments](../experiments/README.md).
 
 ### 4.6 Document model
 ```
