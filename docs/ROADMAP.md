@@ -52,8 +52,8 @@ The work that follows from the two aims (§1), in this order, each step measured
 Prose, titles, notes and their marks, lines lost, time and memory decide; verse and couplets, not fully supported yet,
 are reported apart and decide nothing, unless a change makes them much worse (2026-12-29). What was tried, with its
 figures: [experiments](../experiments/README.md).
-- **The line finder:** build PP-OCRv6 small into the engine, Tesseract asked where it finds no line; the full
-  regression in CI decides ([trial](../experiments/fa.md#line-finders)). If it goes in, Tesseract's repairs may be
+- **The line finder:** PP-OCRv6 small is built in (DESIGN.md §4.5); the full regression in CI decides whether it stays
+  ([trial](../experiments/fa.md#line-finders)). If it does, Tesseract's repairs may be
   unneeded. The margins around a line stay as they are ([trial](../experiments/fa.md#margins-around-a-line)).
 - **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after
   0.28.0, which doesn't wait for it. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and

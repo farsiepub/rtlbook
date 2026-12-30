@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Callable
 
-from rtlbook import __version__, pdf, script
+from rtlbook import __version__, finders, pdf, script
 from rtlbook.doctype import PageKind, confidence_message, document_type, page_kind
 
 if TYPE_CHECKING:
@@ -77,7 +77,7 @@ class Settings:
     check_script: bool = True
     reader: str = "auto"
     scan_reader: str = "parisaocr"
-    finder: str = "tesseract"
+    finder: str = finders.DEFAULT
     split_joined: bool = True
     half_spaces: bool = True
     back_page: BackPage | None = None

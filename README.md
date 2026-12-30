@@ -189,7 +189,10 @@ and release the next version (`make github-release V=0.6.0` if only the Release'
   · [Parastoo](https://github.com/rastikerdar/parastoo-font) font by Saber Rastikerdar (SIL OFL 1.1),
   embedded in the EPUBs · [Lilak](https://github.com/b00f/lilak), a Persian spelling dictionary by Mostafa Sedaghat
   Joo (Apache-2.0), whose word list splits joined words · [ParisaOCR](https://github.com/givia/ParisaOCR) by Ali
-  Javadi (Apache-2.0), whose recognition model reads scans, run by [ONNX Runtime](https://onnxruntime.ai/) (MIT) ·
+  Javadi (Apache-2.0), whose recognition model reads scans, and [PP-OCRv6](https://github.com/PaddlePaddle/PaddleOCR) by
+  the PaddlePaddle Authors (Apache-2.0), in [RapidOCR](https://github.com/RapidAI/RapidOCR)'s ONNX file (Apache-2.0),
+  whose text detector finds their lines, both run by [ONNX Runtime](https://onnxruntime.ai/) (MIT) · [OpenCV](https://opencv.org/)
+  (Apache-2.0) and [pyclipper](https://github.com/fonttools/pyclipper) (MIT), which turn the detector's map into boxes ·
   [Kraken](https://github.com/mittagessen/kraken) by Benjamin Kiessling (Apache-2.0), whose bidi algorithm puts
   ParisaOCR's output in reading order.
 - **Models:** used under their own open licenses. What they were trained on isn't always fully known; if you find
@@ -202,7 +205,7 @@ RTLBook and FarsiEPUB and their logos are not part of the license: all rights re
 don't use the names or logos for your own product or fork. [BRAND.md](BRAND.md) says how they may be used.
 
 The public-domain ground-truth texts in `tests/data/` are not ours and not covered by the
-license (see the README in each folder). The tools RTLBook runs (Tesseract and its models, ParisaOCR's model,
-ONNX Runtime, epubcheck), the Parastoo font and Lilak's word list keep their own licenses; none of them is stored in
+license (see the README in each folder). The tools RTLBook runs (Tesseract and its models, PP-OCRv6's and
+ParisaOCR's models, ONNX Runtime, OpenCV, epubcheck), the Parastoo font and Lilak's word list keep their own licenses; none of them is stored in
 this repository, and the published image carries each one's license ([docs/USAGE.md](docs/USAGE.md#the-published-image)). `src/rtlbook/bidi/` is Kraken's code with tables from Unicode's data, and `readers.py` follows
 ParisaOCR's code for its model: see [NOTICE](NOTICE).

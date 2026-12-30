@@ -175,9 +175,10 @@ def test_a_page_is_read_through_a_finder_registered_in_the_slot(monkeypatch):
     assert [ln.text for ln in pl.read_lines(gray, binarized, key)] == ["190x40", "290x40"]
 
 
-def test_the_default_finder_keeps_the_cache_keys_of_before(monkeypatch):
-    """The default finder adds no key to the cache's, and the engine's names come out as they did before the finder
-    slot (v0.19.0); only the OCR's revision changed since (2: the lines Tesseract's layout lost found again)."""
+def test_the_cache_keys_whole_pages_keep_and_a_scans_name_its_finder(monkeypatch):
+    """Whole pages read by Tesseract keep the keys they had before the finder slot (v0.19.0), but for the OCR's revision
+    (2: the lines Tesseract's layout lost found again), so none is read again when a scan's default finder changes; a
+    line reader's pages name the finder, which adds its setting only when it isn't the default."""
     import rtlbook.pipeline as pl
     from rtlbook import ocr, readers
 
@@ -188,10 +189,14 @@ def test_the_default_finder_keeps_the_cache_keys_of_before(monkeypatch):
               "lines_found_by": "tesseract 5.3.0 fas", "tesseract_models": "7bad54865291"}
     assert pl.cache_key(pl.OcrSettings()) == {**before, "reader": "page",
                                                "read_by": "tesseract 5.3.0 fas, whole pages"}
-    assert pl.cache_key(pl.OcrSettings(reader="tesseract")) == {**before, "reader": "tesseract",
+    detector = {**before, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0), tesseract 5.3.0 fas on a page it "
+                                            "finds no line on"}
+    assert pl.cache_key(pl.OcrSettings(reader="tesseract")) == {**detector, "reader": "tesseract",
                                                                 "read_by": "tesseract 5.3.0 fas"}
-    assert pl.cache_key(pl.OcrSettings(reader="parisaocr")) == {**before, "reader": "parisaocr",
+    assert pl.cache_key(pl.OcrSettings(reader="parisaocr")) == {**detector, "reader": "parisaocr",
                                                                 "read_by": "parisaocr fa-0.1 onnx"}
+    assert pl.cache_key(pl.OcrSettings(reader="parisaocr", finder="tesseract")) == {
+        **before, "reader": "parisaocr", "finder": "tesseract", "read_by": "parisaocr fa-0.1 onnx"}
     assert pl.cache_key(pl.OcrSettings(reader="page", finder="other")) == pl.cache_key(pl.OcrSettings())
 
 

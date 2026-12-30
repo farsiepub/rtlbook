@@ -1,6 +1,6 @@
 """Line finders: a page's image in, its printed lines out, each a box (and its words' boxes where the finder gives
-them), for a line reader (readers.py) to read one by one (`pipeline.read_lines`). `convert --finder` picks one;
-Tesseract's layout analysis is the only one yet (DESIGN.md §3)."""
+them), for a line reader (readers.py) to read one by one (`pipeline.read_lines`). `convert --finder` picks one:
+PP-OCRv6 small (ppocr.py), or Tesseract's layout analysis, here (DESIGN.md §3)."""
 
 from __future__ import annotations
 
@@ -226,8 +226,24 @@ class Tesseract:
         return [FoundLine(_box(words), tuple((w.x0, w.y0, w.x1, w.y1) for w in words)) for words in found]
 
 
-DEFAULT = "tesseract"
+class PPOCRv6Small:
+    """PP-OCRv6 small (ppocr.Finder), imported only when used; it names itself without loading its model."""
+
+    def __new__(cls, lang: str = "fas", psm: int = 4) -> Finder:
+        from rtlbook import ppocr
+
+        return ppocr.Finder(lang, psm)
+
+    @staticmethod
+    def named(lang: str) -> str:
+        from rtlbook import ppocr
+
+        return ppocr.Finder.named(lang)
+
+
+DEFAULT = "ppocrv6-small"
 FINDERS = {  # each made for the book's OCR language(s) and Tesseract's page mode (--psm)
+    "ppocrv6-small": PPOCRv6Small,
     "tesseract": Tesseract,
 }
 

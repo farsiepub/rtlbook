@@ -30,7 +30,7 @@ Useful `convert` options:
 | `--min-line-conf 40` | Drop OCR lines below this confidence |
 | `--reader tesseract` | Read every PDF's lines with Tesseract: five times faster on a scan, many more letters wrong (default `auto`: a scan's lines by ParisaOCR, an exported PDF's whole pages by Tesseract; `page`: whole pages always) |
 | `--scan-reader tesseract` | With `--reader auto`: Tesseract for a scan's lines only |
-| `--finder tesseract` | What finds a scan's lines for the reader (so far the only one: Tesseract's layout analysis) |
+| `--finder tesseract` | Find a scan's lines with Tesseract's layout analysis (default `ppocrv6-small`: a text detector, Tesseract asked only for a page it finds no line on) |
 | `--no-split-joined` | Keep words run together as read (scans only; see below) |
 | `--verse` | A book of verse set flush right, one half-line a line: lines, stanzas and poem titles kept (see below) |
 | `--words FILE` | A word list that decides the gaps ParisaOCR is unsure of (scans only; see below) |
@@ -47,8 +47,8 @@ size for a book without chapters), `--no-embed-font`, `--no-check-script`, and t
 
 What `convert` does:
 - **OCRs every page**, exported PDFs too: the text stored in Persian PDFs is rarely usable (wrong character codes,
-  words in reversed order). A scan's lines are read by ParisaOCR's model (Tesseract finds them); an exported PDF's
-  pages by Tesseract.
+  words in reversed order). A scan's lines are found by PP-OCRv6's text detector and read by
+  ParisaOCR's model; an exported PDF's pages are read by Tesseract.
 - **Cleans up the text:** Persian letters and digits, commas misread as `»`/`ء`/`,`, mirrored parentheses, stray
   marks, running heads and watermarks.
 - **Splits words run together** in scans (`ورفتم` → `و رفتم`), using word lists (`joined_words_split` in
@@ -144,10 +144,12 @@ What the figures mean, and how the engine itself is measured from release to rel
 ## The published image
 
 What the image carries, each with its license beside it: rtlbook (Apache-2.0, `/app`), Tesseract's `tessdata_best`
-models (Apache-2.0, `/opt/tessdata`), ParisaOCR's model (Apache-2.0, `/opt/models/parisaocr`), Lilak's word list
-(Apache-2.0, `/opt/words`), the Parastoo font (SIL OFL 1.1, `/opt/fonts`), epubcheck and its libraries (BSD-3-Clause,
-MIT, MPL-2.0, W3C; `/opt/epubcheck/licenses`), Python packages (MIT, BSD, Apache-2.0, ISC), and Debian 12 packages
-(Tesseract, Leptonica, OpenJDK and the base system: Apache-2.0, BSD, GPL-2.0 with the Classpath exception, GPL and
-others; `/usr/share/doc/*/copyright`, their sources in Debian's archive).
+models (Apache-2.0, `/opt/tessdata`), PP-OCRv6 small (Apache-2.0, `/opt/models/ppocrv6-small`), ParisaOCR's model
+(Apache-2.0, `/opt/models/parisaocr`), Lilak's word list (Apache-2.0, `/opt/words`), the Parastoo font (SIL OFL 1.1,
+`/opt/fonts`), epubcheck and its libraries (BSD-3-Clause, MIT, MPL-2.0, W3C; `/opt/epubcheck/licenses`), Python
+packages (MIT, BSD, Apache-2.0, ISC; the libraries inside OpenCV's, FFmpeg's among them under LGPL-2.1, are listed in
+its `LICENSE-3RD-PARTY.txt`), and Debian 12 packages (Tesseract, Leptonica, OpenJDK and the base system: Apache-2.0,
+BSD, GPL-2.0 with the Classpath exception, GPL and others; `/usr/share/doc/*/copyright`, their sources in Debian's
+archive).
 
 A fork's first release makes the image a private package on GitHub: set it to public once, in the package's settings.

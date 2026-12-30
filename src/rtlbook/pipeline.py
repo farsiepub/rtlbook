@@ -104,7 +104,7 @@ def _word_list(path: str | None):
 
 def read_lines(gray, img, settings: dict, rule: tuple[int, int, int, int] | None = None,
                stages: dict | None = None) -> list[Line]:
-    """The line finder (Tesseract's layout analysis unless told otherwise) finds the lines on the page without reading
+    """The line finder (finders.DEFAULT unless told otherwise) finds the lines on the page without reading
     them; each line is cut from the unbinarized page with a little padding and read alone by the line reader. Specks,
     pictures and lines read as nothing are dropped (Tesseract reading the page drops them too: it finds no letters
     there). `stages` gets the seconds the finder took (find) and the reader (read)."""
@@ -159,8 +159,8 @@ def describe(settings: OcrSettings) -> dict[str, str]:
 def cache_key(settings: OcrSettings) -> dict:
     """What a page's OCR result depends on, kept in it: the settings, the engine's OCR_REVISION, and what found and
     read the lines (describe), with Tesseract's language models by their digest. A page read otherwise is read again.
-    The finder is named only when it isn't the default one, so the keys of pages read before there was a choice (and
-    the saved pages) still match; with PAGE there is none (Tesseract finds the lines it reads)."""
+    The finder's setting is there only when it isn't the default one (its name always is: describe); with PAGE there is
+    none (Tesseract finds the lines it reads)."""
     finder = {"finder": settings.finder} if settings.reader != PAGE and settings.finder != finders.DEFAULT else {}
     return {"route": "ocr", "dpi": settings.dpi, "lang": settings.lang, "psm": settings.psm,
             "binarize": settings.binarize, "crop": settings.crop, "reader": settings.reader, **finder,

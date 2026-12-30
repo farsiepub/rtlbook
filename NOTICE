@@ -17,8 +17,17 @@ It includes:
   ParisaOCR (https://github.com/givia/ParisaOCR), Copyright 2026 Ali Javadi, licensed under the Apache License,
   Version 2.0.
 
+- In src/rtlbook/ppocr.py, the settings ParisaOCR runs its line finder with (parisaocr/detectors.py, as above), and the
+  steps from a text detector's map to boxes after RapidOCR's (https://github.com/RapidAI/RapidOCR), Copyright (c) 2021
+  RapidOCR Authors, licensed under the Apache License, Version 2.0.
+
 The Parastoo font (copyright 2015 Saber Rastikerdar, SIL Open Font License 1.1) is embedded in every EPUB it makes.
 
 rtlbook's Docker image also contains ParisaOCR's recognition model as an ONNX file, made at build time
-(docker/parisaocr_onnx.py), with ParisaOCR's LICENSE and NOTICE beside it. Each of the image's other parts keeps its
-own license beside it: README.md, "The published image".
+(docker/parisaocr_onnx.py), with ParisaOCR's LICENSE and NOTICE beside it; and PP-OCRv6 small, the text detection
+model of PaddleOCR (https://github.com/PaddlePaddle/PaddleOCR), Copyright (c) 2016 PaddlePaddle Authors, in RapidOCR's
+ONNX file, both licensed under the Apache License, Version 2.0, unchanged, from ParisaOCR 0.8.0's package, with its
+LICENSE and NOTICE beside it. It runs OpenCV (Apache License, Version 2.0) from the opencv-python-headless package
+(MIT), whose other libraries, FFmpeg (LGPL 2.1) among them, are listed with their licenses in the package's
+LICENSE-3RD-PARTY.txt, and pyclipper (MIT, Copyright (c) 2015 Gregor Ratajc, Lukas Treyer, Maxime Chalton). Each of
+the image's other parts keeps its own license beside it: README.md, "The published image".
