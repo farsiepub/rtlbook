@@ -188,6 +188,10 @@ Compare `lines.json` instead of paragraphs, and report the lines that changed an
 - **Two book pages on one PDF page** (Divan of Parvin 2002): needs spreads split first.
 - **Chapter titles on a page of their own** (Bustan's باب): lines, not headings; one found twice.
 - A wide gap inside a verse line is sometimes split as a column gap.
+- **A half-line found as two boxes stays cut** when a short word's box overlaps the rest a little (`ppocr.rows`; an Arabic
+  book of verse, 4 pages of 21). Allowing an overlap up to a share of the line's height joined them (letters wrong 1.85 ->
+  1.48% there, no line changed on the regression's five books), but also joined couplets' margin numbers in a Masnavi.
+  Decide with the couplet evaluation.
 
 ### Ragged lines end paragraphs (open, 2026-11-14)
 In a typed PDF with unjustified lines, a short line ends a paragraph mid-sentence (10 of 25 in an 11-page story).
