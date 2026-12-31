@@ -90,11 +90,12 @@ Pages render at 300 DPI with `pypdfium2`.
 Grayscale and Otsu binarization; optional edge crop.
 
 ### 4.4 Layout and reading order
-- Lines are found by PP-OCRv6 small, a text detector, its boxes side by side joined into rows (`ppocr.py`).
-  On an exported PDF it doesn't see what is pale (a watermark over a line); on a scan's dark paper that would lose lines.
-  With `--finder tesseract` Tesseract's layout finds them (single column, `--psm 4`), and rows
-  of ink it lost are found again alone. With either, lines under a page's foot rule are found again, and two-column verse is split at wide gaps
-  that line up down the page.
+- **The model marks the text:** PP-OCRv6 small, a text detector, draws boxes around pieces of text and reads nothing.
+  On an exported PDF it isn't shown what is pale (a watermark over a line); on a scan's dark paper that would lose lines.
+  With `--finder tesseract` Tesseract's layout does it (single column, `--psm 4`), and rows of ink it lost are found
+  again alone.
+- **The engine makes them lines** (`ppocr.py`, `finders.py`): boxes side by side are joined into rows, two-column verse
+  is split at wide gaps that line up down the page, and lines under a page's foot rule are found again.
 - Slivers and specks (letters' tails, frame pieces) are dropped, and so is a mark taller than a line, about as wide as
   high, alone in its row and unreadable (a scan's stamp, a bit of a drawing); lines side by side read as one row, right to left.
 - Running heads and footers, also those that change by chapter, are left out, and a page's edge line read unsurely and
