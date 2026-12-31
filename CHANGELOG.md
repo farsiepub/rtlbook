@@ -4,7 +4,7 @@ rtlbook's versions, newest first. A version is a git tag `vX.Y.Z`, the number `r
 publishes the engine's image and puts it on GitHub's Releases page. A version's section here is its release's notes.
 When the version changes is at the end, under "Versions and releases"; how to release, in the README.
 
-## 0.29.0 (unreleased)
+## 0.29.0 (2026-12-30)
 Exported PDFs are read by the same kind of models as scans, and Farsi's own steps no longer run on books in other
 languages.
 
