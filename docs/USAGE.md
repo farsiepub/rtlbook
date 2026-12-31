@@ -29,7 +29,7 @@ Useful `convert` options:
 | `--drop-lines REGEX` | Remove watermark or banner lines |
 | `--min-line-conf 40` | Drop OCR lines below this confidence |
 | `--reader tesseract` | Read every PDF's lines with Tesseract: five times faster on a scan, many more letters wrong (default `auto`: lines by ParisaOCR, 0.1 for a scan and 0.2 for an exported PDF; `page`: Tesseract, whole pages, as exported PDFs in another language than Farsi are always read) |
-| `--scan-reader tesseract` | With `--reader auto`: Tesseract for a scan's lines only |
+| `--scan-reader tesseract` | With `--reader auto`: Tesseract for a scan's lines only (default `auto`: the language's own reader, today ParisaOCR for all) |
 | `--finder tesseract` | Find the lines with Tesseract's layout analysis (default `ppocrv6-small`, a text detector) |
 | `--no-split-joined` | Keep words run together as read (scans only; see below) |
 | `--verse` | A book of verse set flush right, one half-line a line: lines, stanzas and poem titles kept (see below) |

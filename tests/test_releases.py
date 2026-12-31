@@ -130,12 +130,11 @@ def test_the_farsi_readers_charts_are_svg_files_from_the_records_there(tmp_path)
 
 
 def test_the_default_reader_is_convert_s():
-    import dataclasses
-
     from rtlbook import conversion
+    from rtlbook.pipeline import reader_for
 
-    default = {f.name: f.default for f in dataclasses.fields(conversion.Settings)}["scan_reader"]
-    assert releases.DEFAULT_READER == default
+    default = conversion.Settings.scan_reader  # what convert passes when --scan-reader isn't given
+    assert releases.DEFAULT_READER == reader_for("auto", "scan", default, "fas")
 
 
 def test_where_the_time_goes_is_a_stacked_bar_a_run_from_the_records_that_have_it():

@@ -173,7 +173,7 @@ class ParisaOCR:
 
 
 class ParisaOCR02(ParisaOCR):
-    """ParisaOCR 0.8.0's reading model, 0.2 (Apache-2.0, Ali Javadi), an exported PDF's reader (pipeline.EXPORTED_READER;
+    """ParisaOCR 0.8.0's reading model, 0.2 (Apache-2.0, Ali Javadi), an exported PDF's reader (languages.py;
     scans keep 0.1): a CNN + transformer read by CTC, 5.8M parameters, 8-bit ONNX as its package ships it. Its own
     steps for a line (parisaocr/onnx_reader.py): grey, 64 pixels high, bilinear, ink 1, no margin added, at most 2400
     wide (a longer line is squeezed). It writes a real ZWNJ. Decoding, reading order and clean-up as 0.1's, the same

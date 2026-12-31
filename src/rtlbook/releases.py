@@ -16,6 +16,8 @@ import re
 from dataclasses import dataclass
 from typing import Callable
 
+from rtlbook import languages
+
 esc = html.escape
 
 
@@ -475,7 +477,7 @@ def page(records: list[dict], readers: list[dict] = ()) -> str:
 
 # Readers on the same books (regress.compare_readers' records, bench/readers/<reader>.json), a section a language
 
-DEFAULT_READER = "parisaocr"  # convert's own scan reader (--scan-reader), marked in the bars
+DEFAULT_READER = languages.rules("fas").scan_reader  # Farsi scans' own, marked in the bars
 LANGUAGES = {"fa": "Farsi", "ar": "Arabic"}  # a section's name; another code is shown as it is
 _gaps = lambda b: None if b.get("spacing_wrong") is None else 100 * b["spacing_wrong"]
 BARS = [

@@ -132,7 +132,7 @@ def convert(
     progress: Annotated[str, typer.Option(help="Progress output: bar, or json (one JSON line per event on stderr, for other programs)")] = "bar",
     check_script: Annotated[bool, typer.Option(help="Before OCR, check that a few pages are in the OCR language's script")] = True,
     reader: Annotated[str, typer.Option(help="How lines are read: auto (lines cut and read one by one by ParisaOCR: 0.1 for a scan, 0.2 for an exported PDF; an exported PDF in another language than Farsi: page), page (Tesseract reads whole pages in one call), or a line reader: parisaocr, tesseract")] = "auto",
-    scan_reader: Annotated[str, typer.Option(help="With --reader auto, the line reader for a scan's lines: parisaocr (fewer letters wrong) or tesseract (five times faster)")] = "parisaocr",
+    scan_reader: Annotated[str, typer.Option(help="With --reader auto, the line reader for a scan's lines: auto (the language's own: parisaocr), parisaocr (fewer letters wrong) or tesseract (five times faster)")] = "auto",
     finder: Annotated[str, typer.Option(help="What finds the lines a line reader reads: ppocrv6-small (a text detector) or tesseract (its layout analysis); not used when Tesseract reads whole pages")] = "ppocrv6-small",
     split_joined: Annotated[bool, typer.Option(help="Split words run together after a letter that never joins the next (Farsi scans; the image's word lists)")] = True,
     corrections: Annotated[Optional[Path], typer.Option(exists=True, dir_okay=False, help="A person's corrections of lines the engine read: a JSON list of {page, bbox, text, was}, the PDF's page and the line's box as in the work folder's pages/NNNN.json; each replaces its line's text (empty text drops the line; heading: true makes it a heading that starts a section; add: true puts a line where none was found); a corrected line is final (no words split, no half-spaces made, no misreads fixed); an entry matching no line stops the run")] = None,
@@ -159,7 +159,7 @@ def convert(
         console.print(f"[red]--cover {cover.name}: a PNG or JPEG image ({', '.join(COVER_TYPES)})[/]")
         raise typer.Exit(2)
     for option, value, names in (("--reader", reader, ["auto", PAGE, *readers.READERS]),  # before the OCR, any document
-                                 ("--scan-reader", scan_reader, list(readers.READERS)),
+                                 ("--scan-reader", scan_reader, ["auto", *readers.READERS]),
                                  ("--finder", finder, list(finders.FINDERS))):
         if value not in names:
             console.print(f"[red]{option} {value}: one of {', '.join(names)}[/]")

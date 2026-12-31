@@ -1,14 +1,34 @@
+import pytest
+
 from rtlbook.pipeline import PAGE, reader_for
 
 
 def test_reader_by_document_type():
     assert reader_for("auto", "scan") == "parisaocr"  # a scan's lines cut and read one by one
     assert reader_for("auto", "exported") == "parisaocr-02"  # an exported PDF's too
-    assert reader_for("auto", "exported", lang="ara") == PAGE  # not in Farsi: whole pages, by Tesseract
     assert reader_for(PAGE, "scan") == PAGE  # a choice given is kept
     assert reader_for("tesseract", "exported") == "tesseract"
     assert reader_for("auto", "scan", "tesseract") == "tesseract"  # --scan-reader: scans only
     assert reader_for("auto", "exported", "tesseract") == "parisaocr-02"
+
+
+@pytest.mark.parametrize("lang, scan, exported", [
+    ("fas", "parisaocr", "parisaocr-02"), ("fas+ara", "parisaocr", "parisaocr-02"),  # the first language's
+    ("ara", "parisaocr", PAGE), ("ara+fas", "parisaocr", PAGE), ("urd", "parisaocr", PAGE)])  # urd: not in the table
+def test_each_language_has_its_readers(lang, scan, exported):
+    assert reader_for("auto", "scan", lang=lang) == scan
+    assert reader_for("auto", "exported", lang=lang) == exported
+    assert reader_for("auto", "scan", "parisaocr", lang) == "parisaocr"  # named: kept, in any language
+    assert reader_for("auto", "scan", "tesseract", lang) == "tesseract"
+    assert reader_for("auto", "exported", "tesseract", lang) == exported
+    assert reader_for("tesseract", "scan", lang=lang) == "tesseract" and reader_for(PAGE, "scan", lang=lang) == PAGE
+
+
+def test_every_reader_in_the_table_exists():
+    from rtlbook import languages, readers
+
+    for r in (*languages.TABLE.values(), languages.rules("urd")):
+        assert {r.scan_reader, r.exported_reader} <= {PAGE, *readers.READERS}
 
 
 def test_a_cover_in_strips_is_the_whole_scan():

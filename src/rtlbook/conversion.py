@@ -61,7 +61,7 @@ class Settings:
     chunk_pages: int = 20
     check_script: bool = True
     reader: str = "auto"
-    scan_reader: str = "parisaocr"
+    scan_reader: str = "auto"  # the language's own (languages.py)
     finder: str = finders.DEFAULT
     split_joined: bool = True
     half_spaces: bool = True

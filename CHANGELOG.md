@@ -4,6 +4,11 @@ rtlbook's versions, newest first. A version is a git tag `vX.Y.Z`, the number `r
 publishes the engine's image and puts it on GitHub's Releases page. A version's section here is its release's notes.
 When the version changes is at the end, under "Versions and releases"; how to release, in the README.
 
+## Unreleased
+- **Each language's readers are in the language table** (`languages.py`), one for scans and one for exported PDFs.
+  `--scan-reader` (`conversion.Settings.scan_reader`) is now `auto` by default, the language's own; every book is read by
+  the same reader as before.
+
 ## 0.29.0 (2026-12-30)
 Exported PDFs are read by the same kind of models as scans, and Farsi's own steps no longer run on books in other
 languages.

@@ -13,13 +13,12 @@ from typing import Callable
 
 from rtlbook import finders, ocr, pdf, preprocess, readers
 from rtlbook.doctype import page_kind
-from rtlbook.languages import FARSI, Rules
+from rtlbook.languages import FARSI, PAGE, Rules, rules
 from rtlbook.model import Line, Page, Paragraph, Section
 
 _DOC = None  # the PDF, opened once per worker process
 _READERS: dict = {}  # line readers, made once per worker process
 _FINDERS: dict = {}  # line finders, the same
-PAGE = "page"  # the reader setting for whole pages read in Tesseract's one call
 LINE_PAD = (8, 12)  # pixels above and below, and at each end, around a cut line at 300 dpi (DESIGN.md §4.5)
 OCR_REVISION = 3  # raised by any change to what a page's OCR finds or reads, here, in finders, preprocess or ocr (a
                   # threshold, a constant, a step): every cached and saved page is read again (DESIGN.md §3). A new
@@ -139,19 +138,16 @@ def read_lines(gray, img, settings: dict, rule: tuple[int, int, int, int] | None
 
 
 PARISAOCR = ("parisaocr", "parisaocr-02")
-EXPORTED_READER = "parisaocr-02"  # an exported Farsi PDF's
 
 
-def reader_for(choice: str, document: str, scan_reader: str = "parisaocr", lang: str = "fas") -> str:
-    """The reader setting for --reader `choice` ("auto", PAGE or a line reader) and the document type: auto reads a
-    scan's lines one by one with `scan_reader` (--scan-reader; ParisaOCR by default: on old print a tenth of
-    Tesseract's letters wrong, five times slower) and an exported PDF's with ParisaOCR 0.2 (a third of Tesseract's
-    letters wrong, as fast), but in another language than Farsi, which it can't read, its whole pages with Tesseract."""
+def reader_for(choice: str, document: str, scan_reader: str = "auto", lang: str = "fas") -> str:
+    """The reader setting for --reader `choice` ("auto", PAGE or a line reader) and the document type: auto is the
+    language's own reader for that type (languages.py), or for a scan `scan_reader`, when --scan-reader names one."""
     if choice != "auto":
         return choice
     if document == "scan":
-        return scan_reader
-    return EXPORTED_READER if lang.split("+")[0] == "fas" else PAGE
+        return rules(lang).scan_reader if scan_reader == "auto" else scan_reader
+    return rules(lang).exported_reader
 
 
 def describe(settings: OcrSettings) -> dict[str, str]:

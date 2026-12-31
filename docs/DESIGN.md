@@ -62,12 +62,15 @@ for first. A repair of its output is the exception, and it:
 
 Not all of today's code keeps to this yet: ROADMAP.md, "Replaceable models".
 
-**The language is settled once.** After inspecting the PDF, `convert` looks up `--lang` in one table (`languages.py`)
-and hands its rules to every step after the reading. A step asks what to do, never which language it is; a language
-not in the table has all of these off, and the EPUB's words in English:
+**The language is settled once.** After inspecting the PDF, `convert` looks up `--lang` in one table (`languages.py`),
+reads the book with the language's readers unless told otherwise, and hands its rules to every step after the reading.
+A step asks what to do, never which language it is. A language not in the table has the readers Arabic has today, all
+the steps off, and the EPUB's words in English:
 
 | Rule | Turns on | Farsi | Arabic |
 |---|---|---|---|
+| `scan_reader` | What reads a scan | ParisaOCR fa-0.1 | the same, until it has its own |
+| `exported_reader` | What reads an exported PDF | ParisaOCR fa-0.2 | Tesseract, whole pages |
 | `letters` | Persian letters and digits, one ezafe form, no tatweel | on | – |
 | `repairs` | Commas misread, letters read for digits, chapter words mended | on | – |
 | `spacing` | Joined words split, half-spaces, a verb broken after می- | on | – |
