@@ -13,15 +13,16 @@ from collections import Counter
 
 from rtlbook import evaluate
 from rtlbook.chars import ZWNJ
+from rtlbook.languages import FARSI, Rules
 
 
-def _gapped(text: str) -> tuple[str, list[str]]:
+def _gapped(text: str, rules: Rules = FARSI) -> tuple[str, list[str]]:
     """The text's letters (evaluate's normalization) and what follows each: "" (joined), "half" or "space"."""
     letters, gaps = "", []
     for word in text.split():
         first = True
         for part in word.split(ZWNJ):
-            if not (ls := "".join(evaluate.words(part))):
+            if not (ls := "".join(evaluate.words(part, rules=rules))):
                 continue
             if gaps:
                 gaps[-1] = "space" if first else "half"
@@ -31,11 +32,11 @@ def _gapped(text: str) -> tuple[str, list[str]]:
     return letters, gaps
 
 
-def gap_errors(reference: str, text: str) -> Counter:
+def gap_errors(reference: str, text: str, rules: Rules = FARSI) -> Counter:
     """Where the letters line up, each place where one text has a space, a half-space or nothing and the other
     something else: counted by (the reference's, the text's), e.g. ("space", "half"): a half-space for a space."""
-    rl, rg = _gapped(reference)
-    hl, hg = _gapped(text)
+    rl, rg = _gapped(reference, rules)
+    hl, hg = _gapped(text, rules)
     return Counter((rg[a + k], hg[b + k])
                    for a, b, size in difflib.SequenceMatcher(None, rl, hl, autojunk=False).get_matching_blocks()
                    for k in range(size - 1) if rg[a + k] != hg[b + k])
@@ -47,7 +48,7 @@ def spacing(reference: str, text: str) -> tuple[int, int]:
     return sum(gap_errors(reference, text).values()), sum(bool(g) for g in _gapped(reference)[1][:-1])
 
 
-def gap_errors_long(reference: str, text: str) -> Counter:
+def gap_errors_long(reference: str, text: str, rules: Rules = FARSI) -> Counter:
     """gap_errors() for a whole book: the words lined up first (as evaluate.compare does), then gap_errors() on each
     stretch where they differ. Letters alone line up badly over a book (some 32 of them, each seen thousands of times)
     and slowly. Between two words that match, the gap is a space in both: never an error."""
@@ -55,7 +56,7 @@ def gap_errors_long(reference: str, text: str) -> Counter:
     errors = Counter()
     for tag, a1, a2, b1, b2 in difflib.SequenceMatcher(None, ref, hyp, autojunk=False).get_opcodes():
         if tag != "equal":
-            errors += gap_errors(" ".join(ref[a1:a2]), " ".join(hyp[b1:b2]))
+            errors += gap_errors(" ".join(ref[a1:a2]), " ".join(hyp[b1:b2]), rules)
     return errors
 
 

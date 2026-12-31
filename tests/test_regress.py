@@ -169,6 +169,16 @@ def test_languages_are_never_added_up_and_arabic_is_reported_not_failed(tmp_path
     assert failures == [] and notes == ["a: more letters wrong, 10 -> 11 (reported, not failed: Arabic is being evaluated)"]
 
 
+def test_an_arabic_book_is_scored_by_arabics_letters(tmp_path):
+    text = tmp_path / "reference.txt"
+    right = ["ذهبت الفتاة إلى المدرسة في الصباح مع أخيها الصغير وعادت إلى البيت", "ثم نامت حتى المساء"]
+    text.write_text("\n\n".join(right), "utf-8")
+    book = lambda language: rg.Book("a", Path("input/public-domain/a.pdf"), reference=str(text), language=language)
+    read = [right[0].replace("الفتاة", "الفتاه"), right[1]]
+    assert rg.score(book("ar"), right)["char_errors"] == 0 and rg.spacing_score(book("ar"), right)["spacing_errors"] == 0
+    assert rg.score(book("ar"), read)["char_errors"] == 1 and rg.score(book("fa"), read)["char_errors"] == 0
+
+
 def test_a_change_to_a_note_is_a_change(tmp_path, monkeypatch):
     monkeypatch.setattr(rg, "SAVED", tmp_path / "saved")
     monkeypatch.setattr(rg, "WORK", tmp_path / "work")

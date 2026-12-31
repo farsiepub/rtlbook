@@ -68,6 +68,11 @@ class Book:
     letters_only: bool = False  # its checked text's words and gaps came from this engine: only its letters are scored
 
     @property
+    def rules(self) -> languages.Rules:
+        """Its language's, which its letters are scored by (evaluate.normalize)"""
+        return languages.named(self.language)[1]
+
+    @property
     def public(self) -> bool:
         return self.pdf.parts[:2] == ("input", "public-domain")
 
@@ -294,24 +299,25 @@ def score(book: Book, paras: list[str]) -> dict | None:
     ref = reference_text(book)
     if ref is None:
         return None
-    paras = covered(ref, text_only(paras))
-    r = evaluate.compare(ref, evaluate.read_text("\n\n".join(paras)), by_line=False)
+    paras = covered(ref, text_only(paras), book.rules)
+    r = evaluate.compare(ref, evaluate.read_text("\n\n".join(paras)), by_line=False, rules=book.rules)
     return {"cer": round(r.cer, 4), "char_errors": r.char_errors, "ref_chars": r.ref_chars,
             **({} if book.letters_only else
                {"wer": round(r.wer, 4), "word_errors": r.word_errors, "ref_words": r.ref_words}),
-            **paragraph_breaks(ref, paras)}
+            **paragraph_breaks(ref, paras, book.rules)}
 
 
 ANCHOR = 10  # words in a row the same in both texts: the checked text itself, not its title on a title page
 
 
-def covered(reference: str, paras: list[str]) -> list[str]:
+def covered(reference: str, paras: list[str], rules: languages.Rules = languages.rules("fas")) -> list[str]:
     """The output's paragraphs the checked text covers: without those before its first and after its last (title and
     contents pages, a publisher's name), which it doesn't have. Between them nothing is left out. Each end is the
     paragraph from which the output is nearest to the checked text, so a first page lost still counts as wrong."""
     from rtlbook import evaluate
 
-    ref, hyp = evaluate.words(reference), [evaluate.words(evaluate.read_text(p)) for p in paras]
+    ref = evaluate.words(reference, rules=rules)
+    hyp = [evaluate.words(evaluate.read_text(p), rules=rules) for p in paras]
     flat = [w for ws in hyp for w in ws]
     same = [b for b in difflib.SequenceMatcher(None, ref, flat, autojunk=False).get_matching_blocks() if b.size >= ANCHOR]
     if not same:
@@ -328,7 +334,7 @@ def covered(reference: str, paras: list[str]) -> list[str]:
     return paras[i:j]
 
 
-def paragraph_breaks(reference: str, paras: list[str]) -> dict:
+def paragraph_breaks(reference: str, paras: list[str], rules: languages.Rules = languages.rules("fas")) -> dict:
     """Paragraph breaks against the checked text's: missed (it has one, the output doesn't), extra (the other way) and
     how many it has. Compared by the letters around them, so a word misread or split there doesn't matter. Watched,
     never failed (check())."""
@@ -338,7 +344,7 @@ def paragraph_breaks(reference: str, paras: list[str]) -> dict:
         """The words, the letters before each, and the letters before each paragraph but the first"""
         ws, at, breaks, n = [], [], set(), 0
         for p in ps:
-            found = evaluate.words(evaluate.read_text(p))
+            found = evaluate.words(evaluate.read_text(p), rules=rules)
             if found and n:
                 breaks.add(n)
             for w in found:
@@ -1035,8 +1041,9 @@ def spacing_score(book: Book, paras: list[str]) -> dict | None:
     ref = None if book.letters_only else reference_text(book)
     if ref is None:
         return None
-    found = bench.gap_errors_long(ref, evaluate.read_text("\n\n".join(covered(ref, text_only(paras)))))
-    errors, gaps = sum(found.values()), sum(bool(g) for g in bench._gapped(ref)[1][:-1])
+    text = evaluate.read_text("\n\n".join(covered(ref, text_only(paras), book.rules)))
+    found = bench.gap_errors_long(ref, text, book.rules)
+    errors, gaps = sum(found.values()), sum(bool(g) for g in bench._gapped(ref, book.rules)[1][:-1])
     return {"spacing_wrong": round(errors / max(1, gaps), 4), "spacing_errors": errors, "spacing_gaps": gaps,
             **bench.breaks(found)}
 

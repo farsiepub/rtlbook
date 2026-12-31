@@ -173,7 +173,8 @@ can be appended after the text (`--back-matter`, `rtlbook append`).
 
 ### 4.10 Validation and measuring
 - epubcheck on every build; an error fails `convert`.
-- `rtlbook eval` and `tests/test_ground_truth.py` score against checked public-domain text.
+- `rtlbook eval` and `tests/test_ground_truth.py` score against checked public-domain text, letters
+  compared by the language's own rules (in Farsi ي and ی are one letter, in Arabic two).
 - `make regress` converts the regression's books (`bench/regress/<language>/<book>/`) and shows every paragraph changed;
   snapshot tests run it from their saved pages in `make test`.
 - The full regression reads the books with public scans from their PDFs, a CI job each, on every push and release:

@@ -16,7 +16,8 @@ The releases' numbers are graphed release by release, a line per book, by `make 
 
 **The numbers.** *Letters wrong* and *words wrong* are the share of a **checked text**'s letters (spaces ignored) and
 words that the engine's output gets wrong; a checked text is one a person has compared with the print. Spelling that
-differs between an old printing and today's (Arabic `ي`/`ك`, digits, half-spaces, vowel marks) counts as equal. Words
+differs between an old printing and today's (digits, half-spaces, vowel marks; in Farsi also Arabic `ي`/`ك`) counts as equal; in Arabic `ي` and `ی`, `ة` and `ه`,
+`أ` and `ا` are different letters. Words
 wrong runs far above letters wrong: one wrong letter, or a word joined to its neighbour or split in two, makes the
 whole word wrong. Today (0.21.0): a whole 1963 printing, 118 pages, 0.43% of letters and 8.8% of words wrong; hand-checked
 pages of a 1932 printing, 0.3% of letters. Since 0.29.0: an exported story, 1 letter of 15,531.

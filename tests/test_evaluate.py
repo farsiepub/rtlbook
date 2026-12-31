@@ -1,5 +1,6 @@
 # All Persian sentences below are synthetic, written for these tests (no book text).
 from rtlbook.evaluate import compare, normalize, read_text, words
+from rtlbook.languages import ARABIC
 
 REF = "امروز صبح زود پدرم به باغ رفت و درختان سیب را آب داد"
 
@@ -80,3 +81,37 @@ def test_read_text_selects_pages_from_pages_txt():
     txt = "\n===== page 1 [ocr conf=80.0, 1.0s] =====\nیک\n\n===== page 2 [ocr conf=80.0, 1.0s] =====\nدو\n"
     assert read_text(txt, {2}).split() == ["دو"]
     assert read_text("## فصل اول\nمتن").split() == ["فصل", "اول", "متن"]
+
+
+def test_arabic_is_scored_by_its_own_letters():
+    """What Farsi's scoring takes for one letter are two in Arabic: each is an error there, and only there."""
+    ref = "ذهبت الفتاة إلى المدرسة وسأل كل مؤمن عن بيتي"
+    for right, read in (("الفتاة", "الفتاه"), ("إلى", "إلي"), ("إلى", "الى"), ("كل", "کل"), ("بيتي", "بیتي"), ("مؤمن", "مومن")):
+        text = ref.replace(right, read)
+        assert text != ref and compare(ref, text).char_errors == 0
+        assert compare(ref, text, rules=ARABIC).char_errors == 1
+    # not reading mistakes in Arabic either: vowel marks, tatweel, the digits' form
+    assert compare(ref + " 12", "ذَهَبَتِ الفتـــاة إلى المدرسة وسأل كل مؤمن عن بيتي ١٢", rules=ARABIC).char_errors == 0
+
+
+def test_eval_scores_a_work_folder_in_its_own_language(tmp_path):
+    import json
+
+    from typer.testing import CliRunner
+
+    from rtlbook.cli import app
+
+    (tmp_path / "w").mkdir()
+    (tmp_path / "w" / "paragraphs.txt").write_text("ذهبت الفتاه الى البيت", "utf-8")
+    (tmp_path / "ref.txt").write_text("ذهبت الفتاة إلى البيت", "utf-8")
+
+    def errors(*options):
+        r = CliRunner().invoke(app, ["eval", str(tmp_path / "w"), str(tmp_path / "ref.txt"), "--json", str(tmp_path / "r.json"), *options])
+        assert r.exit_code == 0, r.output
+        return json.loads((tmp_path / "r.json").read_text("utf-8"))["char_errors"]
+
+    assert errors() == 0 and errors("--lang", "ara") == 2  # no report.json: as Farsi, unless told
+    (tmp_path / "w" / "report.json").write_text(json.dumps({"ocr_settings": {"lang": "ara"}}))
+    assert errors() == 2 and errors("--lang", "fas") == 0
+    r = CliRunner().invoke(app, ["eval", str(tmp_path / "w"), str(tmp_path / "ref.txt"), "--lang", "urd"])
+    assert r.exit_code == 2 and "isn't supported" in r.output

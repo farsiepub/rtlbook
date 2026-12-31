@@ -139,6 +139,9 @@ It also reports how many of the reference's words appear anywhere in the output,
 reference line matched to its closest line. When those two are much better than the plain figures, the words were
 read right but in the wrong order: a layout problem (two-column verse, say), not misread letters.
 
+The letters are compared as the work folder's language does; for a plain text file, say `--lang ara` when it's Arabic
+(`fas` otherwise).
+
 What the figures mean, and how the engine itself is measured from release to release: [bench/README.md](../bench/README.md).
 
 ## The published image

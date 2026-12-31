@@ -276,12 +276,20 @@ def eval_cmd(
     raw: Annotated[bool, typer.Option(help="For a work folder: use raw OCR (pages.txt) instead of the cleaned-up paragraphs.txt")] = False,
     keep_marks: Annotated[bool, typer.Option(help="Count vowel marks (harakat) as characters")] = False,
     trim: Annotated[Optional[bool], typer.Option("--trim/--no-trim", help="Cut the reference to the part the OCR text covers (default: when the reference is clearly longer)")] = None,
+    lang: Annotated[Optional[str], typer.Option(help="The texts' language, whose letters they are compared by: fas or ara (default: the one a work folder was converted as, else fas)")] = None,
     json_out: Annotated[Optional[Path], typer.Option("--json", help="Write the results as JSON")] = None,
     diff: Annotated[Optional[Path], typer.Option(help="Write every mismatch (reference → OCR) to this file")] = None,
 ) -> None:
     """Measure OCR accuracy against a correct text: character and word error rates."""
     from rtlbook import evaluate
 
+    if not lang and (ocr / "report.json").is_file():
+        lang = json.loads((ocr / "report.json").read_text("utf-8"))["ocr_settings"]["lang"]
+    try:
+        rules = languages.require(lang or "fas")
+    except languages.NotSupported as e:
+        console.print(f"[red]{e}[/]")
+        raise typer.Exit(2)
     if ocr.is_dir():
         ocr = ocr / ("pages.txt" if raw or pages else "paragraphs.txt")
     wanted = set(parse_pages(pages, 100_000)) if pages else None
@@ -292,7 +300,7 @@ def eval_cmd(
     res = evaluate.compare(
         reference.read_text(encoding="utf-8"),
         evaluate.read_text(ocr_text, wanted),
-        keep_marks, trim,
+        keep_marks, trim, rules=rules,
     )
     t = Table(title=f"OCR accuracy: {ocr.name} vs {reference.name}")
     t.add_column("metric")

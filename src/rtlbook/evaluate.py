@@ -1,8 +1,9 @@
-"""OCR accuracy against a reference text: character and word error rates, Persian-aware.
+"""OCR accuracy against a reference text: character and word error rates, by the letters of the text's language.
 
 Both texts are normalized the same way first, so spelling conventions that differ between an old
-printing and a modern transcription don't count as OCR errors: Arabic ي/ك, tatweel, digits, the
-half-space (ZWNJ, removed so "می‌کرد" and "میکرد" match) and, by default, vowel marks.
+printing and a modern transcription don't count as OCR errors: tatweel, digits, the
+half-space (ZWNJ, removed so "می‌کرد" and "میکرد" match) and, by default, vowel marks. In Farsi also Arabic ي/ك, hamza's
+seats and ة; in Arabic those are letters of their own, and a Persian ی or ک is an error.
 
 Alignment is word-level first (difflib), then character-level inside mismatched stretches, which
 keeps whole books fast without a native Levenshtein library.
@@ -16,6 +17,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
+from rtlbook.languages import FARSI, Rules
 from rtlbook.text import normalize_letters, persian_digits
 
 MARKS = re.compile("[\u064b-\u065f\u0670]")  # harakat, tanwin, shadda, sukun, hamza above/below, superscript alef
@@ -27,17 +29,18 @@ NOTE_MARK = re.compile(r"\[\^\d+\]")  # a footnote's mark in paragraphs.txt: not
 MAX_CHAR_SPAN = 3000  # longer mismatched stretches are counted without a character alignment
 
 
-def normalize(text: str, keep_marks: bool = False) -> str:
+def normalize(text: str, keep_marks: bool = False, rules: Rules = FARSI) -> str:
     text = unicodedata.normalize("NFKC", text)
-    text = normalize_letters(text).replace("ۀ", "هٔ")
+    text = normalize_letters(text).replace("ۀ", "هٔ") if rules.letters else text.replace("\u0640", "")  # tatweel
     if not keep_marks:
-        text = MARKS.sub("", text).translate(_HAMZA_SEATS)
+        text = MARKS.sub("", text)
+        text = text.translate(_HAMZA_SEATS) if rules.letters else text
     text = _INVISIBLE.sub("", text)
     return persian_digits(text)
 
 
-def words(text: str, keep_marks: bool = False) -> list[str]:
-    return WORD.findall(normalize(text, keep_marks))
+def words(text: str, keep_marks: bool = False, rules: Rules = FARSI) -> list[str]:
+    return WORD.findall(normalize(text, keep_marks, rules))
 
 
 def read_text(path_text: str, pages: set[int] | None = None) -> str:
@@ -193,17 +196,18 @@ def _line_scores(ref_lines: list[str], hyp_lines: list[str], res: Result) -> Non
             res.line_pairs_in_order += rank[match[i + 1]] == rank[match[i]] + 1
 
 
-def _letter_lines(text: str, keep_marks: bool) -> list[list[str]]:
-    return [ws for line in text.splitlines() if (ws := words(line, keep_marks))]
+def _letter_lines(text: str, keep_marks: bool, rules: Rules) -> list[list[str]]:
+    return [ws for line in text.splitlines() if (ws := words(line, keep_marks, rules))]
 
 
-def compare(reference: str, ocr: str, keep_marks: bool = False, trim: bool | None = None, by_line: bool = True) -> Result:
-    """by_line: also match line by line (_line_scores), which takes minutes on a book of long paragraphs.
+def compare(reference: str, ocr: str, keep_marks: bool = False, trim: bool | None = None, by_line: bool = True,
+            rules: Rules = FARSI) -> Result:
+    """rules: the texts' language's (languages.py). by_line: also match line by line (_line_scores), which takes minutes on a book of long paragraphs.
     trim: None = automatically when the reference is clearly longer than the OCR text (by 20%+)
     and 10+ of its words lie outside what the OCR covers, e.g. a whole poem for a page that shows
     only its end. A reference of the same length is never trimmed: badly misread lines at the
     start or end of a page would otherwise look like extra reference text."""
-    ref, hyp = words(reference, keep_marks), words(ocr, keep_marks)
+    ref, hyp = words(reference, keep_marks, rules), words(ocr, keep_marks, rules)
     res = Result(hyp_words=len(hyp))
     if trim is not False:
         a, b = _trim_reference(ref, hyp)
@@ -214,12 +218,12 @@ def compare(reference: str, ocr: str, keep_marks: bool = False, trim: bool | Non
     # Lines of the reference inside the (possibly trimmed) word range, as letters without spaces
     ref_lines, pos = [], 0
     a, b = res.trimmed or (0, len(ref))
-    for ws in _letter_lines(reference, keep_marks):
+    for ws in _letter_lines(reference, keep_marks, rules):
         if pos < b and pos + len(ws) > a:
             ref_lines.append("".join(ws))
         pos += len(ws)
     if by_line:
-        _line_scores(ref_lines, ["".join(ws) for ws in _letter_lines(ocr, keep_marks)], res)
+        _line_scores(ref_lines, ["".join(ws) for ws in _letter_lines(ocr, keep_marks, rules)], res)
     res.ref_words = len(ref)
     res.ref_chars = sum(len(w) for w in ref)
     pool = collections.Counter(hyp)
