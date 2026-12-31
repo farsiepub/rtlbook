@@ -36,7 +36,7 @@ who want to run the conversion themselves.
 
 ## Supported languages
 
-| Language | Status | Finds lines | Reads |
+| Language | Status | Current line finder | Current reader |
 |---|---|---|---|
 | Farsi | Supported | PP-OCRv6 small | ParisaOCR: fa-0.1 for scans, fa-0.2 for exported PDFs |
 | Arabic | Being evaluated | – | – |
