@@ -21,6 +21,9 @@ It includes:
   steps from a text detector's map to boxes after RapidOCR's (https://github.com/RapidAI/RapidOCR), Copyright (c) 2021
   RapidOCR Authors, licensed under the Apache License, Version 2.0.
 
+- docker/words/words.txt: the word list in Tesseract's Farsi model (https://github.com/tesseract-ocr/tessdata_best),
+  licensed under the Apache License, Version 2.0, unpacked and otherwise unchanged.
+
 The Parastoo font (copyright 2015 Saber Rastikerdar, SIL Open Font License 1.1) is embedded in every EPUB it makes.
 
 rtlbook's Docker image also contains ParisaOCR's recognition models, 0.1 as an ONNX file made at build time

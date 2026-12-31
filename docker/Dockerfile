@@ -108,10 +108,8 @@ COPY --from=downloads /opt/models/ppocrv6-small /opt/models/ppocrv6-small
 COPY --from=downloads /opt/models/parisaocr-02 /opt/models/parisaocr-02
 COPY --from=downloads /opt/models/pg-ocr-arabic /opt/models/pg-ocr-arabic
 COPY --from=parisaocr /opt/models/parisaocr /opt/models/parisaocr
-# Tesseract's own Farsi word list, unpacked from the model: the everyday list for joined words (joined.py)
-RUN cd /tmp && combine_tessdata -u /opt/tessdata/fas.traineddata fas. >/dev/null \
-    && dawg2wordlist fas.lstm-unicharset fas.lstm-word-dawg words.txt >/dev/null 2>&1 \
-    && LC_ALL=C sort -u words.txt > /opt/words/words.txt && rm -f /tmp/fas.* /tmp/words.txt
+# The everyday Farsi words for joined words (joined.py), from Tesseract's model (docker/words/README.md)
+COPY docker/words/words.txt docker/words/README.md /opt/words/
 COPY --from=venv /opt/venv /opt/venv
 COPY --from=venv /app /app
 # The version rtlbook prints: the tag's in a release, else git describe's (make build, CI); last, so it costs no rebuild
