@@ -37,11 +37,11 @@ who want to run the conversion themselves.
 
 ## Supported languages
 
-| Language | Status | Current line finder | Current line reader |
-|---|---|---|---|
-| Farsi | Supported | PP-OCRv6 small | ParisaOCR: fa-0.1 for scans, fa-0.2 for exported PDFs\* |
-| Arabic | Being evaluated | – | – |
-| Urdu, Hebrew | Planned | – | – |
+| Language | Prose | Verse | Current line finder | Current line reader |
+|---|---|---|---|---|
+| Farsi | Supported | Converts, not measured yet | PP-OCRv6 small | ParisaOCR: fa-0.1 for scans, fa-0.2 for exported PDFs\* |
+| Arabic | Being evaluated | – | – | – |
+| Urdu, Hebrew | Planned | – | – | – |
 
 \* **Scan or exported PDF:** RTLBook tells by how the file is built, before reading it: a scan's page is a photo, while
 an exported page's letters are drawn by the PDF itself. A page mostly covered by pictures (60% or more) counts as
