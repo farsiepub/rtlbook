@@ -19,3 +19,24 @@ letter unification and hamza-to-comma repair. Titles, notes and paragraphs aren'
 **Confidence:** 93 and up, 1–2% of letters wrong; under 90, most, but on only 37 lines, so its scale is rough there.
 **Decision (2026-12-30):** PG-OCR Arabic reads scans and exported PDFs, on PP-OCRv6's lines; Waraqa v1 is the backup.
 **Not checked:** clean modern scans, scans with many notes. **Look again** when a new model appears.
+
+### The language check
+*2026-12-30.* Can the reader's own text tell that a book named Arabic isn't, as it does for Farsi?
+**Tested on:** 7 Arabic books and 19 Farsi ones, six sampled pages each, read by PG-OCR Arabic v1 on PP-OCRv6's lines. Share of the
+Arabic-script letters, on the pages the check reads (two, more until 300 letters):
+
+| Sign | Arabic | Farsi, printed | Farsi, one handwritten book |
+|---|---|---|---|
+| ة | 1.27–4.49% | 0–0.53% | 0% |
+| پ چ ژ گ | 0% | 0.75–3.87% | 0.34% |
+
+- **ة under 0.8%** is right on all 26 books, whichever of their six pages come first; single pages reach 0.63% in Farsi and
+  start at 0.87% in Arabic.
+- **پ چ ژ گ,** alone (0.3% or more) or with ة, is as good on print, but misses the handwritten book in most page orders, and
+  0.3% is only three letters in a thousand.
+- **Farsi's ی and ک** are no sign: the reader writes neither, on any book.
+- **Other alphabets:** made-up English, Hebrew and Russian pages are told apart, as Tesseract's check did.
+
+**Decision:** ة alone, at 0.8%, the simpler rule.
+**Not checked:** a modern Arabic novel, Urdu, old print that leaves the dots off ة (it would be called not Arabic).
+**Look again** when an Arabic book is told it doesn't fit.

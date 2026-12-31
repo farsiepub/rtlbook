@@ -43,3 +43,32 @@ def test_a_language_check_that_fails_leaves_it_to_the_ocr(tmp_path, monkeypatch)
                        lambda kind, **fields: events.append((kind, fields)))
     assert [k for k, _ in events] == ["doctype", "script", "start", "ocr", "message"]  # told that it started
     assert dict(events)["start"]["language_fits"] is None and dict(events)["start"]["script"] is None
+
+
+@pytest.mark.parametrize("line, fits", [("ذهب الولد الى المدرسة ثم رجع الى البيت مع اخيه", True),
+                                        ("پدر چند ژاله و گل در باغ دید و به خانه برگشت", False)])
+def test_the_pages_checked_for_arabic_are_kept_and_the_conversion_goes_on(tmp_path, monkeypatch, line, fits):
+    import pypdfium2 as pdfium
+
+    from rtlbook import pipeline
+    from rtlbook.model import Line, Page
+    from tests.test_pipeline import Inline
+
+    doc = pdfium.PdfDocument.new()
+    for _ in range(4):
+        doc.new_page(360, 540)
+    doc.save(str(tmp_path / "b.pdf"))
+    read = []
+
+    def fake(number, settings):
+        read.append(number)
+        return Page(number, "ocr", 2000, 3000, [Line(line, (300, 400 + 80 * i, 1700, 460 + 80 * i), 95.0)
+                                                for i in range(10)], settings=settings, stages={"read": 0.1}).to_dict()
+
+    monkeypatch.setattr(pipeline, "_process_page", fake)
+    monkeypatch.setattr(pipeline, "ProcessPoolExecutor", Inline)
+    events = []
+    report = conversion.run(conversion.Settings(tmp_path / "b.pdf", tmp_path / "b.epub", tmp_path / "w", "ara"),
+                            lambda kind, **fields: events.append((kind, fields)))
+    assert dict(events)["start"]["language_fits"] is fits and report["script"]["language_fits"] is fits
+    assert sorted(read) == [1, 2, 3, 4] and (tmp_path / "b.epub").exists()  # each page read once

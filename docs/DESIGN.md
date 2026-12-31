@@ -72,6 +72,7 @@ off, and the EPUB's words are in English:
 |---|---|---|---|
 | `scan_reader` | What reads a scan | ParisaOCR fa-0.1 | PG-OCR Arabic v1 |
 | `exported_reader` | What reads an exported PDF | ParisaOCR fa-0.2 | PG-OCR Arabic v1 |
+| `sign` | The letters the language check goes by, 0.8% or more | پ چ ژ گ | ة |
 | `letters` | Persian letters and digits, one ezafe form, no tatweel | on | – |
 | `repairs` | Commas misread, letters read for digits, chapter words mended | on | – |
 | `spacing` | Joined words split, half-spaces, a verb broken after می- | on | – |
@@ -84,11 +85,12 @@ tests and the regression. For one book, `--reader`, `--scan-reader` and `--finde
 
 ### 4.1 Inspect
 `inspect` and `convert` tell a scan (page images) from an exported PDF, and check that the book fits the language
-the caller names (`--lang`, required: the engine assumes none). Farsi is checked on two to six sampled pages, by the
-letters read (`script.Letters`): it doesn't fit with under half in Arabic script, or under 0.8% of پ چ ژ گ (an Arabic
-book). The engine says so and `convert` goes on, using the pages read; refusing the book is the caller's choice
-([trial](../experiments/fa.md#the-script-check)). Books in other languages, or read by Tesseract, get Tesseract's script
-detection.
+the caller names (`--lang`, required: the engine assumes none). Farsi and Arabic are checked on two to six sampled pages, by
+the letters read (`script.Letters`): a book doesn't fit with under half in Arabic script, or with too few of the
+language's sign: under 0.8% of پ چ ژ گ for Farsi, of ة for Arabic. The engine says so and `convert` goes on, using the
+pages read; refusing the book is the caller's choice (trials: [Farsi](../experiments/fa.md#the-script-check),
+[Arabic](../experiments/ar.md#the-language-check)). Arabic's limit rests on seven Arabic books, none a modern novel, and
+no Urdu was tried. Books read by another reader than the language's own get Tesseract's script detection.
 
 ### 4.2 Rendering
 Pages render at 300 DPI with `pypdfium2`.

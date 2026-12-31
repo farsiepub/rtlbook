@@ -1,4 +1,5 @@
 from rtlbook import script
+from rtlbook.languages import ARABIC as ARABIC_RULES, FARSI as FARSI_RULES
 from rtlbook.script import ScriptCheck, check, expected_script, parse_osd, sample_pages
 
 OSD_OUTPUT = """Page number: 0
@@ -56,7 +57,7 @@ FARSI = "پدر چند ژاله و گل در باغ دید و به خانه بر
 ARABIC = "ذهب الولد الى المدرسة ثم رجع الى البيت مع اخيه"
 
 
-def letters(*pages):
+def letters(*pages, rules=FARSI_RULES):
     """The check on a book whose sampled pages hold these lines, in the order they are asked for."""
     asked, given = [], iter(pages)
 
@@ -64,16 +65,27 @@ def letters(*pages):
         asked.append(len(numbers))
         return [next(given) for _ in numbers]
 
-    return script.check_letters(read, list(range(1, 101)), "abc"), asked
+    return script.check_letters(read, list(range(1, 101)), "abc", rules), asked
 
 
 def test_farsi_goes_on_and_arabic_is_told_apart():
     farsi, asked = letters([FARSI] * 10, [FARSI] * 10)
     assert asked == [2] and farsi.found == "Arabic" and not farsi.mismatch
     arabic, _ = letters([ARABIC] * 10, [ARABIC] * 9 + [ARABIC + " گ"])  # a foreign name in it changes nothing
-    assert arabic.found == arabic.expected and arabic.not_farsi and arabic.mismatch
+    assert arabic.found == arabic.expected and arabic.no_sign and arabic.mismatch
     assert (farsi.fits, arabic.fits) == (True, False)
     assert "not Farsi" in arabic.message()
+
+
+def test_a_book_named_arabic_is_told_from_farsi():
+    arabic, asked = letters([ARABIC] * 10, [ARABIC] * 9 + [ARABIC + " گ چ پ"], rules=ARABIC_RULES)  # foreign names in it
+    assert asked == [2] and arabic.fits is True and arabic.message().startswith("Language: Arabic")
+    farsi, _ = letters([FARSI] * 10, [FARSI] * 9 + [FARSI + " دائرة"], rules=ARABIC_RULES)  # an Arabic spelling in it
+    assert farsi.fits is False and farsi.mismatch and farsi.found == "Arabic"
+    assert "not Arabic" in farsi.message() and "teh marbuta" in farsi.message() and "a Farsi book" in farsi.message()
+    english, _ = letters(["The king of Persia came home"] * 20, [], rules=ARABIC_RULES)
+    assert english.found == script.OTHER and english.fits is False and "not Arabic" in english.message()
+    assert letters(*[[]] * script.TRIES, rules=ARABIC_RULES)[0].fits is None
 
 
 def test_another_alphabet_is_a_mismatch():

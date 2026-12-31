@@ -96,14 +96,14 @@ def page_kinds(pdf_path: Path, numbers: list[int]) -> list[PageKind]:
 
 def check_script_of(pdf_path: Path, numbers: list[int], settings: OcrSettings, cache: Path, jobs: int, digest: str,
                     on_done=None) -> script.ScriptCheck | script.Letters:
-    """Whether the book is in its language (script.py). A Farsi book's pages are read as the conversion reads them and
-    left in its page `cache`, so nothing is read twice."""
-    from rtlbook.pipeline import PARISAOCR, extract_pages
+    """Whether the book is in its language (script.py). A book's pages are read by its language's own reader, as the
+    conversion reads them, and left in its page `cache`, so nothing is read twice."""
+    from rtlbook.pipeline import extract_pages
 
-    lang = settings.lang
-    if lang.split("+")[0] == "fas" and settings.reader in PARISAOCR:
+    lang, rules = settings.lang, languages.rules(settings.lang)
+    if rules.sign and settings.reader in (rules.scan_reader, rules.exported_reader):
         return script.check_letters(lambda todo: [[ln.text for ln in p.lines] for p in extract_pages(
-            pdf_path, todo, cache, settings, jobs, on_done)], numbers, digest)
+            pdf_path, todo, cache, settings, jobs, on_done)], numbers, digest, rules)
     doc = pdf.open_book(pdf_path)
     return script.check(lambda n: pdf.render(doc, n - 1, 300), numbers, lang, digest)
 

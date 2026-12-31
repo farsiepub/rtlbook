@@ -15,6 +15,9 @@ When the version changes is at the end, under "Versions and releases"; how to re
   (Farsi and Arabic). Scans went to ParisaOCR, which reads only Farsi. With a reader named (`--reader`, or `--scan-reader`
   for a scan) `convert` goes on and warns: a `language_warning` line in `--progress json`, and a field of that name in
   `report.json` (null otherwise).
+- **A book named Arabic is checked to be Arabic,** as Farsi's are: with `--lang ara`, `language_fits` is true or false (it
+  was false only for another alphabet, never true), by the share of ة among the letters read, on pages the conversion
+  then uses. `convert` goes on either way. The limit rests on seven Arabic and 19 Farsi books; Farsi's check is as before.
 
 ## 0.29.0 (2026-12-30)
 Exported PDFs are read by the same kind of models as scans, and Farsi's own steps no longer run on books in other
