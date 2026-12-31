@@ -43,6 +43,9 @@ who want to run the conversion themselves.
 | Arabic | Being evaluated | – | – |
 | Urdu, Hebrew | Planned | – | – |
 
+The line finder marks where there is text on a page's picture, without reading it. RTLBook makes whole lines of its
+marks, and the line reader turns each line into text.
+
 What else was tried, and why these: [experiments/README.md](experiments/README.md).
 
 ## Quick start (Docker)
