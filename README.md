@@ -24,8 +24,7 @@ RTLBook reads every page of a PDF and builds the book again as text: words that 
 chapters you can jump to. It handles PDFs exported from a word processor and scanned books; scans work well on the few
 measured so far. More kinds of print are on the [roadmap](docs/ROADMAP.md).
 
-Finding and reading the lines is left to models that can be swapped as better ones appear; RTLBook's own work goes into
-the book: titles, paragraphs, footnotes, verse. How it works: [docs/DESIGN.md](docs/DESIGN.md).
+Read more about [how it works](docs/DESIGN.md#3-pipeline).
 
 It is part of [FarsiEPUB](https://farsiepub.org/), which converts Farsi PDFs to EPUB online, free, and keeps a library
 of public-domain Farsi classics; RTLBook makes every one of those books. This repository is for developers and publishers
