@@ -155,7 +155,7 @@ printing, 0.3% of letters. Since 0.29.0: an exported story, 1 letter of 15,531.
   and compares the result with the last release; more errors stop a release. Code it already passed on (a tag on a
   commit main passed) isn't read again; a push of docs only runs no CI.
 - **Kept:** each release's numbers in `bench/releases/`, and the Farsi readers compared on the same book in
-  `bench/readers/`.
+  [`bench/readers/fa/`](bench/readers/fa/README.md).
 
 What each number means, what runs when, and how to read the records: [bench/README.md](bench/README.md).
 
