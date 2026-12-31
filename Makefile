@@ -26,7 +26,7 @@ regress: ## Each book of bench/regress/ (and input/regress-books.json's) against
 	docker run --rm -v "$$PWD":/app -w /app --user "$$(id -u):$$(id -g)" --entrypoint rtlbook rtlbook:dev regress \
 		$(if $(SAVE),--save) $(if $(BOOK),--book $(BOOK))
 
-regress-pages: ## The public-domain books' pages, read from their PDFs, into bench/regress/<book>/ (what CI converts from; public domain only, CLAUDE.md)
+regress-pages: ## The public-domain books' pages, read from their PDFs, into bench/regress/<language>/<book>/ (what CI converts from; public domain only, CLAUDE.md)
 	docker run --rm -v "$$PWD":/app -w /app --user "$$(id -u):$$(id -g)" --entrypoint rtlbook rtlbook:dev regress \
 		--save-pages $(if $(BOOK),--book $(BOOK))
 

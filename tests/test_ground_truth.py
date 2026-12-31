@@ -1,4 +1,4 @@
-# Real, public-domain book text: see tests/data/*/README.md. Fails if accuracy gets worse.
+# Real, public-domain book text: see tests/data/<language>/*/README.md. Fails if accuracy gets worse.
 import json
 import shutil
 from pathlib import Path
@@ -9,7 +9,7 @@ from rtlbook.evaluate import compare
 from rtlbook.layout import reading_order
 from rtlbook.model import Page
 
-DATA = Path(__file__).parent / "data" / "three-drops"
+DATA = Path(__file__).parent / "data" / "fa" / "three-drops"
 SCAN = Path(__file__).parents[1] / "input" / "public-domain" / "three-drops-1932.pdf"
 # Baseline CER per page (2026-10-01) plus a little slack. Lower these when OCR gets better.
 MAX_CER = {76: 0.07, 77: 0.09}
@@ -42,7 +42,7 @@ def test_fresh_ocr_meets_baseline(number):
     assert r.cer <= MAX_CER[number], f"CER {r.cer:.1%} > {MAX_CER[number]:.0%}"
 
 
-TOMORROW = Path(__file__).parent / "data" / "tomorrow"
+TOMORROW = Path(__file__).parent / "data" / "fa" / "tomorrow"
 TOMORROW_MAX_CER = 0.007  # baseline 0.5% (2026-10-02)
 
 

@@ -1,7 +1,7 @@
 # Tomorrow 2006: its checked text
 
-`book.json`'s `reference` names `tests/data/tomorrow/reference.txt`, the story's ground truth there
-([its README](../../../tests/data/tomorrow/README.md): what it is, why public domain), so the text is kept once.
+`book.json`'s `reference` names `tests/data/fa/tomorrow/reference.txt`, the story's ground truth there
+([its README](../../../../tests/data/fa/tomorrow/README.md): what it is, why public domain), so the text is kept once.
 `rtlbook regress` scores this book's output against it, letters and words wrong, when its text changes (the
 snapshot tests keep the text as the baseline's, and so its score).
 

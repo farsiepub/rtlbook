@@ -343,7 +343,7 @@ def regress(
     commit: Annotated[Optional[str], typer.Option(help="With --readers: the source's commit, recorded")] = None,
 ) -> None:
     """The engine against its own last output on a fixed set of books: what a change does to each, paragraph by
-    paragraph (a folder each in bench/regress/, and input/regress-books.json for books not public domain). With --bench, the
+    paragraph (a folder each in bench/regress/<language>/, and input/regress-books.json for books not public domain). With --bench, the
     full regression before a release: the OCR too, from the PDFs, scored against the books' checked texts."""
     from rtlbook import regress as rg
 
@@ -378,7 +378,7 @@ def regress(
 @app.command()
 def releases(
     records: Annotated[Path, typer.Option(file_okay=False, help="The releases' full-regression results, a folder of vX.Y.Z.json")] = Path("bench/releases"),
-    readers: Annotated[Path, typer.Option(file_okay=False, help="The readers' records (regress --readers), a folder of <reader>.json")] = Path("bench/readers"),
+    readers: Annotated[Path, typer.Option(file_okay=False, help="The readers' records (regress --readers), a folder of <language>/<reader>.json")] = Path("bench/readers"),
     out: Annotated[Path, typer.Option(dir_okay=False, help="The page to write")] = DEFAULT_OUTPUT_DIR / "releases.html",
 ) -> None:
     """The releases' numbers as one page of graphs, a line per book: letters and words wrong, speed, memory, size;

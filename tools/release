@@ -33,7 +33,12 @@ import json, sys
 d = json.load(open(sys.argv[1]))
 mode = sys.argv[2]
 head = f"{'passed' if d['passed'] else 'failed'} against {d['compared_with']} ({d['cpu']}, {d['cpus']} CPUs)"
-books, t = d["books"], d.get("total")
+books = d["books"]
+language = lambda b: b.get("language", "fa")  # records up to 0.29.0 have Farsi books only, and one "total"
+totals = d.get("totals") or ({"fa": d["total"]} if d.get("total") else {})
+found = sorted({language(b) for b in books.values()}, key=lambda code: (code != "fa", code))
+name_of = lambda code: {"fa": "Farsi", "ar": "Arabic"}.get(code, code)
+together = lambda code: "together" + (f", {name_of(code)}" if len(found) > 1 else "")  # never over languages
 # Records up to 0.21.0 also have mean_confidence, changed_paragraphs and speed and memory totals; they are not shown.
 count = lambda b, k: "—" if b.get(k) is None else f"{b[k]:,}"
 extra = ([f"worse: {f}" for f in d["failures"]] + [f"slower: {w}" for w in d.get("slower") or d.get("warnings") or []]
@@ -48,22 +53,23 @@ if mode == "annotate":
         print(f"::notice title=Not compared::{n}")
 elif mode in ("table", "mdtable"):
     rows = []
-    for name, b in books.items():
+    for name, b in sorted(books.items(), key=lambda kv: found.index(language(kv[1]))):
         s = b["score"]
         reads = b.get("readings")
-        rows.append([name, f"{s['cer']:.2%}" if s else "—", f"{s['wer']:.1%}" if s and "wer" in s else "—",
+        rows.append([name + (f" ({name_of(language(b))})" if len(found) > 1 else ""), f"{s['cer']:.2%}" if s else "—", f"{s['wer']:.1%}" if s and "wer" in s else "—",
                      f"{b['seconds_a_page']}" + (f" ({', '.join(str(r['seconds_a_page']) for r in reads)})" if reads else ""),
                      str(b["peak_mb"]), f"{b['low_confidence_pages']} of {b['page_count']}", count(b, "lines"),
                      count(b, "words")])
-    if t and t["books"] > 1:
-        rows.append(["together", f"{t['cer']:.2%}", f"{t['wer']:.1%}" if "wer" in t else "—", "", "", "", "", ""])
+    for code, t in totals.items():
+        if t["books"] > 1:
+            rows.append([together(code), f"{t['cer']:.2%}", f"{t['wer']:.1%}" if "wer" in t else "—", "", "", "", "", ""])
     cols = ["Book", "Letters wrong", "Words wrong", "s/page", "Peak MB", "Below 80", "Lines", "Words"]
     if mode == "mdtable":
         print(f"**Full regression**: {head}\n")
         print("| " + " | ".join(cols) + " |")
         print("|" + "---|" * len(cols))
         for r in rows:
-            print("| " + " | ".join(f"**{c}**" if r[0] == "together" and c else c for c in r) + " |")
+            print("| " + " | ".join(f"**{c}**" if r[0].startswith("together") and c else c for c in r) + " |")
         if extra:
             print()
             for e in extra:
@@ -84,9 +90,10 @@ else:
     print(f"{'**Full regression**' if md else 'Full regression'}: {head}")
     if md:
         print()
-    if t and t["books"] > 1:
-        print(f"{item}together, {t['books']} books, {t['pages']} pages: letters wrong {t['cer']:.2%}"
-              + (f", words wrong {t['wer']:.1%}" if "wer" in t else "") + " (the scored ones)")
+    for code, t in totals.items():
+        if t["books"] > 1:
+            print(f"{item}{together(code)}, {t['books']} books, {t['pages']} pages: letters wrong {t['cer']:.2%}"
+                  + (f", words wrong {t['wer']:.1%}" if "wer" in t else "") + " (the scored ones)")
     for name, b in books.items():
         s = b["score"]
         reads = b.get("readings")

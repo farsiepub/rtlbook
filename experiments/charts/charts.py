@@ -1,5 +1,5 @@
 """Draws the experiments' charts, experiments/charts/*.svg, from the figures below (each written only here), in the look of
-bench/readers/charts (rtlbook.releases.panels). Edit this, never the SVGs, then `make experiments`."""
+bench/readers/fa/charts (rtlbook.releases.panels). Edit this, never the SVGs, then `make experiments`."""
 import sys
 from pathlib import Path
 

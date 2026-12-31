@@ -18,7 +18,7 @@ BOX = [300, 480, 1700, 540]  # the second line of page 1
 
 
 def _scan(folder, second="روز بعد همه به باغ رفتند و تا عصر آنجا ماندند و"):
-    """A scan's two saved pages (as bench/regress/<book>/ keeps them), the first line of each misread by OCR."""
+    """A scan's two saved pages (as bench/regress/<language>/<book>/ keeps them), the first line of each misread by OCR."""
     settings = cache_key(OcrSettings(reader=reader_for("auto", "scan")))
     # دیدم, آفتاب: among the book's frequent words, so pieces a joined word is split into (joined.py)
     texts = [MISREAD, second, "دیدم که باران آمد و دیدم که کسی در کوچه نبود تا",

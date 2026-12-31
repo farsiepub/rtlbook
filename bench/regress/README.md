@@ -1,12 +1,13 @@
-# The regression's data: one folder per book
+# The regression's data: one folder per book, by language
 
 `rtlbook regress` (`make regress`, the snapshot tests, and CI's full regression) reads and writes only the places
-below. Everything kept of a public-domain book is in its folder here, `bench/regress/<book>/`; a new kind of data
+below. Everything kept of a public-domain book is in its folder here, `bench/regress/<language>/<book>/` (`fa`, `ar`: the folder is what says a book's language, and
+book names are unique across them); a new kind of data
 goes in one of these places, not in a new one.
 
 | In a book's folder | What | Written by | Rule |
 |---|---|---|---|
-| `book.json` | Its PDF's place (`pdf`), the pages read (`pages`, one range or several: `22-41,73-75`; all without it), its scan's address (`url`, `sha256`; `source`, where it came from, a record never fetched) its checked text (`reference`: a file in the folder, or an address) (`scored`: `letters` when only its letters were checked: words and gaps aren't scored, and readers aren't compared on it) and its language (`language`, `fa` without it; the readers' comparison groups by it) | hand | The folder's name is the book's name. [Adding a book](#adding-a-book) |
+| `book.json` | Its PDF's place (`pdf`), the pages read (`pages`, one range or several: `22-41,73-75`; all without it), its scan's address (`url`, `sha256`; `source`, where it came from, a record never fetched) its checked text (`reference`: a file in the folder, or an address) (`scored`: `letters` when only its letters were checked: words and gaps aren't scored, and readers aren't compared on it) | hand | The folder's name is the book's name. [Adding a book](#adding-a-book) |
 | `baseline.json` | Counts, score and paragraph fingerprints, never the text | `make regress SAVE=1` | Saved only after its review ([Reviewing a change](#reviewing-a-change)) |
 | `reference.txt` | Its checked text, when it has one, with a `README.md` saying what it is and its numbers | hand, from a person's check | In git, never fetched. Public domain only |
 | `source.json`, `pages/NNNN.json` | Its saved pages: what `convert` would read from the PDF (name, page count, each page's kind, digest), and each page's OCR result, one text line to a line so a diff reads line by line | `make regress-pages` | For the snapshot tests and wherever there is no PDF. Public domain only, never edited by hand; no scan or PDF is kept here |
@@ -14,11 +15,11 @@ goes in one of these places, not in a new one.
 | Elsewhere | Path | Written by | Rule |
 |---|---|---|---|
 | A release's numbers | `bench/releases/vX.Y.Z.json` | CI, on a release | What the next release is compared with. Never by hand |
-| The scans | FarsiEPUB's copy, `farsiepub.org/rtlbook/regression/<sha256>.pdf`; here in `input/public-domain/` | FarsiEPUB's repository | PDFs only, named by their SHA-256, so a file there never changes. Too large for git |
-| Books that aren't public | `input/regress-books.json`, a list (`name`, `pdf`, `pages`, `reference`, as a `book.json` plus the name); their baselines `output/regress/baseline/<book>.json` | hand; `make regress SAVE=1` | Git-ignored: never committed. No folder here, no saved pages |
+| The scans | FarsiEPUB's copy, `farsiepub.org/rtlbook/regression/<sha256>.pdf`, flat, for every language; here in `input/public-domain/` | FarsiEPUB's repository | PDFs only, named by their SHA-256, so a file there never changes. Too large for git |
+| Books that aren't public | `input/regress-books.json`, a list (`name`, `pdf`, `pages`, `reference`, as a `book.json` plus the name, and `language`: `fa` without it); their baselines `output/regress/baseline/<book>.json` | hand; `make regress SAVE=1` | Git-ignored: never committed. No folder here, no saved pages |
 | Every baseline's text | `output/regress/baseline/<book>.txt` | `make regress SAVE=1` | Git-ignored: for the report page, old and new side by side |
 
-Beside these, `tests/data/` holds the small checked samples the unit tests read (a few pages, one
+Beside these, `tests/data/<language>/` holds the small checked samples the unit tests read (a few pages, one
 short story), each with its README; nothing of the regression's goes there.
 
 ## The books
@@ -28,10 +29,10 @@ short story), each with its README; nothing of the regression's goes there.
 
 | Folder | Book | Pages | Scan fetched | Checked text | Why public domain |
 |---|---|---|---|---|---|
-| `tomorrow-2006` | فردا (Tomorrow), Sadegh Hedayat; a 2006 retyping, no editor (an exported PDF, not a scan) | all 11 | — | `tests/data/tomorrow/reference.txt` (since 2026-12-16; [README](tomorrow-2006/README.md)) | author d. 1951 |
-| `three-drops-1962` | سه قطره خون (Three Drops of Blood), Hedayat; 6th printing, Tehran 1341 (1962), Amir Kabir | all 177 | yes | [`reference.txt`](three-drops-1962/README.md), letters | author d. 1951; a reprint, no editor |
-| `buried-alive-1963` | زنده بگور (Buried Alive), Hedayat; 6th printing, Tehran 1342 (1963), Amir Kabir | 9–126 | yes | [`reference.txt`](buried-alive-1963/README.md) | author d. 1951; a reprint, no editor |
-| `stray-dog-1963` | سگ ولگرد (Stray Dog), Hedayat; 7th printing, Tehran 1342 (1963), Amir Kabir | 9–167 | yes | [`reference.txt`](stray-dog-1963/README.md), letters | author d. 1951; a reprint, no editor |
+| `tomorrow-2006` | فردا (Tomorrow), Sadegh Hedayat; a 2006 retyping, no editor (an exported PDF, not a scan) | all 11 | — | `tests/data/fa/tomorrow/reference.txt` (since 2026-12-16; [README](fa/tomorrow-2006/README.md)) | author d. 1951 |
+| `three-drops-1962` | سه قطره خون (Three Drops of Blood), Hedayat; 6th printing, Tehran 1341 (1962), Amir Kabir | all 177 | yes | [`reference.txt`](fa/three-drops-1962/README.md), letters | author d. 1951; a reprint, no editor |
+| `buried-alive-1963` | زنده بگور (Buried Alive), Hedayat; 6th printing, Tehran 1342 (1963), Amir Kabir | 9–126 | yes | [`reference.txt`](fa/buried-alive-1963/README.md) | author d. 1951; a reprint, no editor |
+| `stray-dog-1963` | سگ ولگرد (Stray Dog), Hedayat; 7th printing, Tehran 1342 (1963), Amir Kabir | 9–167 | yes | [`reference.txt`](fa/stray-dog-1963/README.md), letters | author d. 1951; a reprint, no editor |
 | `neyrangestan-1963` | نیرنگستان (Neyrangestan), Hedayat; 3rd printing, Tehran 1342 (1963), Amir Kabir; for its footnotes: 56 on 30 pages, two running on to the next page | 22–41,73–75,174–188 | yes | — | author d. 1951; a reprint, no editor's text on these pages (looked at, 2026-12-30) |
 
 **Scan fetched:** the book has a public scan (`url`), so the full regression reads it from its PDF in CI; the others
@@ -54,7 +55,7 @@ covers the same where it can. Its row above says what it covers. What each one c
 - **Looking:** one more book's changed paragraphs to read whenever the OCR changes.
 - **The public-domain check** above, before its pages are committed.
 
-To add one: its folder with a `book.json` (the scan pinned by its SHA-256 and FarsiEPUB's copy of it, put there
+To add one: its folder in its language's, with a `book.json` (the scan pinned by its SHA-256 and FarsiEPUB's copy of it, put there
 first; the pages to read, a later edition's notes or index left out), then `make regress SAVE=1 BOOK=<book>` and
 `make regress-pages BOOK=<book>`, its row above, and its record in `input/BOOKS.md`.
 

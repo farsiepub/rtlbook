@@ -418,16 +418,20 @@ READERS = {  # each made for the book's OCR language(s), which only Tesseract us
 IN_RTLBOOK = ("tesseract", "parisaocr", "pgocr-ar")  # in rtlbook's own image; the others only in rtlbook:readers (make readers)
 LICENCES = {"tesseract": "Apache-2.0", "parisaocr": "Apache-2.0", "ketab": "Apache-2.0", "bina": "CC BY-NC 4.0",
             "pgocr": "Apache-2.0"}
-LANGUAGES = {"pgocr-ar": "ar"}  # a reader made for another language than Farsi ("fa"), by name
+LANGUAGES = {"pgocr-ar": ("ar",), "tesseract": ("fa", "ar")}  # what a reader reads when it isn't Farsi alone, by name
+
+
+def reads(name: str, language: str) -> bool:
+    """Whether a reader is made for a language (its EPUB code), and so compared with the others on its books."""
+    return language in LANGUAGES.get(name, ("fa",))
 
 
 def about(name: str) -> dict:
     """What the readers' comparison (`regress --readers`) records of a reader besides its figures: its weights'
-    licence (None: not checked), the image it runs in, and the language it reads."""
+    licence (None: not checked) and the image it runs in."""
     if name not in READERS:
         raise ValueError(f"unknown reader {name!r}: one of {', '.join(READERS)}")
-    return {"licence": LICENCES.get(name.split("-")[0]), "image": "rtlbook" if name in IN_RTLBOOK else "readers",
-            "language": LANGUAGES.get(name, "fa")}
+    return {"licence": LICENCES.get(name.split("-")[0]), "image": "rtlbook" if name in IN_RTLBOOK else "readers"}
 
 
 def _name_in_file(path: str) -> str:

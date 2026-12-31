@@ -1,13 +1,13 @@
 # bench/: how rtlbook is measured
 
 What the engine is measured on and what it measured, all in git: the folders, how to read the numbers, then the
-Farsi readers compared on the same book.
+Farsi readers compared on the same book. Books and readers are in a folder a language (`fa`, `ar`).
 
 | Folder | What it holds | Written by |
 |---|---|---|
 | [`regress/`](regress/) | The regression's books, a folder each: where its scan is fetched from, its baseline (counts and paragraph fingerprints, never the text), its saved pages, and its checked text when it has one ([its README](regress/README.md)) | By hand; `make regress SAVE=1`, `make regress-pages` |
 | [`releases/`](releases/) | Each release's full regression, `vX.Y.Z.json`: per book letters and words wrong, seconds a page by step, peak memory, lines and words read, and the processor | CI, on a release's tag |
-| [`readers/`](readers/) | Readers compared on the regression's books with a checked text, `<reader>.json` (the latest run of each; git keeps the others), and the Farsi charts below | `make compare-readers` |
+| [`readers/`](readers/) | Readers compared on the regression's books with a checked text, `<language>/<reader>.json` (the latest run of each; git keeps the others), and each language's charts | `make compare-readers` |
 
 The releases' numbers are graphed release by release, a line per book, by `make bench-page`
 (`output/releases.html`, not committed), with the readers after them.
@@ -43,6 +43,10 @@ The full regression reads the books from their scans, so it sees what the saved 
 and reading. Each release's numbers are kept in `bench/releases/vX.Y.Z.json` and on its GitHub Release, and `make
 bench-page` graphs them release by release, a line per book (`output/releases.html`, not committed), then the
 readers compared on the same books (`bench/readers/`). Reading them:
+- **Never over two languages:** each has its own totals and graphs. Arabic's checked texts (Wikisource's) use modern
+  spellings, so its figures on old print look higher than the reading is; they are for seeing a change.
+- **Arabic is reported, not failed,** by the full regression (`REPORTED` in `regress.py`), until its baselines are
+  approved and have held for a release or two.
 - **Per book, not in total:** the list of books grows, and a total moves when one joins.
 - **Speed and memory only between runs on the same processor:** GitHub's runners vary, and the same book has read
   at 1.7 and 2.9 seconds a page on two of them. Each book's record names its processor (CI reads each book on its
@@ -60,7 +64,7 @@ aside, isn't read again), and on a pushed version tag the release, each stage on
 ## Readers on the same book
 
 Each reader converts the same scan with `convert` (as the scan reader, `--scan-reader`) and is scored against the
-same checked text: *Buried Alive* 1963, pages 9–126, against `regress/buried-alive-1963/reference.txt` (90,802
+same checked text: *Buried Alive* 1963, pages 9–126, against `regress/fa/buried-alive-1963/reference.txt` (90,802
 letters, 23,626 words), on 2026-12-17. The default reader, ParisaOCR, is drawn in colour and named; it gives the same
 figures as the release record of 0.21.0. Fewer is better in all four.
 
@@ -73,13 +77,13 @@ figures as the release record of 0.21.0. Fewer is better in all four.
 - Bina's weights are non-commercial (CC BY-NC 4.0): it is measured, never shipped. Readers measured before and not
   used, with their figures: `git show 9fb3150:docs/HISTORY.md` §4.5.
 
-![Letters wrong, Farsi](readers/charts/fa-letters-wrong.svg)
+![Letters wrong, Farsi](readers/fa/charts/letters-wrong.svg)
 
-![Words wrong, Farsi](readers/charts/fa-words-wrong.svg)
+![Words wrong, Farsi](readers/fa/charts/words-wrong.svg)
 
-![Word gaps wrong, Farsi](readers/charts/fa-word-gaps-wrong.svg)
+![Word gaps wrong, Farsi](readers/fa/charts/word-gaps-wrong.svg)
 
-![Seconds a page, Farsi](readers/charts/fa-seconds-a-page.svg)
+![Seconds a page, Farsi](readers/fa/charts/seconds-a-page.svg)
 
 **Why the default is not the shortest letters bar.** Ketab OCR gets a few letters fewer wrong, but it joins words
 (more words and word gaps wrong), it reads footnote numbers and marks poorly, and it is behind on 1932 type (0.80% letters wrong on the

@@ -9,7 +9,7 @@ def test_a_book_against_its_baseline(tmp_path, monkeypatch):
     monkeypatch.setattr(rg, "SAVED", tmp_path / "saved")
     monkeypatch.setattr(rg, "WORK", tmp_path / "work")
     book = rg.Book("کتاب", rg.Path("input/public-domain/a.pdf"), "1-3")
-    assert book.public and book.baseline == tmp_path / "saved" / "کتاب" / "baseline.json"
+    assert book.public and book.baseline == tmp_path / "saved" / "fa" / "کتاب" / "baseline.json"
     assert not rg.Book("b", rg.Path("input/test/b.pdf")).public  # not public domain: its baseline stays local
 
     paras = ["## فصل یک", "باد آمد و باران زد.", "شب شد\tما رفتیم"]
@@ -139,11 +139,34 @@ def test_a_book_may_name_several_page_ranges(tmp_path, monkeypatch):
 
     monkeypatch.setattr(rg, "SAVED", tmp_path)
     monkeypatch.setattr(rg, "LOCAL_BOOKS", tmp_path / "none.json")
-    (tmp_path / "b").mkdir()
-    (tmp_path / "b" / rg.BOOK).write_text(json.dumps({"pdf": "b.pdf", "pages": "2-4,7,9-10"}), "utf-8")
+    (tmp_path / "fa" / "b").mkdir(parents=True)
+    (tmp_path / "fa" / "b" / rg.BOOK).write_text(json.dumps({"pdf": "b.pdf", "pages": "2-4,7,9-10"}), "utf-8")
     [book] = rg.books()
     assert parse_pages(book.pages, 20) == [2, 3, 4, 7, 9, 10]
     assert parse_pages(book.pages, 9) == [2, 3, 4, 7, 9]  # never past the PDF's end
+
+
+def test_a_books_folder_says_its_language(tmp_path, monkeypatch):
+    monkeypatch.setattr(rg, "SAVED", tmp_path)
+    monkeypatch.setattr(rg, "LOCAL_BOOKS", tmp_path / "local.json")
+    for language, name in (("ar", "a"), ("fa", "b")):
+        (tmp_path / language / name).mkdir(parents=True)
+        (tmp_path / language / name / rg.BOOK).write_text(json.dumps({"pdf": f"input/public-domain/{name}.pdf"}), "utf-8")
+    (tmp_path / "local.json").write_text(json.dumps([{"name": "c", "pdf": "c.pdf"}, {"name": "d", "pdf": "d.pdf", "language": "ar"}]))
+    assert [(b.name, b.language) for b in rg.books()] == [("b", "fa"), ("a", "ar"), ("c", "fa"), ("d", "ar")]  # Farsi first
+    assert rg.books(["a"])[0].saved == tmp_path / "ar" / "a"
+
+
+def test_languages_are_never_added_up_and_arabic_is_reported_not_failed(tmp_path, monkeypatch):
+    monkeypatch.setattr(rg, "SAVED", tmp_path)
+    book = lambda c, **more: {"pdf": "input/public-domain/a.pdf", "page_count": 1, "seconds_a_page": 1.0, "peak_mb": 1,
+                              "score": {"char_errors": c, "ref_chars": 1000}, **more}
+    got = rg.totals({"a": book(10), "b": book(30, language="fa"), "c": book(500, language="ar"), "d": {"page_count": 1}})
+    assert {k: (t["char_errors"], t["ref_chars"]) for k, t in got.items()} == {"fa": (40, 2000), "ar": (500, 1000)}
+    run = lambda c, language: {"version": "1.0.0", "cpu": "x", "cpus": 2, "books": {"a": book(c, language=language)}}
+    assert rg.check(run(11, "fa"), [run(10, "fa")])[0] == ["a: more letters wrong, 10 -> 11"]
+    failures, _, notes = rg.check(run(11, "ar"), [run(10, "ar")])
+    assert failures == [] and notes == ["a: more letters wrong, 10 -> 11 (reported, not failed: Arabic is being evaluated)"]
 
 
 def test_a_change_to_a_note_is_a_change(tmp_path, monkeypatch):
@@ -237,8 +260,8 @@ def test_the_full_regression_stops_on_more_errors_and_on_a_slowdown_on_the_same_
     accepted = run(rec(400, 2000, s=2.5), version="0.18.1", ok="a more accurate reader")
     assert rg.check(run(rec(400, 2000, s=3.1)), [first, accepted])[1] == []
     # no release's numbers: the book's baseline score
-    (tmp_path / "saved" / "a").mkdir(parents=True)
-    (tmp_path / "saved" / "a" / "baseline.json").write_text(json.dumps({"score": {"char_errors": 400, "word_errors": 2000}}))
+    (tmp_path / "saved" / "fa" / "a").mkdir(parents=True)
+    (tmp_path / "saved" / "fa" / "a" / "baseline.json").write_text(json.dumps({"score": {"char_errors": 400, "word_errors": 2000}}))
     assert rg.check(run(rec(400, 2001)), [])[0] == ["a: more words wrong, 2000 -> 2001"]
     # the checked text changed since the last release: compared with the baseline, said so
     old_text = run({**rec(390, 1990), "reference": "https://example.org/a.epub"}, version="0.19.0")
@@ -259,7 +282,7 @@ def test_the_full_regressions_parts_merge_into_one_record_each_book_on_its_own_p
     assert set(now["books"]) == {"a", "b"} and now["passed"] and now["failures"] == []
     assert (now["version"], now["commit"], now["compared_with"]) == ("0.25.0", "abc", "0.24.0")
     assert now["cpu"] == "X / Y" and now["books"]["a"]["cpu"] == "X" and now["notes"] == ["a: a note", "shared", "b: a note"]
-    assert now["total"]["char_errors"] == 20 and now["total"]["pages"] == 20
+    assert now["totals"]["fa"]["char_errors"] == 20 and now["totals"]["fa"]["pages"] == 20
     failed = rg.merge([part("a", "X"), part("b", "X", passed=False)], "0.25.0", "abc")
     assert not failed["passed"] and failed["failures"] == ["b: more letters wrong, 9 -> 10"] and failed["cpu"] == "X"
     assert not rg.merge([], "0.25.0", None)["passed"]
@@ -274,8 +297,8 @@ def test_the_full_regressions_parts_merge_into_one_record_each_book_on_its_own_p
 
 def test_a_changed_checked_text_is_known_by_its_content_when_both_records_have_it(tmp_path, monkeypatch):
     monkeypatch.setattr(rg, "SAVED", tmp_path / "saved")
-    (tmp_path / "saved" / "a").mkdir(parents=True)
-    (tmp_path / "saved" / "a" / "baseline.json").write_text(json.dumps({"score": {"char_errors": 400, "word_errors": 2000}}))
+    (tmp_path / "saved" / "fa" / "a").mkdir(parents=True)
+    (tmp_path / "saved" / "fa" / "a" / "baseline.json").write_text(json.dumps({"score": {"char_errors": 400, "word_errors": 2000}}))
     rec = lambda c, path, sha=None: {"pdf": "input/public-domain/a.pdf", "seconds_a_page": 2.0, "peak_mb": 600,
                                      "score": {"char_errors": c, "word_errors": 2000}, "reference": path,
                                      **({"reference_sha256": sha} if sha else {})}
@@ -386,8 +409,8 @@ def test_the_books_table_is_the_folders():
 
     rows = {m[1]: [c.strip() for c in m[2].split("|")] for m in
             re.finditer(r"^\| `([a-z0-9-]+)` \|(.*)\|$", (rg.SAVED / "README.md").read_text("utf-8"), re.M)}
-    found = {b.name: b for b in rg.books() if b.baseline.parent.parent == rg.SAVED}
-    assert set(rows) == set(found) == {p.name for p in rg.SAVED.iterdir() if p.is_dir()}
+    found = {b.name: b for b in rg.books() if b.baseline.parent.parent.parent == rg.SAVED}
+    assert set(rows) == set(found) == {p.name for p in rg.SAVED.glob("*/*") if p.is_dir()}
     for name, (_, pages, scan, text, why) in rows.items():
         book = found[name]
         assert book.public and book.baseline.exists() and (book.saved / "source.json").exists(), name
@@ -413,7 +436,7 @@ def test_a_release_record_has_lines_and_words_and_no_mean_confidence(monkeypatch
 def test_comparing_readers_writes_only_their_records(tmp_path, monkeypatch):
     """`regress --readers`: each reader converts the books with a checked text in its own work folder, and only its
     record is written: every baseline.json and the releases' records stay byte for byte as they were."""
-    kept = {p: p.read_bytes() for p in [*Path("bench/regress").glob("*/baseline.json"), *Path("bench/releases").glob("*")]}
+    kept = {p: p.read_bytes() for p in [*Path("bench/regress").glob("*/*/baseline.json"), *Path("bench/releases").glob("*")]}
     assert any(p.name == "baseline.json" for p in kept)
     monkeypatch.setattr(rg, "READER_WORK", tmp_path / "work")
     monkeypatch.setattr(rg, "READER_RECORDS", tmp_path / "records")
@@ -444,17 +467,18 @@ def test_comparing_readers_writes_only_their_records(tmp_path, monkeypatch):
     assert "buried-alive-1963" in names and all(b.url and b.reference and not b.letters_only for b in rg.reader_books())
     assert [(n, s, w, r) for n, s, w, r in seen] == [(n, pdf, tmp_path / "work" / r, r)
                                                      for r in ("parisaocr", "ketab") for n in names]
-    rec = json.loads((tmp_path / "records" / "ketab.json").read_text("utf-8"))
+    assert not list((tmp_path / "records").glob("ar/*"))  # neither reads Arabic
+    rec = json.loads((tmp_path / "records" / "fa" / "ketab.json").read_text("utf-8"))
     assert {k: rec[k] for k in ("reader", "licence", "image", "language", "model", "jobs", "image_mb", "commit")} == {
         "reader": "ketab", "licence": "Apache-2.0", "image": "readers", "language": "fa", "model": "ketab 1.0",
         "jobs": 2, "image_mb": 1000, "commit": "abc"}
     b = rec["books"]["buried-alive-1963"]
     assert b["language"] == "fa" and b["seconds_a_page"] == 2.0 and b["spacing_wrong"] == 0 and b["spacing_gaps"] > 0
-    assert json.loads((tmp_path / "records" / "parisaocr.json").read_text("utf-8"))["image"] == "rtlbook"
+    assert json.loads((tmp_path / "records" / "fa" / "parisaocr.json").read_text("utf-8"))["image"] == "rtlbook"
 
     # a book named: its record stays in the work folder, out of git
     assert rg.compare_readers(["tesseract"], only=["buried-alive-1963"], say=lambda s: None) == 0
-    assert (tmp_path / "work" / "tesseract.json").exists() and not (tmp_path / "records" / "tesseract.json").exists()
+    assert (tmp_path / "work" / "fa" / "tesseract.json").exists() and not (tmp_path / "records" / "fa" / "tesseract.json").exists()
     assert rg.compare_readers(["nobody"], say=lambda s: None) == 2
 
 

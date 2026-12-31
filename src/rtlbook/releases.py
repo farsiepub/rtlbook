@@ -7,7 +7,7 @@ nothing fetched: the graphs are SVG drawn here, the script only shows a point's 
 Another figure to graph is one more entry in SERIES.
 
 Then the readers on the same books (regress.compare_readers' records, bench/readers/): a section a language, a bar a
-reader, and the Farsi charts as SVG files for GitHub's pages (reader_charts)."""
+reader, and each language's charts as SVG files for GitHub's pages (reader_charts)."""
 from __future__ import annotations
 
 import html
@@ -75,6 +75,11 @@ SERIES = [
 
 COLOURS = 8  # the page's book colours (--s1 to --s8); a ninth book is drawn in grey, still named
 SHAPES = ("circle", "square", "up", "diamond", "down", "plus", "cross", "bar")
+
+
+def language_of(b: dict) -> str:
+    """A book's or a reader's language, by its EPUB code: Farsi's in the records before it was kept (to 0.29.0)"""
+    return b.get("language") or "fa"
 
 
 def version_key(d: dict) -> tuple:
@@ -447,7 +452,7 @@ for (const el of document.querySelectorAll('[data-tip]')) {
 
 def page(records: list[dict], readers: list[dict] = ()) -> str:
     """The page for these records (each a release's vX.Y.Z.json, in any order), then the readers' (each a
-    bench/readers/<reader>.json), when there are any"""
+    bench/readers/<language>/<reader>.json), when there are any"""
     records = sorted((r for r in records if isinstance(r, dict)), key=version_key)
     books = list(dict.fromkeys(name for r in records for name in (r.get("books") or {})))
     cpus = list(dict.fromkeys(cpu_of(r) for r in records))
@@ -464,21 +469,38 @@ def page(records: list[dict], readers: list[dict] = ()) -> str:
                f'({esc(str(last.get("date", "no date")))}): {len(records)} releases, {len(books)} books, a line for each '
                "book. There are no totals: the list of books grew, so a total would not compare from one release to "
                "the next. Point at a mark for its figures.</p>")
-    out.append('<div class="panels">')
-    for k, s in enumerate(SERIES):
-        if s.by_cpu and not any(t.by_cpu for t in SERIES[:k]):
-            out.append(_processors(records, cpus))
-        out.append(_section(s, records, books, cpus))
-    out.append("</div>")
-    out += [_where_time_goes(records, books), _newest(records, books), _all(records), readers_part(list(readers))]
+    of: dict[str, list[str]] = {"fa": []}  # each language's books: graphs of its own, Farsi's first
+    for r in records:
+        for name, b in (r.get("books") or {}).items():
+            if name not in of.setdefault(language_of(b), []):
+                of[language_of(b)].append(name)
+    for code, mine in sorted(of.items(), key=lambda kv: (kv[0] != "fa", kv[0])):
+        if len(of) > 1:
+            out.append(f'<h1 class="part">{esc(language_name(code))}</h1>')
+        out.append('<div class="panels">')
+        for k, s in enumerate(SERIES):
+            if s.by_cpu and not any(t.by_cpu for t in SERIES[:k]):
+                out.append(_processors(records, cpus))
+            out.append(_section(s, records, mine, cpus))
+        out += ["</div>", _where_time_goes(records, mine)]
+    if len(of) > 1:
+        out.append('<h1 class="part">Every language</h1>')
+    out += [_newest(records, books), _all(records), readers_part(list(readers))]
     out.append(f'</main><div id="tip" hidden></div><script>{SCRIPT}</script></body></html>\n')
     return "\n".join(out)
 
 
-# Readers on the same books (regress.compare_readers' records, bench/readers/<reader>.json), a section a language
+# Readers on the same books (regress.compare_readers' records, bench/readers/<language>/<reader>.json), a section a language
 
-DEFAULT_READER = languages.rules("fas").scan_reader  # Farsi scans' own, marked in the bars
-LANGUAGES = {"fa": "Farsi", "ar": "Arabic"}  # a section's name; another code is shown as it is
+def language_name(code: str) -> str:
+    return languages.named(code)[1].name
+
+
+def is_default(rec: dict) -> bool:
+    """Whether a record's reader is what reads its language's scans, marked in the bars"""
+    return rec.get("reader") == languages.named(language_of(rec))[1].scan_reader
+
+
 _gaps = lambda b: None if b.get("spacing_wrong") is None else 100 * b["spacing_wrong"]
 BARS = [
     Series("Letters wrong", "", _score("cer"), "%", 2, checked=True, more=_errors("char_errors", "ref_chars", "letters")),
@@ -493,7 +515,7 @@ BARS = [
 def reader_label(rec: dict) -> str:
     """A reader's name in the bars: its model as `convert` names it, and whether it is the default"""
     name = rec.get("model") or rec.get("reader", "?")
-    return name + (" (default)" if rec.get("reader") == DEFAULT_READER else "")
+    return name + (" (default)" if is_default(rec) else "")
 
 
 def by_language(records: list[dict]) -> dict[str, list[dict]]:
@@ -501,7 +523,7 @@ def by_language(records: list[dict]) -> dict[str, list[dict]]:
     reader's name; only languages with at least one book read"""
     out: dict[str, list[dict]] = {}
     for r in sorted((r for r in records if isinstance(r, dict) and r.get("books")), key=lambda r: str(r.get("reader"))):
-        out.setdefault(r.get("language") or "fa", []).append(r)
+        out.setdefault(language_of(r), []).append(r)
     return dict(sorted(out.items(), key=lambda kv: (kv[0] != "fa", kv[0])))
 
 
@@ -521,7 +543,7 @@ def _bars(s: Series, recs: list[dict], book: str) -> str:
     out = [f'<figure class="panel"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(s.title)}, a bar for each reader">']
     for k, (r, v) in enumerate(zip(recs, values)):
         y = T + row * k
-        default = r.get("reader") == DEFAULT_READER
+        default = is_default(r)
         tip = "\n".join(filter(None, [reader_label(r), f"{s.title}: " + (s.show(v) if v is not None else "not measured"),
                                       s.more(r["books"][book]), cpu_name(cpu_of(r)) if s.by_cpu else None]))
         out.append(f'<g class="pt" tabindex="0" data-tip="{esc(tip)}">'
@@ -562,10 +584,10 @@ def readers_part(records: list[dict]) -> str:
         return ""
     out = ['<h1 class="part">Readers on the same books</h1><p class="dim">Each scan reader converts the same books '
            "from their scans (<code>make compare-readers</code>), scored against the same checked texts; its "
-           "latest run (<code>bench/readers/</code>). Fewer is better in every panel. The default reader, the one "
-           "<code>convert</code> uses, is drawn in colour, the others grey, and named &ldquo;(default)&rdquo;. Point at a bar for its figures.</p>"]
+           "latest run (<code>bench/readers/</code>). Fewer is better in every panel. A language's default reader, the one "
+           "<code>convert</code> uses on its scans, is drawn in colour, the others grey, and named &ldquo;(default)&rdquo;. Point at a bar for its figures.</p>"]
     for code, recs in langs.items():
-        out.append(f'<section><h2>{esc(LANGUAGES.get(code, code))}</h2>')
+        out.append(f'<section><h2>{esc(language_name(code))}</h2>')
         note = next((r.get("note") for r in recs if r.get("note")), None)
         if note:
             out.append(f"<p>{esc(note)}</p>")
@@ -682,30 +704,28 @@ CHARTS = [(0, "letters-wrong", lambda v: f"{v:.2f}%"), (1, "words-wrong", lambda
 
 
 def reader_charts(records: list[dict]) -> dict[str, str]:
-    """The Farsi readers' figures as static SVG, for GitHub's pages: charts/fa-<figure>.svg for letters, words and
+    """Each language's readers' figures as static SVG, for GitHub's pages: <language>/charts/<figure>.svg for letters, words and
     word gaps wrong and seconds a page, a bar per reader (and book, when there are several), in the same order in
     each (fewest letters wrong first), each captioned with its book and checked text, and speeds with their machine.
     Only from records there are: none without them."""
     out = {}
-    recs = by_language(records).get("fa")
-    if not recs:
-        return out
-    books = list(dict.fromkeys(name for r in recs for name in r["books"]))
-    about = []
-    for name in books:
-        b = next(r["books"][name] for r in recs if name in r["books"])
-        pages = f", pages {b['pages'].replace('-', '–')}" if b.get("pages") else ""
-        about.append(f"{name}{pages}, against {b['reference']}" if b.get("reference") else f"{name}{pages}")
-    machines = sorted({f"{cpu_name(cpu_of(r))}, {r.get('jobs')} pages at a time" for r in recs})
-    for i, file, show in CHARTS:
-        s = BARS[i]
-        rows = [(reader_label(r) + ("" if len(books) == 1 else f", {book}"), v, r.get("reader") == DEFAULT_READER)
-                for book in books for r in _ranked(recs, book) if (v := s.value(r["books"][book])) is not None]
-        if not rows:
-            continue
-        caption = [f"{LANGUAGES['fa']}: " + "; ".join(about) + ". Fewer is better."]
-        if s.by_cpu:
-            caption.append(f"One machine ({'; '.join(machines)}), {max(str(r.get('date')) for r in recs)}: "
-                           "compare the readers with each other, not with other machines.")
-        out[f"charts/fa-{file}.svg"] = chart(f"{s.title}, {LANGUAGES['fa']}", rows, show, caption)
+    for code, recs in by_language(records).items():
+        books = list(dict.fromkeys(name for r in recs for name in r["books"]))
+        about = []
+        for name in books:
+            b = next(r["books"][name] for r in recs if name in r["books"])
+            pages = f", pages {b['pages'].replace('-', '–')}" if b.get("pages") else ""
+            about.append(f"{name}{pages}, against {b['reference']}" if b.get("reference") else f"{name}{pages}")
+        machines = sorted({f"{cpu_name(cpu_of(r))}, {r.get('jobs')} pages at a time" for r in recs})
+        for i, file, show in CHARTS:
+            s = BARS[i]
+            rows = [(reader_label(r) + ("" if len(books) == 1 else f", {book}"), v, is_default(r))
+                    for book in books for r in _ranked(recs, book) if (v := s.value(r["books"][book])) is not None]
+            if not rows:
+                continue
+            caption = [f"{language_name(code)}: " + "; ".join(about) + ". Fewer is better."]
+            if s.by_cpu:
+                caption.append(f"One machine ({'; '.join(machines)}), {max(str(r.get('date')) for r in recs)}: "
+                               "compare the readers with each other, not with other machines.")
+            out[f"{code}/charts/{file}.svg"] = chart(f"{s.title}, {language_name(code)}", rows, show, caption)
     return out

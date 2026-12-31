@@ -20,7 +20,7 @@
   "buried-alive-1963": {
    "pdf": "input/public-domain/buried-alive-1963.pdf",
    "pages": "9-126",
-   "reference": "bench/regress/buried-alive-1963/reference.txt",
+   "reference": "bench/regress/fa/buried-alive-1963/reference.txt",
    "reference_sha256": "cd20aa88b2e29d2ed3d8a8cc35d57956ddd8ef754127318a992ce5802ae4fba4",
    "page_count": 118,
    "lines": 2506,

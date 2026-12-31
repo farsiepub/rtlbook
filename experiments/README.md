@@ -17,11 +17,11 @@ on, with model versions or checksums, so it can be repeated; the figures that de
 | ParisaOCR fa-0.1 | Reads | **In use**, scans ([trial](fa.md#parisaocr-fa-02)) | Not used ([trial](ar.md#readers)) |
 | ParisaOCR fa-0.2 | Reads | **In use**, exported PDFs ([trial](fa.md#exported-pdfs)); not scans yet ([trial](fa.md#parisaocr-fa-02)) | – |
 | PG-OCR Persian v1 | Reads | Not in 0.28.0 ([trial](fa.md#pg-ocr-persian-v1)) | – |
-| Tesseract 5.3.0 | Reads | `--reader tesseract` or `page` ([numbers](../bench/readers/tesseract.json)) | `--reader tesseract` or `page` ([trial](ar.md#readers)) |
+| Tesseract 5.3.0 | Reads | `--reader tesseract` or `page` ([numbers](../bench/readers/fa/tesseract.json)) | `--reader tesseract` or `page` ([trial](ar.md#readers)) |
 | PG-OCR Arabic v1 | Reads | – | **In use** ([trial](ar.md#readers)) |
 | Waraqa v1 | Reads | – | Backup ([trial](ar.md#readers)) |
 | Waraqa Turath H96 | Reads | – | Not chosen ([trial](ar.md#readers)) |
 | PP-OCRv5 Arabic mobile | Reads | – | Not chosen ([trial](ar.md#readers)) |
-| Ketab OCR v10 | Reads | Not used ([numbers](../bench/readers/ketab.json)) | – |
-| Bina 0.4 | Reads | Not used, CC BY-NC 4.0 ([numbers](../bench/readers/bina.json)) | – |
+| Ketab OCR v10 | Reads | Not used ([numbers](../bench/readers/fa/ketab.json)) | – |
+| Bina 0.4 | Reads | Not used, CC BY-NC 4.0 ([numbers](../bench/readers/fa/bina.json)) | – |
 | Ketab OCR's layout model | Marks headings, notes | Not used ([trial](fa.md#a-layout-model)) | – |

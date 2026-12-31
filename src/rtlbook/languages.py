@@ -90,6 +90,11 @@ def require(lang: str) -> Rules:
     return rules(lang)
 
 
+def named(epub: str) -> tuple[str, Rules]:
+    """A language of the table by its EPUB code (fa, ar), as bench/'s folders name it: --lang's code and its rules."""
+    return next((code, r) for code, r in TABLE.items() if r.epub == epub)
+
+
 def rules(lang: str) -> Rules:
     """The rules of --lang's first language (fas+ara: Farsi's); one not in the table has every step off."""
     code = lang.split("+")[0]

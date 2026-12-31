@@ -5,7 +5,7 @@ say) must leave the others as they were, or its differences are seen and accepte
 output/regress/ (the OCR cache stays there, so a change after OCR reruns in seconds), and compared with its baseline:
 the report's counts, and each paragraph's fingerprint (a hash of its text, never the text: no book text in git).
 
-The books: public-domain ones each in its own folder, bench/regress/<book>/ (committed; bench/regress/README.md):
+The books: public-domain ones each in its own folder, bench/regress/<language>/<book>/ (committed; bench/regress/README.md):
 book.json (its PDF, pages, scan address and checked text), baseline.json, and its saved pages; the rest (modern,
 copyrighted) listed in input/regress-books.json, their baselines in output/regress/baseline/ (both git-ignored).
 The text of every baseline is kept in output/regress/baseline/ (git-ignored), for the report page that shows what
@@ -42,9 +42,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, NamedTuple
 
+from rtlbook import languages
 from rtlbook.chars import LETTERS
 
-SAVED = Path("bench/regress")  # public-domain books, a folder each (committed): BOOK, BASELINE, its saved pages
+SAVED = Path("bench/regress")  # public-domain books, a folder each in its language's, fa/<book>/ (committed): BOOK, BASELINE, its saved pages
 BOOK = "book.json"  # in a book's folder: its PDF, pages, scan address (url, sha256, source) and checked text
 BASELINE = "baseline.json"
 LOCAL_BOOKS = Path("input/regress-books.json")  # the rest, a list (git-ignored)
@@ -63,7 +64,7 @@ class Book:
     url: str | None = None  # where its PDF is fetched: the copy kept for the regression; and the file's SHA-256
     sha256: str | None = None
     reference_sha256: str | None = None  # the checked text's file, pinned: a changed one is a new baseline
-    language: str = "fa"  # the book's language, as its readers are compared (compare_readers)
+    language: str = "fa"  # its EPUB code: a public-domain book's is its folder's, a local one's its `language` in the list
     letters_only: bool = False  # its checked text's words and gaps came from this engine: only its letters are scored
 
     @property
@@ -81,7 +82,7 @@ class Book:
     @property
     def saved(self) -> Path:
         """A public-domain book's folder: its saved pages (source.json, pages/) beside its baseline."""
-        return SAVED / self.name
+        return SAVED / self.language / self.name
 
     def source(self) -> Path | None:
         """What to convert: the PDF, else its saved pages; None when neither is here."""
@@ -93,17 +94,18 @@ class Book:
 
 
 def books(only: list[str] | None = None) -> list[Book]:
-    """The public-domain books (each folder of SAVED with a BOOK, by name; a checked text named there is a file in
-    the folder, or an address), then the local list's."""
-    book = lambda name, b, ref: Book(name, Path(b["pdf"]), b.get("pages"), ref, b.get("url"), b.get("sha256"),
-                                     b.get("reference_sha256"), b.get("language", "fa"), b.get("scored") == "letters")
+    """The public-domain books (each folder of a language's in SAVED with a BOOK, Farsi's first, then by code and name; a
+    checked text named there is a file in the folder, or an address), then the local list's."""
+    book = lambda name, b, ref, language: Book(name, Path(b["pdf"]), b.get("pages"), ref, b.get("url"), b.get("sha256"),
+                                     b.get("reference_sha256"), language, b.get("scored") == "letters")
     found = []
-    for path in sorted(SAVED.glob(f"*/{BOOK}")):
+    for path in sorted(SAVED.glob(f"*/*/{BOOK}"), key=lambda p: (p.parts[-3] != "fa", p)):
         b = json.loads(path.read_text("utf-8"))
         ref = b.get("reference")
-        found.append(book(path.parent.name, b, str(path.parent / ref) if ref and "://" not in ref else ref))
+        found.append(book(path.parent.name, b, str(path.parent / ref) if ref and "://" not in ref else ref,
+                          path.parent.parent.name))
     if LOCAL_BOOKS.exists():
-        found += [book(b["name"], b, b.get("reference")) for b in json.loads(LOCAL_BOOKS.read_text("utf-8"))]
+        found += [book(b["name"], b, b.get("reference"), b.get("language", "fa")) for b in json.loads(LOCAL_BOOKS.read_text("utf-8"))]
     return [b for b in found if not only or b.name in only]
 
 
@@ -157,7 +159,7 @@ def convert(book: Book, jobs: int, source: Path | None = None, work: Path | None
     work = out / f"{book.name}.rtlbook"
     cmd = [sys.executable, "-c", "from rtlbook.cli import app; app()", "convert", str(source or book.source()), "--work",
            str(work), "-o", str(out / f"{book.name}.epub"), "-j", str(jobs), "--progress", "plain"]
-    cmd += ["--lang", {"fa": "fas", "ar": "ara"}[book.language]]
+    cmd += ["--lang", languages.named(book.language)[0]]
     if book.pages:
         cmd += ["--pages", book.pages]
     if reader:
@@ -198,7 +200,7 @@ def _page_json(d: dict) -> str:
 
 
 def save_pages(book: Book) -> int:
-    """The book's pages, as last read from its PDF (its work folder's cache), into its folder (bench/regress/<name>/:
+    """The book's pages, as last read from its PDF (its work folder's cache), into its folder (bench/regress/<language>/<name>/:
     pages/ and source.json) with what the PDF tells: what CI converts from. Returns the number of pages saved."""
     from dataclasses import asdict
 
@@ -466,7 +468,7 @@ def bench_record(book: Book, paras: list[str], measure: dict) -> dict:
     mean confidence: each reader has its own scale, so it compares nothing (dropped after 0.21.0)."""
     rep = measure["report"]
     pages = rep.get("pages") or 1
-    return {"pdf": str(book.pdf), "pages": book.pages, "reference": book.reference,
+    return {"language": book.language, "pdf": str(book.pdf), "pages": book.pages, "reference": book.reference,
             "reference_sha256": reference_sha256(book), "page_count": pages, "lines": rep.get("lines"),
             "words": rep.get("words"), "read_by": rep["engine"].get("read_by"),
             "jobs": rep["ocr_settings"].get("jobs"), "score": score(book, paras),
@@ -488,8 +490,17 @@ BREAKS = {"half_for_space": "half-spaces where the checked text has a space",
           "space_for_half": "spaces where the checked text has a half-space"}  # bench.breaks, each watched
 
 
+def totals(books: dict) -> dict[str, dict]:
+    """total() of each language's books, by its code, never of several together: their checked texts and their scoring
+    differ. Records up to 0.29.0 have one `total`, of Farsi's books (the only ones then)."""
+    found: dict[str, dict] = {}
+    for name, b in books.items():
+        found.setdefault(b.get("language", "fa"), {})[name] = b
+    return {code: t for code, of in found.items() if (t := total(of))}
+
+
 def total(books: dict) -> dict | None:
-    """All the books of an ocr-bench.json as one: errors summed over the checked text. For reading at a glance: a
+    """One language's books of an ocr-bench.json as one: errors summed over the checked text. For reading at a glance: a
     release passes or fails book by book, since a total can hide one book's loss behind another's gain. No speed,
     memory or low-confidence totals (dropped after 0.21.0): they move whenever a book joins."""
     s = [b for b in books.values() if b.get("score")]
@@ -544,7 +555,7 @@ def merge(parts: list[dict], version: str, commit: str | None) -> dict:
                                                              default=datetime.date.today().isoformat()),
            "cpu": " / ".join(str(c) for c, _ in cpus_seen) if len(cpus_seen) > 1 else cpus_seen[0][0] if parts else None,
            "cpus": cpus_seen[0][1] if len({n for _, n in cpus_seen}) == 1 else None,
-           "books": books, "total": total(books)}
+           "books": books, "totals": totals(books)}
     failures = joined("failures") + ([] if books else ["no book read"])
     now.update(passed=bool(parts) and all(p.get("passed") for p in parts) and not failures, failures=failures,
                slower=joined("slower"), notes=list(dict.fromkeys(joined("notes"))),
@@ -554,9 +565,13 @@ def merge(parts: list[dict], version: str, commit: str | None) -> dict:
     return now
 
 
+REPORTED = ("ar",)  # languages whose errors are reported, not failed, until their baselines are approved and have held
+                    # for a release or two (bench/README.md)
+
+
 def check(now: dict, releases: list[dict]) -> tuple[list[str], list[str], list[str]]:
     """The full regression's verdict on ocr-bench.json's books: (failures, slower, notes). Failures: more letters or
-    words wrong than the last release (the newest of `releases`, oldest first), else than the book's baseline; than
+    words wrong (a note in a REPORTED language) than the last release (the newest of `releases`, oldest first), else than the book's baseline; than
     the baseline also when the last release scored the book against another checked text, which a note says: errors
     are compared like for like. Another text: another file by its content (`reference_sha256`, in the records after
     0.20.0) when both records have it, so a moved or renamed text is the same and one corrected in place is not; else
@@ -581,7 +596,7 @@ def check(now: dict, releases: list[dict]) -> tuple[list[str], list[str], list[s
                          "compared with its baseline")
             was = None
         if was is None:
-            base = Book(name, Path(b["pdf"]))
+            base = Book(name, Path(b["pdf"]), language=b.get("language", "fa"))
             was = json.loads(base.baseline.read_text("utf-8")).get("score") if base.baseline.exists() else None
         gaps = prev.get("spacing_errors") if prev and prev.get(by) == b.get(by) else None
         if gaps is not None and b.get("spacing_errors", 0) > gaps:
@@ -594,7 +609,11 @@ def check(now: dict, releases: list[dict]) -> tuple[list[str], list[str], list[s
         if s and was:
             for k, what in (("char_errors", "letters"), ("word_errors", "words")):
                 if k in s and k in was and s[k] > was[k]:
-                    failures.append(f"{name}: more {what} wrong, {was[k]} -> {s[k]}")
+                    said = f"{name}: more {what} wrong, {was[k]} -> {s[k]}"
+                    if (code := b.get("language", "fa")) in REPORTED:
+                        notes.append(f"{said} (reported, not failed: {languages.named(code)[1].name} is being evaluated)")
+                    else:
+                        failures.append(said)
             for k, what in PARAGRAPHS.items():
                 if k in s and k in was and s[k] > was[k]:
                     notes.append(f"{name}: more {what}, {was[k]} -> {s[k]} (watched, not failed)")
@@ -970,7 +989,7 @@ def run(o: Options, say: Callable[[str], None] = print) -> int:
                 first["peak_mb"] = min(first["peak_mb"], second["peak_mb"])
             failures, slower, notes = check(now, releases)
         failures += [] if benched else ["no book read"]
-        now["total"] = total(benched)
+        now["totals"] = totals(benched)
         last = releases[-1] if releases else None
         now.update(passed=not failures and not failed and (not slower or bool(o.accept_slower) or o.speed_reported),
                    failures=failures,
@@ -994,8 +1013,8 @@ def run(o: Options, say: Callable[[str], None] = print) -> int:
     return 0
 
 
-READER_WORK = Path("output/readers")  # a work folder per reader, <reader>/<book>.rtlbook; a named book's record
-READER_RECORDS = Path("bench/readers")  # <reader>.json: each reader's latest run on the books with a checked text
+READER_WORK = Path("output/readers")  # a work folder per reader, <reader>/<book>.rtlbook; a named book's record, <language>/
+READER_RECORDS = Path("bench/readers")  # <language>/<reader>.json: each reader's latest run on the books with a checked text
 LEANS = ("A checked text made from one reader's output, then checked by a person, can lean toward that reader in word "
          "gaps (spaces, half-spaces): its letters were checked against the printed page, its gaps less surely.")
 
@@ -1027,8 +1046,9 @@ def compare_readers(names: list[str], only: list[str] | None = None, jobs: int =
     """Readers on the regression's own books (`rtlbook regress --readers`, DESIGN.md 4.10): each converts each book's
     PDF with it as the scan reader, in its own work folder (READER_WORK/<reader>/, emptied first: measured without a
     cached page), never the regression's, its baselines or its saved pages (the default reader's). Its record, shaped
-    like a release's: READER_RECORDS/<reader>.json when it read every book of reader_books(); a run on named books,
-    or one that failed on a book, in READER_WORK/<reader>.json instead. Returns the exit code."""
+    like a release's, one a language: READER_RECORDS/<language>/<reader>.json when it read every book of reader_books() in
+    a language it reads (readers.reads); a run on named books, or one that failed on a book, in
+    READER_WORK/<language>/<reader>.json instead. Returns the exit code."""
     import datetime
     import shutil
 
@@ -1045,13 +1065,15 @@ def compare_readers(names: list[str], only: list[str] | None = None, jobs: int =
         return 2
     jobs = jobs or cpus()
     failed = False
-    for name in names:
-        rec = {"reader": name, **readers.about(name), "model": None, "engine": None, "commit": commit,
+    runs = [(name, language, [b for b in found if b.language == language]) for name in names
+            for language in dict.fromkeys(b.language for b in found) if only or readers.reads(name, language)]
+    for name, language, mine in runs:
+        rec = {"reader": name, **readers.about(name), "language": language, "model": None, "engine": None, "commit": commit,
                "date": datetime.date.today().isoformat(), "cpu": cpu_model(), "cpus": cpus(), "jobs": jobs,
                "image_mb": image_mb, "note": LEANS, "books": {}}
         work = READER_WORK / name
         complete = not only
-        for book in found:
+        for book in mine:
             try:
                 fetch(book)
             except (OSError, RuntimeError) as e:
@@ -1074,14 +1096,14 @@ def compare_readers(names: list[str], only: list[str] | None = None, jobs: int =
             engine = measure["report"]["engine"]
             rec["engine"] = {k: engine.get(k) for k in ("rtlbook", "lines_found_by", "read_by")}
             rec["model"] = engine.get("read_by")
-            b = {**bench_record(book, paras, measure), "language": book.language}
+            b = bench_record(book, paras, measure)
             rec["books"][book.name] = b
             say(f"  {b['seconds_a_page']} s a page ({b['jobs']} at a time), peak {b['peak_mb']} MB, read by "
                 f"{b['read_by']}" + (f"; {score_line(b['score'])}" if b["score"] else "")
                 + (f", word gaps wrong {b['spacing_wrong']:.1%}" if "spacing_wrong" in b else ""))
         if not rec["books"]:
             continue
-        path = (READER_RECORDS if complete else READER_WORK) / f"{name}.json"
+        path = (READER_RECORDS if complete else READER_WORK) / language / f"{name}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", "utf-8")
         say(f"{name}: {path}")
@@ -1092,20 +1114,20 @@ def compare_readers(names: list[str], only: list[str] | None = None, jobs: int =
 
 
 def reader_records(folder: Path | None = None) -> list[dict]:
-    """The readers' records kept in the repository (READER_RECORDS/<reader>.json)"""
+    """The readers' records kept in the repository (READER_RECORDS/<language>/<reader>.json)"""
     folder = folder or READER_RECORDS
-    return [json.loads(p.read_text("utf-8")) for p in sorted(folder.glob("*.json"))] if folder.is_dir() else []
+    return [json.loads(p.read_text("utf-8")) for p in sorted(folder.glob("*/*.json"))] if folder.is_dir() else []
 
 
 def write_reader_charts(folder: Path | None = None) -> list[Path]:
-    """The Farsi readers' charts as SVG (releases.reader_charts) beside their records, from the records there; an
+    """Each language's readers' charts as SVG (releases.reader_charts) beside their records, from the records there; an
     old chart no record makes any more is removed. Returns the charts written."""
     from rtlbook import releases
 
     folder = folder or READER_RECORDS
     charts = releases.reader_charts(reader_records(folder))
-    for old in (folder / "charts").glob("*.svg"):
-        if f"charts/{old.name}" not in charts:
+    for old in folder.glob("*/charts/*.svg"):
+        if old.relative_to(folder).as_posix() not in charts:
             old.unlink()
     written = []
     for name, svg in charts.items():

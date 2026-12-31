@@ -102,31 +102,29 @@ def test_readers_are_shown_a_section_a_language_the_default_marked():
     assert "Readers on the same books" not in releases.page([record("0.1.0", a=book(0.01))])
 
 
-def test_the_farsi_readers_charts_are_svg_files_from_the_records_there(tmp_path):
+def test_the_readers_charts_are_svg_files_from_the_records_there(tmp_path):
     assert releases.reader_charts([]) == {}  # no records, no charts: no made-up figures
     charts = releases.reader_charts([reader("tesseract", "tesseract 5 fas", 0.03, 0.4),
                                      reader("parisaocr", "parisaocr fa-0.1 onnx", 0.004, 1.7),
                                      reader("arabic", "an arabic reader", 0.05, 1.0, language="ar")])
-    assert set(charts) == {f"charts/fa-{f}.svg" for f in ("letters-wrong", "words-wrong", "word-gaps-wrong",
-                                                          "seconds-a-page")}
-    svg = charts["charts/fa-letters-wrong.svg"]
+    assert set(charts) == {f"{code}/charts/{f}.svg" for code in ("fa", "ar")
+                           for f in ("letters-wrong", "words-wrong", "word-gaps-wrong", "seconds-a-page")}
+    svg = charts["fa/charts/letters-wrong.svg"]
     assert svg.startswith("<svg") and "parisaocr fa-0.1 onnx (default)" in svg and "0.40%" in svg and "arabic" not in svg
     assert svg.index("parisaocr") < svg.index("tesseract 5 fas")  # fewest letters wrong first
     assert releases.DEFAULT_BAR in svg and releases.OTHER_BAR in svg  # the default in colour, and named (above)
     assert "a, pages 9–20, against bench/regress/a/reference.txt" in svg and "One machine" not in svg  # the caption
-    speed = charts["charts/fa-seconds-a-page.svg"]
+    speed = charts["fa/charts/seconds-a-page.svg"]
     assert "1.70 s" in speed and "One machine (A, 2 CPUs" in speed and "prefers-color-scheme: dark" in speed
 
     folder = tmp_path / "readers"
-    folder.mkdir()
-    (folder / "charts").mkdir()
-    (folder / "charts" / "fa-old.svg").write_text("<svg/>")
+    (folder / "fa" / "charts").mkdir(parents=True)
+    (folder / "fa" / "charts" / "old.svg").write_text("<svg/>")
     import json
-    (folder / "parisaocr.json").write_text(json.dumps(reader("parisaocr", "parisaocr fa-0.1 onnx", 0.004, 1.7)))
+    (folder / "fa" / "parisaocr.json").write_text(json.dumps(reader("parisaocr", "parisaocr fa-0.1 onnx", 0.004, 1.7)))
     written = rg.write_reader_charts(folder)
-    assert sorted(p.name for p in written) == ["fa-letters-wrong.svg", "fa-seconds-a-page.svg",
-                                               "fa-word-gaps-wrong.svg", "fa-words-wrong.svg"]
-    assert not (folder / "charts" / "fa-old.svg").exists()
+    assert sorted(p.name for p in written) == ["letters-wrong.svg", "seconds-a-page.svg", "word-gaps-wrong.svg", "words-wrong.svg"]
+    assert not (folder / "fa" / "charts" / "old.svg").exists()
 
 
 def test_the_default_reader_is_convert_s():
@@ -134,7 +132,18 @@ def test_the_default_reader_is_convert_s():
     from rtlbook.pipeline import reader_for
 
     default = conversion.Settings.scan_reader  # what convert passes when --scan-reader isn't given
-    assert releases.DEFAULT_READER == reader_for("auto", "scan", default, "fas")
+    for lang, code in (("fas", "fa"), ("ara", "ar")):
+        assert releases.is_default({"reader": reader_for("auto", "scan", default, lang), "language": code})
+    assert not releases.is_default({"reader": "parisaocr", "language": "ar"})
+
+
+def test_each_language_has_graphs_of_its_own():
+    page = releases.page([record("1.0.0", a=book(0.004)), record("1.1.0", a=book(0.004), b=book(0.2, language="ar"))])
+    farsi, arabic = page.split('<h1 class="part">Farsi</h1>')[1].split('<h1 class="part">Every language</h1>')[0].split(
+        '<h1 class="part">Arabic</h1>')
+    for part, mine, other in ((farsi, "a", "b"), (arabic, "b", "a")):
+        assert part.count("<h2>Letters wrong") == 1 and f"</svg>{mine}</li>" in part and f"</svg>{other}</li>" not in part
+    assert '<h1 class="part">' not in releases.page([record("1.0.0", a=book(0.004))])  # one language: no headings
 
 
 def test_where_the_time_goes_is_a_stacked_bar_a_run_from_the_records_that_have_it():
