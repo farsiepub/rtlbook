@@ -76,9 +76,13 @@ figures: [experiments](../experiments/README.md).
   | Today's two and Hazm's | 92.9% | 1.5% |
   | [Persian-Words-Database](https://github.com/shahind/Persian-Words-Database), 411,000 words | 97.2% | 4.7% |
 
-  The Uppsala list could replace both, and one of them comes from Tesseract. First its corpus's own licence (the repository
-  is MIT), then the regression's books. The largest is partly from the Moin dictionary, so its licence is doubtful.
-  ParisaOCR ships no list; Soheildict was looked at before, without much luck.
+  **Both lists stay (2026-12-31).** Uppsala's is out: its corpus is GPL, made from one that isn't free for commercial use.
+  The largest is partly from the Moin dictionary, so its licence is doubtful. Tried on the saved scans:
+  - *Buried Alive*, the one with checked gaps: of 112 splits 39 are right, 73 wrong (1,112 gaps wrong; 1,077 with no
+    splitting). *Three Drops*, by eye: nearly all of a sample of 70 right, mostly و, در, با or بر joined to the next word.
+  - Lilak alone, or splitting only what the book also writes apart, makes fewer wrong splits but loses many right ones.
+  - **Next:** the old plural هائی is cut from its word (فکر هائی), in *Buried Alive* and *Stray Dog*: an ending to keep. A
+    second book with checked gaps, before choosing anything more.
 - **The reading models, with each repair on and off (planned, 2026-12-29),** with the finder chosen; all of it after
   0.28.0, which doesn't wait for it. First of all: the note marks each model reads in *Neyrangestan*, from PP-OCRv6's
   lines. Each repair below is turned off alone and measured with ParisaOCR's fa-0.1 and
