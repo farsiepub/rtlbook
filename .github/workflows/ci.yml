@@ -10,8 +10,9 @@
 #               (GitHub's processors vary too much to compare speed). Each book in its own job, side by side, then
 #               merged into one ocr-bench.json (aggregation). Both are jobs here, not a workflow of their own: GitHub
 #               lists such a file under Actions, though it's never started alone.
-#               A book that already passed on the same code (build's `code`: every file but docs/, experiments/ and .md,
-#               bench/releases/ included) is not read again: its result is kept in GitHub's cache, which a branch, and
+#               A book that already passed on the same code (its `code` in build's `books`: every file but docs/,
+#               experiments/, .md and the other books' folders, bench/releases/ included) is not read again, so a book
+#               added or changed is the only one read: its result is kept in GitHub's cache, which a branch, and
 #               a tag, finds from main. So a tag on a commit main has passed waits only for the build and the tests.
 #               A push of docs only (docs/, experiments/, .md) runs nothing: CI is the code's, and the tag's run checks
 #               it all again (paths filters don't apply to tags).
@@ -49,7 +50,6 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
-      code: ${{ steps.regression.outputs.code }}
       books: ${{ steps.regression.outputs.books }}
     steps:
       - uses: actions/checkout@v5
@@ -74,14 +74,18 @@ jobs:
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "rtlbook $v"
       - id: regression
-        name: What the full regression reads (the books with a public scan) and on what code (every file but docs)
+        name: What the full regression reads (the books with a public scan) and each one's code (every file but docs and other books)
         run: |
-          code=$(git ls-tree -r HEAD | grep -vP '\t(docs/|experiments/|.*\.md$)' | sha256sum | cut -c1-16)
+          files() { git ls-tree -r HEAD "$@" | grep -vP '\t(docs/|experiments/|.*\.md$)'; }
+          shared=$(files | grep -vP '\tbench/regress/')
           books=$(for f in bench/regress/*/*/book.json; do
-            jq -e .url "$f" >/dev/null && basename "$(dirname "$f")"; done | jq -Rsc 'split("\n") | map(select(length > 0))')
-          echo "code=$code" >> "$GITHUB_OUTPUT"
+            jq -e .url "$f" >/dev/null || continue
+            folder=$(dirname "$f")
+            code=$(printf '%s\n' "$shared" "$(files "$folder/")" | sha256sum | cut -c1-16)
+            jq -nc --arg book "$(basename "$folder")" --arg code "$code" '{$book, $code}'
+          done | jq -sc .)
           echo "books=$books" >> "$GITHUB_OUTPUT"
-          echo "code $code, books $books"
+          echo "$books" | jq -r '.[] | "\(.book): code \(.code)"'
       - uses: docker/setup-buildx-action@v4
       - id: meta
         name: The image's labels (its source, version, revision), as a release publishes it
@@ -135,9 +139,9 @@ jobs:
     strategy:
       fail-fast: false # every book's verdict, not only the first to fail
       matrix:
-        book: ${{ fromJSON(needs.build.outputs.books) }}
+        include: ${{ fromJSON(needs.build.outputs.books) }} # each with its book and its code
     env:
-      PASSED: regress-passed-${{ needs.build.outputs.code }}-${{ matrix.book }}
+      PASSED: regress-passed-${{ matrix.code }}-${{ matrix.book }}
     steps:
       - uses: actions/checkout@v5
       - id: passed

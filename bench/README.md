@@ -60,7 +60,7 @@ readers compared on the same books (`bench/readers/`). Reading them:
 
 CI is one pipeline ([Actions → CI](https://github.com/farsiepub/rtlbook/actions/workflows/ci.yml) draws it): build,
 then the tests beside the full regression (a job a book, then merged; a book already passed on the same code, docs
-aside, isn't read again), and on a pushed version tag the release, each stage only if the ones before it passed. On a tag, a failed check publishes nothing: fix it and release the next version.
+and other books aside, isn't read again), and on a pushed version tag the release, each stage only if the ones before it passed. On a tag, a failed check publishes nothing: fix it and release the next version.
 
 ## Readers on the same book
 
