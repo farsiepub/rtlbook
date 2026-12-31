@@ -68,8 +68,8 @@ figures: [experiments](../experiments/README.md).
   (`joined.py`) stays, as a plain file with its licence. *Neyrangestan*'s note links no
   longer need `--finder tesseract` with fa-0.2 ([trial](../experiments/fa.md#note-marks-in-neyrangestan)); scans get fa-0.2
   first, or lose that way to more of them.
-  **In the same commit** (and whenever a default finder or reader changes): README's "Supported languages", its two Farsi
-  rows made one, and [experiments](../experiments/README.md#by-model)' "By model".
+  **In the same commit,** whenever a default finder or reader changes: README's "Supported languages" and
+  [experiments](../experiments/README.md#by-model)' "By model".
 - **The word lists for joined words (after 0.29.0).** `joined.py` uses two, Tesseract's Farsi list and Lilak; there is still
   no reliable Farsi dictionary. A first look (2026-12-30) at about 133,000 words of three letters or more from proofread
   books: how many a list knows, and how many wrongly joined pairs it takes for a word.
