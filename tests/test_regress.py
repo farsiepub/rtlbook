@@ -177,6 +177,13 @@ def test_an_arabic_book_is_scored_by_arabics_letters(tmp_path):
     read = [right[0].replace("الفتاة", "الفتاه"), right[1]]
     assert rg.score(book("ar"), right)["char_errors"] == 0 and rg.spacing_score(book("ar"), right)["spacing_errors"] == 0
     assert rg.score(book("ar"), read)["char_errors"] == 1 and rg.score(book("fa"), read)["char_errors"] == 0
+    # printed without the hamza, as old books are: hidden by the second figure, a real misreading isn't
+    old = rg.score(book("ar"), [p.translate(str.maketrans("أإ", "اا")) for p in read])
+    assert (old["char_errors"], old["char_errors_bare_alef"], old["word_errors_bare_alef"]) == (4, 1, 1)
+    assert "but for alef's hamza: letters" in rg.score_line(old) and "cer_bare_alef" not in rg.score(book("fa"), read)
+    run = lambda n: {"version": "1.0.0", "cpu": "x", "cpus": 2, "books": {"a": {"language": "ar", "pdf": "a.pdf", "page_count": 1,
+           "seconds_a_page": 1.0, "peak_mb": 1, "score": {"char_errors": 9, "ref_chars": 99, "char_errors_bare_alef": n}}}}
+    assert rg.check(run(3), [run(2)])[2] == ["a: more letters wrong but for alef's hamza, 2 -> 3 (watched, not failed)"]
 
 
 def test_a_change_to_a_note_is_a_change(tmp_path, monkeypatch):

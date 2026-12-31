@@ -19,7 +19,8 @@ When the version changes is at the end, under "Versions and releases"; how to re
   was false only for another alphabet, never true), by the share of ة among the letters read, on pages the conversion
   then uses. `convert` goes on either way. The limit rests on seven Arabic and 19 Farsi books; Farsi's check is as before.
 - **`rtlbook eval` scores Arabic by Arabic's letters:** ة read as ه, ى as ي, أ as ا or a Persian ی or ک is an error; all
-  were hidden. It takes the work folder's language, or `--lang` for a text file. Farsi's figures are the same.
+  were hidden. It takes the work folder's language, or `--lang` for a text file. Farsi's figures are the same. A second figure
+  leaves an alef's hamza and madda out of both texts, as old print often does (`cer_bare_alef`, `wer_bare_alef`).
 
 ## 0.29.0 (2026-12-30)
 Exported PDFs are read by the same kind of models as scans, and Farsi's own steps no longer run on books in other

@@ -45,7 +45,9 @@ and reading. Each release's numbers are kept in `bench/releases/vX.Y.Z.json` and
 bench-page` graphs them release by release, a line per book (`output/releases.html`, not committed), then the
 readers compared on the same books (`bench/readers/`). Reading them:
 - **Never over two languages:** each has its own totals and graphs. Arabic's checked texts (Wikisource's) use modern
-  spellings, so its figures on old print look higher than the reading is; they are for seeing a change.
+  spellings, so its figures on old print look higher than the reading is: of 21 alefs read without the hamza the text
+  has, 20 are printed without it (*The Broken Wings*, 1912). So Arabic also has a second figure, *but for alef's hamza*
+  (`cer_bare_alef`), with hamza and madda left out of both texts.
 - **Arabic is reported, not failed,** by the full regression (`REPORTED` in `regress.py`), until its baselines are
   approved and have held for a release or two.
 - **Per book, not in total:** the list of books grows, and a total moves when one joins.

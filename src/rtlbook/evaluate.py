@@ -22,6 +22,7 @@ from rtlbook.text import normalize_letters, persian_digits
 
 MARKS = re.compile("[\u064b-\u065f\u0670]")  # harakat, tanwin, shadda, sukun, hamza above/below, superscript alef
 _HAMZA_SEATS = str.maketrans({"أ": "ا", "إ": "ا", "ؤ": "و", "ة": "ه"})  # ة: some PDFs encode ۀ (هٔ) as ة
+_BARE_ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا"})
 _INVISIBLE = re.compile("[\u200c\u200d\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
 WORD = re.compile(r"[^\W_]+(?:[\u064b-\u065f\u0670]+[^\W_]*)*")
 PAGE_MARKER = re.compile(r"^===== page (\d+)\b.*=====$")
@@ -37,6 +38,12 @@ def normalize(text: str, keep_marks: bool = False, rules: Rules = FARSI) -> str:
         text = text.translate(_HAMZA_SEATS) if rules.letters else text
     text = _INVISIBLE.sub("", text)
     return persian_digits(text)
+
+
+def bare_alef(text: str) -> str:
+    """Alef without its hamza or madda. Old Arabic print often leaves them out where a checked text in today's spelling
+    has them, so an Arabic text is also scored with both written this way (Farsi's scoring takes them for one)."""
+    return unicodedata.normalize("NFKC", text).translate(_BARE_ALEF)
 
 
 def words(text: str, keep_marks: bool = False, rules: Rules = FARSI) -> list[str]:

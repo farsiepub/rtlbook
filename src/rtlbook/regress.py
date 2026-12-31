@@ -304,7 +304,18 @@ def score(book: Book, paras: list[str]) -> dict | None:
     return {"cer": round(r.cer, 4), "char_errors": r.char_errors, "ref_chars": r.ref_chars,
             **({} if book.letters_only else
                {"wer": round(r.wer, 4), "word_errors": r.word_errors, "ref_words": r.ref_words}),
+            **({} if book.rules.letters else bare_alef_score(ref, paras, book)),
             **paragraph_breaks(ref, paras, book.rules)}
+
+
+def bare_alef_score(ref: str, paras: list[str], book: Book) -> dict:
+    """score()'s letters and words again, an alef's hamza and madda left out of both texts (evaluate.bare_alef)"""
+    from rtlbook import evaluate
+
+    r = evaluate.compare(evaluate.bare_alef(ref), evaluate.bare_alef(evaluate.read_text("\n\n".join(paras))),
+                         by_line=False, rules=book.rules)
+    return {"cer_bare_alef": round(r.cer, 4), "char_errors_bare_alef": r.char_errors,
+            **({} if book.letters_only else {"wer_bare_alef": round(r.wer, 4), "word_errors_bare_alef": r.word_errors})}
 
 
 ANCHOR = 10  # words in a row the same in both texts: the checked text itself, not its title on a title page
@@ -376,6 +387,9 @@ def score_line(now: dict, was: dict | None = None) -> str:
     before = lambda k, d: f"{was[k]:.{d}%} → " if was and k in was else ""
     return (f"letters wrong {before('cer', 2)}{now['cer']:.2%} ({now['char_errors']} of {now['ref_chars']})"
             + (f", words wrong {before('wer', 1)}{now['wer']:.1%}" if "wer" in now else "")
+            + (f"; but for alef's hamza: letters {before('cer_bare_alef', 2)}{now['cer_bare_alef']:.2%}"
+               + (f", words {before('wer_bare_alef', 1)}{now['wer_bare_alef']:.1%}" if "wer_bare_alef" in now else "")
+               if "cer_bare_alef" in now else "")
             + (f", paragraph breaks missed {now['breaks_missed']}, extra {now['breaks_extra']} (of {now['ref_breaks']})"
                if "ref_breaks" in now else ""))
 
@@ -491,6 +505,7 @@ def from_scans(found: list[Book]) -> list[Book]:
     return [b for b in found if b.url]
 
 
+WATCHED = {"char_errors_bare_alef": "letters wrong but for alef's hamza"}  # an Arabic book's second figure
 PARAGRAPHS = {"breaks_missed": "paragraph breaks missed", "breaks_extra": "paragraph breaks extra"}  # each watched
 BREAKS = {"half_for_space": "half-spaces where the checked text has a space",
           "space_for_half": "spaces where the checked text has a half-space"}  # bench.breaks, each watched
@@ -620,7 +635,7 @@ def check(now: dict, releases: list[dict]) -> tuple[list[str], list[str], list[s
                         notes.append(f"{said} (reported, not failed: {languages.named(code)[1].name} is being evaluated)")
                     else:
                         failures.append(said)
-            for k, what in PARAGRAPHS.items():
+            for k, what in {**PARAGRAPHS, **WATCHED}.items():
                 if k in s and k in was and s[k] > was[k]:
                     notes.append(f"{name}: more {what}, {was[k]} -> {s[k]} (watched, not failed)")
         elif not s and b.get("reference"):

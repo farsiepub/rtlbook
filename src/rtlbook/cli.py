@@ -309,6 +309,13 @@ def eval_cmd(
     t.add_row("CER", f"{res.cer:.1%}", f"{res.char_errors:,} of {res.ref_chars:,} letters wrong (spaces ignored)")
     t.add_row("WER", f"{res.wer:.1%}", f"{res.word_errors:,} of {res.ref_words:,} words wrong")
     t.add_row("word recall", f"{res.word_recall_unordered:.1%}", "reference words found anywhere, ignoring order")
+    result = res.to_dict()
+    if not rules.letters:
+        bare = evaluate.compare(evaluate.bare_alef(reference.read_text(encoding="utf-8")),
+                                evaluate.bare_alef(evaluate.read_text(ocr_text, wanted)), keep_marks, trim, by_line=False, rules=rules)
+        result.update(cer_bare_alef=round(bare.cer, 4), wer_bare_alef=round(bare.wer, 4))
+        t.add_row("CER, WER, bare alef", f"{bare.cer:.1%}, {bare.wer:.1%}",
+                  "an alef's hamza and madda left out of both texts: old print often has none")
     if res.line_cer is not None:
         t.add_row("CER by line", f"{res.line_cer:.1%}",
                   f"each reference line vs its closest OCR line, ignoring order ({res.extra_ocr_lines} extra OCR lines not counted)")
@@ -329,7 +336,7 @@ def eval_cmd(
             c.add_row(r or "∅ (extra)", h or "∅ (missing)", str(n))
         console.print(c)
     if json_out:
-        json_out.write_text(json.dumps(res.to_dict(), ensure_ascii=False, indent=1), encoding="utf-8")
+        json_out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     if diff:
         diff.write_text("".join(f"{r or '∅'}\n  → {h or '∅'}\n\n" for r, h in res.mismatches), encoding="utf-8")
 

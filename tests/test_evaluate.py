@@ -113,5 +113,8 @@ def test_eval_scores_a_work_folder_in_its_own_language(tmp_path):
     assert errors() == 0 and errors("--lang", "ara") == 2  # no report.json: as Farsi, unless told
     (tmp_path / "w" / "report.json").write_text(json.dumps({"ocr_settings": {"lang": "ara"}}))
     assert errors() == 2 and errors("--lang", "fas") == 0
+    errors()
+    r = json.loads((tmp_path / "r.json").read_text("utf-8"))
+    assert 0 < r["cer_bare_alef"] < r["cer"]  # the alef's hamza left out: only the heh is wrong
     r = CliRunner().invoke(app, ["eval", str(tmp_path / "w"), str(tmp_path / "ref.txt"), "--lang", "urd"])
     assert r.exit_code == 2 and "isn't supported" in r.output
