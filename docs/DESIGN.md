@@ -115,7 +115,9 @@ page) and 814 MB against 503 for a conversion with two page workers. Turned down
 joining Tesseract's cut lines ([trials](../experiments/fa.md#finding-lines)). Exported PDFs are read by ParisaOCR
 fa-0.2 ([trial](../experiments/fa.md#exported-pdfs)), in another language than Farsi as whole pages by Tesseract 5. Pages
 are read in parallel, on the CPUs the container may use. Other readers (Ketab OCR, Bina) are compared in their own
-image, never shipped. Why these: [experiments](../experiments/README.md).
+image, never shipped. Why these: [experiments](../experiments/README.md). They were chosen on prose.
+Couplets are read by the same reader, which isn't measured on them yet ([ROADMAP](ROADMAP.md#verse-layout-phase-3));
+everything after the reading keeps them apart from prose.
 
 ### 4.6 Document model
 ```

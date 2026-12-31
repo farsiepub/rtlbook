@@ -177,6 +177,9 @@ Compare `lines.json` instead of paragraphs, and report the lines that changed an
 
 ### Verse layout (phase 3)
 - **A verse book joins the regression when couplets are supported.**
+- **The line readers on couplets, measured apart from prose:** fa-0.1 and fa-0.2 are measured on prose only. Before a
+  verse book is supported: letters and words wrong on half-lines, against a checked text, as figures of their own. Scans
+  and exported PDFs, half-lines whole and cut, numbers in the margin.
 - **Couplets stacked and stepped in prose:** kept as lines, not paired; a prototype paired them but
   missed one on a framed page. A song in a story (Stray Dog, PDF p. 105), each line opening with «, becomes a paragraph
   a line; a person read it as verse or dialogue.
