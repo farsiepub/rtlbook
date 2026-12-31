@@ -66,7 +66,7 @@ def legend(y):
         text(x + 42, yy + 1, label, 12, anchor="start")]
     r1, r2 = y + 28, y + 54
     b += swatch(24, r1, "engine", "the engine's step")
-    b += swatch(224, r1, "slot", "a slot: the part can be swapped")
+    b += swatch(224, r1, "slot", "a model that can be swapped")
     b += swatch(494, r1, "person", "a person's (optional)")
     b += swatch(704, r1, "file", "a file in the work folder")
     b += swatch(944, r1, "input", "the input")
@@ -85,8 +85,8 @@ def pipeline():
     steps = [("input", "PDF", ["a scan, or exported", "from a word processor"]),
              ("engine", "Inspect", ["scan or exported,", "the script checked"]),
              ("engine", "Render", ["300 DPI, a scan", "cleaned up"]),
-             ("slot", "Find lines", ["the finder slot:", "PP-OCRv6, Tesseract"]),
-             ("slot", "Read lines", ["the reader slot:", "ParisaOCR, Tesseract"]),
+             ("slot", "Line finder", ["finds each line:", "PP-OCRv6, Tesseract"]),
+             ("slot", "Line reader", ["reads each line:", "ParisaOCR, Tesseract"]),
              ("file", "pages/", ["each line: box, text,", "confidence (cache)"])]
     for i, s in enumerate(steps):
         b += box(col(i), y1, *s)
