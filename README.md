@@ -43,7 +43,7 @@ who want to run the conversion themselves.
 | Arabic | Being evaluated | – | – |
 | Urdu, Hebrew | Planned | – | – |
 
-\* **Scan or exported PDF?** RTLBook tells by how the file is built, before reading it: a scan's page is a photo, while
+\* **Scan or exported PDF:** RTLBook tells by how the file is built, before reading it: a scan's page is a photo, while
 an exported page's letters are drawn by the PDF itself. A page mostly covered by pictures (60% or more) counts as
 scanned, and a book with at least half its pages scanned is read as a scan.
 
