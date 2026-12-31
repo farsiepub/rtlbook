@@ -76,6 +76,9 @@ the steps off, and the EPUB's words in English:
 | `spacing` | Joined words split, half-spaces, a verb broken after می- | on | – |
 | `words` | "Contents", "Text", "Beginning", "Page" in the EPUB | Farsi | Arabic |
 
+The table is code, not a settings file: a language's defaults are chosen by tests, so a change to them goes through the
+tests and the regression. For one book, `--reader`, `--scan-reader` and `--finder` choose otherwise.
+
 ## 4. Stages
 
 ### 4.1 Inspect
