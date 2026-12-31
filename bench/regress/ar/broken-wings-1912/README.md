@@ -20,3 +20,6 @@
 
 242 letters wrong of 74,720 (0.32%): 92 misread (0.12%), and 150 that aren't the book's, read from handwriting and stamps.
 Paragraph breaks (watched): 6 missed and 1 extra of 301. Its chapter titles aren't found as headings.
+
+**On GitHub's processors** 26 paragraphs read slightly differently, 243 letters wrong: PG-OCR's int8 model isn't exact from one
+kind of processor to another, as the Farsi books' reader was. So a letter or two more there is no change of the engine.

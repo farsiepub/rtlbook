@@ -390,6 +390,10 @@ def test_a_book_scored_by_its_letters_alone(tmp_path):
     assert worse([p.replace("خانه", "خابه") for p in STORY])
     assert not worse([p.replace("باد آمد", "بادآمد") for p in STORY])
     assert worse(STORY[:2] + STORY[3:]) and worse(STORY[1:]) and worse(STORY[:-1])
+    spoiled = rg.score(book, [p.replace("خانه", "خابه") for p in STORY])
+    rg.write_page([rg.Result(book, {}, 0, [], score=(clean, spoiled))], tmp_path / "r.html")
+    page = (tmp_path / "r.html").read_text("utf-8")
+    assert "Against its checked text: 0.00% letters wrong" in page and "words wrong" not in page
     whole = rg.Book("a", book.pdf, reference=str(text))
     assert rg.score(whole, STORY)["word_errors"] == 0 and rg.spacing_score(whole, STORY)["spacing_errors"] == 0
 

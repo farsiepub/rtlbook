@@ -858,7 +858,8 @@ def write_page(results: list[Result], path: Path, suggested: dict[tuple[str, int
         head += f" · {r.paragraphs} paragraphs · baseline from {e(r.baseline_version or '?')}</p>"
         if r.score:
             was, now = r.score
-            f = lambda s: f"{s['cer']:.2%} letters, {s['wer']:.1%} words wrong" if s else "not scored"
+            f = lambda s: (f"{s['cer']:.2%} letters" + (f", {s['wer']:.1%} words" if "wer" in s else "") + " wrong"
+                           if s else "not scored")
             head += (f"<p class={'worse' if r.worse else 'meta'}>Against its checked text: {e(f(was))} → "
                      f"{e(f(now))}</p>")
         if r.same:
