@@ -211,6 +211,6 @@ don't use the names or logos for your own product or fork. [BRAND.md](BRAND.md) 
 
 The public-domain ground-truth texts in `tests/data/` are not ours and not covered by the
 license (see the README in each folder). The tools RTLBook runs (PP-OCRv6's,
-ParisaOCR's and PG-OCR Arabic's models, ONNX Runtime, OpenCV, epubcheck), the Parastoo font and Lilak's word list keep their own licenses; none of them is stored in
-this repository, and the published image carries each one's license ([docs/USAGE.md](docs/USAGE.md#the-published-image)). `src/rtlbook/bidi/` is Kraken's code with tables from Unicode's data, and `readers.py` follows
+ParisaOCR's and PG-OCR Arabic's models, ONNX Runtime, OpenCV, epubcheck) and the Parastoo font keep their own licenses; none of them is stored in
+this repository, and the published image carries each one's license ([docs/USAGE.md](docs/USAGE.md#the-published-image)). `src/rtlbook/bidi/` is Kraken's code with tables from Unicode's data, `src/rtlbook/words/` holds Lilak's and Tesseract's Farsi words, and `readers.py` follows
 ParisaOCR's code for its model: see [NOTICE](NOTICE).

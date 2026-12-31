@@ -146,7 +146,7 @@ What the figures mean, and how the engine itself is measured from release to rel
 ## The published image
 
 What the image carries, each with its license beside it: rtlbook (Apache-2.0, `/app`), PP-OCRv6 small (Apache-2.0, `/opt/models/ppocrv6-small`), ParisaOCR's models
-(Apache-2.0, `/opt/models/parisaocr` and `parisaocr-02`), PG-OCR Arabic v1 (Apache-2.0, `/opt/models/pg-ocr-arabic`), Lilak's word list and the one in Tesseract's Farsi model (Apache-2.0, `/opt/words`), the Parastoo font (SIL OFL 1.1,
+(Apache-2.0, `/opt/models/parisaocr` and `parisaocr-02`), PG-OCR Arabic v1 (Apache-2.0, `/opt/models/pg-ocr-arabic`), Lilak's word list and the one in Tesseract's Farsi model (Apache-2.0, `/app/src/rtlbook/words`), the Parastoo font (SIL OFL 1.1,
 `/opt/fonts`), epubcheck and its libraries (BSD-3-Clause, MIT, MPL-2.0, W3C; `/opt/epubcheck/licenses`), Python
 packages (MIT, BSD, Apache-2.0, ISC; the libraries inside OpenCV's, FFmpeg's among them under LGPL-2.1, are listed in
 its `LICENSE-3RD-PARTY.txt`), and Debian 12 packages (OpenJDK and the base system: BSD, GPL-2.0 with the Classpath exception, GPL and others; `/usr/share/doc/*/copyright`, their sources in Debian's

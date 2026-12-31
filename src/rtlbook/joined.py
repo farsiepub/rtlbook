@@ -10,7 +10,6 @@ pieces the book writes apart at least as often as it writes them together.
 
 from __future__ import annotations
 
-import os
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -24,7 +23,7 @@ SHORT = frozenset("و از در بر با تا را هر دو سه چه که ب�
 ENDINGS = frozenset("ها های هایی هایش هایم هایت هایشان ترین تر اند ایم اید ام اش ات ان ون ید یم ند ی گر گری"
                     " شان مان تان هام هات هاش".split())
 PUNCTUATION = "«»،.؛:!؟()\"'-"
-WORDS_DIR = Path(os.environ.get("RTLBOOK_WORDS", "/opt/words"))
+WORDS_DIR = Path(__file__).parent / "words"  # its README.md says where the lists are from
 
 
 @dataclass(eq=False)
@@ -113,12 +112,12 @@ def _split(sp: Splitter, w: str) -> tuple[str, ...] | None:
 
 
 def load(book_words: list[str], words_dir: Path = WORDS_DIR) -> Splitter | None:
-    """A splitter from the image's word lists (`words.txt`, everyday; `lilak-words.txt`, large) and the book's words;
+    """A splitter from the word lists (`fa-tesseract.txt`, everyday; `fa-lilak.txt`, large) and the book's words;
     None without the everyday list."""
-    common = words_dir / "words.txt"
+    common = words_dir / "fa-tesseract.txt"
     if not common.exists():
         return None
-    more = words_dir / "lilak-words.txt"
+    more = words_dir / "fa-lilak.txt"
     return Splitter.build(common.read_text(encoding="utf-8").split(),
                           more.read_text(encoding="utf-8").split() if more.exists() else [], book_words)
 

@@ -9,7 +9,6 @@ ARG PYTHON_IMAGE=python:3.12-slim-bookworm
 FROM debian:bookworm-slim AS downloads
 ARG EPUBCHECK_VERSION=5.1.0
 ARG PARASTOO_VERSION=2.0.1
-ARG LILAK_COMMIT=4f1f426113e764ea099865232fd5e0fa34563c60
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip \
     && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/epubcheck.zip \
@@ -22,12 +21,6 @@ RUN curl -fsSL -o /tmp/parastoo.zip \
     && mkdir -p /opt/fonts \
     && unzip -q -j /tmp/parastoo.zip web/Parastoo.ttf web/Parastoo-Bold.ttf LICENSE -d /opt/fonts \
     && mv /opt/fonts/LICENSE /opt/fonts/OFL.txt
-# Lilak (Apache-2.0), a Persian spelling dictionary by Mostafa Sedaghat Joo: its words, the large list for joined words
-# (joined.py); the first field of each lexicon line, sorted bytewise (a UTF-8 locale's sort collapses Persian words)
-RUN mkdir -p /opt/words \
-    && curl -fsSL https://raw.githubusercontent.com/b00f/lilak/${LILAK_COMMIT}/src/data/lexicon \
-        | grep -v '^#' | cut -d, -f1 | grep -v '^$' | LC_ALL=C sort -u > /opt/words/lilak-words.txt \
-    && curl -fsSL -o /opt/words/LICENSE-lilak.txt https://raw.githubusercontent.com/b00f/lilak/${LILAK_COMMIT}/LICENSE
 # PP-OCRv6 small, the line finder (ppocr.py; PaddleOCR's, RapidOCR's ONNX file, both Apache-2.0), out of ParisaOCR
 # 0.8.0's package, with its LICENSE and its NOTICE, which credits them
 RUN mkdir -p /opt/models/ppocrv6-small && cd /opt/models/ppocrv6-small \
@@ -83,7 +76,6 @@ ENV PYTHONUNBUFFERED=1 \
     OMP_THREAD_LIMIT=1 \
     EPUBCHECK_JAR=/opt/epubcheck/epubcheck.jar \
     RTLBOOK_FONTS=/opt/fonts \
-    RTLBOOK_WORDS=/opt/words \
     RTLBOOK_MODELS=/opt/models \
     HOME=/tmp
 # Java for epubcheck
@@ -91,13 +83,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends default-jre-hea
     && rm -rf /var/lib/apt/lists/*
 COPY --from=downloads /opt/epubcheck /opt/epubcheck
 COPY --from=downloads /opt/fonts /opt/fonts
-COPY --from=downloads /opt/words /opt/words
 COPY --from=downloads /opt/models/ppocrv6-small /opt/models/ppocrv6-small
 COPY --from=downloads /opt/models/parisaocr-02 /opt/models/parisaocr-02
 COPY --from=downloads /opt/models/pg-ocr-arabic /opt/models/pg-ocr-arabic
 COPY --from=parisaocr /opt/models/parisaocr /opt/models/parisaocr
-# The everyday Farsi words for joined words (joined.py), from Tesseract's model (docker/words/README.md)
-COPY docker/words/words.txt docker/words/README.md /opt/words/
 COPY --from=venv /opt/venv /opt/venv
 COPY --from=venv /app /app
 # The version rtlbook prints: the tag's in a release, else git describe's (make build, CI); last, so it costs no rebuild

@@ -48,11 +48,18 @@ def test_a_frequent_misreading_the_book_gives_away_is_split():
 
 
 def test_split_pages(tmp_path):
-    (tmp_path / "words.txt").write_text("\n".join(COMMON), encoding="utf-8")
+    (tmp_path / "fa-tesseract.txt").write_text("\n".join(COMMON), encoding="utf-8")
     page = Page(1, "ocr", lines=[Line("ورفتم به خانه", (0, 0, 10, 10)), Line("کتاب رادیدم", (0, 20, 10, 30))])
     assert split_pages([page], tmp_path) == 2
     assert [ln.text for ln in page.lines] == ["و رفتم به خانه", "کتاب را دیدم"]
     assert split_pages([page], tmp_path / "none") is None  # no word lists: nothing done
+
+
+def test_the_engine_carries_its_word_lists():
+    from rtlbook import joined
+
+    lists = [(joined.WORDS_DIR / f).read_text(encoding="utf-8").split("\n") for f in ("fa-tesseract.txt", "fa-lilak.txt")]
+    assert [len([w for w in words if w]) for words in lists] == [13892, 85838]
 
 
 def test_each_splitter_keeps_its_own_splits():
