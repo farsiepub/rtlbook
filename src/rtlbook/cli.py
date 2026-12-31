@@ -46,7 +46,7 @@ def print_doctype(kinds: list[PageKind]) -> None:
     console.print(f"[green]{dt.message()}[/]" if dt.supported else f"[yellow]{dt.message()}[/]")
 
 
-def print_script(check: script.ScriptCheck | script.Letters) -> None:
+def print_script(check: script.NotChecked | script.Letters) -> None:
     console.print(f"[yellow]{check.message()}[/]" if check.mismatch else check.message())
 
 
@@ -70,7 +70,7 @@ def version() -> None:
 @app.command()
 def inspect(
     pdf_path: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help=INPUT_HELP)],
-    lang: Annotated[str, typer.Option(help="The language the book is in, as Tesseract names it: fas, or fas+ara for Farsi with Arabic passages; checked on a few pages")],
+    lang: Annotated[str, typer.Option(help="The language the book is in: fas, or fas+ara for Farsi with Arabic passages; checked on a few pages")],
     pages: Annotated[Optional[str], typer.Option(help="Page selection, e.g. 1-20,35")] = None,
     json_out: Annotated[Optional[Path], typer.Option("--json", help="Write per-page results as JSON")] = None,
 ) -> None:
@@ -116,13 +116,12 @@ def read_back_page(page: Path | None, css: Path | None):
 def convert(
     pdf_path: Annotated[Path, typer.Argument(exists=True, help=INPUT_HELP + ", or a folder of its saved pages "
                                              "(rtlbook regress: source.json and pages/, no OCR)")],
-    lang: Annotated[str, typer.Option(help="The language the book is in, as Tesseract names it: fas, or fas+ara for Farsi with Arabic passages; checked on a few pages")],
+    lang: Annotated[str, typer.Option(help="The language the book is in: fas, or fas+ara for Farsi with Arabic passages; checked on a few pages")],
     output: Annotated[Optional[Path], typer.Option("-o", "--output", help="Output .epub (default: output/<pdf name>.epub)")] = None,
     title: Annotated[Optional[str], typer.Option(help="Book title (default: from the title page, else the file name)")] = None,
     author: Annotated[Optional[str], typer.Option(help="Author (default: from the title page)")] = None,
     pages: Annotated[Optional[str], typer.Option(help="Page selection, e.g. 1-20")] = None,
     dpi: Annotated[int, typer.Option(help="Render resolution for OCR")] = 300,
-    psm: Annotated[int, typer.Option(help="Tesseract page segmentation mode (4: one column of lines of any size; column gaps are split afterwards)")] = 4,
     binarize: Annotated[bool, typer.Option(help="Otsu-binarize pages before OCR")] = True,
     crop: Annotated[float, typer.Option(help="Fraction to cut off each page edge (e.g. 0.075 for framed pages)")] = 0.0,
     jobs: Annotated[int, typer.Option("-j", "--jobs", help="Parallel pages (default: the CPUs it may use)")] = 0,
@@ -136,9 +135,9 @@ def convert(
     chunk_pages: Annotated[int, typer.Option(help="Pages per EPUB section when no chapters are found")] = 20,
     progress: Annotated[str, typer.Option(help="Progress output: bar, or json (one JSON line per event on stderr, for other programs)")] = "bar",
     check_script: Annotated[bool, typer.Option(help="Before OCR, check that a few pages are in the OCR language's script")] = True,
-    reader: Annotated[str, typer.Option(help="How lines are read: auto (lines cut and read one by one by the language's reader: ParisaOCR for Farsi, 0.1 for a scan, 0.2 for an exported PDF; PG-OCR for Arabic), page (Tesseract reads whole pages in one call), or a line reader: parisaocr, pgocr-ar, tesseract")] = "auto",
-    scan_reader: Annotated[str, typer.Option(help="With --reader auto, the line reader for a scan's lines: auto (the language's own: parisaocr for Farsi, pgocr-ar for Arabic), parisaocr (Farsi, fewer letters wrong) or tesseract (five times faster)")] = "auto",
-    finder: Annotated[str, typer.Option(help="What finds the lines a line reader reads: ppocrv6-small (a text detector) or tesseract (its layout analysis); not used when Tesseract reads whole pages")] = "ppocrv6-small",
+    reader: Annotated[str, typer.Option(help="How lines are read: auto (lines cut and read one by one by the language's reader: ParisaOCR for Farsi, 0.1 for a scan, 0.2 for an exported PDF; PG-OCR for Arabic), or a line reader: parisaocr, parisaocr-02, pgocr-ar")] = "auto",
+    scan_reader: Annotated[str, typer.Option(help="With --reader auto, the line reader for a scan's lines: auto (the language's own: parisaocr for Farsi, pgocr-ar for Arabic), or one by name")] = "auto",
+    finder: Annotated[str, typer.Option(help="What finds the lines a line reader reads: ppocrv6-small (a text detector), the only one today")] = "ppocrv6-small",
     split_joined: Annotated[bool, typer.Option(help="Split words run together after a letter that never joins the next (Farsi scans; the image's word lists)")] = True,
     corrections: Annotated[Optional[Path], typer.Option(exists=True, dir_okay=False, help="A person's corrections of lines the engine read: a JSON list of {page, bbox, text, was}, the PDF's page and the line's box as in the work folder's pages/NNNN.json; each replaces its line's text (empty text drops the line; heading: true makes it a heading that starts a section; add: true puts a line where none was found); a corrected line is final (no words split, no half-spaces made, no misreads fixed); an entry matching no line stops the run")] = None,
     verse: Annotated[bool, typer.Option(help="A book of verse set flush right, one half-line a line: each narrow line kept as a line, a stanza at each gap taller than a line or at a page's end, a short line set apart above a poem its title (a section); wider lines (a preface) stay prose")] = False,
@@ -149,7 +148,6 @@ def convert(
 ) -> None:
     """Convert a PDF into an RTL EPUB 3."""
     from rtlbook import conversion, finders, readers
-    from rtlbook.pipeline import PAGE
 
     output = output or DEFAULT_OUTPUT_DIR / f"{pdf_path.stem}.epub"
     work = work or output.with_name(output.stem + ".rtlbook")
@@ -163,7 +161,7 @@ def convert(
     if cover and cover.suffix.lower() not in COVER_TYPES:  # before the OCR: another type fails epubcheck at the end
         console.print(f"[red]--cover {cover.name}: a PNG or JPEG image ({', '.join(COVER_TYPES)})[/]")
         raise typer.Exit(2)
-    for option, value, names in (("--reader", reader, ["auto", PAGE, *readers.READERS]),  # before the OCR, any document
+    for option, value, names in (("--reader", reader, ["auto", *readers.READERS]),  # before the OCR, any document
                                  ("--scan-reader", scan_reader, ["auto", *readers.READERS]),
                                  ("--finder", finder, list(finders.FINDERS))):
         if value not in names:
@@ -179,7 +177,7 @@ def convert(
             raise typer.Exit(2)
 
     settings = conversion.Settings(
-        pdf_path, output, work, title=title, author=author, lang=lang, pages=pages, dpi=dpi, psm=psm,
+        pdf_path, output, work, title=title, author=author, lang=lang, pages=pages, dpi=dpi,
         binarize=binarize, crop=crop, jobs=jobs, cover=cover, no_cover=no_cover, drop_lines=drop_lines, digits=digits,
         embed_font=embed_font, min_line_conf=min_line_conf, chunk_pages=chunk_pages, check_script=check_script,
         reader=reader, scan_reader=scan_reader, finder=finder, split_joined=split_joined,
@@ -352,7 +350,7 @@ def regress(
     previous: Annotated[Optional[Path], typer.Option(help="With --bench: the releases' results to compare with, a folder of vX.Y.Z.json (bench/releases) or one ocr-bench.json (else each book's baseline score)")] = None,
     accept_slower: Annotated[Optional[str], typer.Option(help="With --bench: release although slower or bigger, and why (kept in ocr-bench.json)")] = None,
     speed_reported: Annotated[bool, typer.Option("--speed-reported", help="With --bench: a slowdown is reported, not failed, and not read again (CI, on every push)")] = False,
-    readers: Annotated[Optional[str], typer.Option("--readers", help="Compare these scan readers (comma-separated, e.g. parisaocr,tesseract) on the books with a checked text and a scan address (or on --book): each in output/readers/<reader>/, its record in bench/readers/<reader>.json; no baseline or release record written")] = None,
+    readers: Annotated[Optional[str], typer.Option("--readers", help="Compare these scan readers (comma-separated, e.g. parisaocr,parisaocr-02) on the books with a checked text and a scan address (or on --book): each in output/readers/<reader>/, its record in bench/readers/<reader>.json; no baseline or release record written")] = None,
     merge: Annotated[Optional[list[Path]], typer.Option("--merge", help="With --bench: no book read, these parts of the full regression (an ocr-bench.json each, CI's job a book) made one, written to --bench; can repeat")] = None,
     image_mb: Annotated[Optional[int], typer.Option(help="With --readers: the image's size, measured outside it")] = None,
     commit: Annotated[Optional[str], typer.Option(help="With --readers: the source's commit, recorded")] = None,

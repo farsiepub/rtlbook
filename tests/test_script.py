@@ -1,27 +1,6 @@
 from rtlbook import script
 from rtlbook.languages import ARABIC as ARABIC_RULES, FARSI as FARSI_RULES
-from rtlbook.script import ScriptCheck, check, expected_script, parse_osd, sample_pages
-
-OSD_OUTPUT = """Page number: 0
-Orientation in degrees: 0
-Rotate: 0
-Orientation confidence: 12.34
-Script: Latin
-Script confidence: 5.28
-"""
-
-
-def test_expected_script():
-    assert expected_script("fas") == "Arabic"
-    assert expected_script("fas+ara") == "Arabic"
-    assert expected_script("heb") == "Hebrew"
-    assert expected_script("fas+heb") is None  # two scripts: nothing to check against
-    assert expected_script("xyz") is None
-
-
-def test_parse_osd():
-    assert parse_osd(OSD_OUTPUT) == "Latin"
-    assert parse_osd("") is None
+from rtlbook.script import sample_pages
 
 
 def test_sample_pages_skip_the_ends_and_repeat_for_the_same_book():
@@ -32,25 +11,15 @@ def test_sample_pages_skip_the_ends_and_repeat_for_the_same_book():
     assert sorted(sample_pages([1, 2, 3], "abc")) == [1, 2, 3]  # short books: every page
 
 
-def test_majority_and_mismatch():
-    assert ScriptCheck("Arabic", {5: "Latin", 9: "Latin", 12: "Arabic"}).mismatch
-    assert not ScriptCheck("Arabic", {5: "Arabic", 9: "Latin", 12: "Arabic"}).mismatch
-    assert ScriptCheck("Arabic", {5: "Latin", 9: "Arabic"}).found is None  # a tie is no answer
-    assert ScriptCheck("Arabic", {5: None, 9: None}).found is None  # blank pages
-    assert not ScriptCheck(None, {5: "Latin"}).mismatch  # nothing expected: never a mismatch
+def test_a_reader_not_the_languages_own_gives_no_answer(monkeypatch):
+    from pathlib import Path
 
+    from rtlbook import conversion, pipeline
 
-def test_check_stops_once_decided_and_skips_pages_without_an_answer(monkeypatch):
-    answers = iter([None, "Latin", "Latin", "Arabic"])
-    monkeypatch.setattr(script, "osd", lambda image: next(answers))
-    result = check(lambda n: None, list(range(1, 101)), "fas", "abc")
-    assert list(result.seen.values()) == [None, "Latin", "Latin"]  # two of three agree: the third can't change it
-    assert result.found == "Latin" and result.mismatch
-
-
-def test_check_skipped_for_unknown_scripts(monkeypatch):
-    monkeypatch.setattr(script, "osd", lambda image: 1 / 0)  # never called
-    assert check(lambda n: None, [1, 2, 3], "xyz", "abc").seen == {}
+    monkeypatch.setattr(pipeline, "extract_pages", lambda *a: 1 / 0)  # no page read for it
+    for lang, reader in (("fas", "ketab"), ("ara", "parisaocr"), ("urd", "parisaocr")):
+        got = conversion.check_script_of(Path("x.pdf"), [1, 2], pipeline.OcrSettings(lang=lang, reader=reader), Path("c"), 1, "abc")
+        assert got.fits is None and got.found is None and not got.mismatch and "skipped" in got.message()
 
 
 FARSI = "پدر چند ژاله و گل در باغ دید و به خانه برگشت"

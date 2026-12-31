@@ -29,7 +29,7 @@ pages of a 1932 printing, 0.3% of letters. Since 0.29.0: an exported story, 1 le
 | How right is this book? | `rtlbook eval` | One conversion with a checked text of the same pages |
 | Did my change alter any book? | `make regress`, and the snapshot tests | Each book with its **baseline**, its last accepted output (a fingerprint of every paragraph, never the text) |
 | Did a release get worse or slower? | The full regression | The engine with its own last release, book by book |
-| Which reader reads best? | `make compare-readers READERS=parisaocr,tesseract,…` | Readers with each other, on the regression's books with a checked text: the same scan, the same text (below) |
+| Which reader reads best? | `make compare-readers READERS=parisaocr,ketab,…` | Readers with each other, on the regression's books with a checked text: the same scan, the same text (below) |
 
 **What runs when:**
 

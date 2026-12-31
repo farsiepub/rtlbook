@@ -16,7 +16,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from rtlbook import finders, ocr
+from rtlbook import finders
 
 MODEL = "ppocrv6-small/ppocrv6-det-small.onnx"  # under RTLBOOK_MODELS; docker/Dockerfile pins it by its SHA-256
 NAME = "pp-ocrv6 small det (parisaocr 0.8.0)"
@@ -106,14 +106,13 @@ PICTURE = 4  # a box over this many usual box heights high is a picture or very 
 BESIDE = 0.5  # ...only boxes at least this share of its height are on its row, never a line of text beside it
 
 
-def rows(pieces: list[list[ocr.Word]]) -> list[list[ocr.Word]]:
+def rows(pieces: list[list[finders.Word]]) -> list[list[finders.Word]]:
     """Boxes standing side by side at one height joined into a row, right to left. Two whole lines, one under the
-    other, are never one row, however much their upright boxes share on a tilted page (finders._rows_joined, for a
-    strip of one line, joins those). Nor are a picture (a watermark over the page) and the text beside it: joined, the
+    other, are never one row, however much their upright boxes share on a tilted page. Nor are a picture (a watermark over the page) and the text beside it: joined, the
     line would be left out with it, as too high."""
     tall = lambda b: b[3] - b[1]
     usual = statistics.median(tall(finders._box(p)) for p in pieces) if pieces else 0
-    out: list[list[ocr.Word]] = []
+    out: list[list[finders.Word]] = []
     for piece in sorted(pieces, key=lambda f: finders._box(f)[1]):
         x0, y0, x1, y1 = finders._box(piece)
         for row in reversed(out):
@@ -144,7 +143,7 @@ class _Ink:
         dark = (np.asarray(img.convert("L")) < 128).astype(np.uint8)
         _, self.labels, _, self.middles = cv2.connectedComponentsWithStats(dark, connectivity=8)
 
-    def of(self, box: ocr.Word):
+    def of(self, box: finders.Word):
         """The box's part of the page with its own ink alone, as a mask."""
         x, y = self.middles[:, 0], self.middles[:, 1]
         own = (x >= box.x0) & (x < box.x1) & (y >= box.y0) & (y < box.y1)
@@ -156,11 +155,11 @@ LINED_UP = 3  # a page has a column gap where the wide gaps of at least this man
 CLEAR_GAP = 0.5  # ...and there a row is split at a gap in its ink this many usual line heights wide
 
 
-def _columns(inked: list[list[ocr.Word]], height: float) -> list[list[ocr.Word]]:
+def _columns(inked: list[list[finders.Word]], height: float) -> list[list[finders.Word]]:
     """finders.columns for rows of ink words, and the rows it leaves whole on a page with a column gap: its rule asks
-    for a share of the page's rows (ocr.MIN_GUTTER_SHARE), which a few rows just under its limit
+    for a share of the page's rows (finders.MIN_GUTTER_SHARE), which a few rows just under its limit
     of width take from all the others."""
-    wide = [(n, a, b) for n, row in enumerate(inked) for a, b, _ in ocr._wide_gaps(row)]
+    wide = [(n, a, b) for n, row in enumerate(inked) for a, b, _ in finders._wide_gaps(row)]
     in_line = lambda a, b: len({n for n, c, d in wide if min(b, d) > max(a, c)})
     gutters = [(n, a, b) for n, a, b in wide if in_line(a, b) >= LINED_UP]
     if not gutters:
@@ -177,7 +176,7 @@ def _columns(inked: list[list[ocr.Word]], height: float) -> list[list[ocr.Word]]
     return out
 
 
-def split_rows(found: list[list[ocr.Word]], img: Image.Image) -> list[list[ocr.Word]]:
+def split_rows(found: list[list[finders.Word]], img: Image.Image) -> list[list[finders.Word]]:
     """Rows of a detector's boxes split at column gaps (finders.columns) by where the ink is: each
     box's words are the runs of its own ink (_Ink, finders._ink_words), on the binarized page. The boxes stay the
     detector's: only one that holds both sides of a gap is cut, at the ink's edges."""
@@ -190,7 +189,7 @@ def split_rows(found: list[list[ocr.Word]], img: Image.Image) -> list[list[ocr.W
         return found
     height = statistics.median(heights)
     number, inked = 0, []
-    whole: dict[str, tuple[ocr.Word, list[ocr.Word]]] = {}  # a box's number, kept in its words' text: the box, its words
+    whole: dict[str, tuple[finders.Word, list[finders.Word]]] = {}  # a box's number, kept in its words' text: the box, its words
     for row in found:
         words = []
         for box in row:
@@ -228,16 +227,9 @@ class Finder:
         page = gray if gray is not None else image
 
         def lines(im, inked):
-            pieces = [[ocr.Word("", b[0], b[2], b[1], b[3], 0.0)] for b in self._detector.boxes(im)]
+            pieces = [[finders.Word("", b[0], b[2], b[1], b[3])] for b in self._detector.boxes(im)]
             return split_rows(rows(pieces), inked)
 
-        strips = {}
-
-        def strip_lines(im, psm):  # asked once per page mode: the same answer each time
-            if im.size not in strips:
-                strips[im.size] = lines(im, im)  # the foot's strip comes binarized
-            return strips[im.size]
-
-        found = [f for f in finders._with_foot(strip_lines, image, rule, lines(page, image)) if f]
+        found = [f for f in finders._with_foot(lambda strip: lines(strip, strip), image, rule, lines(page, image)) if f]
         return [finders.FoundLine(finders._box(f), tuple((w.x0, w.y0, w.x1, w.y1) for w in f))
                 for f in sorted(found, key=lambda f: finders._box(f)[1])]

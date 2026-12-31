@@ -2,9 +2,8 @@
 and measuring readers").
 
 `convert` reads a scan's lines through this slot (`pipeline.read_lines`: a line finder (finders.py) finds the lines,
-each is cut and read alone, by the language's reader, languages.py, unless told otherwise), or whole pages in
-Tesseract's one call (`ocr.ocr_lines`); readers are compared on the regression's books (`regress --readers`, `make compare-readers`).
-Tesseract, ParisaOCR and PG-OCR Arabic are in rtlbook's image; the others are open models measured there, in a separate image
+each is cut and read alone, by the language's reader, languages.py, unless told otherwise); readers are compared on the regression's books (`regress --readers`, `make compare-readers`).
+ParisaOCR and PG-OCR Arabic are in rtlbook's image; the others are open models measured there, in a separate image
 (`docker/Dockerfile.readers`).
 """
 
@@ -19,7 +18,6 @@ from typing import Protocol
 
 from PIL import Image
 
-from rtlbook import ocr, preprocess
 from rtlbook.chars import ZWNJ
 
 
@@ -28,25 +26,8 @@ class Reader(Protocol):
 
     def read(self, image: Image.Image) -> tuple[str, float | None]:
         """The line's text, words in reading order, and a confidence (0–100) or None. Readers convert uses give it on
-        Tesseract's scale, the one its thresholds are tuned to; the other readers on their own."""
+        Tesseract's scale, the one its thresholds were tuned to; the other readers on their own."""
         ...
-
-
-class Tesseract:
-    """Tesseract on one line as a raw line (`--psm 13`), the image binarized as `convert` does with whole pages. On the
-    1932 book's checked test lines: 6.4% letters wrong, against 19.8% with `--psm 7` (one line, but with Tesseract's
-    own line handling, which the crop's bits of the neighbouring lines confuse) and 9.6% reading whole pages."""
-
-    def __init__(self, lang: str = "fas"):
-        self.lang = lang
-        self.name = self.named(lang)
-
-    @staticmethod
-    def named(lang: str) -> str:
-        return f"{ocr.tesseract_version()} {lang}"  # e.g. "tesseract 5.3.0 fas": another version is another reader
-
-    def read(self, image: Image.Image) -> tuple[str, float | None]:
-        return ocr.read_line(preprocess.prepare(image), self.lang)  # through the C API: no program start a line
 
 
 class ParisaOCR:
@@ -400,7 +381,7 @@ class Bina:
         return (text.strip(), round(100 * conf, 1)) if text.strip() else ("", None)
 
 
-READERS = {  # each made for the book's OCR language(s), which only Tesseract uses; those convert uses name themselves
+READERS = {  # each made for the book's OCR language(s), which none uses today; those convert uses name themselves
             # without loading a model (`named`, for describe)
     "bina": lambda lang: Bina(),
     "ketab": lambda lang: Ketab(),
@@ -408,17 +389,16 @@ READERS = {  # each made for the book's OCR language(s), which only Tesseract us
     "ketab-asis": lambda lang: Ketab(crop=False),
     "ketab-v7": lambda lang: Ketab(version="v7"),
     "ketab-v8": lambda lang: Ketab(version="v8"),
-    "tesseract": Tesseract,
     "parisaocr": ParisaOCR,
     "parisaocr-02": ParisaOCR02,
     "pgocr-ar": PGOCRArabic,
 }
 
 
-IN_RTLBOOK = ("tesseract", "parisaocr", "pgocr-ar")  # in rtlbook's own image; the others only in rtlbook:readers (make readers)
-LICENCES = {"tesseract": "Apache-2.0", "parisaocr": "Apache-2.0", "ketab": "Apache-2.0", "bina": "CC BY-NC 4.0",
+IN_RTLBOOK = ("parisaocr", "pgocr-ar")  # in rtlbook's own image; the others only in rtlbook:readers (make readers)
+LICENCES = {"parisaocr": "Apache-2.0", "ketab": "Apache-2.0", "bina": "CC BY-NC 4.0",
             "pgocr": "Apache-2.0"}
-LANGUAGES = {"pgocr-ar": ("ar",), "tesseract": ("fa", "ar")}  # what a reader reads when it isn't Farsi alone, by name
+LANGUAGES = {"pgocr-ar": ("ar",)}  # what a reader reads when it isn't Farsi alone, by name
 
 
 def reads(name: str, language: str) -> bool:
@@ -452,7 +432,7 @@ def _model_name(path: str, mtime_ns: int) -> str:  # by the file's time too: a m
 
 def describe(name: str, lang: str) -> str:
     """The reader's name with its version, for report.json and the OCR cache key: names carry versions, so a changed
-    model or Tesseract reads as another reader. Without loading a model where the reader can name itself (`named`)."""
+    model reads as another reader. Without loading a model where the reader can name itself (`named`)."""
     if name not in READERS:
         raise ValueError(f"unknown reader {name!r}: one of {', '.join(READERS)}")
     named = getattr(READERS[name], "named", None)
@@ -460,7 +440,7 @@ def describe(name: str, lang: str) -> str:
 
 
 def get(name: str, lang: str = "fas") -> Reader:
-    """The line reader `name`; Tesseract reads in `lang` (e.g. fas+ara)."""
+    """The line reader `name`, for the book's language(s) (`lang`, e.g. fas+ara)."""
     if name not in READERS:
         raise ValueError(f"unknown reader {name!r}: one of {', '.join(READERS)}")
     return READERS[name](lang)

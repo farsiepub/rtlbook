@@ -1,15 +1,14 @@
 import pytest
 
-from rtlbook.pipeline import PAGE, reader_for
+from rtlbook.pipeline import reader_for
 
 
 def test_reader_by_document_type():
     assert reader_for("auto", "scan") == "parisaocr"  # a scan's lines cut and read one by one
     assert reader_for("auto", "exported") == "parisaocr-02"  # an exported PDF's too
-    assert reader_for(PAGE, "scan") == PAGE  # a choice given is kept
-    assert reader_for("tesseract", "exported") == "tesseract"
-    assert reader_for("auto", "scan", "tesseract") == "tesseract"  # --scan-reader: scans only
-    assert reader_for("auto", "exported", "tesseract") == "parisaocr-02"
+    assert reader_for("ketab", "exported") == "ketab"  # a choice given is kept
+    assert reader_for("auto", "scan", "ketab") == "ketab"  # --scan-reader: scans only
+    assert reader_for("auto", "exported", "ketab") == "parisaocr-02"
 
 
 @pytest.mark.parametrize("lang, scan, exported", [
@@ -19,26 +18,24 @@ def test_each_language_has_its_readers(lang, scan, exported):
     assert reader_for("auto", "scan", lang=lang) == scan
     assert reader_for("auto", "exported", lang=lang) == exported
     assert reader_for("auto", "scan", "parisaocr", lang) == "parisaocr"  # named: kept, in any language
-    assert reader_for("auto", "scan", "tesseract", lang) == "tesseract"
-    assert reader_for("auto", "exported", "tesseract", lang) == exported
-    assert reader_for("tesseract", "scan", lang=lang) == "tesseract" and reader_for(PAGE, "scan", lang=lang) == PAGE
+    assert reader_for("auto", "exported", "parisaocr", lang) == exported
 
 
 def test_a_language_not_in_the_table_has_no_reader_of_its_own():
     from rtlbook.languages import NotSupported
 
-    for document, scan_reader in (("scan", "auto"), ("exported", "auto"), ("exported", "tesseract")):
+    for document, scan_reader in (("scan", "auto"), ("exported", "auto"), ("exported", "parisaocr")):
         with pytest.raises(NotSupported, match=r"urd.*Farsi \(fas\), Arabic \(ara\)"):
             reader_for("auto", document, scan_reader, "urd")
-    assert reader_for("auto", "scan", "tesseract", "urd") == "tesseract"  # named: kept
-    assert reader_for("parisaocr", "exported", lang="urd") == "parisaocr" and reader_for(PAGE, "scan", lang="urd") == PAGE
+    assert reader_for("auto", "scan", "parisaocr", "urd") == "parisaocr"  # named: kept
+    assert reader_for("parisaocr", "exported", lang="urd") == "parisaocr"
 
 
 def test_every_reader_in_the_table_exists():
     from rtlbook import languages, readers
 
     for r in languages.TABLE.values():
-        assert {r.scan_reader, r.exported_reader} <= {PAGE, *readers.READERS}
+        assert {r.scan_reader, r.exported_reader} <= set(readers.READERS)
 
 
 def test_a_cover_in_strips_is_the_whole_scan():
@@ -123,7 +120,7 @@ def test_extract_pages_caches_each_page_once(tmp_path, monkeypatch):
     (tmp_path / "0002.json").write_text('{"number": 2,', encoding="utf-8")
     pl.extract_pages(tmp_path / "x.pdf", [1, 2], tmp_path, settings, 1)
     assert calls == [1, 2, 2]  # only the damaged page read again
-    pl.extract_pages(tmp_path / "x.pdf", [1, 2], tmp_path, pl.OcrSettings(psm=6), 1)
+    pl.extract_pages(tmp_path / "x.pdf", [1, 2], tmp_path, pl.OcrSettings(dpi=200), 1)
     assert calls == [1, 2, 2, 1, 2]  # other settings: both
 
 
@@ -174,7 +171,7 @@ def test_a_page_is_read_through_a_finder_registered_in_the_slot(monkeypatch):
     class Boxes:
         name, limits = "boxes 1.0", (12, 400)
 
-        def __init__(self, lang, psm): pass
+        def __init__(self, lang): pass
 
         def find(self, image, rule, gray=None):
             seen.append((image, gray))
@@ -214,28 +211,23 @@ def test_a_page_is_read_through_a_finder_registered_in_the_slot(monkeypatch):
     assert [ln.text for ln in pl.read_lines(gray, binarized, key)] == ["190x40", "290x40"]
 
 
-def test_the_cache_keys_whole_pages_keep_and_a_scans_name_its_finder(monkeypatch):
-    """Whole pages read by Tesseract keep the keys they had before the finder slot (v0.19.0), but for the OCR's revision
-    (2: the lines Tesseract's layout lost found again), so none is read again when a scan's default finder changes; a
-    line reader's pages name the finder, which adds its setting only when it isn't the default."""
+def test_pages_read_before_tesseract_left_are_not_read_again(monkeypatch):
+    """A page kept by 0.29.0 has two settings of Tesseract's in its key, which never changed what the finder and the reader
+    read: it stays. One whose lines Tesseract found or read, or read otherwise in any way, doesn't."""
     import rtlbook.pipeline as pl
-    from rtlbook import ocr, readers
+    from rtlbook import readers
+    from rtlbook.model import Page
 
-    monkeypatch.setattr(ocr, "tesseract_version", lambda: "tesseract 5.3.0")
-    monkeypatch.setattr(ocr, "models_digest", lambda lang: "7bad54865291")
     monkeypatch.setattr(readers.ParisaOCR, "model_name", classmethod(lambda cls, folder=None: cls.NAME))
-    before = {"route": "ocr", "dpi": 300, "lang": "fas", "psm": 4, "binarize": True, "crop": 0.0, "revision": 3,
-              "lines_found_by": "tesseract 5.3.0 fas", "tesseract_models": "7bad54865291"}
-    assert pl.cache_key(pl.OcrSettings()) == {**before, "reader": "page",
-                                               "read_by": "tesseract 5.3.0 fas, whole pages"}
-    detector = {**before, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)"}
-    assert pl.cache_key(pl.OcrSettings(reader="tesseract")) == {**detector, "reader": "tesseract",
-                                                                "read_by": "tesseract 5.3.0 fas"}
-    assert pl.cache_key(pl.OcrSettings(reader="parisaocr")) == {**detector, "reader": "parisaocr",
-                                                                "read_by": "parisaocr fa-0.1 onnx"}
-    assert pl.cache_key(pl.OcrSettings(reader="parisaocr", finder="tesseract")) == {
-        **before, "reader": "parisaocr", "finder": "tesseract", "read_by": "parisaocr fa-0.1 onnx"}
-    assert pl.cache_key(pl.OcrSettings(reader="page", finder="other")) == pl.cache_key(pl.OcrSettings())
+    key = pl.cache_key(pl.OcrSettings())
+    assert key == {"route": "ocr", "dpi": 300, "lang": "fas", "binarize": True, "crop": 0.0, "reader": "parisaocr", "revision": 3,
+                   "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "parisaocr fa-0.1 onnx"}
+    before = {**key, "psm": 4, "tesseract_models": "7bad54865291"}
+    kept = lambda **changed: pl.read_as(Page(1, "ocr", settings={**before, **changed}), key)
+    assert kept() and pl.read_as(Page(1, "ocr", settings=key), key)
+    assert not kept(finder="tesseract", lines_found_by="tesseract 5.3.0 fas")
+    assert not kept(reader="tesseract", read_by="tesseract 5.3.0 fas")
+    assert not kept(revision=2) and not kept(dpi=200)
 
 
 def test_a_page_s_steps_are_timed_but_not_saved_and_not_in_its_cache_key():
@@ -251,6 +243,5 @@ def test_a_page_s_steps_are_timed_but_not_saved_and_not_in_its_cache_key():
     st = conversion.stage_seconds([{"prepare": 0.2, "find": 0.3, "read": 1.0}, {"prepare": 0.4, "find": 0.5, "read": 2.0}],
                                   after_ocr=8.0, pages=4)
     assert st == {"pages_timed": 2, "prepare": 0.3, "find": 0.4, "read": 1.5, "after_ocr": 2.0}  # two read, two cached
-    assert conversion.stage_seconds([{"prepare": 0.2, "read": 1.0}], 1.0, 1)["find"] is None  # Tesseract's whole page
     assert conversion.stage_seconds([], 3.0, 3) == {"pages_timed": 0, "prepare": None, "find": None, "read": None,
                                                      "after_ocr": 1.0}  # every page from the cache

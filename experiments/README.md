@@ -11,13 +11,13 @@ on, with model versions or checksums, so it can be repeated; the figures that de
 
 | Model | Part | Farsi | Arabic |
 |---|---|---|---|
-| Tesseract 5.3.0's layout | Finds lines | `--finder tesseract` ([trial](fa.md#line-finders)) | `--finder tesseract` |
+| Tesseract 5.3.0's layout | Finds lines | Until 0.29.0 ([trial](fa.md#line-finders)) | Until 0.29.0 |
 | PP-OCRv6 small | Finds lines | **In use** ([scans](fa.md#line-finders), [exported PDFs](fa.md#exported-pdfs)) | **In use** ([trial](ar.md#readers)) |
 | PP-OCRv5 mobile | Finds lines | Not taken further ([trial](fa.md#line-finders)) | – |
 | ParisaOCR fa-0.1 | Reads | **In use**, scans ([trial](fa.md#parisaocr-fa-02)) | Not used ([trial](ar.md#readers)) |
 | ParisaOCR fa-0.2 | Reads | **In use**, exported PDFs ([trial](fa.md#exported-pdfs)); not scans yet ([trial](fa.md#parisaocr-fa-02)) | – |
 | PG-OCR Persian v1 | Reads | Not in 0.28.0 ([trial](fa.md#pg-ocr-persian-v1)) | – |
-| Tesseract 5.3.0 | Reads | `--reader tesseract` or `page` ([numbers](../bench/readers/fa/tesseract.json)) | `--reader tesseract` or `page` ([trial](ar.md#readers)) |
+| Tesseract 5.3.0 | Reads | Until 0.29.0 ([numbers](../bench/readers/fa/tesseract.json)) | Until 0.29.0 ([trial](ar.md#readers)) |
 | PG-OCR Arabic v1 | Reads | – | **In use** ([trial](ar.md#readers)) |
 | Waraqa v1 | Reads | – | Backup ([trial](ar.md#readers)) |
 | Waraqa Turath H96 | Reads | – | Not chosen ([trial](ar.md#readers)) |

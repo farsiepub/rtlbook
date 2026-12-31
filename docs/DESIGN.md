@@ -90,7 +90,7 @@ the letters read (`script.Letters`): a book doesn't fit with under half in Arabi
 language's sign: under 0.8% of پ چ ژ گ for Farsi, of ة for Arabic. The engine says so and `convert` goes on, using the
 pages read; refusing the book is the caller's choice (trials: [Farsi](../experiments/fa.md#the-script-check),
 [Arabic](../experiments/ar.md#the-language-check)). Arabic's limit rests on seven Arabic books, none a modern novel, and
-no Urdu was tried. Books read by another reader than the language's own get Tesseract's script detection.
+no Urdu was tried. Books read by another reader than the language's own aren't checked.
 
 ### 4.2 Rendering
 Pages render at 300 DPI with `pypdfium2`.
@@ -101,8 +101,6 @@ Grayscale and Otsu binarization; optional edge crop.
 ### 4.4 Layout and reading order
 - **The model marks the text:** PP-OCRv6 small, a text detector, draws boxes around pieces of text and reads nothing.
   On an exported PDF it isn't shown what is pale (a watermark over a line); on a scan's dark paper that would lose lines.
-  With `--finder tesseract` Tesseract's layout does it (single column, `--psm 4`), and rows of ink it lost are found
-  again alone.
 - **The engine makes them lines** (`ppocr.py`, `finders.py`): boxes side by side are joined into rows, two-column verse
   is split at wide gaps that line up down the page, and lines under a page's foot rule are found again.
 - Slivers and specks (letters' tails, frame pieces) are dropped, and so is a mark taller than a line, about as wide as
@@ -116,8 +114,8 @@ Grayscale and Otsu binarization; optional edge crop.
   matched to them.
 
 ### 4.5 Readers
-Two slots: a **finder** finds the lines (PP-OCRv6 small, or Tesseract's layout) and a **reader** reads each line
-cut out alone, 8 pixels more above and below and 12 at its ends (ParisaOCR for Farsi, PG-OCR for Arabic; each one's confidence put on Tesseract's scale).
+Two slots: a **finder** finds the lines (PP-OCRv6 small) and a **reader** reads each line
+cut out alone, 8 pixels more above and below and 12 at its ends (ParisaOCR for Farsi, PG-OCR for Arabic; each one's confidence put on the scale of Tesseract, the reader until 0.29.0).
 The models run with ONNX Runtime. PP-OCRv6 took the finder's place (decided 2026-12-30, after a review by eye): on
 Buried Alive 323 letters wrong against 365 with Tesseract's lines, words level, for twice the time finding (0.33 s a
 page) and 814 MB against 503 for a conversion with two page workers. Turned down: PP-OCRv5 mobile, wider margins and

@@ -11,8 +11,6 @@ from dataclasses import dataclass
 
 from rtlbook.chars import TO_PERSIAN_DIGITS
 
-PAGE = "page"  # the reader setting for whole pages read in Tesseract's one call
-
 
 @dataclass(frozen=True)
 class Words:
@@ -42,7 +40,7 @@ ENGLISH = Words("Contents", "Text", "Beginning", "Page")
 class Rules:
     epub: str  # the EPUB's language code
     name: str = ""  # in English, for messages
-    scan_reader: str | None = None  # what reads a scan with --reader auto: a line reader (readers.READERS) or PAGE
+    scan_reader: str | None = None  # what reads a scan with --reader auto: a line reader (readers.READERS)
     exported_reader: str | None = None  # the same for an exported PDF
     sign: Sign | None = None  # what the language check goes by
     letters: bool = False  # letters and digits in the language's one form: ی ک for ي ك, no tatweel, ۰-۹
@@ -55,7 +53,7 @@ class Rules:
         return str(n).translate(TO_PERSIAN_DIGITS) if self.letters else str(n)
 
 
-# ParisaOCR on old print: a tenth of Tesseract's letters wrong, five times slower; 0.2 on exported PDFs: a third, as fast
+# ParisaOCR 0.1 on old print, 0.2 on exported PDFs: the fewest letters wrong (experiments/fa.md)
 FARSI = Rules("fa", "Farsi", scan_reader="parisaocr", exported_reader="parisaocr-02",
               # 1.2% or more in Farsi, 0.54% at most in Arabic, which lacks them (Urdu and Pashto have them and pass;
               # experiments/fa.md, "The script check")
@@ -67,7 +65,7 @@ ARABIC = Rules("ar", "Arabic", scan_reader="pgocr-ar", exported_reader="pgocr-ar
               sign=Sign("ة", "teh marbuta", 0.008, "a Farsi book"),
                words=Words("المحتويات", "النص", "البداية", "صفحة"))
 
-TABLE = {"fas": FARSI, "ara": ARABIC}  # by Tesseract's language code, --lang's
+TABLE = {"fas": FARSI, "ara": ARABIC}  # by --lang's code (ISO 639-3's)
 
 
 class NotSupported(ValueError):

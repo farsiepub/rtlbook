@@ -1,5 +1,4 @@
 import json
-import shutil
 from pathlib import Path
 
 import pytest
@@ -10,7 +9,7 @@ from rtlbook.cli import app
 TOMORROW = Path(__file__).parents[1] / "input" / "public-domain" / "tomorrow-2006.pdf"  # not committed
 
 
-@pytest.mark.skipif(not TOMORROW.exists() or not shutil.which("tesseract"), reason="needs the PDF in input/ and Tesseract")
+@pytest.mark.skipif(not TOMORROW.exists(), reason="needs the PDF in input/")
 def test_convert_reports_progress_as_json_lines(tmp_path):
     result = CliRunner().invoke(app, ["convert", str(TOMORROW), "--lang", "fas", "--pages", "2-3", "--progress", "json",
                                       "-o", str(tmp_path / "book.epub"), "-j", "2"])
@@ -57,7 +56,7 @@ def test_convert_reads_again_the_pages_of_another_pdf(tmp_path, monkeypatch):
             doc.new_page(width, 540)
             doc.save(str(tmp_path / "book.pdf"))
         r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", "-o", str(tmp_path / "book.epub"),
-                                     "--work", str(work), "--reader", "page"])
+                                     "--work", str(work), "--no-check-script"])
         assert r.exit_code == 0, r.output
         return json.loads((work / "report.json").read_text("utf-8"))["pages_from_cache"]
 
@@ -75,12 +74,12 @@ def test_a_cover_of_another_type_is_refused_before_the_ocr(tmp_path):
 
 
 @pytest.mark.parametrize("option", ["--reader", "--scan-reader", "--finder"])
-def test_an_unknown_reader_or_finder_is_refused_before_the_ocr(tmp_path, option):
+@pytest.mark.parametrize("name", ["nosuch", "tesseract", "page"])  # the last two left in 0.30.0
+def test_an_unknown_reader_or_finder_is_refused_before_the_ocr(tmp_path, option, name):
     (tmp_path / "book.pdf").write_bytes(b"not read")
-    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", option, "nosuch",
+    r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", option, name,
                                  "-o", str(tmp_path / "book.epub")])
-    assert r.exit_code == 2 and f"{option} nosuch: one of" in r.output  # the PDF isn't even opened
-    assert "tesseract" in r.output
+    assert r.exit_code == 2 and f"{option} {name}: one of" in r.output  # the PDF isn't even opened
 
 
 @pytest.mark.parametrize("command", ["convert", "inspect"])

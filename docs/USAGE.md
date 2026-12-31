@@ -22,15 +22,14 @@ Useful `convert` options:
 |---|---|
 | `--digits keep` | Keep digits as printed (default `auto`: Persian ۰–۹ for `fas`) |
 | `--pages 1-120` | Convert part of a book |
-| `--lang fas` | **Required:** the language the book is in, never assumed (Tesseract's codes; the image has `fas` and `ara`); `fas+ara` for a Persian book with Arabic passages. Any other language is refused before a page is read (exit code 2), unless you name a reader (`--reader`, or `--scan-reader` for a scan): `convert` then goes on with a warning (`language_warning` in `report.json`), nothing being tested there. The language check says whether the book fits it (`language_fits` in the `start` event and `report.json`: true, false, or null for no answer; Urdu and Pashto fit Farsi; a Farsi book doesn't fit `ara`, nor an Arabic one `fas`) and `convert` goes on: what to do then is the caller's choice. Tesseract reads with them; ParisaOCR reads Persian and PG-OCR Arabic whatever this says |
+| `--lang fas` | **Required:** the language the book is in, never assumed (`fas` or `ara`); `fas+ara` for a Persian book with Arabic passages. Any other language is refused before a page is read (exit code 2), unless you name a reader (`--reader`, or `--scan-reader` for a scan): `convert` then goes on with a warning (`language_warning` in `report.json`), nothing being tested there. The language check says whether the book fits it (`language_fits` in the `start` event and `report.json`: true, false, or null for no answer; Urdu and Pashto fit Farsi; a Farsi book doesn't fit `ara`, nor an Arabic one `fas`) and `convert` goes on: what to do then is the caller's choice. With a reader named that isn't the language's own, it isn't checked (null) |
 | `-j 8` | Pages OCR'd in parallel (default: the CPUs it may use, a container's `--cpus` limit included) |
 | `--progress json` | Progress as JSON lines on stderr (`start`, `language_warning` when the language isn't supported, one `page` per page, `done`), for other programs |
 | `--crop 0.075` | Cut page frames/borders before OCR |
 | `--drop-lines REGEX` | Remove watermark or banner lines |
 | `--min-line-conf 40` | Drop OCR lines below this confidence |
-| `--reader tesseract` | Read every PDF's lines with Tesseract: five times faster on a scan, many more letters wrong (default `auto`: the language's own reader: for Farsi ParisaOCR, 0.1 for a scan and 0.2 for an exported PDF; for Arabic PG-OCR, `pgocr-ar`; `page`: Tesseract, whole pages) |
-| `--scan-reader tesseract` | With `--reader auto`: Tesseract for a scan's lines only (default `auto`: the language's own reader) |
-| `--finder tesseract` | Find the lines with Tesseract's layout analysis (default `ppocrv6-small`, a text detector) |
+| `--reader NAME` | Read every PDF's lines with this reader: `parisaocr`, `parisaocr-02` (Farsi) or `pgocr-ar` (Arabic). Default `auto`: the language's own (for Farsi ParisaOCR, 0.1 for a scan and 0.2 for an exported PDF; for Arabic PG-OCR) |
+| `--scan-reader NAME` | With `--reader auto`: the reader for a scan's lines only |
 | `--no-split-joined` | Keep words run together as read (scans only; see below) |
 | `--verse` | A book of verse set flush right, one half-line a line: lines, stanzas and poem titles kept (see below) |
 | `--words FILE` | A word list that decides the gaps ParisaOCR is unsure of (scans only; see below) |
@@ -42,8 +41,7 @@ Useful `convert` options:
 | `--work DIR` | Work/cache folder (default `output/<name>.rtlbook/`). Re-runs reuse per-page OCR results |
 
 Also `--title`/`--author` (otherwise read from the title page), `--back-matter` (below), `--chunk-pages` (section
-size for a book without chapters), `--no-embed-font`, `--no-check-script`, and the OCR's `--dpi`, `--psm`,
-`--binarize`.
+size for a book without chapters), `--no-embed-font`, `--no-check-script`, and the OCR's `--dpi`, `--binarize`.
 
 What `convert` does:
 - **OCRs every page**, exported PDFs too: the text stored in Persian PDFs is rarely usable (wrong character codes,
@@ -147,13 +145,11 @@ What the figures mean, and how the engine itself is measured from release to rel
 
 ## The published image
 
-What the image carries, each with its license beside it: rtlbook (Apache-2.0, `/app`), Tesseract's `tessdata_best`
-models (Apache-2.0, `/opt/tessdata`), PP-OCRv6 small (Apache-2.0, `/opt/models/ppocrv6-small`), ParisaOCR's models
-(Apache-2.0, `/opt/models/parisaocr` and `parisaocr-02`), PG-OCR Arabic v1 (Apache-2.0, `/opt/models/pg-ocr-arabic`), Lilak's word list (Apache-2.0, `/opt/words`), the Parastoo font (SIL OFL 1.1,
+What the image carries, each with its license beside it: rtlbook (Apache-2.0, `/app`), PP-OCRv6 small (Apache-2.0, `/opt/models/ppocrv6-small`), ParisaOCR's models
+(Apache-2.0, `/opt/models/parisaocr` and `parisaocr-02`), PG-OCR Arabic v1 (Apache-2.0, `/opt/models/pg-ocr-arabic`), Lilak's word list and the one in Tesseract's Farsi model (Apache-2.0, `/opt/words`), the Parastoo font (SIL OFL 1.1,
 `/opt/fonts`), epubcheck and its libraries (BSD-3-Clause, MIT, MPL-2.0, W3C; `/opt/epubcheck/licenses`), Python
 packages (MIT, BSD, Apache-2.0, ISC; the libraries inside OpenCV's, FFmpeg's among them under LGPL-2.1, are listed in
-its `LICENSE-3RD-PARTY.txt`), and Debian 12 packages (Tesseract, Leptonica, OpenJDK and the base system: Apache-2.0,
-BSD, GPL-2.0 with the Classpath exception, GPL and others; `/usr/share/doc/*/copyright`, their sources in Debian's
+its `LICENSE-3RD-PARTY.txt`), and Debian 12 packages (OpenJDK and the base system: BSD, GPL-2.0 with the Classpath exception, GPL and others; `/usr/share/doc/*/copyright`, their sources in Debian's
 archive).
 
 A fork's first release makes the image a private package on GitHub: set it to public once, in the package's settings.

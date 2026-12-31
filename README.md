@@ -91,7 +91,6 @@ the OCR cache, so converting again with other options takes seconds. Both folder
 | `--cover IMAGE` | The cover (default: the largest image on page 1) |
 | `--drop-lines REGEX` | Remove watermark or banner lines |
 | `--corrections FILE` | A person's corrections of lines the engine read: a line's text, a heading, a line added or left out |
-| `--reader tesseract` | Read with Tesseract: a scan faster, more letters wrong |
 
 Every option, what `convert` does on its own (clean-up, half-spaces, chapters, footnotes), pages added after the text,
 and `eval`: [docs/USAGE.md](docs/USAGE.md).
@@ -127,7 +126,7 @@ What has been verified:
 
 Not yet done or known to be weak:
 - **Scans and accuracy are measured on few books so far:** on hand-checked pages of a 1932 letterpress scan, 0.3% of
-  letters are misread (Tesseract alone: 6–8%); on a whole 1963 printing against its checked text, 0.36% of letters and
+  letters are misread; on a whole 1963 printing against its checked text, 0.36% of letters and
   8.8% of words; an exported story against its own stored text, 1 letter of 15,531. Typewriters aren't measured; ornamental frames
   and very close lines can still turn into junk lines; a scan takes about five times as long as an exported PDF
   (about 5–6 s a page on one core).
@@ -188,12 +187,12 @@ and release the next version (`make github-release V=0.6.0` if only the Release'
 - **Code and design:** written by Claude Opus 5.5 (Anthropic) using Claude Code, with the project
   maintainer supplying the test books, checking the outputs, and making the product decisions (Docker,
   local-only, EPUB only).
-- **Built on:** [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) and its
-  `tessdata_best` models (Apache-2.0) · [PDFium](https://pdfium.googlesource.com/pdfium/) via
+- **Built on:** [PDFium](https://pdfium.googlesource.com/pdfium/) via
   [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) · [W3C EPUBCheck](https://github.com/w3c/epubcheck)
   · [Parastoo](https://github.com/rastikerdar/parastoo-font) font by Saber Rastikerdar (SIL OFL 1.1),
   embedded in the EPUBs · [Lilak](https://github.com/b00f/lilak), a Persian spelling dictionary by Mostafa Sedaghat
-  Joo (Apache-2.0), whose word list splits joined words · [ParisaOCR](https://github.com/givia/ParisaOCR) by Ali
+  Joo (Apache-2.0), whose word list splits joined words, with the one in [Tesseract](https://github.com/tesseract-ocr/tessdata_best)'s
+  Farsi model (Apache-2.0) · [ParisaOCR](https://github.com/givia/ParisaOCR) by Ali
   Javadi (Apache-2.0), whose recognition models read Farsi,
   [PG-OCR Arabic](https://huggingface.co/loay/pg-ocr-arabic-v1) by loay (Apache-2.0), which reads Arabic, and [PP-OCRv6](https://github.com/PaddlePaddle/PaddleOCR) by
   the PaddlePaddle Authors (Apache-2.0), in [RapidOCR](https://github.com/RapidAI/RapidOCR)'s ONNX file (Apache-2.0),
@@ -211,7 +210,7 @@ RTLBook and FarsiEPUB and their logos are not part of the license: all rights re
 don't use the names or logos for your own product or fork. [BRAND.md](BRAND.md) says how they may be used.
 
 The public-domain ground-truth texts in `tests/data/` are not ours and not covered by the
-license (see the README in each folder). The tools RTLBook runs (Tesseract and its models, PP-OCRv6's,
+license (see the README in each folder). The tools RTLBook runs (PP-OCRv6's,
 ParisaOCR's and PG-OCR Arabic's models, ONNX Runtime, OpenCV, epubcheck), the Parastoo font and Lilak's word list keep their own licenses; none of them is stored in
 this repository, and the published image carries each one's license ([docs/USAGE.md](docs/USAGE.md#the-published-image)). `src/rtlbook/bidi/` is Kraken's code with tables from Unicode's data, and `readers.py` follows
 ParisaOCR's code for its model: see [NOTICE](NOTICE).

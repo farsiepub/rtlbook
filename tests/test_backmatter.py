@@ -191,7 +191,7 @@ def test_convert_adds_the_back_matter(tmp_path, monkeypatch):
     doc.save(str(tmp_path / "book.pdf"))
     page(tmp_path)
     r = CliRunner().invoke(app, ["convert", str(tmp_path / "book.pdf"), "--lang", "fas", "-o", str(tmp_path / "book.epub"),
-                                 "--work", str(tmp_path / "work"), "--reader", "page",
+                                 "--work", str(tmp_path / "work"), "--no-check-script",
                                  "--back-matter", str(tmp_path / "about.xhtml"),
                                  "--back-matter-css", str(tmp_path / "about.css")])
     assert r.exit_code == 0, r.output

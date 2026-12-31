@@ -1,17 +1,29 @@
 """Line finders: a page's image in, its printed lines out, each a box (and its words' boxes where the finder gives
 them), for a line reader (readers.py) to read one by one (`pipeline.read_lines`). `convert --finder` picks one:
-PP-OCRv6 small (ppocr.py), or Tesseract's layout analysis, here (DESIGN.md §3)."""
+PP-OCRv6 small (ppocr.py) is the only one today (DESIGN.md §3). Here: the slot, and the steps on a page's rows."""
 
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass, replace
 from typing import Protocol
 
 from PIL import Image
 
-from rtlbook import ocr, preprocess
+from rtlbook import preprocess
 
 Box = tuple[int, int, int, int]  # x0, y0, x1, y1 in the page's pixels
+
+
+@dataclass(frozen=True)
+class Word:
+    """A piece of a row: a detector's box, or a run of its ink. `text`: none, or a mark to know it by (ppocr.split_rows)."""
+
+    text: str
+    x0: int
+    x1: int
+    y0: int
+    y1: int
 
 
 @dataclass(frozen=True)
@@ -24,7 +36,7 @@ class Finder(Protocol):
     """What finds a page's lines. `limits`: the lowest and the highest box, in pixels at 300 dpi, it means as a line; the
     pipeline drops the others (specks, pictures) before the reader. Each finder's own: one's boxes are the ink's,
     another's grown around it. Optional: `pad`, (above and below, at each end) in pixels at 300 dpi around a line
-    cut for reading, for a finder whose boxes are tight or already grown; pipeline.LINE_PAD (Tesseract's) if unset."""
+    cut for reading, for a finder whose boxes are tight or already grown; pipeline.LINE_PAD if unset."""
 
     name: str
     limits: tuple[int, int]
@@ -36,118 +48,70 @@ class Finder(Protocol):
         ...
 
 
-def columns(rows: list[list[ocr.Word]]) -> list[list[ocr.Word]]:
-    """A page's rows of words split at column gaps that line up across it (a couplet's two halves): the step every
-    finder takes on its rows (`ocr.split_columns`), each row a list of `ocr.Word`, right to left. A finder giving only
-    boxes gives a row's pieces as its words (text "", confidence 0: a detector's segments of a row, broken at gaps)."""
-    return ocr.split_columns(rows)
+MIN_GUTTER_LINES = 3  # a column gap must line up on at least this many lines...
+MIN_GUTTER_SHARE = 0.2  # ...and on this share of the page's lines
 
 
-MIN_LINE_H, MAX_LINE_H = 12, 400  # Tesseract's `limits`: a shorter "line" is a speck, a taller one a picture
+def _wide_gaps(line: list[Word]) -> list[tuple[int, int, int]]:
+    """(gap x0, gap x1, split index in reading order) for gaps much wider than the line's usual
+    word spacing, or wider than the line is high. Words are in reading order (right to left), so a gap
+    lies between word i-1 (right) and word i (left). A whole half-line of verse can be one word, so a line may have only one or two gaps: then there is no usual spacing, and a
+    gutter (1.2-1.5 line heights in printed couplets) counts by the line's height."""
+    gaps = [(b.x1, a.x0, i) for i, (a, b) in enumerate(zip(line, line[1:]), start=1) if a.x0 > b.x1]
+    if not gaps:
+        return []
+    height = max(w.y1 for w in line) - min(w.y0 for w in line)
+    widths = sorted(x1 - x0 for x0, x1, _ in gaps)
+    typical = widths[len(widths) // 2] if len(gaps) >= 3 else float("inf")
+    return [g for g in gaps if g[1] - g[0] > min(max(2.5 * typical, 20), height)]
 
 
-FOOT_PSMS = (4, 6)  # the strip under the foot rule, cut out alone, read as a column of lines and as one block of text
+def columns(lines: list[list[Word]]) -> list[list[Word]]:
+    """Split rows of words, right to left, at column gaps: the two half-lines of a couplet. A wide gap counts as a column gap only where wide
+    gaps line up across several lines: wide spaces in prose fall at random places."""
+    cands = [(n, g) for n, line in enumerate(lines) for g in _wide_gaps(line)]
+    need = max(MIN_GUTTER_LINES, MIN_GUTTER_SHARE * len(lines))
+    cuts: dict[int, list[int]] = defaultdict(list)
+    for n, (x0, x1, i) in cands:
+        aligned = {m for m, (y0, y1, _) in cands if min(x1, y1) > max(x0, y0)}
+        if len(aligned) >= need:
+            cuts[n].append(i)
+    out = []
+    for n, line in enumerate(lines):
+        start = 0
+        for i in sorted(cuts.get(n, [])):
+            out.append(line[start:i])
+            start = i
+        out.append(line[start:])
+    return out
 
 
-def _box(words: list[ocr.Word]) -> Box:
+def _box(words: list[Word]) -> Box:
     return min(w.x0 for w in words), min(w.y0 for w in words), max(w.x1 for w in words), max(w.y1 for w in words)
 
 
-def _shift(words: list[ocr.Word], dy: int) -> list[ocr.Word]:
-    return _moved(words, 0, dy)
-
-
-def _moved(words: list[ocr.Word], dx: int, dy: int) -> list[ocr.Word]:
-    return [replace(w, x0=w.x0 + dx, x1=w.x1 + dx, y0=w.y0 + dy, y1=w.y1 + dy) for w in words]
-
-
-def find_words(words_of, img: Image.Image, rule: Box | None) -> list[list[ocr.Word]]:
-    """Tesseract's lines on a page, each a list of words right to left: what its layout finds (`words_of(image, psm)`,
-    psm None for the page's own: `ocr.layout_words` for the reader slot, `ocr.ocr_words` for whole pages read), the
-    lines it lost found again (`_with_missed`), split at column gaps (`columns`: a lost couplet's two halves too),
-    those under the foot rule found again (`_with_foot`). The split comes before the foot's: its tries are measured by
-    their lines' widths, as split."""
-    found = columns(raw_lines(words_of, img))
-    return _with_foot(lambda im, psm: columns(words_of(im, psm)), img, rule, found)
-
-
-def raw_lines(words_of, img: Image.Image) -> list[list[ocr.Word]]:
-    """Tesseract's lines on a binarized page as its layout gives them (`words_of(image, None)`) and the lines it lost,
-    found again (`_with_missed`), not yet split at column gaps: find_words splits them (`columns`), the line set cutter
-    its own way (`lines.split_at_gaps`)."""
-    return _with_missed(words_of, img, words_of(img, None))
+def _shift(words: list[Word], dy: int) -> list[Word]:
+    return [replace(w, y0=w.y0 + dy, y1=w.y1 + dy) for w in words]
 
 
 def _with_foot(find, img, rule, found):
     """`found` (the page's lines), those under the foot rule found again on the strip below it, cut out alone with the
-    rule taken out: Tesseract's layout can take a rule and the line just under it together for a picture and lose the
-    line (the first line of a page's notes). On so little text neither of its modes finds every line
-    on every page, so the page's own lines there and each mode's (`find(image, psm)`) compete: the widest in all wins.
-    Only there: taking the page's other rules out too (the one under a running head) changes how it lays out the
-    whole page, and loses lines of text."""
+    rule taken out (`find(strip)`): the page's own lines there and the strip's compete, the widest in all win."""
     if rule is None:
         return found
     middle = lambda f: (_box(f)[1] + _box(f)[3]) / 2
     strip = preprocess.erase(img, [rule], pad=4).crop((0, rule[1], img.width, img.height))
-    tries = [[f for f in found if middle(f) >= rule[3]]] + [[_shift(f, rule[1]) for f in find(strip, psm)] for psm in FOOT_PSMS]
+    tries = [[f for f in found if middle(f) >= rule[3]]]
+    tries.append([_shift(f, rule[1]) for f in find(strip)])
     best = max(tries, key=lambda fs: sum(_box(f)[2] - _box(f)[0] for f in fs))
     return [f for f in found if middle(f) < rule[3]] + best
 
 
-MISSED_PAD = 0.3  # a found line's box covers its ink this many of the page's usual line heights above and below (the
-                  # layout's boxes leave out some dots and tails)
-MISSED_MIN_H = 0.5  # a row of ink no line covers is a line missed when it is at least this many usual line heights
-MISSED_MAX_H = 2.5  # high, at most this many, and at least one usual line height wide
-MISSED_PSMS = (4, 7, 13)  # the strip of a line missed, the rest of the page taken out: as a column of lines, else as
-                          # one line, else as one raw line (no layout: on some clean lines every layout mode finds none)
+WORD_GAP = 0.3  # a gap in a line's ink this many usual line heights wide is one between words
 
 
-def missed_rows(img, boxes: list[tuple[int, int, int, int]], height: float) -> list[tuple[int, int]]:
-    """Rows of ink (y0, y1) on a binarized page that no line's box covers, within the text's column (the found lines'
-    left and right ends, so a scan's dark edges don't count): a line Tesseract's layout lost."""
-    import numpy as np
-
-    ink = np.asarray(img.convert("L")) < 128
-    x0, x1 = min(b[0] for b in boxes), max(b[2] for b in boxes)
-    ink = ink[:, x0:x1].copy()
-    pad = round(MISSED_PAD * height)
-    for bx0, by0, bx1, by1 in boxes:
-        ink[max(0, by0 - pad):by1 + pad, max(0, bx0 - x0 - pad):max(0, bx1 - x0 + pad)] = False
-    rows = ink.any(axis=1)
-    out, start = [], None
-    for y, on in enumerate(list(rows) + [False]):
-        if on and start is None:
-            start = y
-        elif not on and start is not None:
-            cols = np.flatnonzero(ink[start:y].any(axis=0))
-            if MISSED_MIN_H * height <= y - start <= MISSED_MAX_H * height and cols[-1] - cols[0] >= height:
-                out.append((start, y))
-            start = None
-    return out
-
-
-def _rows_joined(lines: list[list[ocr.Word]]) -> list[list[ocr.Word]]:
-    """Lines that share a row (each one's middle within the other's height) joined into one, right to left: on a
-    strip of a line alone, Tesseract's layout can give its words as lines of their own."""
-    out: list[list[ocr.Word]] = []
-    for ln in sorted(lines, key=lambda l: _box(l)[1]):
-        y0, y1 = _box(ln)[1], _box(ln)[3]
-        for row in out:
-            r0, r1 = _box(row)[1], _box(row)[3]
-            if r0 <= (y0 + y1) / 2 <= r1 or y0 <= (r0 + r1) / 2 <= y1:
-                row[:] = sorted(row + ln, key=lambda w: -w.x1)
-                break
-        else:
-            out.append(list(ln))
-    return out
-
-
-WORD_GAP = 0.3  # a gap in a raw line's ink this many usual line heights wide is one between words
-
-
-def _ink_words(strip, line: list[ocr.Word], left: int, top: int, height: float) -> list[ocr.Word]:
-    """A line read raw (`--psm 13`: one box, which can take in the strip's whole height and a scan's dark edge) as its
-    words: the runs of ink in its box apart by WORD_GAP line heights or more, each its ink's own box, right to left, so
+def _ink_words(strip, line: list[Word], left: int, top: int, height: float) -> list[Word]:
+    """A line given as one box as its words: the runs of ink in its box apart by WORD_GAP line heights or more, each its ink's own box, right to left, so
     a couplet's two halves are found apart (`columns`) as in the page's other lines; none without ink. `left`, `top`:
     the strip's place on the page."""
     import numpy as np
@@ -172,70 +136,11 @@ def _ink_words(strip, line: list[ocr.Word], left: int, top: int, height: float) 
     return sorted(words, key=lambda w: -w.x1)
 
 
-def _a_line(box: Box, y0: int, y1: int, height: float) -> bool:
-    """A line found in a missed row (y0, y1): its middle in the row, at least MISSED_MIN_H usual line heights high (not
-    a speck) and wider than high (not a scan's edge)."""
-    x0, top, x1, bottom = box
-    return y0 <= (top + bottom) / 2 <= y1 and bottom - top >= MISSED_MIN_H * height and x1 - x0 >= bottom - top
-
-
-def _with_missed(words_of, img, found):
-    """`found` (the page's lines, as Tesseract's layout gives them) and the lines it lost: on some pages it finds no
-    line at all in a row of clean print, a paragraph's short last line or a whole line of text, in every page mode
-    (Charand-o Parand, 1962: 26 lines on 12 of 137 pages). A row of ink that no line's box covers (`missed_rows`) is
-    cut out alone, within the text's column and with the other lines taken out, and its lines found there
-    (`words_of(image, psm)`); on some clean lines every layout mode finds nothing (a story's title, a paragraph's last
-    line), and the strip is taken as one raw line. The lines found are put in order by their tops; reading order (a
-    row's lines side by side, right to left) is made later, from the boxes (`layout.rows`)."""
-    boxes = [_box(f) for f in found]
-    heights = sorted(b[3] - b[1] for b in boxes if MIN_LINE_H <= b[3] - b[1] <= MAX_LINE_H)
-    if not heights:
-        return found
-    height = heights[len(heights) // 2]
-    pad = round(MISSED_PAD * height)
-    left = max(0, min(b[0] for b in boxes) - pad)  # the text's column, as missed_rows sees it, and a little more
-    right = min(img.width, max(b[2] for b in boxes) + pad)
-    more = []
-    rest = None  # the page with its lines taken out, made once
-    for y0, y1 in missed_rows(img, boxes, height):
-        top = max(0, y0 - pad)
-        rest = rest or preprocess.erase(img, boxes, pad=pad)
-        strip = rest.crop((left, top, right, min(img.height, y1 + pad)))
-        for psm in MISSED_PSMS:
-            got = [_moved(f, left, top) for f in words_of(strip, psm)]
-            if psm == 13:  # a raw line's one box made its words, clipped to its ink; words read (the page route's) kept
-                got = [_ink_words(strip, f, left, top, height) if len(f) == 1 and not f[0].text else f for f in got]
-            got = [f for f in (_rows_joined(got) if psm != 13 else got) if f and _a_line(_box(f), y0, y1, height)]
-            if got:  # else the next mode: a speck found alone is no line
-                more += got
-                break
-    return sorted(found + more, key=lambda f: _box(f)[1]) if more else found
-
-
-class Tesseract:
-    """Tesseract's layout analysis alone, without reading (`ocr.layout_words`, in the page mode `psm`), with the lines
-    it lost found again, split at column gaps and those under the foot rule found again (`find_words`)."""
-
-    limits = MIN_LINE_H, MAX_LINE_H
-
-    def __init__(self, lang: str = "fas", psm: int = 4):
-        self.lang, self.psm = lang, psm
-        self.name = self.named(lang)
-
-    @staticmethod
-    def named(lang: str) -> str:
-        return f"{ocr.tesseract_version()} {lang}"  # e.g. "tesseract 5.3.0 fas": another version is another finder
-
-    def find(self, image: Image.Image, rule: Box | None, gray: Image.Image | None = None) -> list[FoundLine]:
-        found = find_words(lambda im, psm: ocr.layout_words(im, self.lang, psm or self.psm), image, rule)
-        return [FoundLine(_box(words), tuple((w.x0, w.y0, w.x1, w.y1) for w in words)) for words in found]
-
-
 class PPOCRv6Small:
-    """PP-OCRv6 small (ppocr.Finder), imported only when used; it names itself without loading its model. It needs
-    neither the language nor the page mode."""
+    """PP-OCRv6 small (ppocr.Finder), imported only when used; it names itself without loading its model. It doesn't
+    need the language."""
 
-    def __new__(cls, lang: str = "fas", psm: int = 4) -> Finder:
+    def __new__(cls, lang: str = "fas") -> Finder:
         from rtlbook import ppocr
 
         return ppocr.Finder()
@@ -248,9 +153,8 @@ class PPOCRv6Small:
 
 
 DEFAULT = "ppocrv6-small"
-FINDERS = {  # each made for the book's OCR language(s) and Tesseract's page mode (--psm)
+FINDERS = {  # each made for the book's OCR language(s)
     "ppocrv6-small": PPOCRv6Small,
-    "tesseract": Tesseract,
 }
 
 
@@ -263,7 +167,7 @@ def describe(name: str, lang: str) -> str:
     return named(lang) if named else get(name, lang).name
 
 
-def get(name: str, lang: str = "fas", psm: int = 4) -> Finder:
+def get(name: str, lang: str = "fas") -> Finder:
     if name not in FINDERS:
         raise ValueError(f"unknown line finder {name!r}: one of {', '.join(FINDERS)}")
-    return FINDERS[name](lang, psm)
+    return FINDERS[name](lang)

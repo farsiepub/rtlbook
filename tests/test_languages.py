@@ -64,13 +64,13 @@ def test_the_same_lines_as_farsi_do_change(tmp_path):
 
 
 def test_a_language_without_words_of_its_own(tmp_path):
-    _, files = _convert(tmp_path, ARABIC, "urd", "page")
+    _, files = _convert(tmp_path, ARABIC, "urd", "parisaocr")
     assert "Contents" in files["OEBPS/nav.xhtml"] and "Page 1" in files["OEBPS/nav.xhtml"]
 
 
-@pytest.mark.parametrize("kind, options", [("scan", {}), ("exported", {}), ("exported", {"scan_reader": "tesseract"})])
+@pytest.mark.parametrize("kind, options", [("scan", {}), ("exported", {}), ("exported", {"scan_reader": "parisaocr"})])
 def test_a_language_not_in_the_table_is_refused(tmp_path, kind, options):
-    _saved(tmp_path / "b", ARABIC, "urd", "page", kind)
+    _saved(tmp_path / "b", ARABIC, "urd", "parisaocr", kind)
     events = []
     with pytest.raises(conversion.ConvertError, match=r"--lang urd: .*Farsi \(fas\), Arabic \(ara\)") as e:
         conversion.run(conversion.Settings(tmp_path / "b", tmp_path / "b.epub", tmp_path / "w", "urd", **options),

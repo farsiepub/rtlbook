@@ -5,6 +5,11 @@ publishes the engine's image and puts it on GitHub's Releases page. A version's 
 When the version changes is at the end, under "Versions and releases"; how to release, in the README.
 
 ## Unreleased
+- **Tesseract left the engine:** PP-OCRv6 finds every line, and each language's own reader reads it. The image is about
+  100 MB smaller. Gone: `--reader tesseract` and `page`, `--scan-reader tesseract`, `--finder tesseract` and `--psm` (an error
+  now), and with them a faster, less accurate way to read a scan. Books come out the same, and pages cached by 0.29.0
+  aren't read again. Its Farsi word list stays, as a file (`docker/words/`). With a reader named that isn't the
+  language's own, the language check gives no answer (`language_fits` null).
 - **Each language's readers are in the language table** (`languages.py`), one for scans and one for exported PDFs.
   `--scan-reader` (`conversion.Settings.scan_reader`) is now `auto` by default, the language's own; Farsi books are read
   by the same readers as before.

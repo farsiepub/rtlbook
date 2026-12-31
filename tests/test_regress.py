@@ -498,8 +498,8 @@ def test_comparing_readers_writes_only_their_records(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "records" / "fa" / "parisaocr.json").read_text("utf-8"))["image"] == "rtlbook"
 
     # a book named: its record stays in the work folder, out of git
-    assert rg.compare_readers(["tesseract"], only=["buried-alive-1963"], say=lambda s: None) == 0
-    assert (tmp_path / "work" / "fa" / "tesseract.json").exists() and not (tmp_path / "records" / "fa" / "tesseract.json").exists()
+    assert rg.compare_readers(["bina"], only=["buried-alive-1963"], say=lambda s: None) == 0
+    assert (tmp_path / "work" / "fa" / "bina.json").exists() and not (tmp_path / "records" / "fa" / "bina.json").exists()
     assert rg.compare_readers(["nobody"], say=lambda s: None) == 2
 
 

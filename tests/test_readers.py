@@ -70,10 +70,6 @@ def describe(reader: str, lang: str) -> dict[str, str]:
 def test_describe_names_what_found_and_read_the_lines():
     d = describe("parisaocr", "fas")
     assert d["read_by"] == ParisaOCR.NAME and d["lines_found_by"] == finders.describe(finders.DEFAULT, "fas")
-    tesseract = finders.describe("tesseract", "fas")
-    assert tesseract.endswith(" fas") and tesseract != d["lines_found_by"]
-    assert describe("page", "fas") == {"lines_found_by": tesseract, "read_by": tesseract + ", whole pages"}
-    assert describe("tesseract", "fas") == {"lines_found_by": d["lines_found_by"], "read_by": tesseract}
 
 
 def test_a_model_is_named_by_its_file(tmp_path):
@@ -104,8 +100,7 @@ def test_describe_asks_parisaocr_only_when_it_reads(monkeypatch):
         raise AssertionError("ParisaOCR asked")
 
     monkeypatch.setattr(ParisaOCR, "model_name", no)
-    assert describe("page", "fas")["read_by"].endswith(", whole pages")
-    assert describe("tesseract", "fas")["read_by"] == finders.describe("tesseract", "fas")
+    assert describe("pgocr-ar", "ara")["read_by"] == readers.PGOCRArabic.NAME
 
 
 def test_parisaocr_02_prepares_a_line_as_its_package_does():

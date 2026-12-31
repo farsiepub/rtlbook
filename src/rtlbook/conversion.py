@@ -43,12 +43,11 @@ class Settings:
     pdf: Path  # a PDF, or a folder of its saved pages (rtlbook regress)
     output: Path
     work: Path
-    lang: str  # the language the book is expected to be in (Tesseract's code: fas, fas+ara), never assumed
+    lang: str  # the language the book is expected to be in (fas, fas+ara), never assumed
     title: str | None = None
     author: str | None = None
     pages: str | None = None
     dpi: int = 300
-    psm: int = 4
     binarize: bool = True
     crop: float = 0.0
     jobs: int = 0  # 0: the CPUs it may use
@@ -95,17 +94,16 @@ def page_kinds(pdf_path: Path, numbers: list[int]) -> list[PageKind]:
 
 
 def check_script_of(pdf_path: Path, numbers: list[int], settings: OcrSettings, cache: Path, jobs: int, digest: str,
-                    on_done=None) -> script.ScriptCheck | script.Letters:
+                    on_done=None) -> script.NotChecked | script.Letters:
     """Whether the book is in its language (script.py). A book's pages are read by its language's own reader, as the
-    conversion reads them, and left in its page `cache`, so nothing is read twice."""
+    conversion reads them, and left in its page `cache`, so nothing is read twice. Another reader's: not checked."""
     from rtlbook.pipeline import extract_pages
 
     lang, rules = settings.lang, languages.rules(settings.lang)
     if rules.sign and settings.reader in (rules.scan_reader, rules.exported_reader):
         return script.check_letters(lambda todo: [[ln.text for ln in p.lines] for p in extract_pages(
             pdf_path, todo, cache, settings, jobs, on_done)], numbers, digest, rules)
-    doc = pdf.open_book(pdf_path)
-    return script.check(lambda n: pdf.render(doc, n - 1, 300), numbers, lang, digest)
+    return script.NotChecked()
 
 
 def select_pages(pdf_path: Path, pages: str | None, saved: dict | None) -> tuple[list[int], list[PageKind]]:
@@ -151,8 +149,7 @@ def write_text(work: Path, paras, book_notes) -> None:
 
 def stage_seconds(timed: list[dict], after_ocr: float, pages: int) -> dict:
     """Seconds a page in each step, to place a slowdown: prepare (rendering, cropping, rules), find (the line
-    finder, its lost lines found again included) and read (the reader; Tesseract's whole page, its finding too: find
-    is then None), each the time the page worker spent on it, summed over the pages read in this run (a cached page
+    finder) and read (the reader), each the time the page worker spent on it, summed over the pages read in this run (a cached page
     was read in another) and divided by them: with several workers, worker seconds, more than the wall clock's. And
     after_ocr: the wall clock from the end of the OCR to the end of epubcheck (layout, clean-up, building, epubcheck),
     divided by every page. pages_timed: how many pages the first three come from (0: all were cached)."""
@@ -198,7 +195,7 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     language_warning = None if languages.supported(lang) else (
         f"{languages.not_supported(lang)} Going on with the reader you named ({read_with}): nothing has been tested on "
         "this language, expect errors.")
-    settings = OcrSettings(s.dpi, lang, s.psm, s.binarize, s.crop, read_with, s.finder,
+    settings = OcrSettings(s.dpi, lang, s.binarize, s.crop, read_with, s.finder,
                            str(s.words) if s.words else None)
     removed = 0 if saved else claim_cache(work / "pages", digest)
     timed: list[dict] = []  # the steps' seconds of each page read in this run (a cached page's were another run's)
@@ -210,14 +207,14 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
             timed.append(page.stages)
 
     t0 = time.perf_counter()
-    scripts = script.ScriptCheck(None)
+    scripts = script.NotChecked()
     check_failed = None
     if check_script:
         try:
             scripts = check_script_of(pdf_path, numbers, settings, work / "pages", max(1, jobs), digest, read_for_check)
         except Exception as e:  # no answer; what is really wrong stops the OCR, after `start` has been told
             check_failed = type(e).__name__
-            scripts = script.ScriptCheck(script.expected_script(lang))
+            scripts = script.NotChecked()
     timings["script"] = time.perf_counter() - t0
     if check_script:
         on_event("script", check=scripts)
@@ -343,7 +340,7 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
         "words": sum(len(p.text.split()) for p in paras),  # the words of the book's text (its notes left out)
         "pages_from_cache": cached,
         "engine": engine,
-        "ocr_settings": {"dpi": s.dpi, "lang": lang, "psm": s.psm, "binarize": s.binarize, "crop": s.crop, "jobs": jobs,
+        "ocr_settings": {"dpi": s.dpi, "lang": lang, "binarize": s.binarize, "crop": s.crop, "jobs": jobs,
                          "reader": read_with, **words_key(settings)},
         "ocr_seconds_per_page_single_thread": round(
             sum(p.seconds for p in page_results) / max(1, len(page_results)), 2

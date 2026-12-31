@@ -53,21 +53,15 @@ Prose, titles, notes and their marks, lines lost, time and memory decide; verse 
 are reported apart and decide nothing, unless a change makes them much worse (2026-12-29). What was tried, with its
 figures: [experiments](../experiments/README.md).
 - **The line finder:** done (2026-12-30): PP-OCRv6 small, in 0.28.0 (DESIGN.md §4.5,
-  [trial](../experiments/fa.md#line-finders)). Tesseract's repairs checked (2026-12-30): none to turn off in 0.28.0; lost
-  rows found again and `MIN_GUTTER_SHARE` serve only Tesseract's lines (exported PDFs, `--finder tesseract`) and go
-  with them.
+  [trial](../experiments/fa.md#line-finders)).
   - Known weak spots, none blocking: a publisher's name in hand lettering, misread (Three Drops), an opening
     quotation mark before a dash read as a comma, some words split in two, a contents page's ditto marks kept in its
     entries.
   - Known cost: fewer note marks read, so fewer notes linked (*Neyrangestan*: 33 of 56, 39 with Tesseract's lines); the
     notes themselves are kept. Tighter cuts don't help ([trial](../experiments/fa.md#line-finders)).
 - **One path for every PDF:** exported Farsi PDFs go through the line finder and reader since 0.29.0, and their script
-  check reads letters ([trials](../experiments/fa.md#exported-pdfs)). Left:
-  Tesseract leaves the engine entirely (about 50 MB, and one more program to keep up), once other languages have a
-  reader and a check of their own. The Farsi word list taken from Tesseract's file
-  (`joined.py`) stays, as a plain file with its licence. *Neyrangestan*'s note links no
-  longer need `--finder tesseract` with fa-0.2 ([trial](../experiments/fa.md#note-marks-in-neyrangestan)); scans get fa-0.2
-  first, or lose that way to more of them.
+  check reads letters ([trials](../experiments/fa.md#exported-pdfs)). Tesseract left the engine (unreleased). Left: scans get
+  fa-0.2, which links more of *Neyrangestan*'s notes ([trial](../experiments/fa.md#note-marks-in-neyrangestan)).
   **In the same commit,** whenever a default finder or reader changes: README's "Supported languages" and
   [experiments](../experiments/README.md#by-model)' "By model".
 - **The word lists for joined words (after 0.29.0).** `joined.py` uses two, Tesseract's Farsi list and Lilak; there is still

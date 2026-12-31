@@ -11,29 +11,27 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from rtlbook import finders, ocr, pdf, preprocess, readers
+from rtlbook import finders, pdf, preprocess, readers
 from rtlbook.doctype import page_kind
-from rtlbook.languages import FARSI, PAGE, Rules, require
+from rtlbook.languages import FARSI, Rules, require
 from rtlbook.model import Line, Page, Paragraph, Section
 
 _DOC = None  # the PDF, opened once per worker process
 _READERS: dict = {}  # line readers, made once per worker process
 _FINDERS: dict = {}  # line finders, the same
 LINE_PAD = (8, 12)  # pixels above and below, and at each end, around a cut line at 300 dpi (DESIGN.md §4.5)
-OCR_REVISION = 3  # raised by any change to what a page's OCR finds or reads, here, in finders, preprocess or ocr (a
+OCR_REVISION = 3  # raised by any change to what a page's OCR finds or reads, here, in finders, ppocr or preprocess (a
                   # threshold, a constant, a step): every cached and saved page is read again (DESIGN.md §3). A new
-                  # Tesseract, its language models or a reader's model need none: cache_key holds the version, the
-                  # models' digest and the reader's name (a ParisaOCR fine-tuned again is exported under a new name)
+                  # reader's or finder's model needs none: cache_key holds its name (a ParisaOCR fine-tuned again is exported under a new name)
 
 
 @dataclass(frozen=True)
 class OcrSettings:
     dpi: int = 300
     lang: str = "fas"
-    psm: int = 4
     binarize: bool = True
     crop: float = 0.0
-    reader: str = PAGE  # PAGE, or a line reader (readers.READERS) for lines cut from the page
+    reader: str = "parisaocr"  # the line reader (readers.READERS)
     finder: str = finders.DEFAULT  # what finds the lines a line reader reads (finders.FINDERS)
     words: str | None = None  # a word list's path (convert --words): ParisaOCR's unsure gaps decided by it (gaps.py)
 
@@ -71,13 +69,8 @@ def _process_page(number: int, settings: dict) -> dict:
     rule = foot_rule(page.rules, page.height)
     prepared = time.perf_counter()
     page.stages = {"prepare": round(prepared - start, 3)}
-    if settings["reader"] == PAGE:
-        page.lines = ocr.lines_of(finders.find_words(
-            lambda im, psm: ocr.ocr_words(im, settings["lang"], psm or settings["psm"]), img, rule))
-        page.stages["read"] = round(time.perf_counter() - prepared, 3)  # Tesseract finds what it reads: one call
-    else:
-        exported = page_kind(pdf.page_info(_DOC, number - 1)).kind == "exported"
-        page.lines = read_lines(gray, img, {**settings, WORDS_FILE: words_file}, rule, page.stages, exported)
+    exported = page_kind(pdf.page_info(_DOC, number - 1)).kind == "exported"
+    page.lines = read_lines(gray, img, {**settings, WORDS_FILE: words_file}, rule, page.stages, exported)
     page.seconds = round(time.perf_counter() - start, 2)
     return page.to_dict()
 
@@ -106,8 +99,7 @@ def read_lines(gray, img, settings: dict, rule: tuple[int, int, int, int] | None
                stages: dict | None = None, exported: bool = False) -> list[Line]:
     """The line finder (finders.DEFAULT unless told otherwise) finds the lines on the page without reading
     them; each line is cut from the unbinarized page with a little padding and read alone by the line reader. Specks,
-    pictures and lines read as nothing are dropped (Tesseract reading the page drops them too: it finds no letters
-    there). `stages` gets the seconds the finder took (find) and the reader (read). On an `exported` PDF's page the
+    pictures and lines read as nothing are dropped. `stages` gets the seconds the finder took (find) and the reader (read). On an `exported` PDF's page the
     finder doesn't see what is pale (preprocess.without_pale); the reader does."""
     name, finder_name = settings["reader"], settings.get("finder", finders.DEFAULT)
     if name not in _READERS:
@@ -115,7 +107,7 @@ def read_lines(gray, img, settings: dict, rule: tuple[int, int, int, int] | None
     if hasattr(_READERS[name], "words"):  # ParisaOCR: its unsure gaps decided by a word list, when given one
         _READERS[name].words = _word_list(settings.get(WORDS_FILE))
     if finder_name not in _FINDERS:
-        _FINDERS[finder_name] = finders.get(finder_name, settings["lang"], settings["psm"])
+        _FINDERS[finder_name] = finders.get(finder_name, settings["lang"])
     reader, finder = _READERS[name], _FINDERS[finder_name]
     scale = settings["dpi"] / 300
     py, px = (round(p * scale) for p in getattr(finder, "pad", LINE_PAD))
@@ -141,7 +133,7 @@ PARISAOCR = ("parisaocr", "parisaocr-02")
 
 
 def reader_for(choice: str, document: str, scan_reader: str = "auto", lang: str = "fas") -> str:
-    """The reader setting for --reader `choice` ("auto", PAGE or a line reader) and the document type: auto is the
+    """The reader setting for --reader `choice` ("auto" or a line reader) and the document type: auto is the
     language's own reader for that type (languages.py), or for a scan `scan_reader`, when --scan-reader names one.
     languages.NotSupported when the language would have to choose and isn't in the table."""
     if choice != "auto":
@@ -152,26 +144,29 @@ def reader_for(choice: str, document: str, scan_reader: str = "auto", lang: str 
 
 
 def describe(settings: OcrSettings) -> dict[str, str]:
-    """What found and read the lines, by name and version (a changed model or Tesseract reads as another one), for
-    report.json and the cache key, without loading a model: Tesseract's whole page (PAGE), or the finder's lines read by
-    the line reader."""
-    if settings.reader == PAGE:
-        tesseract = readers.describe("tesseract", settings.lang)
-        return {"lines_found_by": tesseract, "read_by": f"{tesseract}, whole pages"}
+    """What found and read the lines, by name and version (a changed model reads as another one), for report.json and
+    the cache key, without loading a model."""
     return {"lines_found_by": finders.describe(settings.finder, settings.lang),
             "read_by": readers.describe(settings.reader, settings.lang)}
 
 
 def cache_key(settings: OcrSettings) -> dict:
     """What a page's OCR result depends on, kept in it: the settings, the engine's OCR_REVISION, and what found and
-    read the lines (describe), with Tesseract's language models by their digest. A page read otherwise is read again.
-    The finder's setting is there only when it isn't the default one (its name always is: describe); with PAGE there is
-    none (Tesseract finds the lines it reads)."""
-    finder = {"finder": settings.finder} if settings.reader != PAGE and settings.finder != finders.DEFAULT else {}
-    return {"route": "ocr", "dpi": settings.dpi, "lang": settings.lang, "psm": settings.psm,
+    read the lines (describe). A page read otherwise is read again (read_as). The finder's setting is there only when it
+    isn't the default one (its name always is: describe)."""
+    finder = {"finder": settings.finder} if settings.finder != finders.DEFAULT else {}
+    return {"route": "ocr", "dpi": settings.dpi, "lang": settings.lang,
             "binarize": settings.binarize, "crop": settings.crop, "reader": settings.reader, **finder,
-            "revision": OCR_REVISION, **describe(settings), "tesseract_models": ocr.models_digest(settings.lang),
-            **words_key(settings)}
+            "revision": OCR_REVISION, **describe(settings), **words_key(settings)}
+
+
+RETIRED = ("psm", "tesseract_models")  # Tesseract's, in the keys of pages read before it left the engine (0.30.0)
+
+
+def read_as(page: Page, key: dict) -> bool:
+    """Whether a kept page was read as `key` (cache_key) says. RETIRED settings never changed what today's finder and
+    readers read, so pages that have them aren't read again; one Tesseract found or read has its name in the key."""
+    return {k: v for k, v in page.settings.items() if k not in RETIRED} == key
 
 
 def words_key(settings: OcrSettings) -> dict:
@@ -205,7 +200,7 @@ def saved_pages(folder: Path, numbers: list[int], settings: OcrSettings,
         if not f.exists():
             raise ValueError(f"page {n} isn't saved in {folder}")
         page = Page.from_dict(json.loads(f.read_text(encoding="utf-8")))
-        if page.settings != s:
+        if not read_as(page, s):
             raise ValueError(f"page {n} in {folder} was read with other OCR settings ({page.settings}, now {s}): "
                              "save the pages again from the PDF (make regress-pages)")
         out.append(page)
@@ -269,7 +264,7 @@ def extract_pages(
 
     for number in numbers:
         cached = _cached_page(cache_dir / f"{number:04d}.json")
-        if cached is not None and cached.settings == s:
+        if cached is not None and read_as(cached, s):
             results[number] = cached
             if on_done:
                 on_done(cached, True)

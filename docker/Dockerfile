@@ -1,27 +1,17 @@
-# rtlbook: Tesseract + PP-OCRv6's line finder + ParisaOCR's and PG-OCR Arabic's line readers + epubcheck + Python (OCR → EPUB).
+# rtlbook: PP-OCRv6's line finder + ParisaOCR's and PG-OCR Arabic's line readers + epubcheck + Python (OCR → EPUB).
 #   docker build -f docker/Dockerfile -t rtlbook:dev .
 # The final stage is named core, the target other projects build (--target core -t rtlbook:core; make core).
 # Build-only tools (curl, unzip, uv) stay in the build stages and don't reach the final image.
 
-# bookworm: Tesseract 5.3.0. Trixie's 5.5.0 drops real lines (an exported PDF 0.52% -> 2.08% letters wrong,
-# 5 of 301 lines lost, 2026-10-16): measure before moving
 ARG PYTHON_IMAGE=python:3.12-slim-bookworm
 
 # ---- Downloads: OCR models, epubcheck, font ----
 FROM debian:bookworm-slim AS downloads
 ARG EPUBCHECK_VERSION=5.1.0
-ARG TESSDATA_LANGS="fas ara osd"  # osd: orientation and script detection (the script check)
 ARG PARASTOO_VERSION=2.0.1
 ARG LILAK_COMMIT=4f1f426113e764ea099865232fd5e0fa34563c60
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip \
     && rm -rf /var/lib/apt/lists/*
-# Tesseract "best" (float) models, more accurate than distro packages
-RUN mkdir -p /opt/tessdata \
-    && for l in $TESSDATA_LANGS; do \
-         curl -fsSL -o /opt/tessdata/$l.traineddata \
-           https://github.com/tesseract-ocr/tessdata_best/raw/main/$l.traineddata; \
-       done \
-    && curl -fsSL -o /opt/tessdata/LICENSE https://github.com/tesseract-ocr/tessdata_best/raw/main/LICENSE
 RUN curl -fsSL -o /tmp/epubcheck.zip \
         https://github.com/w3c/epubcheck/releases/download/v${EPUBCHECK_VERSION}/epubcheck-${EPUBCHECK_VERSION}.zip \
     && unzip -q /tmp/epubcheck.zip -d /opt \
@@ -90,17 +80,15 @@ RUN uv sync
 FROM ${PYTHON_IMAGE} AS core
 ENV PYTHONUNBUFFERED=1 \
     PATH=/opt/venv/bin:$PATH \
-    TESSDATA_PREFIX=/opt/tessdata \
     OMP_THREAD_LIMIT=1 \
     EPUBCHECK_JAR=/opt/epubcheck/epubcheck.jar \
     RTLBOOK_FONTS=/opt/fonts \
     RTLBOOK_WORDS=/opt/words \
     RTLBOOK_MODELS=/opt/models \
     HOME=/tmp
-# Tesseract, and Java for epubcheck
-RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr default-jre-headless \
+# Java for epubcheck
+RUN apt-get update && apt-get install -y --no-install-recommends default-jre-headless \
     && rm -rf /var/lib/apt/lists/*
-COPY --from=downloads /opt/tessdata /opt/tessdata
 COPY --from=downloads /opt/epubcheck /opt/epubcheck
 COPY --from=downloads /opt/fonts /opt/fonts
 COPY --from=downloads /opt/words /opt/words

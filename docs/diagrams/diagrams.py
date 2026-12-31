@@ -85,8 +85,8 @@ def pipeline():
     steps = [("input", "PDF", ["a scan, or exported", "from a word processor"]),
              ("engine", "Inspect", ["scan or exported,", "the script checked"]),
              ("engine", "Render", ["300 DPI, a scan", "cleaned up"]),
-             ("slot", "Line finder", ["finds each line:", "PP-OCRv6, Tesseract"]),
-             ("slot", "Line reader", ["reads each line:", "ParisaOCR, Tesseract"]),
+             ("slot", "Line finder", ["finds each line:", "PP-OCRv6"]),
+             ("slot", "Line reader", ["reads each line:", "ParisaOCR, PG-OCR"]),
              ("file", "pages/", ["each line: box, text,", "confidence (cache)"])]
     for i, s in enumerate(steps):
         b += box(col(i), y1, *s)
