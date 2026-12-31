@@ -45,8 +45,8 @@ class Rules:
 # ParisaOCR on old print: a tenth of Tesseract's letters wrong, five times slower; 0.2 on exported PDFs: a third, as fast
 FARSI = Rules("fa", scan_reader="parisaocr", exported_reader="parisaocr-02", letters=True, repairs=True, spacing=True,
               words=Words("فهرست", "متن", "آغاز", "صفحهٔ"))
-# Arabic's scans still go to ParisaOCR, which reads Farsi, until Arabic has a reader of its own (ROADMAP.md, "Arabic")
-ARABIC = Rules("ar", scan_reader="parisaocr", exported_reader=PAGE,
+# PG-OCR Arabic on 91 pages: the fewest words wrong of five readers (experiments/ar.md)
+ARABIC = Rules("ar", scan_reader="pgocr-ar", exported_reader="pgocr-ar",
                words=Words("المحتويات", "النص", "البداية", "صفحة"))
 
 TABLE = {"fas": FARSI, "ara": ARABIC}  # by Tesseract's language code, --lang's

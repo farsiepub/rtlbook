@@ -14,7 +14,7 @@ def test_reader_by_document_type():
 
 @pytest.mark.parametrize("lang, scan, exported", [
     ("fas", "parisaocr", "parisaocr-02"), ("fas+ara", "parisaocr", "parisaocr-02"),  # the first language's
-    ("ara", "parisaocr", PAGE), ("ara+fas", "parisaocr", PAGE), ("urd", "parisaocr", PAGE)])  # urd: not in the table
+    ("ara", "pgocr-ar", "pgocr-ar"), ("ara+fas", "pgocr-ar", "pgocr-ar"), ("urd", "parisaocr", PAGE)])  # urd: not in the table
 def test_each_language_has_its_readers(lang, scan, exported):
     assert reader_for("auto", "scan", lang=lang) == scan
     assert reader_for("auto", "exported", lang=lang) == exported

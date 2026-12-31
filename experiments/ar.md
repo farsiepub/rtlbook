@@ -15,5 +15,7 @@ letter unification and hamza-to-comma repair. Titles, notes and paragraphs aren'
 **Licences, read on 2026-12-29:** all are marked Apache-2.0. PG-OCR's training isn't stated. Waraqa's names two sets,
 `alielfilali01/Hindawi-Books-dataset` (CC BY-NC 4.0; it may favour Waraqa on al-Jahiz, a Hindawi edition) and
 `freococo/ocr_arabic_books` (CC BY-NC-ND 4.0). Turath, trained on from Waraqa, adds a set with no source or licence stated.
-**Decision (2026-12-30):** PG-OCR Arabic is the candidate after 0.28.0, Waraqa v1 the backup; until then Tesseract reads.
-**Not checked:** other finders, clean modern scans, scans with many notes. **Look again** when a new model appears.
+**With PP-OCRv6's lines** (2026-12-30, the same pages): 2.31% of letters wrong, against 2.72% with Tesseract's.
+**Confidence:** 93 and up, 1–2% of letters wrong; under 90, most, but on only 37 lines, so its scale is rough there.
+**Decision (2026-12-30):** PG-OCR Arabic reads scans and exported PDFs, on PP-OCRv6's lines; Waraqa v1 is the backup.
+**Not checked:** clean modern scans, scans with many notes. **Look again** when a new model appears.

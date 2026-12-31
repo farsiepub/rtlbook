@@ -136,3 +136,41 @@ def test_the_new_model_has_its_own_confidence_scale():
     assert scale(91.7) >= 40  # a short title read right ("2- ..."): a heading (text.NUMBERED_MIN_CONF), 17 on 0.1's
     marks = [scale(c / 2) for c in range(201)]
     assert marks == sorted(marks)
+
+
+def test_pg_ocr_arabic_prepares_a_line_as_its_trial_did():
+    import numpy as np
+
+    class Session:  # two letters in display order, a blank between them; the second held for two frames
+        def run(self, _, inputs):
+            self.image = inputs["image"]
+            logits = np.full((1, 4, 3), -9.0, np.float32)
+            for frame, label in enumerate((2, 0, 1, 1)):
+                logits[0, frame, label] = 9.0
+            return [logits]
+
+    reader = object.__new__(readers.PGOCRArabic)
+    reader._session, reader._chars = Session(), {1: "\u0643", 2: "\u064a"}  # Arabic kaf and yeh
+    text, conf = reader.read(Image.new("L", (201, 160), 255))
+    assert text == "\u0643\u064a" and conf == 92  # right to left, and still Arabic's letters, not Persian's
+    assert reader._session.image.shape == (1, 1, 80, 100) and reader._session.image.min() == 1  # white paper
+    reader.read(Image.new("L", (9000, 80), 0))
+    assert reader._session.image.shape[3] == 2048 and reader._session.image.max() == -1
+
+
+def test_pg_ocr_arabic_has_its_own_confidence_scale():
+    scale = readers.PGOCRArabic.tesseract_scale
+    assert scale(80.0) < 40 < 80 <= scale(93.0)  # mostly wrong below 90; from 93 up 1-2% of letters wrong
+    marks = [scale(c / 2) for c in range(201)]
+    assert marks == sorted(marks)
+
+
+ARABIC_MODEL = Path(os.environ.get("RTLBOOK_MODELS", "/opt/models")) / "pg-ocr-arabic" / "model_int8.onnx"
+
+
+@pytest.mark.skipif(not ARABIC_MODEL.exists(), reason="PG-OCR Arabic's model is in rtlbook's image")
+def test_pg_ocr_arabic_reads_with_its_model():
+    reader = readers.get("pgocr-ar", "ara")
+    assert reader.name == readers.describe("pgocr-ar", "ara") == readers.PGOCRArabic.NAME
+    assert len(reader._chars) == 338 - 1  # its classes but the blank
+    assert reader.read(Image.new("L", (600, 60), 255)) == ("", None)  # white paper

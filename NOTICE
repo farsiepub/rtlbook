@@ -24,8 +24,9 @@ It includes:
 The Parastoo font (copyright 2015 Saber Rastikerdar, SIL Open Font License 1.1) is embedded in every EPUB it makes.
 
 rtlbook's Docker image also contains ParisaOCR's recognition models, 0.1 as an ONNX file made at build time
-(docker/parisaocr_onnx.py) and 0.2 as its 0.8.0 package has it, each with ParisaOCR's LICENSE and NOTICE beside it; and
-PP-OCRv6 small, the text detection
+(docker/parisaocr_onnx.py) and 0.2 as its 0.8.0 package has it, each with ParisaOCR's LICENSE and NOTICE beside it;
+PG-OCR Arabic v1 (https://huggingface.co/loay/pg-ocr-arabic-v1), by loay, licensed under the Apache License,
+Version 2.0, its 8-bit ONNX file unchanged, with its LICENSE beside it; and PP-OCRv6 small, the text detection
 model of PaddleOCR (https://github.com/PaddlePaddle/PaddleOCR), Copyright (c) 2016 PaddlePaddle Authors, in RapidOCR's
 ONNX file, both licensed under the Apache License, Version 2.0, unchanged, from ParisaOCR 0.8.0's package, with its
 LICENSE and NOTICE beside it. It runs OpenCV (Apache License, Version 2.0) from the opencv-python-headless package

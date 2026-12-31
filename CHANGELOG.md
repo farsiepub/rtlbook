@@ -6,8 +6,11 @@ When the version changes is at the end, under "Versions and releases"; how to re
 
 ## Unreleased
 - **Each language's readers are in the language table** (`languages.py`), one for scans and one for exported PDFs.
-  `--scan-reader` (`conversion.Settings.scan_reader`) is now `auto` by default, the language's own; every book is read by
-  the same reader as before.
+  `--scan-reader` (`conversion.Settings.scan_reader`) is now `auto` by default, the language's own; Farsi books are read
+  by the same readers as before.
+- **Arabic has its own reader:** PG-OCR Arabic v1 (`pgocr-ar`, in the image, 23 MB) reads its scans and exported PDFs, on
+  PP-OCRv6's lines. Scans went to ParisaOCR, which reads only Farsi, and exported PDFs to Tesseract's whole pages. On 91 pages
+  of five books 2.31% of letters are wrong. Titles, notes and paragraphs in Arabic aren't measured yet.
 
 ## 0.29.0 (2026-12-30)
 Exported PDFs are read by the same kind of models as scans, and Farsi's own steps no longer run on books in other

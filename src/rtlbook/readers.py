@@ -2,9 +2,9 @@
 and measuring readers").
 
 `convert` reads a scan's lines through this slot (`pipeline.read_lines`: a line finder (finders.py) finds the lines,
-each is cut and read alone, by ParisaOCR unless told otherwise) and an exported PDF's whole pages in Tesseract's one call
-(`ocr.ocr_lines`); readers are compared on the regression's books (`regress --readers`, `make compare-readers`).
-Tesseract and ParisaOCR are in rtlbook's image; the others are open models measured there, in a separate image
+each is cut and read alone, by the language's reader, languages.py, unless told otherwise), or whole pages in
+Tesseract's one call (`ocr.ocr_lines`); readers are compared on the regression's books (`regress --readers`, `make compare-readers`).
+Tesseract, ParisaOCR and PG-OCR Arabic are in rtlbook's image; the others are open models measured there, in a separate image
 (`docker/Dockerfile.readers`).
 """
 
@@ -226,6 +226,68 @@ class ParisaOCR02(ParisaOCR):
         return (z / z.sum(-1, keepdims=True)).T
 
 
+class PGOCRArabic:
+    """PG-OCR Arabic v1 (Apache-2.0, loay), Arabic's reader (languages.py): about 18M parameters read by CTC, 8-bit ONNX as
+    published. A line is made grey, 80 pixels high, at most 2048 wide (a longer one is squeezed) and a multiple of 4,
+    ink -1, paper 1; it writes display order, put into reading order here. Its letters stay as read: ParisaOCR's
+    clean-up would make them Persian's."""
+
+    NAME = "pg-ocr arabic v1 int8 onnx"
+    HEIGHT, MIN_WIDTH, MAX_WIDTH, STEP = 80, 16, 2048, 4
+
+    def __init__(self, lang: str = "ara", folder: Path | None = None):  # lang: its model reads Arabic only
+        import onnxruntime as ort
+
+        folder = folder or Path(os.environ.get("RTLBOOK_MODELS", "/opt/models")) / "pg-ocr-arabic"
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = int(os.environ.get("RTLBOOK_READER_THREADS")
+                                           or os.environ.get("OMP_THREAD_LIMIT", "0"))
+        options.inter_op_num_threads = 1
+        self._session = ort.InferenceSession(str(folder / "model_int8.onnx"), options,
+                                             providers=["CPUExecutionProvider"])
+        self._chars = dict(enumerate(json.loads((folder / "vocab.json").read_text("utf-8"))["chars"], 1))
+        self.name = self.NAME
+
+    # its confidence and Tesseract's with as many letters wrong, on 91 pages of five books (experiments/ar.md,
+    # "Readers"). Rough at the low end: only 37 lines were under 90, nearly all short, most of their letters wrong
+    SCALE = ((70, 0), (85, 35), (91.5, 80), (95, 87), (100, 92))
+
+    @staticmethod
+    def tesseract_scale(conf: float) -> float:
+        """Its confidence on Tesseract's scale, by SCALE's points."""
+        import numpy as np
+
+        return round(float(np.interp(conf, *zip(*PGOCRArabic.SCALE))), 1)
+
+    @classmethod
+    def named(cls, lang: str) -> str:
+        return cls.NAME  # its file carries no name of its own
+
+    def read(self, image: Image.Image) -> tuple[str, float | None]:
+        import numpy as np
+
+        from rtlbook.bidi import get_display_map
+
+        g = image.convert("L")
+        w = max(self.MIN_WIDTH, min(self.MAX_WIDTH, round(g.width * self.HEIGHT / g.height)))
+        w = -(-w // self.STEP) * self.STEP
+        x = np.asarray(g.resize((w, self.HEIGHT), Image.BICUBIC), np.float32) / 127.5 - 1
+        z = self._session.run(["logits"], {"image": x[None, None]})[0][0]
+        p = np.exp(z - z.max(1, keepdims=True))
+        p /= p.sum(1, keepdims=True)
+        chars, confs, prev = [], [], 0
+        for label, c in zip(p.argmax(1).tolist(), p.max(1).tolist()):
+            if label and label != prev:
+                chars.append(self._chars[label])
+                confs.append(c)
+            prev = label
+        display = "".join(chars).strip()
+        if not display:
+            return "", None
+        text = str(get_display_map(display, base_dir="R")[0])
+        return " ".join(text.split()), self.tesseract_scale(100 * sum(confs) / len(confs))
+
+
 def _reading_order_words(display: str, confs: list[float], placeholder: str) -> list[tuple[str, float]]:
     """A line in display order (left to right, as a line reader sees it) -> its words in reading order, each with its
     confidence (0-100, the mean of its letters'). A line with more Latin than Arabic-script letters reads left to
@@ -349,12 +411,14 @@ READERS = {  # each made for the book's OCR language(s), which only Tesseract us
     "tesseract": Tesseract,
     "parisaocr": ParisaOCR,
     "parisaocr-02": ParisaOCR02,
+    "pgocr-ar": PGOCRArabic,
 }
 
 
-IN_RTLBOOK = ("tesseract", "parisaocr")  # in rtlbook's own image; the others only in rtlbook:readers (make readers)
-LICENCES = {"tesseract": "Apache-2.0", "parisaocr": "Apache-2.0", "ketab": "Apache-2.0", "bina": "CC BY-NC 4.0"}
-LANGUAGES = {}  # a reader made for another language than Farsi ("fa"), by name: none yet
+IN_RTLBOOK = ("tesseract", "parisaocr", "pgocr-ar")  # in rtlbook's own image; the others only in rtlbook:readers (make readers)
+LICENCES = {"tesseract": "Apache-2.0", "parisaocr": "Apache-2.0", "ketab": "Apache-2.0", "bina": "CC BY-NC 4.0",
+            "pgocr": "Apache-2.0"}
+LANGUAGES = {"pgocr-ar": "ar"}  # a reader made for another language than Farsi ("fa"), by name
 
 
 def about(name: str) -> dict:

@@ -130,11 +130,11 @@ figures: [experiments](../experiments/README.md).
 ### Arabic
 What a language turns on is in one table ([DESIGN.md](DESIGN.md#3-pipeline)); correct Arabic comes out unchanged. Left for Arabic
 itself: chapter words and ordinals, what marks a title, an author and a credits line (still Farsi's lists); `eval` and
-the regression, which count Arabic's letters as Persian's; its default finder and reader (one image holds all
-languages, each loading only its own models, decided 2026-12-30). A language that needs only some steps of a rule
+the regression, which count Arabic's letters as Persian's; a check that a book named Arabic is
+Arabic. One image holds all languages, each loading only its own models (decided 2026-12-30). A language that needs only some steps of a rule
 splits that rule; a repair may later also ask whether the reader needs it.
 
-PG-OCR Arabic v1 as its reader, Waraqa v1 the backup ([trial](../experiments/ar.md#readers)); then titles, notes and
+PG-OCR Arabic v1 reads it, Waraqa v1 the backup ([trial](../experiments/ar.md#readers)); next titles, notes and
 paragraphs. The README says "Being evaluated" until whole books are checked.
 
 ### Two-page spreads (open, 2026-12-16)

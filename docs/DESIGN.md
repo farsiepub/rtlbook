@@ -64,13 +64,13 @@ Not all of today's code keeps to this yet: ROADMAP.md, "Replaceable models".
 
 **The language is settled once.** After inspecting the PDF, `convert` looks up `--lang` in one table (`languages.py`),
 reads the book with the language's readers unless told otherwise, and hands its rules to every step after the reading.
-A step asks what to do, never which language it is. A language not in the table has the readers Arabic has today, all
-the steps off, and the EPUB's words in English:
+A step asks what to do, never which language it is. A language not in the table has a scan read by
+ParisaOCR and an exported PDF by Tesseract, all the steps off, and the EPUB's words in English:
 
 | Rule | Turns on | Farsi | Arabic |
 |---|---|---|---|
-| `scan_reader` | What reads a scan | ParisaOCR fa-0.1 | the same, until it has its own |
-| `exported_reader` | What reads an exported PDF | ParisaOCR fa-0.2 | Tesseract, whole pages |
+| `scan_reader` | What reads a scan | ParisaOCR fa-0.1 | PG-OCR Arabic v1 |
+| `exported_reader` | What reads an exported PDF | ParisaOCR fa-0.2 | PG-OCR Arabic v1 |
 | `letters` | Persian letters and digits, one ezafe form, no tatweel | on | – |
 | `repairs` | Commas misread, letters read for digits, chapter words mended | on | – |
 | `spacing` | Joined words split, half-spaces, a verb broken after می- | on | – |
@@ -114,13 +114,13 @@ Grayscale and Otsu binarization; optional edge crop.
 
 ### 4.5 Readers
 Two slots: a **finder** finds the lines (PP-OCRv6 small, or Tesseract's layout) and a **reader** reads each line
-cut out alone, 8 pixels more above and below and 12 at its ends (ParisaOCR; its confidence put on Tesseract's scale).
-Both models run with ONNX Runtime. PP-OCRv6 took the finder's place (decided 2026-12-30, after a review by eye): on
+cut out alone, 8 pixels more above and below and 12 at its ends (ParisaOCR for Farsi, PG-OCR for Arabic; each one's confidence put on Tesseract's scale).
+The models run with ONNX Runtime. PP-OCRv6 took the finder's place (decided 2026-12-30, after a review by eye): on
 Buried Alive 323 letters wrong against 365 with Tesseract's lines, words level, for twice the time finding (0.33 s a
 page) and 814 MB against 503 for a conversion with two page workers. Turned down: PP-OCRv5 mobile, wider margins and
-joining Tesseract's cut lines ([trials](../experiments/fa.md#finding-lines)). Exported PDFs are read by ParisaOCR
-fa-0.2 ([trial](../experiments/fa.md#exported-pdfs)), in another language than Farsi as whole pages by Tesseract 5. Pages
-are read in parallel, on the CPUs the container may use. Other readers (Ketab OCR, Bina) are compared in their own
+joining Tesseract's cut lines ([trials](../experiments/fa.md#finding-lines)). Exported Farsi PDFs are read by
+ParisaOCR fa-0.2 ([trial](../experiments/fa.md#exported-pdfs)), Arabic scans and exported PDFs by PG-OCR Arabic v1
+([trial](../experiments/ar.md#readers)). Pages are read in parallel, on the CPUs the container may use. Other readers (Ketab OCR, Bina) are compared in their own
 image, never shipped. Why these: [experiments](../experiments/README.md). They were chosen on prose.
 Couplets are read by the same reader, which isn't measured on them yet ([ROADMAP](ROADMAP.md#verse-layout-phase-3));
 everything after the reading keeps them apart from prose.

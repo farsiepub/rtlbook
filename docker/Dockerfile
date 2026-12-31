@@ -1,4 +1,4 @@
-# rtlbook: Tesseract + PP-OCRv6's line finder + ParisaOCR's line reader + epubcheck + Python (OCR → EPUB).
+# rtlbook: Tesseract + PP-OCRv6's line finder + ParisaOCR's and PG-OCR Arabic's line readers + epubcheck + Python (OCR → EPUB).
 #   docker build -f docker/Dockerfile -t rtlbook:dev .
 # The final stage is named core, the target other projects build (--target core -t rtlbook:core; make core).
 # Build-only tools (curl, unzip, uv) stay in the build stages and don't reach the final image.
@@ -52,6 +52,15 @@ RUN mkdir -p /opt/models/parisaocr-02 && cd /opt/models/parisaocr-02 \
     && unzip -q -j /tmp/parisaocr.whl parisaocr/models/parisaocr-fa-0.2.onnx \
         'parisaocr-0.8.0.dist-info/licenses/LICENSE' 'parisaocr-0.8.0.dist-info/licenses/NOTICE' \
     && chmod -R a+rX /opt/models && rm /tmp/parisaocr.whl
+# PG-OCR Arabic v1 (Apache-2.0, loay), Arabic's line reader (readers.PGOCRArabic), with its LICENSE
+ARG PGOCR_COMMIT=9c5ddbf5c8a17fba1708510b4f67e6d98ac7078c
+RUN mkdir -p /opt/models/pg-ocr-arabic && cd /opt/models/pg-ocr-arabic \
+    && for f in model_int8.onnx vocab.json LICENSE; do \
+         curl -fsSL -o $f https://huggingface.co/loay/pg-ocr-arabic-v1/resolve/${PGOCR_COMMIT}/$f || exit 1; \
+       done \
+    && echo "c060c86dc4c22e7bb2883e43920844cff87bfb2736eb31d0cda4d779c5fa5526  model_int8.onnx" | sha256sum -c \
+    && echo "44d0be810c72bec6bda0d865b34201dd70e9e499ff3e6e2e3c4d0eee72230199  vocab.json" | sha256sum -c \
+    && chmod -R a+rX /opt/models/pg-ocr-arabic
 
 # ---- ParisaOCR's line reader as an ONNX file: PyTorch and Kraken stay in this stage ----
 FROM ${PYTHON_IMAGE} AS parisaocr
@@ -97,6 +106,7 @@ COPY --from=downloads /opt/fonts /opt/fonts
 COPY --from=downloads /opt/words /opt/words
 COPY --from=downloads /opt/models/ppocrv6-small /opt/models/ppocrv6-small
 COPY --from=downloads /opt/models/parisaocr-02 /opt/models/parisaocr-02
+COPY --from=downloads /opt/models/pg-ocr-arabic /opt/models/pg-ocr-arabic
 COPY --from=parisaocr /opt/models/parisaocr /opt/models/parisaocr
 # Tesseract's own Farsi word list, unpacked from the model: the everyday list for joined words (joined.py)
 RUN cd /tmp && combine_tessdata -u /opt/tessdata/fas.traineddata fas. >/dev/null \
