@@ -14,7 +14,7 @@ from rich.console import Console
 from rich.progress import BarColumn, MofNCompleteColumn, Progress, TextColumn, TimeElapsedColumn
 from rich.table import Table
 
-from rtlbook import __version__, pdf, script
+from rtlbook import __version__, languages, pdf, script
 from rtlbook.conversion import COVER_TYPES, check_script_of, page_kinds, parse_pages
 from rtlbook.doctype import PageKind, confidence_message, document_type
 
@@ -77,6 +77,11 @@ def inspect(
     """Say what kind of document this is (exported PDF or scan), whether it's supported yet, and whether it's in the language expected."""
     from rtlbook.pipeline import OcrSettings, cpus, reader_for
 
+    try:
+        languages.require(lang)
+    except languages.NotSupported as e:
+        console.print(f"[red]{e}[/]")
+        raise typer.Exit(2)
     start = time.perf_counter()
     numbers = parse_pages(pages, len(pdf.open_book(pdf_path)))
     kinds = page_kinds(pdf_path, numbers)
@@ -197,6 +202,8 @@ def convert(
         elif kind == "ocr_done":
             prog.stop()
             prog = None
+        elif kind == "language_warning":
+            console.print(f"[yellow]{e['text']}[/]")
         elif kind == "message":
             console.print(f"[{e['style']}]{e['text']}[/]" if e["style"] else e["text"])
         elif kind == "title":
@@ -204,7 +211,7 @@ def convert(
             console.print(f"Title: [bold]{e['title']}[/] [dim]({e['title_from']})[/] · "
                           f"Author: [bold]{e['author'] or '-'}[/] [dim]({e['author_from']})[/]"
                           + ("" if given else " [dim]Use --title/--author to change.[/]"))
-        if kind in ("start", "page"):
+        if kind in ("start", "language_warning", "page"):
             emit(event=kind, **e)
 
     try:

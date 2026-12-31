@@ -72,8 +72,9 @@ class Settings:
 
 
 # on_event(kind, **fields), in this order: doctype (kinds), script (check; when checked), start (pages, document,
-# script, script_expected, language, the one asked for, language_fits: True, False or None), ocr (total), message (text,
-# style) and page (page, done, total, cached) as they come,
+# script, script_expected, language, the one asked for, language_fits: True, False or None), language_warning (text; a
+# language that isn't supported, read by a reader the person named), ocr (total), message (text, style) and page (page,
+# done, total, cached) as they come,
 # ocr_done, title (title, title_from, author, author_from)
 OnEvent = Callable[..., None]
 
@@ -190,7 +191,13 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     on_event("doctype", kinds=kinds)
     digest = saved["digest"] if saved else pdf.digest(pdf_path)
     check_script = s.check_script and not saved  # saved pages have been read already
-    read_with = reader_for(s.reader, document_type(kinds).kind, s.scan_reader, lang)
+    try:
+        read_with = reader_for(s.reader, document_type(kinds).kind, s.scan_reader, lang)
+    except languages.NotSupported as e:
+        raise ConvertError(f"{e} To try it anyway, name a reader: --reader, or --scan-reader for a scan.")
+    language_warning = None if languages.supported(lang) else (
+        f"{languages.not_supported(lang)} Going on with the reader you named ({read_with}): nothing has been tested on "
+        "this language, expect errors.")
     settings = OcrSettings(s.dpi, lang, s.psm, s.binarize, s.crop, read_with, s.finder,
                            str(s.words) if s.words else None)
     removed = 0 if saved else claim_cache(work / "pages", digest)
@@ -217,6 +224,8 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
     on_event("start", pages=len(numbers), document=document_type(kinds).kind,
              script=scripts.found, script_expected=scripts.expected, language=lang,
              language_fits=scripts.fits)
+    if language_warning:
+        on_event("language_warning", text=language_warning)
     rules = languages.rules(lang)  # the language settled, once: every step after the reading goes by these
 
     t0 = time.perf_counter()
@@ -353,6 +362,7 @@ def run(s: Settings, on_event: OnEvent = lambda kind, **fields: None) -> dict:
         "script": {"expected": scripts.expected, "found": scripts.found, "language": lang, "language_fits": scripts.fits,
                    "pages": scripts.seen} if check_script else None,
         "warning": confidence_message(mean_conf),
+        "language_warning": language_warning,  # not in `warning`, which callers read as low confidence
         "paragraphs": len(paras),
         "headings": sum(p.heading for p in paras),
         "poems": sum(p.poem for p in paras),

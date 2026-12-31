@@ -64,8 +64,9 @@ Not all of today's code keeps to this yet: ROADMAP.md, "Replaceable models".
 
 **The language is settled once.** After inspecting the PDF, `convert` looks up `--lang` in one table (`languages.py`),
 reads the book with the language's readers unless told otherwise, and hands its rules to every step after the reading.
-A step asks what to do, never which language it is. A language not in the table has a scan read by
-ParisaOCR and an exported PDF by Tesseract, all the steps off, and the EPUB's words in English:
+A step asks what to do, never which language it is. A language not in the table is refused
+before any page is read. A reader the person names is kept, with a warning: nothing is tested there, all the steps are
+off, and the EPUB's words are in English:
 
 | Rule | Turns on | Farsi | Arabic |
 |---|---|---|---|

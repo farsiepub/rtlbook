@@ -13,7 +13,7 @@ from typing import Callable
 
 from rtlbook import finders, ocr, pdf, preprocess, readers
 from rtlbook.doctype import page_kind
-from rtlbook.languages import FARSI, PAGE, Rules, rules
+from rtlbook.languages import FARSI, PAGE, Rules, require
 from rtlbook.model import Line, Page, Paragraph, Section
 
 _DOC = None  # the PDF, opened once per worker process
@@ -142,12 +142,13 @@ PARISAOCR = ("parisaocr", "parisaocr-02")
 
 def reader_for(choice: str, document: str, scan_reader: str = "auto", lang: str = "fas") -> str:
     """The reader setting for --reader `choice` ("auto", PAGE or a line reader) and the document type: auto is the
-    language's own reader for that type (languages.py), or for a scan `scan_reader`, when --scan-reader names one."""
+    language's own reader for that type (languages.py), or for a scan `scan_reader`, when --scan-reader names one.
+    languages.NotSupported when the language would have to choose and isn't in the table."""
     if choice != "auto":
         return choice
     if document == "scan":
-        return rules(lang).scan_reader if scan_reader == "auto" else scan_reader
-    return rules(lang).exported_reader
+        return require(lang).scan_reader if scan_reader == "auto" else scan_reader
+    return require(lang).exported_reader
 
 
 def describe(settings: OcrSettings) -> dict[str, str]:

@@ -14,7 +14,7 @@ def test_reader_by_document_type():
 
 @pytest.mark.parametrize("lang, scan, exported", [
     ("fas", "parisaocr", "parisaocr-02"), ("fas+ara", "parisaocr", "parisaocr-02"),  # the first language's
-    ("ara", "pgocr-ar", "pgocr-ar"), ("ara+fas", "pgocr-ar", "pgocr-ar"), ("urd", "parisaocr", PAGE)])  # urd: not in the table
+    ("ara", "pgocr-ar", "pgocr-ar"), ("ara+fas", "pgocr-ar", "pgocr-ar")])
 def test_each_language_has_its_readers(lang, scan, exported):
     assert reader_for("auto", "scan", lang=lang) == scan
     assert reader_for("auto", "exported", lang=lang) == exported
@@ -24,10 +24,20 @@ def test_each_language_has_its_readers(lang, scan, exported):
     assert reader_for("tesseract", "scan", lang=lang) == "tesseract" and reader_for(PAGE, "scan", lang=lang) == PAGE
 
 
+def test_a_language_not_in_the_table_has_no_reader_of_its_own():
+    from rtlbook.languages import NotSupported
+
+    for document, scan_reader in (("scan", "auto"), ("exported", "auto"), ("exported", "tesseract")):
+        with pytest.raises(NotSupported, match=r"urd.*Farsi \(fas\), Arabic \(ara\)"):
+            reader_for("auto", document, scan_reader, "urd")
+    assert reader_for("auto", "scan", "tesseract", "urd") == "tesseract"  # named: kept
+    assert reader_for("parisaocr", "exported", lang="urd") == "parisaocr" and reader_for(PAGE, "scan", lang="urd") == PAGE
+
+
 def test_every_reader_in_the_table_exists():
     from rtlbook import languages, readers
 
-    for r in (*languages.TABLE.values(), languages.rules("urd")):
+    for r in languages.TABLE.values():
         assert {r.scan_reader, r.exported_reader} <= {PAGE, *readers.READERS}
 
 

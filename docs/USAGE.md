@@ -22,14 +22,14 @@ Useful `convert` options:
 |---|---|
 | `--digits keep` | Keep digits as printed (default `auto`: Persian ۰–۹ for `fas`) |
 | `--pages 1-120` | Convert part of a book |
-| `--lang fas` | **Required:** the language the book is in, never assumed (Tesseract's codes; the image has `fas` and `ara`); `fas+ara` for a Persian book with Arabic passages. The language check says whether the book fits it (`language_fits` in the `start` event and `report.json`: true, false, or null for no answer; Urdu and Pashto fit Farsi) and `convert` goes on: what to do then is the caller's choice. Tesseract reads with them; ParisaOCR reads Persian and PG-OCR Arabic whatever this says |
+| `--lang fas` | **Required:** the language the book is in, never assumed (Tesseract's codes; the image has `fas` and `ara`); `fas+ara` for a Persian book with Arabic passages. Any other language is refused before a page is read (exit code 2), unless you name a reader (`--reader`, or `--scan-reader` for a scan): `convert` then goes on with a warning (`language_warning` in `report.json`), nothing being tested there. The language check says whether the book fits it (`language_fits` in the `start` event and `report.json`: true, false, or null for no answer; Urdu and Pashto fit Farsi) and `convert` goes on: what to do then is the caller's choice. Tesseract reads with them; ParisaOCR reads Persian and PG-OCR Arabic whatever this says |
 | `-j 8` | Pages OCR'd in parallel (default: the CPUs it may use, a container's `--cpus` limit included) |
-| `--progress json` | Progress as JSON lines on stderr (`start`, one `page` per page, `done`), for other programs |
+| `--progress json` | Progress as JSON lines on stderr (`start`, `language_warning` when the language isn't supported, one `page` per page, `done`), for other programs |
 | `--crop 0.075` | Cut page frames/borders before OCR |
 | `--drop-lines REGEX` | Remove watermark or banner lines |
 | `--min-line-conf 40` | Drop OCR lines below this confidence |
-| `--reader tesseract` | Read every PDF's lines with Tesseract: five times faster on a scan, many more letters wrong (default `auto`: the language's own reader: for Farsi ParisaOCR, 0.1 for a scan and 0.2 for an exported PDF; for Arabic PG-OCR, `pgocr-ar`; `page`: Tesseract, whole pages, as exported PDFs in any other language are read) |
-| `--scan-reader tesseract` | With `--reader auto`: Tesseract for a scan's lines only (default `auto`: the language's own reader; ParisaOCR for a language without one) |
+| `--reader tesseract` | Read every PDF's lines with Tesseract: five times faster on a scan, many more letters wrong (default `auto`: the language's own reader: for Farsi ParisaOCR, 0.1 for a scan and 0.2 for an exported PDF; for Arabic PG-OCR, `pgocr-ar`; `page`: Tesseract, whole pages) |
+| `--scan-reader tesseract` | With `--reader auto`: Tesseract for a scan's lines only (default `auto`: the language's own reader) |
 | `--finder tesseract` | Find the lines with Tesseract's layout analysis (default `ppocrv6-small`, a text detector) |
 | `--no-split-joined` | Keep words run together as read (scans only; see below) |
 | `--verse` | A book of verse set flush right, one half-line a line: lines, stanzas and poem titles kept (see below) |

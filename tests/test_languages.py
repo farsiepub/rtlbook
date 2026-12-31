@@ -4,8 +4,10 @@ import re
 import zipfile
 
 import pytest
+from typer.testing import CliRunner
 
 from rtlbook import book, conversion, frontmatter, languages, regress
+from rtlbook.cli import app
 from rtlbook.model import Line, Page
 from rtlbook.pipeline import OcrSettings, cache_key, reader_for
 
@@ -16,22 +18,23 @@ ARABIC = ["جاء الشتاء إلى القرية وهطل المطر على ك
           "رأيته في حياتي كلها ولن أنسى هذه الليلة أبدا"]
 
 
-def _saved(folder, lines, lang):
+def _saved(folder, lines, lang, reader="auto", kind="exported"):
     """The lines as the first of two saved pages, read as `lang`."""
     (folder / "pages").mkdir(parents=True)
     for n in (1, 2):
         page = Page(n, "ocr", 2000, 3000, [Line(w, (300, 400 + 80 * i, 1700, 460 + 80 * i), 95.0)
                                            for i, w in enumerate(lines)], settings=cache_key(
-                                                   OcrSettings(lang=lang, reader=reader_for("auto", "exported", lang=lang))))
+                                                   OcrSettings(lang=lang, reader=reader_for(reader, kind, lang=lang))))
         (folder / "pages" / f"{n:04d}.json").write_text(regress._page_json(page.to_dict()), "utf-8")
     (folder / "source.json").write_text(json.dumps({
         "name": "b", "pdf": "b.pdf", "pages": None, "page_count": 2, "digest": "0" * 64,
-        "kinds": [{"number": n, "kind": "exported", "dpi": None} for n in (1, 2)]}), "utf-8")
+        "kinds": [{"number": n, "kind": kind, "dpi": None} for n in (1, 2)]}), "utf-8")
 
 
-def _convert(tmp_path, lines, lang):
-    _saved(tmp_path / lang, lines, lang)
-    conversion.run(conversion.Settings(tmp_path / lang, tmp_path / f"{lang}.epub", tmp_path / f"w-{lang}", lang=lang))
+def _convert(tmp_path, lines, lang, reader="auto"):
+    _saved(tmp_path / lang, lines, lang, reader)
+    conversion.run(conversion.Settings(tmp_path / lang, tmp_path / f"{lang}.epub", tmp_path / f"w-{lang}", lang=lang,
+                                       reader=reader))
     with zipfile.ZipFile(tmp_path / f"{lang}.epub") as z:
         files = {n: z.read(n).decode("utf-8") for n in z.namelist() if n.endswith((".xhtml", ".opf", ".ncx"))}
     return (tmp_path / f"w-{lang}" / "paragraphs.txt").read_text("utf-8"), files
@@ -61,8 +64,43 @@ def test_the_same_lines_as_farsi_do_change(tmp_path):
 
 
 def test_a_language_without_words_of_its_own(tmp_path):
-    _, files = _convert(tmp_path, ARABIC, "urd")
+    _, files = _convert(tmp_path, ARABIC, "urd", "page")
     assert "Contents" in files["OEBPS/nav.xhtml"] and "Page 1" in files["OEBPS/nav.xhtml"]
+
+
+@pytest.mark.parametrize("kind, options", [("scan", {}), ("exported", {}), ("exported", {"scan_reader": "tesseract"})])
+def test_a_language_not_in_the_table_is_refused(tmp_path, kind, options):
+    _saved(tmp_path / "b", ARABIC, "urd", "page", kind)
+    events = []
+    with pytest.raises(conversion.ConvertError, match=r"--lang urd: .*Farsi \(fas\), Arabic \(ara\)") as e:
+        conversion.run(conversion.Settings(tmp_path / "b", tmp_path / "b.epub", tmp_path / "w", "urd", **options),
+                       lambda name, **_: events.append(name))
+    assert e.value.code == 2 and events == ["doctype"] and not (tmp_path / "b.epub").exists()  # no page read
+
+
+@pytest.mark.parametrize("kind, option", [("scan", "--reader"), ("exported", "--reader"), ("scan", "--scan-reader")])
+def test_a_named_reader_goes_on_with_a_warning(tmp_path, kind, option):
+    _saved(tmp_path / "b", ARABIC, "urd", "parisaocr", kind)
+    r = CliRunner().invoke(app, ["convert", str(tmp_path / "b"), "--lang", "urd", option, "parisaocr", "--progress", "json",
+                                 "-o", str(tmp_path / "b.epub"), "--work", str(tmp_path / "w")])
+    assert r.exit_code == 0, r.output
+    events = [json.loads(line) for line in r.stderr.splitlines() if line.startswith("{")]
+    assert [e["event"] for e in events] == ["start", "language_warning", "page", "page", "done"]
+    report = json.loads((tmp_path / "w" / "report.json").read_text("utf-8"))
+    assert report["language_warning"] == events[1]["text"]
+    assert "isn't supported" in events[1]["text"] and "expect errors" in events[1]["text"]
+    assert report["warning"] is None and events[-1]["warning"] is None  # callers take it for low confidence
+
+
+def test_a_language_in_the_table_has_no_warning(tmp_path):
+    _convert(tmp_path, ARABIC, "fas+ara")
+    assert json.loads((tmp_path / "w-fas+ara" / "report.json").read_text("utf-8"))["language_warning"] is None
+
+
+def test_inspect_refuses_a_language_not_in_the_table(tmp_path):
+    (tmp_path / "b.pdf").write_bytes(b"not read")
+    r = CliRunner().invoke(app, ["inspect", str(tmp_path / "b.pdf"), "--lang", "urd"])
+    assert r.exit_code == 2 and "isn't supported" in r.output and "Arabic (ara)" in " ".join(r.output.split())
 
 
 @pytest.mark.parametrize("rules, title, note", [(languages.FARSI, "حکایة البیت", 1), (languages.ARABIC, "حكاية البيت", None)])

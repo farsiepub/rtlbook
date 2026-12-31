@@ -11,6 +11,10 @@ When the version changes is at the end, under "Versions and releases"; how to re
 - **Arabic has its own reader:** PG-OCR Arabic v1 (`pgocr-ar`, in the image, 23 MB) reads its scans and exported PDFs, on
   PP-OCRv6's lines. Scans went to ParisaOCR, which reads only Farsi, and exported PDFs to Tesseract's whole pages. On 91 pages
   of five books 2.31% of letters are wrong. Titles, notes and paragraphs in Arabic aren't measured yet.
+- **A language that isn't supported is refused** by `convert` and `inspect` before any page is read, naming those that are
+  (Farsi and Arabic). Scans went to ParisaOCR, which reads only Farsi. With a reader named (`--reader`, or `--scan-reader`
+  for a scan) `convert` goes on and warns: a `language_warning` line in `--progress json`, and a field of that name in
+  `report.json` (null otherwise).
 
 ## 0.29.0 (2026-12-30)
 Exported PDFs are read by the same kind of models as scans, and Farsi's own steps no longer run on books in other
