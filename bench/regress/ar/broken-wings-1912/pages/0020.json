@@ -1,0 +1,27 @@
+{
+ "number": 20,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ١٤-", "bbox": [593, 399, 767, 468], "conf": 47.2, "heading": false, "id": null},
+  {"text": "باطراف اصابعه جبهته العالية المكللة بشعر ابيض كالثلج", "bbox": [176, 481, 1191, 585], "conf": 90.1, "heading": false, "id": null},
+  {"text": "كأنه يريد ان يسترجع الى ذاكرته صورة شيء قديم مفقود ،", "bbox": [167, 566, 1195, 711], "conf": 90.0, "heading": false, "id": null},
+  {"text": "ثم ابتسم ابتسامة سرور وانعطاف واقترب مني قائلاً « انت", "bbox": [174, 698, 1193, 794], "conf": 89.9, "heading": false, "id": null},
+  {"text": "ابن صديق حبيب قديم صرفتُ ربيع العمر برفقته فما اعظم", "bbox": [177, 804, 1193, 893], "conf": 89.7, "heading": false, "id": null},
+  {"text": "فرحي بمراك ، وكم انا مشتاق الى لقاء ابيك بشخصك »", "bbox": [225, 902, 1193, 991], "conf": 87.5, "heading": false, "id": null},
+  {"text": "فتأثرت لكلامه وشعرت بجاذبٍ خفيٍّ يدنيني اليه", "bbox": [171, 1001, 1097, 1110], "conf": 86.8, "heading": false, "id": null},
+  {"text": "بطمأنينة مثلما تقود الغريزة العصفور الى وكره قبيل مجيء", "bbox": [181, 1107, 1189, 1208], "conf": 89.6, "heading": false, "id": null},
+  {"text": "العاصفة . ولما جلسنا أخذ يقص علينا احاديث صداقته", "bbox": [174, 1210, 1191, 1304], "conf": 88.6, "heading": false, "id": null},
+  {"text": "لو الدي متذكراً ايام الشباب التي صرفها بقربه تالياً على مسامعنا", "bbox": [172, 1319, 1190, 1408], "conf": 87.2, "heading": false, "id": null},
+  {"text": "اخبار اعوام قضت فكفنها الدهر بقلبه وقبرها في صدره . .", "bbox": [179, 1423, 1191, 1514], "conf": 89.1, "heading": false, "id": null},
+  {"text": "ان الشيوخ يرجعون بالفكر الى ايام شبابهم رجوع الغريب", "bbox": [174, 1526, 1195, 1627], "conf": 89.3, "heading": false, "id": null},
+  {"text": "المشتاق الى مسقط رأسه ويميلون الى سرد حكايات الصبا", "bbox": [174, 1630, 1193, 1724], "conf": 91.5, "heading": false, "id": null},
+  {"text": "ميل الشاعر الى تنغيم ابلغ قصائده ، فهم يعيشون بالروح", "bbox": [176, 1741, 1188, 1834], "conf": 91.2, "heading": false, "id": null},
+  {"text": "في زوايا الماضي الغابر لان الحاضر يمرّ بهم ولا يلتفت", "bbox": [174, 1842, 1193, 1938], "conf": 89.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,24 @@
+{
+ "number": 139,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "١٣٣ —", "bbox": [582, 323, 767, 381], "conf": 88.1, "heading": false, "id": null},
+  {"text": "خيوط قلبي وعلمت للمرة الاولى بان الانسان وإن ولد حرا", "bbox": [165, 408, 1186, 495], "conf": 88.9, "heading": false, "id": null},
+  {"text": "يظل عبداً لقساوة الشرائع التي سنها آباؤهُ واجداده ، وان", "bbox": [163, 507, 1191, 606], "conf": 89.6, "heading": false, "id": null},
+  {"text": "القضاء الذي نتوهمه سرًّاً علوياً هو استسلام اليوم الى ماتي", "bbox": [168, 613, 1191, 707], "conf": 84.6, "heading": false, "id": null},
+  {"text": "الامس ، وخضوع الغد الى اميال اليوم .. وكم مرَّةً فكرتُ", "bbox": [167, 717, 1198, 818], "conf": 87.2, "heading": false, "id": null},
+  {"text": "منذ تلك الليلة الى هذه الساعة بالنواميس النفسية التي", "bbox": [170, 825, 1193, 920], "conf": 88.3, "heading": false, "id": null},
+  {"text": "جعلت سلمى ان تختار الموت بدلاً من الحياة . وكم مرّة", "bbox": [168, 927, 1198, 1023], "conf": 87.4, "heading": false, "id": null},
+  {"text": "وضعت نبالة التضحية بجانب سعادة المتمردين لارى ايهما", "bbox": [168, 1040, 1198, 1127], "conf": 90.0, "heading": false, "id": null},
+  {"text": "اجل واجمل ، ولكنني للان لم افهم سوى حقيقة واحدة", "bbox": [168, 1144, 1198, 1238], "conf": 90.9, "heading": false, "id": null},
+  {"text": "وهي ان الاخلاص يجعل جميع الاعمال حسنة وشريفة ،", "bbox": [172, 1245, 1205, 1344], "conf": 88.9, "heading": false, "id": null},
+  {"text": "وسلمى كرامه كانت الاخلاص متأنساً وصحة الاعتقاد", "bbox": [172, 1342, 1205, 1443], "conf": 89.1, "heading": false, "id": null},
+  {"text": "متجسدة .", "bbox": [1018, 1453, 1210, 1547], "conf": 91.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 148,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١٤٢ —", "bbox": [586, 374, 798, 437], "conf": 84.2, "heading": false, "id": null},
+  {"text": "والكواكب ..", "bbox": [925, 434, 1205, 553], "conf": 89.1, "heading": false, "id": null},
+  {"text": "وحوّلت سلمى عينيها نحو الطبيب وتنهدت بشوق", "bbox": [184, 570, 1092, 649], "conf": 88.2, "heading": false, "id": null},
+  {"text": "جارح ثم صرخت قائلةً « اعطني ابني لاضمه بذراعيّ .. .", "bbox": [184, 664, 1196, 763], "conf": 89.0, "heading": false, "id": null},
+  {"text": "اعطني ولدي لارضعهُ ..»", "bbox": [725, 765, 1199, 862], "conf": 83.9, "heading": false, "id": null},
+  {"text": "فنكس الطبيب رأسه وقال والغصات تخرسه «قد", "bbox": [180, 869, 1102, 963], "conf": 90.0, "heading": false, "id": null},
+  {"text": "مات طفلك ياسيدتي فتجلدي وتصبري لكي تعيشي بعده »", "bbox": [182, 977, 1196, 1074], "conf": 89.6, "heading": false, "id": null},
+  {"text": "فصرخت سلمى بصوت هائل ثم سكتت هنيهة ، ثم", "bbox": [182, 1089, 1102, 1175], "conf": 91.0, "heading": false, "id": null},
+  {"text": "ابتسمت ابتسامة فرح ومسرة ، ثم تهلل وجهها كأنها عرفت", "bbox": [184, 1187, 1205, 1282], "conf": 91.1, "heading": false, "id": null},
+  {"text": "شيئاً لم تكن تعرفه وقالت بهدوء « اعطني جثة ولدي . قربه", "bbox": [184, 1286, 1201, 1393], "conf": 89.3, "heading": false, "id": null},
+  {"text": "مني ميتًاً »", "bbox": [995, 1379, 1216, 1505], "conf": 57.6, "heading": false, "id": null},
+  {"text": "فحمل الطبيب الطفل الميت ووضعه بين ذراعيها", "bbox": [187, 1501, 1107, 1593], "conf": 88.4, "heading": false, "id": null},
+  {"text": "فضمته الى صدرها وحوّلت وجهها نحو الحائط وقالت تخاطبه", "bbox": [189, 1605, 1205, 1692], "conf": 89.3, "heading": false, "id": null},
+  {"text": "« قد جئتَ لتأخذني ياولدي . قدجئت لتدلني علَى الطريق", "bbox": [187, 1709, 1208, 1803], "conf": 88.8, "heading": false, "id": null},
+  {"text": "المؤدية الى الساحل . هاء نذا يا ولدي فسراما مي لنذهب من", "bbox": [189, 1815, 1208, 1909], "conf": 84.2, "heading": false, "id": null}
+ ],
+ "notes": []
+}

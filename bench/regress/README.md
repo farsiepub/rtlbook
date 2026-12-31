@@ -34,6 +34,7 @@ short story), each with its README; nothing of the regression's goes there.
 | `buried-alive-1963` | زنده بگور (Buried Alive), Hedayat; 6th printing, Tehran 1342 (1963), Amir Kabir | 9–126 | yes | [`reference.txt`](fa/buried-alive-1963/README.md) | author d. 1951; a reprint, no editor |
 | `stray-dog-1963` | سگ ولگرد (Stray Dog), Hedayat; 7th printing, Tehran 1342 (1963), Amir Kabir | 9–167 | yes | [`reference.txt`](fa/stray-dog-1963/README.md), letters | author d. 1951; a reprint, no editor |
 | `neyrangestan-1963` | نیرنگستان (Neyrangestan), Hedayat; 3rd printing, Tehran 1342 (1963), Amir Kabir; for its footnotes: 56 on 30 pages, two running on to the next page | 22–41,73–75,174–188 | yes | — | author d. 1951; a reprint, no editor's text on these pages (looked at, 2026-12-30) |
+| `broken-wings-1912` | الأجنحة المتكسرة (The Broken Wings), Kahlil Gibran; 1st edition, New York 1912; the first Arabic book: a whole novel in old print | 7–152 | yes | [`reference.txt`](ar/broken-wings-1912/README.md), letters | author d. 1931; no one else's text on these pages |
 
 **Scan fetched:** the book has a public scan (`url`), so the full regression reads it from its PDF in CI; the others
 are read from their PDFs only here (`make regress`), and from their saved pages in the snapshot tests. A book with a
@@ -50,7 +51,7 @@ covers the same where it can. Its row above says what it covers. What each one c
 
 - **Time in CI**, by its pages when it is read from its PDF (about 2 seconds a page on CI's 2 CPUs; the regression
   job stops at 90 minutes).
-- **Size in git:** its saved pages are OCR text here (five books: 508 files, 2.1 MB), written again whenever the OCR
+- **Size in git:** its saved pages are OCR text here (six books: 676 files, 3.6 MB with all else in their folders), written again whenever the OCR
   changes (`OCR_REVISION`).
 - **Looking:** one more book's changed paragraphs to read whenever the OCR changes.
 - **The public-domain check** above, before its pages are committed.

@@ -1,0 +1,26 @@
+{
+ "number": 140,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "١٦ - سسمسمةاه", "bbox": [252, 251, 819, 480], "conf": 0.0, "heading": false, "id": null},
+  {"text": "ا. ا", "bbox": [120, 398, 791, 566], "conf": 0.0, "heading": false, "id": null},
+  {"text": "المنقذ", "bbox": [641, 513, 813, 634], "conf": 92.0, "heading": false, "id": null},
+  {"text": "ومرّت خمسة اعوام علَى زواج سلمى ولم ترزق ولداً", "bbox": [211, 722, 1131, 818], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ليوجد بكيانه العلاقة الروحية بينها وبين بعلها ويقرب", "bbox": [215, 828, 1229, 920], "conf": 90.7, "heading": false, "id": null},
+  {"text": "بابتساماته نفسيهما المتنافرتين مثلما يجمع الفجر بين اواخر", "bbox": [225, 931, 1230, 1028], "conf": 90.6, "heading": false, "id": null},
+  {"text": "الليل واوائل النهار .", "bbox": [867, 1040, 1227, 1122], "conf": 85.3, "heading": false, "id": null},
+  {"text": "والمرأة العاقر مكروهة في كل مكان لان الانانية تصور", "bbox": [222, 1134, 1146, 1231], "conf": 88.8, "heading": false, "id": null},
+  {"text": "لاكثر الرجال دوام الحياة في اجساد الابناء فيطلبون", "bbox": [222, 1235, 1230, 1342], "conf": 89.9, "heading": false, "id": null},
+  {"text": "النسل ليظلوا خالدين علَى الارض", "bbox": [640, 1352, 1227, 1441], "conf": 86.6, "heading": false, "id": null},
+  {"text": "ان الرجل المادي ينظر الى زوجته العاقر بالعين التي", "bbox": [213, 1458, 1131, 1547], "conf": 88.8, "heading": false, "id": null},
+  {"text": "يرى بها الانتحار البطئ فيمقتها ويهجرها ويطلب حنفها", "bbox": [208, 1562, 1224, 1648], "conf": 89.5, "heading": false, "id": null},
+  {"text": "كانها عدو غدار يريد الفتك به . ومنصور بك غالب كان", "bbox": [208, 1663, 1217, 1752], "conf": 89.6, "heading": false, "id": null},
+  {"text": "مادياً كالتراب وقاسياً كالفولاذ وطامعاً كالمقبرة وكانت", "bbox": [208, 1762, 1222, 1854], "conf": 89.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

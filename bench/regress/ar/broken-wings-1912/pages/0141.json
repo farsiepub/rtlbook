@@ -1,0 +1,27 @@
+{
+ "number": 141,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ١٣٥ -", "bbox": [589, 321, 769, 379], "conf": 26.4, "heading": false, "id": null},
+  {"text": "رغبته بابن يرث اسمه وسؤدده تكرهه بسلمى المسكينة", "bbox": [167, 393, 1191, 500], "conf": 89.8, "heading": false, "id": null},
+  {"text": "وتحول محاسنها في عينيه الى عيوب جهنمية . .", "bbox": [390, 512, 1189, 601], "conf": 89.7, "heading": false, "id": null},
+  {"text": "ان الشجرة التي تنبت في الكهف لا تعطي ثمراً ،", "bbox": [165, 608, 1095, 710], "conf": 88.7, "heading": false, "id": null},
+  {"text": "وسلمى كرامه كانت في ظل الحياة فلم تثمر اطفالاً. ان", "bbox": [175, 717, 1189, 809], "conf": 89.2, "heading": false, "id": null},
+  {"text": "البلبل لا يحوك عشاً في القفص كيلا يورث العبودية", "bbox": [165, 823, 1186, 915], "conf": 85.5, "heading": false, "id": null},
+  {"text": "بفراخه ، وسلمى كرامه كانت سجينة الشقاء فلم تقسم السماء", "bbox": [170, 931, 1184, 1023], "conf": 88.9, "heading": false, "id": null},
+  {"text": "حيلتها الى أسيرين . ان ازاهر الاودية هي اطفال يلدها", "bbox": [160, 1033, 1181, 1125], "conf": 87.5, "heading": false, "id": null},
+  {"text": "انعطاف الشمس وشغف الطبيعة ، واطفال البشر ازاهر", "bbox": [165, 1139, 1186, 1234], "conf": 89.2, "heading": false, "id": null},
+  {"text": "يلدها الحب والحنو ، فسلمى كرامه لم تشعر قط بانفاس", "bbox": [165, 1248, 1179, 1335], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الحنو وملامس الانعطاف في ذلك المنزل الفخم القائم على", "bbox": [165, 1354, 1184, 1441], "conf": 87.1, "heading": false, "id": null},
+  {"text": "شاطئ البحر في رأس بيروت ، ولكنها كانت تصلي في", "bbox": [158, 1453, 1181, 1550], "conf": 89.5, "heading": false, "id": null},
+  {"text": "سكينة الليالي ضارعة امام السماء لتبعث اليها بطفل يجفف", "bbox": [158, 1559, 1181, 1653], "conf": 88.9, "heading": false, "id": null},
+  {"text": "باصابعه الوردية دموعها ويزيل بنور عينيه خيال الموت", "bbox": [158, 1675, 1179, 1755], "conf": 91.4, "heading": false, "id": null},
+  {"text": "عن قلبها .", "bbox": [973, 1769, 1193, 1873], "conf": 91.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

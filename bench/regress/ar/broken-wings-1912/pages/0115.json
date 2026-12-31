@@ -1,0 +1,27 @@
+{
+ "number": 115,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٠٩-", "bbox": [623, 311, 817, 379], "conf": 28.0, "heading": false, "id": null},
+  {"text": "ولم يكن في هذا المعبد الصغير شيء آخر سوى سكينة", "bbox": [203, 388, 1129, 495], "conf": 85.3, "heading": false, "id": null},
+  {"text": "عميقة تعانق النفس وهيبة سحرية تبيح بتموجاتها اسرار", "bbox": [213, 507, 1227, 599], "conf": 90.6, "heading": false, "id": null},
+  {"text": "الالهة وتتكلم بلا نطق عن ماتي الاجيال الغابرة ومسير", "bbox": [208, 608, 1227, 702], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الشعوب من حالة الى حالة ومن دين الى دين . وتستميل", "bbox": [208, 714, 1227, 806], "conf": 89.0, "heading": false, "id": null},
+  {"text": "الشاعر الى عالم بعيد عن هذا العالم وتقنع الفيلسوف بان", "bbox": [203, 823, 1227, 912], "conf": 88.1, "heading": false, "id": null},
+  {"text": "الانسان مخلوق دين يشعر بما لا يراه وبتخيل ما لا تقع", "bbox": [203, 924, 1227, 1019], "conf": 89.6, "heading": false, "id": null},
+  {"text": "عليه حواسه فيرسم لشعوره رموزاً تدل بمعانيها علَى خفايا", "bbox": [199, 1028, 1227, 1125], "conf": 90.5, "heading": false, "id": null},
+  {"text": "نفسه ويجسم خياله بالكلام والانغام والصور والتماثيل التي", "bbox": [203, 1137, 1227, 1231], "conf": 88.9, "heading": false, "id": null},
+  {"text": "تظهر باشكالها اقدس امياله في الحياة واجمل مشتهياته", "bbox": [204, 1243, 1224, 1330], "conf": 89.9, "heading": false, "id": null},
+  {"text": "بعد الموت .", "bbox": [1011, 1347, 1227, 1434], "conf": 88.6, "heading": false, "id": null},
+  {"text": "في هذا الهيكل المجهول كنت التقي بسلمى كرامه مرةً", "bbox": [206, 1443, 1126, 1545], "conf": 88.8, "heading": false, "id": null},
+  {"text": "في الشهر فنصرف الساعات الطوال ناظرين الى الصورتين", "bbox": [203, 1559, 1220, 1644], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الغريبتين مفكرين بفتى الاجيال المصلوب فوق الجلجلة", "bbox": [199, 1658, 1227, 1750], "conf": 90.4, "heading": false, "id": null},
+  {"text": "مستحضرين الى مخيلتينا اشباح الفتيان والصبايا الفينيقيين", "bbox": [196, 1764, 1227, 1861], "conf": 89.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

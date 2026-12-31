@@ -1,0 +1,25 @@
+{
+ "number": 38,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "٦كومد", "bbox": [208, 399, 683, 614], "conf": 26.7, "heading": false, "id": null},
+  {"text": "العاصفة مهر", "bbox": [62, 557, 761, 704], "conf": 74.8, "heading": false, "id": null},
+  {"text": "وبعد ايام دعاني فارس كرامه الى مناولة العشاء في", "bbox": [138, 794, 1054, 887], "conf": 90.6, "heading": false, "id": null},
+  {"text": "منزله فذهبت ونفسي جائعة الى ذلك الخبز العلوي الذي", "bbox": [136, 901, 1143, 991], "conf": 90.5, "heading": false, "id": null},
+  {"text": "وضعته السماء بين يدي سلمى . - ذلك الخبز الروحي", "bbox": [139, 1011, 1150, 1091], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الذي نلتهمه بافواه افئدتنا فنزداد جوعاً - ذلك الخبز", "bbox": [148, 1110, 1151, 1193], "conf": 88.7, "heading": false, "id": null},
+  {"text": "السحري الذي ذاق طعمه قيس العربي ودانتي الطلياني", "bbox": [138, 1210, 1151, 1303], "conf": 88.6, "heading": false, "id": null},
+  {"text": "وسافو اليونانية فالتهبت احشاؤهم وذابت قلوبهم - ذلك", "bbox": [136, 1317, 1148, 1410], "conf": 90.3, "heading": false, "id": null},
+  {"text": "الخبز الذي عجنته الالهة بحلاوة القبل ومرارة الدموع واعدته", "bbox": [136, 1422, 1148, 1510], "conf": 89.8, "heading": false, "id": null},
+  {"text": "ما كلاً للنفوس الحساسة المستيقظة لتفرحها بطعمه وتعذبها", "bbox": [128, 1515, 1149, 1622], "conf": 89.3, "heading": false, "id": null},
+  {"text": "بتأثيره", "bbox": [1007, 1608, 1160, 1728], "conf": 92.0, "heading": false, "id": null},
+  {"text": "ولما بلغت المنزل وجدت سلمى جالسة على مقعد", "bbox": [138, 1729, 1049, 1822], "conf": 88.9, "heading": false, "id": null},
+  {"text": "خشبي في زاوية من الحديقة وقد اسندت رأسها الى عمد", "bbox": [131, 1834, 1149, 1931], "conf": 89.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

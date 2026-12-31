@@ -1,0 +1,27 @@
+{
+ "number": 88,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٢ —", "bbox": [541, 340, 719, 401], "conf": 87.8, "heading": false, "id": null},
+  {"text": "يجتمع في المرأة الجمال بالمعرفة والتفنن بالفضيلة وضعف", "bbox": [122, 418, 1140, 514], "conf": 89.1, "heading": false, "id": null},
+  {"text": "الجسد بقوة النفس ؟ انا من القائلين ان الارتقاء الروحي", "bbox": [124, 526, 1136, 620], "conf": 89.6, "heading": false, "id": null},
+  {"text": "سنة في البشر والتقرب من الكمال شريعة بطيئة لكنها", "bbox": [122, 635, 1136, 714], "conf": 90.8, "heading": false, "id": null},
+  {"text": "فعالة ، فاذا كانت المرأة قد ارتقت بشيء وتأخرت بشيء", "bbox": [126, 724, 1144, 831], "conf": 87.8, "heading": false, "id": null},
+  {"text": "آخر فلأن العقبات التي تبلغنا قمة الجبل لا تخلو من مكامن", "bbox": [124, 835, 1134, 929], "conf": 90.2, "heading": false, "id": null},
+  {"text": "اللصوص وكهوف الذئاب . ففي هذا الجيل الشبيه بالغيبوبة", "bbox": [119, 941, 1138, 1036], "conf": 88.8, "heading": false, "id": null},
+  {"text": "التي تتقدم اليقظة — في هذا الجيل القابض بكفيه على", "bbox": [122, 1050, 1141, 1142], "conf": 88.4, "heading": false, "id": null},
+  {"text": "تراب الاجيال الغابرة وبزور الاجيال الآتية - في هذا", "bbox": [120, 1156, 1133, 1236], "conf": 87.7, "heading": false, "id": null},
+  {"text": "الجيل الغريب بامياله وامانيه لا تخلو مدينة من امرأة ترمز", "bbox": [129, 1262, 1131, 1342], "conf": 91.2, "heading": false, "id": null},
+  {"text": "بوجودها عن ابنة المستقبل . وسلمى كرامه كانت في بيروت", "bbox": [122, 1361, 1136, 1453], "conf": 89.8, "heading": false, "id": null},
+  {"text": "رمز المرأة الشرقية العتيدة ، ولكنها كالكثيرين الذين", "bbox": [120, 1465, 1136, 1552], "conf": 90.7, "heading": false, "id": null},
+  {"text": "يعيشون قبل زمانهم قد ذهبت ضحية الزمن الحاضر ونظير", "bbox": [127, 1569, 1134, 1663], "conf": 88.6, "heading": false, "id": null},
+  {"text": "زهرة اختطفها تيار النهر قد سارت قهراً في موكب الحياة", "bbox": [117, 1670, 1136, 1767], "conf": 88.8, "heading": false, "id": null},
+  {"text": "نجو الشقاء", "bbox": [934, 1769, 1143, 1873], "conf": 91.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

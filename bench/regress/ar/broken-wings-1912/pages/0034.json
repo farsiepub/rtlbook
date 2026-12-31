@@ -1,0 +1,27 @@
+{
+ "number": 34,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٢٨ —", "bbox": [662, 399, 854, 470], "conf": 47.9, "heading": false, "id": null},
+  {"text": "فكيف اصفها لمن لا يعرفها ؟ هل يستطيع الجالس في ظل اجنحة", "bbox": [249, 479, 1270, 587], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الموت ان يستحضر تغريدة البلبل وهمس الوردة وتنهدة", "bbox": [254, 597, 1265, 684], "conf": 91.9, "heading": false, "id": null},
+  {"text": "الغدير ؟ أ يقدر الأسير المثقل بالقيود ان يلاحق هبوب", "bbox": [254, 691, 1270, 792], "conf": 88.7, "heading": false, "id": null},
+  {"text": "نسمات الفجر ؟ ولكن أليس السكوت اصعب من الكلام ؟", "bbox": [254, 796, 1267, 894], "conf": 86.7, "heading": false, "id": null},
+  {"text": "وهل يمنعني التهيب عن اظهار خيال من خيالات سلمى", "bbox": [255, 908, 1269, 999], "conf": 90.9, "heading": false, "id": null},
+  {"text": "بالالفاظ الواهية اذا كنت لا استطيع ان ارسم حقيقتها", "bbox": [247, 1003, 1267, 1108], "conf": 88.7, "heading": false, "id": null},
+  {"text": "بخطوط من الذهب ؟ ان الجائع السائر في الصحراء لا يأبى", "bbox": [252, 1115, 1267, 1203], "conf": 90.3, "heading": false, "id": null},
+  {"text": "أكل الخبز اليابس اذا كانت السماء لا تمطره المن والسلوى", "bbox": [247, 1208, 1272, 1315], "conf": 90.1, "heading": false, "id": null},
+  {"text": "كانت سلمى نحيلة الجسم تظهر بملابسها البيضاء", "bbox": [257, 1322, 1170, 1415], "conf": 90.3, "heading": false, "id": null},
+  {"text": "الحريرية كاشعة قمر دخلت من النافذة . وكانت حركاتها", "bbox": [252, 1432, 1267, 1512], "conf": 91.1, "heading": false, "id": null},
+  {"text": "بطيئة متوازنة اشبه شيء بمقاطيع الالحان الاصفهانية .", "bbox": [260, 1534, 1267, 1622], "conf": 90.3, "heading": false, "id": null},
+  {"text": "وصوتها منخفضاً حلواً تقطعه التنهدات فينسكب من بين", "bbox": [250, 1634, 1269, 1724], "conf": 89.3, "heading": false, "id": null},
+  {"text": "شفتيها القرمزتيين مثلما تتساقط قطرات الندى عن تيجان", "bbox": [247, 1746, 1267, 1827], "conf": 89.7, "heading": false, "id": null},
+  {"text": "الزهور بمرور تموجات الهواء . ووجهها — ومن يا ترى", "bbox": [242, 1848, 1269, 1936], "conf": 88.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

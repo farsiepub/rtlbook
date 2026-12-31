@@ -1,0 +1,27 @@
+{
+ "number": 87,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "6ـ ٨١ - را", "bbox": [476, 289, 1131, 433], "conf": 0.0, "heading": false, "id": null},
+  {"text": "٨م}", "bbox": [178, 369, 764, 558], "conf": 0.0, "heading": false, "id": null},
+  {"text": "امام عرش الموت صل", "bbox": [145, 453, 946, 684], "conf": 72.7, "heading": false, "id": null},
+  {"text": "عدار", "bbox": [34, 516, 192, 644], "conf": 0.0, "heading": false, "id": null},
+  {"text": "انما الزيجة في ايامنا هذه تجارةٌ مضحكة مبكية يتولى", "bbox": [211, 717, 1133, 809], "conf": 89.1, "heading": false, "id": null},
+  {"text": "امورها الفتيان وآباء الصبايا . الفتيان يربحون في اكثر", "bbox": [213, 821, 1232, 920], "conf": 88.2, "heading": false, "id": null},
+  {"text": "المواطن والآباء يخسرون دائمًاً اما الصبايا المنتقلات كالسلع", "bbox": [206, 922, 1234, 1033], "conf": 89.1, "heading": false, "id": null},
+  {"text": "من منزل الى آخر فتزول بهجتهنّ ونظير الامتعة العتيقة", "bbox": [201, 1035, 1231, 1130], "conf": 91.1, "heading": false, "id": null},
+  {"text": "يصير نصيبهنّ زوايا المنازل حيت الظلمة والفناء البطئ", "bbox": [282, 1137, 1229, 1238], "conf": 90.0, "heading": false, "id": null},
+  {"text": "ان المدنية الحاضرة قد انمت مدارك المرأة قليلاً ولكنها", "bbox": [204, 1241, 1136, 1335], "conf": 89.1, "heading": false, "id": null},
+  {"text": "اكثرت اوجاعها بتعميم مطامع الرجل . كانت المرأة بالأمس", "bbox": [206, 1342, 1236, 1446], "conf": 88.6, "heading": false, "id": null},
+  {"text": "خادمة سعيدة فصارت اليوم سيدةً تعسة. كانت بالامس عمياء", "bbox": [208, 1450, 1230, 1552], "conf": 88.6, "heading": false, "id": null},
+  {"text": "تسير في نور النهار فاصبحت مبصرة تسير في ظلمة الليل . كانت", "bbox": [208, 1564, 1227, 1651], "conf": 89.5, "heading": false, "id": null},
+  {"text": "جميلة بجهلها فاضلة ببساطتها قوية بضعفها فصارت قبيحة بتفننها", "bbox": [201, 1670, 1227, 1757], "conf": 88.5, "heading": false, "id": null},
+  {"text": "سطحية بمداركها بعيدة عن القلب بمعارفها ، فهل يجيء يومٌ", "bbox": [200, 1761, 1226, 1878], "conf": 90.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 81,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ٧٥ ـ", "bbox": [668, 333, 853, 391], "conf": 12.8, "heading": false, "id": null},
+  {"text": "السعادة تسّيرها راجلةً ثم تبعث الشقاء فارساً ليصطادها .", "bbox": [254, 413, 1272, 505], "conf": 87.1, "heading": false, "id": null},
+  {"text": "في حنجرتها تبث نغمة الفرح ثم تغلق شفتيها بالخزن وتربط", "bbox": [249, 521, 1272, 616], "conf": 88.6, "heading": false, "id": null},
+  {"text": "لسانها بالكابة . باصابعك الخفية تمنطق باللذة اوجاعها", "bbox": [249, 630, 1265, 710], "conf": 88.5, "heading": false, "id": null},
+  {"text": "وباصابعك الظاهرة ترسم هالات الاوجاع حول ملذاتها .", "bbox": [256, 736, 1270, 823], "conf": 90.5, "heading": false, "id": null},
+  {"text": "في مضجعها تخفي الراحة والسلامة وبجانب مضجعها تقيم", "bbox": [244, 837, 1275, 934], "conf": 90.8, "heading": false, "id": null},
+  {"text": "المخلوف والمتاعب . بارادتك تحيى اميالها ومن اميالها تتولد", "bbox": [252, 946, 1270, 1026], "conf": 84.4, "heading": false, "id": null},
+  {"text": "عيوبها وزلاتها. بمشيئتك تريها محاسن مخلوقاتك وبمشيئتك", "bbox": [249, 1047, 1268, 1139], "conf": 90.3, "heading": false, "id": null},
+  {"text": "تنقلب محبتها للحسن مجاعة مهلكة . بشريعتك تزوّج روحها", "bbox": [247, 1154, 1272, 1248], "conf": 87.8, "heading": false, "id": null},
+  {"text": "من جسد جميل وبقضائك تجعل جسدها بعلاً للضعف", "bbox": [252, 1265, 1272, 1344], "conf": 88.3, "heading": false, "id": null},
+  {"text": "والهوان .. انت تسقيها الحياة بكأس الموت والموت بكأس", "bbox": [256, 1354, 1273, 1458], "conf": 88.4, "heading": false, "id": null},
+  {"text": "الحياة . انت تطهرها بدموعها وبدموعها تذيبها . انت تملاً", "bbox": [259, 1472, 1275, 1552], "conf": 85.0, "heading": false, "id": null},
+  {"text": "جوفها من خبز الرجل ثم تملأ حفنة الرجل من حبات", "bbox": [251, 1571, 1275, 1666], "conf": 84.4, "heading": false, "id": null},
+  {"text": "صدرها .... انت انت يا رب قد فتحت عينيّ بالمحبة", "bbox": [249, 1680, 1277, 1767], "conf": 87.0, "heading": false, "id": null},
+  {"text": "وبالمحبة اعميتني . انت قبلتني بشفتيك وبيدك القوية", "bbox": [249, 1788, 1279, 1875], "conf": 88.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

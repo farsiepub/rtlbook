@@ -1,0 +1,16 @@
+{
+ "number": 152,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٤٦-", "bbox": [668, 408, 861, 478], "conf": 28.8, "heading": false, "id": null},
+  {"text": "ولما توارى حفار القبور وراء اشجار السرو خانني الصبر", "bbox": [246, 490, 1198, 589], "conf": 89.4, "heading": false, "id": null},
+  {"text": "والتجلد فارتميت على قبر سلمى ابكيها وارثيها", "bbox": [486, 594, 1273, 695], "conf": 88.3, "heading": false, "id": null},
+  {"text": "تمت", "bbox": [714, 813, 810, 891], "conf": 91.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

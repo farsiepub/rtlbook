@@ -1,0 +1,27 @@
+{
+ "number": 137,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٣١—", "bbox": [556, 326, 745, 393], "conf": 42.5, "heading": false, "id": null},
+  {"text": "ونظرت طويلاً الى جدرانه وزواياه كأنها تريد ان", "bbox": [151, 408, 1165, 505], "conf": 85.6, "heading": false, "id": null},
+  {"text": "تسكب نور عينيها على رسومه ورموزه ثم تقدمت قليلاً", "bbox": [149, 519, 1162, 613], "conf": 89.0, "heading": false, "id": null},
+  {"text": "وجثت خاشعة امام صورة يسوع المصلوب وقبلت قدميه", "bbox": [139, 625, 1164, 719], "conf": 91.0, "heading": false, "id": null},
+  {"text": "المكلومتين مرات متوالية ثم همست قائلة « هاقد اخترت", "bbox": [141, 731, 1160, 818], "conf": 88.0, "heading": false, "id": null},
+  {"text": "صليبك يا يسوع الناصري وتركت مسرات عشتروت", "bbox": [139, 830, 1160, 927], "conf": 87.3, "heading": false, "id": null},
+  {"text": "وافراحها ، قد كللت رأسي بالاشواك بدلاً من الغار ،", "bbox": [141, 931, 1165, 1033], "conf": 89.0, "heading": false, "id": null},
+  {"text": "واغتسلت بدمي ودموعي بدلاً من العطور والطيوب ،", "bbox": [144, 1047, 1162, 1134], "conf": 90.2, "heading": false, "id": null},
+  {"text": "وتجرعت الخلّ والعلقم بالكأس التي ُصنعت للخمر", "bbox": [148, 1146, 1165, 1243], "conf": 89.0, "heading": false, "id": null},
+  {"text": "والكوثر ، فاقبلني بين تابعيك الاقوياء بضعفهم وسيرني نحو", "bbox": [139, 1255, 1162, 1349], "conf": 89.5, "heading": false, "id": null},
+  {"text": "الجلجلة برفقة مختاريك المستكفين باوجاعهم المغبوطي", "bbox": [172, 1354, 1167, 1458], "conf": 90.2, "heading": false, "id": null},
+  {"text": "عَلَى كآبة قلوبهم »", "bbox": [816, 1452, 1168, 1569], "conf": 87.0, "heading": false, "id": null},
+  {"text": "ثم انتصبت والتفت نحوي قائلةً « سأعود الان", "bbox": [153, 1564, 1076, 1666], "conf": 87.8, "heading": false, "id": null},
+  {"text": "فرحة الى الكهف المظلم حيث تتراكض الاشباح المخيفة", "bbox": [144, 1673, 1164, 1769], "conf": 91.6, "heading": false, "id": null},
+  {"text": "فلا تشفق عليّ يا حبيبي ولا تحزن من اجلي لان النفس التي", "bbox": [139, 1781, 1169, 1883], "conf": 88.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,26 @@
+{
+ "number": 62,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "خشونته وطمعه وانحطاط اخلاقه ، ولكن اي مسيحي يقدر", "bbox": [195, 458, 1198, 553], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ان يقاوم اسقفاً في سوريا ويبقى محسوباً بين المؤمنين ؟ اي", "bbox": [185, 563, 1205, 655], "conf": 86.7, "heading": false, "id": null},
+  {"text": "رجل يخرج عن طاعة رئيس دينه في الشرق ويظل كريماً", "bbox": [185, 662, 1203, 767], "conf": 90.8, "heading": false, "id": null},
+  {"text": "بين الناس ؟ أ تعاند العين سهماً ولا تفقر او تناضل اليدُ", "bbox": [188, 770, 1205, 865], "conf": 85.7, "heading": false, "id": null},
+  {"text": "سيفاً ولا تقطع ؟ وهب ان ذلك الشيخ كان قادراً علَى", "bbox": [188, 874, 1200, 972], "conf": 89.8, "heading": false, "id": null},
+  {"text": "مخالفة المطران بولس والوقوف امام مطامعه فهل تكون سمعة", "bbox": [186, 981, 1202, 1069], "conf": 90.4, "heading": false, "id": null},
+  {"text": "ابنته في مأمن من الظنون والتاويل ، وهل يظل اسمها نقياً", "bbox": [188, 1084, 1205, 1171], "conf": 90.7, "heading": false, "id": null},
+  {"text": "من اوساخ الشفاه والالسنة ؟ أو ليست جميع العناقيد العالية", "bbox": [183, 1188, 1207, 1286], "conf": 89.6, "heading": false, "id": null},
+  {"text": "حامضة في شرع بنات آوي ؟", "bbox": [680, 1293, 1205, 1383], "conf": 90.8, "heading": false, "id": null},
+  {"text": "هكذا قبض القدر علَى سلمى وقادها عبدةً ذليلةً ي", "bbox": [188, 1393, 1111, 1488], "conf": 86.9, "heading": false, "id": null},
+  {"text": "موكب النساء الشرقيات التاعسات . وهكذا سقطت تلك", "bbox": [190, 1500, 1202, 1588], "conf": 90.6, "heading": false, "id": null},
+  {"text": "الروح النبيلة بالحبائل بينما كانت تسبح لاول مرة على", "bbox": [193, 1605, 1210, 1700], "conf": 88.1, "heading": false, "id": null},
+  {"text": "اجنحة الحب البيضاء ـفي فضاء تملأه اشعة القمر وتعطره", "bbox": [190, 1710, 1210, 1800], "conf": 87.2, "heading": false, "id": null},
+  {"text": "رائحة الازاهر", "bbox": [931, 1802, 1219, 1917], "conf": 86.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

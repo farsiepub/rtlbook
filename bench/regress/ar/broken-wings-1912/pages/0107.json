@@ -1,0 +1,27 @@
+{
+ "number": 107,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٠١—", "bbox": [625, 340, 812, 398], "conf": 29.9, "heading": false, "id": null},
+  {"text": "الحزن على جسدي لئلا تمتنع الاعشاب والازهار عن", "bbox": [213, 422, 1229, 516], "conf": 88.2, "heading": false, "id": null},
+  {"text": "امتصاص عناصره .. ولا تذرفي دموع اليأس علَى يديَّ", "bbox": [208, 524, 1229, 620], "conf": 89.6, "heading": false, "id": null},
+  {"text": "لانها تنبت شوكاً علَى قبري . ولا ترسمي بزفرات الاسى", "bbox": [201, 630, 1229, 729], "conf": 88.9, "heading": false, "id": null},
+  {"text": "سطراً علَى جبهتي لان نسيم السحر يمرُّ ويقرأه فلا يجمل", "bbox": [198, 724, 1232, 840], "conf": 88.5, "heading": false, "id": null},
+  {"text": "غبار عظامي الى المروج الخضراء ... قد احببتك بالحياة", "bbox": [201, 842, 1229, 936], "conf": 87.7, "heading": false, "id": null},
+  {"text": "يا ولدي وسوف احبك بالموت فتظل روحي قريبة منك", "bbox": [201, 949, 1229, 1043], "conf": 90.6, "heading": false, "id": null},
+  {"text": "لتحميك وترعاك »", "bbox": [874, 1050, 1230, 1142], "conf": 84.0, "heading": false, "id": null},
+  {"text": "والتفت الشيخ اليّ وقد انطبقت اجفانه قليلاً فلم اعد", "bbox": [201, 1156, 1126, 1250], "conf": 89.2, "heading": false, "id": null},
+  {"text": "ارى سوى خطين رماديين مكان عينيه ثم قال وسكينة", "bbox": [201, 1260, 1229, 1354], "conf": 91.6, "heading": false, "id": null},
+  {"text": "الفناء تسترق الفاظه « اما انت يا ابني فكن اخاً لسلمى مثلما", "bbox": [196, 1361, 1231, 1455], "conf": 85.4, "heading": false, "id": null},
+  {"text": "كان والدك لي .كن قريباً منها في ساعات الشدة وكن", "bbox": [211, 1465, 1215, 1564], "conf": 89.4, "heading": false, "id": null},
+  {"text": "صديقاً لها حتى النهاية : ولا تدعها تحزن لان الحزن علَى", "bbox": [201, 1571, 1222, 1673], "conf": 88.4, "heading": false, "id": null},
+  {"text": "الاموات غلطة من اغلاط الاجيال الغابرة . بل اتلُ علَى", "bbox": [199, 1680, 1229, 1779], "conf": 88.0, "heading": false, "id": null},
+  {"text": "مسمعيها احاديث الفرح وانشدها اغاني الحياة فتسلو", "bbox": [201, 1788, 1231, 1883], "conf": 90.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

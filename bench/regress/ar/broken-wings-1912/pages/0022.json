@@ -1,0 +1,27 @@
+{
+ "number": 22,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٦ —", "bbox": [648, 387, 825, 446], "conf": 31.7, "heading": false, "id": null},
+  {"text": "التي تنقذهم من مكر الناس وخبثهم .. ولفارس كرامه ابنة", "bbox": [223, 466, 1246, 562], "conf": 87.7, "heading": false, "id": null},
+  {"text": "وحيدة تسكن معه منزلاً فخماً في ضاحية المدينة وهي تشابهه", "bbox": [229, 567, 1244, 663], "conf": 90.0, "heading": false, "id": null},
+  {"text": "بالاخلاق وليس بين النساء من يماثلها رقة وجمالاً - وهي", "bbox": [225, 676, 1244, 764], "conf": 89.1, "heading": false, "id": null},
+  {"text": "ايضاً ستكون تاعسة لان ثروة والدها الطائلة توقفها الان", "bbox": [227, 774, 1242, 871], "conf": 90.2, "heading": false, "id": null},
+  {"text": "علَى شفير هاوية مظلمة مخيفة »", "bbox": [718, 880, 1244, 977], "conf": 88.1, "heading": false, "id": null},
+  {"text": "لفظ صديقي الكلمات الاخيرة وظهرت علَى محياه لوائح", "bbox": [225, 979, 1149, 1085], "conf": 87.6, "heading": false, "id": null},
+  {"text": "الغم والاسف ثم زاد قائلاً « فارس كرامه شيخ شريف", "bbox": [230, 1092, 1244, 1186], "conf": 90.1, "heading": false, "id": null},
+  {"text": "القلب كريم الصفات ولكنه ضعيف الارادة يقوده رياء", "bbox": [225, 1196, 1244, 1287], "conf": 89.5, "heading": false, "id": null},
+  {"text": "الناس كالاعمى وتوقفه مطامعهم كالاخرس . اما ابنته", "bbox": [222, 1299, 1244, 1393], "conf": 90.1, "heading": false, "id": null},
+  {"text": "فتخضع ممتثلة لارادته الواهنة علَى رغم كل ما في روحها", "bbox": [220, 1403, 1244, 1502], "conf": 89.4, "heading": false, "id": null},
+  {"text": "الكبيرة من القوى والمواهب . وهذا هو السر الكريه الكامن", "bbox": [223, 1504, 1244, 1600], "conf": 89.9, "heading": false, "id": null},
+  {"text": "وراء حياة الوالدوابنته . وقد فهم هذا السر رجلٌ يأتلف", "bbox": [225, 1605, 1244, 1709], "conf": 83.3, "heading": false, "id": null},
+  {"text": "في شخصه الطمع بالرياء والخبث بالدهاء . وهذا الرجل هو", "bbox": [225, 1721, 1246, 1815], "conf": 90.3, "heading": false, "id": null},
+  {"text": "مطران تسير قبائحه بظل الانجيل فتظهر للناس كالفضائل .", "bbox": [240, 1822, 1241, 1911], "conf": 89.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

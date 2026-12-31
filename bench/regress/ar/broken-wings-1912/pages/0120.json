@@ -1,0 +1,27 @@
+{
+ "number": 120,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١١٤—", "bbox": [549, 331, 748, 398], "conf": 18.8, "heading": false, "id": null},
+  {"text": "يدعوه الناس عيباً وعاراً وتتحرر من عبودية الشرائع", "bbox": [136, 405, 1163, 519], "conf": 90.2, "heading": false, "id": null},
+  {"text": "والنواميس التي سنتها التقاليد لعواطف القلب البشري", "bbox": [141, 524, 1160, 611], "conf": 88.1, "heading": false, "id": null},
+  {"text": "وتقف برأس مرفوع امام عروش الالهة", "bbox": [477, 625, 1157, 717], "conf": 89.4, "heading": false, "id": null},
+  {"text": "ان الجامعة البشرية قد استسلمت سبعين قرنا الى", "bbox": [146, 726, 1064, 813], "conf": 90.6, "heading": false, "id": null},
+  {"text": "الشرائع الفاسدة فلم تعد قادرةً على ادراك معاني النواميس", "bbox": [137, 835, 1162, 929], "conf": 89.5, "heading": false, "id": null},
+  {"text": "العلوية الأولية الخالدة . قد تعودت بصيرة الانسان النظر", "bbox": [153, 934, 1160, 1026], "conf": 90.3, "heading": false, "id": null},
+  {"text": "الى ضوء الشموع الضئيلة فلم تعد تستطيع ان تحدق بنور", "bbox": [143, 1040, 1162, 1139], "conf": 91.2, "heading": false, "id": null},
+  {"text": "الشمس. لقد توارثت الاجيال الامراض والعاهات النفسية", "bbox": [134, 1146, 1157, 1233], "conf": 88.9, "heading": false, "id": null},
+  {"text": "بعضها عن بعض حتى اصبحت عمومية بل صارت من", "bbox": [139, 1260, 1150, 1340], "conf": 88.9, "heading": false, "id": null},
+  {"text": "الصفات الملازمة للانسان فلم يعد الناس ينظرون اليها", "bbox": [134, 1356, 1155, 1448], "conf": 90.8, "heading": false, "id": null},
+  {"text": "كعاهات وامراض بل يعتبرونها كخلال طبيعية نبيلة انزلها", "bbox": [129, 1450, 1150, 1552], "conf": 88.1, "heading": false, "id": null},
+  {"text": "الله علَى آدم فاذا ما ظهر بينهم فرد خال منها ظنوه ناقصاً", "bbox": [131, 1554, 1160, 1663], "conf": 89.2, "heading": false, "id": null},
+  {"text": "محروماً من الكمالات الروحية .", "bbox": [620, 1665, 1153, 1760], "conf": 91.1, "heading": false, "id": null},
+  {"text": "اما الذين سيعيبون سلمى كرامه محاولين تلويث اسمها", "bbox": [134, 1774, 1057, 1861], "conf": 88.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 47,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٤١-", "bbox": [636, 380, 814, 441], "conf": 0.0, "heading": false, "id": null},
+  {"text": "الحب حيث الحياة والموت", "bbox": [760, 468, 1244, 550], "conf": 85.1, "heading": false, "id": null},
+  {"text": "خرجنا الى الحديقة وسرنا بين الاشجار شاعرين باصابع", "bbox": [215, 570, 1170, 670], "conf": 90.1, "heading": false, "id": null},
+  {"text": "النسيم الخفية تلامس وجهينا وقامات الازهار والاعشاب", "bbox": [220, 674, 1247, 770], "conf": 87.2, "heading": false, "id": null},
+  {"text": "اللدنة تتمايل بين اقدامنا ، حتى اذا ما بلغنا شجرة الياسمين", "bbox": [223, 784, 1247, 865], "conf": 87.7, "heading": false, "id": null},
+  {"text": "جلسنا صامتين علَى ذلك المقعد الخشبي نسمع تنفس الطبيعة", "bbox": [217, 879, 1250, 984], "conf": 89.8, "heading": false, "id": null},
+  {"text": "النائمة ونكشف بحلاوة التنهد خفايا صدرينا امام عيون", "bbox": [234, 984, 1253, 1087], "conf": 90.9, "heading": false, "id": null},
+  {"text": "السماء الناظرة الينا من وراء ازرقاق السماء", "bbox": [500, 1098, 1247, 1181], "conf": 87.1, "heading": false, "id": null},
+  {"text": "وطلع القمر اذ ذاك من وراء صنين وغمر بنوره تلك", "bbox": [223, 1201, 1145, 1296], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الروابي والشواطئ فظهرت القرى علَى اكتاف الاودية", "bbox": [225, 1305, 1249, 1393], "conf": 90.3, "heading": false, "id": null},
+  {"text": "كأنها قد انبثقت من اللاشيء . وبان لبنان جميعه من تحت", "bbox": [227, 1405, 1240, 1503], "conf": 86.1, "heading": false, "id": null},
+  {"text": "تلك الاشعة الفضية كأنه فتى متكىءٌ علَى ساعده تحت", "bbox": [230, 1512, 1247, 1605], "conf": 84.4, "heading": false, "id": null},
+  {"text": "نقاب لطيف يخفي اعضاءه ولا يخفيها", "bbox": [586, 1624, 1249, 1712], "conf": 88.9, "heading": false, "id": null},
+  {"text": "لبنان عند شعراء الغرب مكان خيالي قد اضمحلت", "bbox": [233, 1729, 1148, 1810], "conf": 91.0, "heading": false, "id": null},
+  {"text": "حقيقته بذهاب داود وسليمان والانبياء مثلما انحجبت جنة", "bbox": [228, 1834, 1247, 1914], "conf": 90.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

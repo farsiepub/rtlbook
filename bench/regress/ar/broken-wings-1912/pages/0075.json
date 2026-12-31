@@ -1,0 +1,27 @@
+{
+ "number": 75,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٦٩ —", "bbox": [651, 353, 839, 414], "conf": 29.6, "heading": false, "id": null},
+  {"text": "اريدك ان تذكرني مثلما يذكر المسافر حوض ماء هادئ", "bbox": [238, 436, 1254, 524], "conf": 91.1, "heading": false, "id": null},
+  {"text": "رأى فيه خيال وجهه قبل ان يشرب من مائه . واريدك", "bbox": [233, 541, 1252, 628], "conf": 90.6, "heading": false, "id": null},
+  {"text": "ان تذكرني مثلما تذكر الأمُّ جنيناً مات في احشائها قبل ان", "bbox": [232, 645, 1259, 738], "conf": 87.2, "heading": false, "id": null},
+  {"text": "يرى النور . واريدك ان تفتكر بي مثلما يفكر الملك", "bbox": [237, 747, 1257, 843], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الرؤوف بسجين مات قبل ان يبلغه عفوه . اريدك ان تكون", "bbox": [238, 855, 1262, 943], "conf": 84.8, "heading": false, "id": null},
+  {"text": "لي اخاً وصديقاً ورفيقاً واريدك ان تزور والدي في وحدته", "bbox": [228, 957, 1259, 1052], "conf": 90.2, "heading": false, "id": null},
+  {"text": "وتعزيه في انفراده لانني عما قريب ساتركه واصير غريبة", "bbox": [240, 1067, 1262, 1162], "conf": 90.5, "heading": false, "id": null},
+  {"text": "عنه »", "bbox": [1133, 1179, 1264, 1249], "conf": 88.8, "heading": false, "id": null},
+  {"text": "فاجبتها « سأفعل كل ذلك يا سلمى . سوف اجعل", "bbox": [235, 1274, 1158, 1366], "conf": 88.8, "heading": false, "id": null},
+  {"text": "روحي غلافاً لروحك وقلبي بيتاً لجمالك وصدري قبراً", "bbox": [228, 1378, 1259, 1473], "conf": 87.7, "heading": false, "id": null},
+  {"text": "لاحزانك . سوف احبك يا سلمى محبة الحقول للربيع", "bbox": [232, 1483, 1260, 1588], "conf": 85.3, "heading": false, "id": null},
+  {"text": "وسوف احيى بك حياة الازاهر بحرارة الشمس . سوف", "bbox": [233, 1595, 1257, 1683], "conf": 89.7, "heading": false, "id": null},
+  {"text": "اترنم باسمك مثلما يترنم الوادي بصد رنين الاجراس", "bbox": [237, 1700, 1264, 1790], "conf": 90.6, "heading": false, "id": null},
+  {"text": "المتمايلة فوق كنائس القرى ، سوف اصغي لا حاديث نفسك مثلما", "bbox": [230, 1797, 1265, 1895], "conf": 88.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

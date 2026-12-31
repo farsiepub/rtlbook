@@ -1,0 +1,27 @@
+{
+ "number": 82,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ٧٦ —", "bbox": [529, 381, 702, 442], "conf": 22.1, "heading": false, "id": null},
+  {"text": "صفعتني . انت زرعت في قلبي وردة بيضاء وحول هذه", "bbox": [108, 473, 1119, 553], "conf": 90.5, "heading": false, "id": null},
+  {"text": "الوردة انبت الاشواك والحسك . انت اوثقت حاضري بروح", "bbox": [102, 564, 1127, 669], "conf": 84.0, "heading": false, "id": null},
+  {"text": "فتى احبه وبجسد رجل لا اعرفه قيدت ايامي ، فساعدني", "bbox": [105, 673, 1126, 763], "conf": 91.1, "heading": false, "id": null},
+  {"text": "لاكون قويةً في هذا الصراع المميت واسعفني لابقى امينة", "bbox": [100, 770, 1122, 876], "conf": 86.9, "heading": false, "id": null},
+  {"text": "وطاهرة حتى الموت ... لتكن مشيئتك يا رب . ليكن", "bbox": [110, 879, 1124, 973], "conf": 88.7, "heading": false, "id": null},
+  {"text": "اسمك مباركاً الى النهاية »", "bbox": [654, 985, 1124, 1067], "conf": 88.5, "heading": false, "id": null},
+  {"text": "وسكتت سلمى وظلت ملامحها تتكلم ثم احنت رأسها", "bbox": [103, 1081, 1028, 1178], "conf": 90.6, "heading": false, "id": null},
+  {"text": "وارخت ذراعيها وانخفض هيكلها كأن القوى الحيوية قد", "bbox": [98, 1195, 1124, 1282], "conf": 88.7, "heading": false, "id": null},
+  {"text": "تركتها فبانت لناظري كغصن قصفته العاصفة والقته الى", "bbox": [98, 1296, 1119, 1385], "conf": 91.4, "heading": false, "id": null},
+  {"text": "الحضيض ليجف ويندثر تحت اقدام الدهر . فأخذت يدها", "bbox": [93, 1397, 1121, 1492], "conf": 87.8, "heading": false, "id": null},
+  {"text": "المثلجة بيدي الملتهبة وقبلتُ اصابعها باجفاني وشفتيّ ولما", "bbox": [93, 1506, 1119, 1595], "conf": 90.1, "heading": false, "id": null},
+  {"text": "حاولت تعزيتها بالكلام وجدتني احرى منها بالتعزية", "bbox": [96, 1615, 1114, 1702], "conf": 88.6, "heading": false, "id": null},
+  {"text": "والشفقة فبقيت صامتاً حائراً متأملاً شاعراً بتلاعب الدقائق", "bbox": [96, 1711, 1117, 1803], "conf": 88.9, "heading": false, "id": null},
+  {"text": "بعواطفي مصغياً لأنة قلبي في داخلي خائفا من نفسي على نفسي", "bbox": [91, 1815, 1117, 1921], "conf": 87.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

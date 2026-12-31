@@ -1,0 +1,27 @@
+{
+ "number": 124,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١١٨—", "bbox": [580, 302, 771, 367], "conf": 24.5, "heading": false, "id": null},
+  {"text": "اوزانها وتعيد الى النفس ذكرى امجاد الملوك والشعراء", "bbox": [172, 386, 1184, 476], "conf": 90.6, "heading": false, "id": null},
+  {"text": "والفرسان الذين ودعوا غرناطة وقرطبه واشبيلة تاركين في", "bbox": [168, 492, 1181, 579], "conf": 91.4, "heading": false, "id": null},
+  {"text": "قصورها ومعاهدها وحدائقها كل ما في ارواحهم من", "bbox": [174, 596, 1186, 693], "conf": 89.7, "heading": false, "id": null},
+  {"text": "الآمال والاميال ثم تواروا وراء حجب الدهور والدمع في", "bbox": [162, 690, 1187, 802], "conf": 87.7, "heading": false, "id": null},
+  {"text": "اجفانهم والحسرة في اكبادهم .", "bbox": [668, 806, 1181, 895], "conf": 91.1, "heading": false, "id": null},
+  {"text": "وبعد ساعة التفت فاذا بسلمى تميس بقدها النحيل بين", "bbox": [161, 905, 1088, 999], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الاشجار المحتبكة وتقترب نحوي مستندةً عَلَى مظلتها كأنها", "bbox": [163, 1004, 1186, 1101], "conf": 87.5, "heading": false, "id": null},
+  {"text": "تحمل كل ما في العالم من الهموم والمتاعب . ولما بلغت باب", "bbox": [168, 1122, 1179, 1202], "conf": 89.1, "heading": false, "id": null},
+  {"text": "الهيكل وجلست بقربي نظرتُ الى عينيها الكبيرتين فرأيت", "bbox": [168, 1221, 1184, 1311], "conf": 89.8, "heading": false, "id": null},
+  {"text": "فيهما معاني واسراراً جديدة غريبة توحي التحذر والانتباه", "bbox": [163, 1325, 1184, 1417], "conf": 90.6, "heading": false, "id": null},
+  {"text": "وتثير حب الاستطلاع والاستقصاء .", "bbox": [532, 1431, 1186, 1523], "conf": 88.5, "heading": false, "id": null},
+  {"text": "وشعرت سلمى بما يجول في خاطري فلم تشأ ان", "bbox": [163, 1530, 1090, 1629], "conf": 88.7, "heading": false, "id": null},
+  {"text": "يطول الصراع بين ظنوني وهواجسي فوضعت يدها علَى", "bbox": [161, 1641, 1184, 1735], "conf": 88.2, "heading": false, "id": null},
+  {"text": "شعري وقالت « اقترب مني ، اقترب مني يا حبيبي ، اقترب", "bbox": [163, 1747, 1191, 1842], "conf": 90.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

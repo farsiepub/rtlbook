@@ -1,0 +1,27 @@
+{
+ "number": 31,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٢٥ —", "bbox": [706, 321, 883, 382], "conf": 87.8, "heading": false, "id": null},
+  {"text": "وتلك الرقة التي فتحت عينيّ لتريني افراح الحب واحزانه ؟", "bbox": [283, 409, 1309, 498], "conf": 90.3, "heading": false, "id": null},
+  {"text": "لا ادري ولكنني اعلم بانني شعرت بعاطفة لم اشعر بها قبل", "bbox": [281, 510, 1309, 607], "conf": 90.0, "heading": false, "id": null},
+  {"text": "تلك الساعة . عاطفة جديدة تمايلت حول قلبي بهدوء", "bbox": [285, 616, 1307, 713], "conf": 88.0, "heading": false, "id": null},
+  {"text": "يشابه رفرفة الروح على وجه الغمر قبل ان تبتدئ الدهور .", "bbox": [295, 725, 1311, 814], "conf": 87.2, "heading": false, "id": null},
+  {"text": "ومن تلك العاطفة قد تولدت سعادتي وتعاستي مثلما ظهرت", "bbox": [290, 828, 1316, 917], "conf": 90.6, "heading": false, "id": null},
+  {"text": "وتناسخت الكائنات بارادة ذلك الروح", "bbox": [624, 929, 1316, 1031], "conf": 91.3, "heading": false, "id": null},
+  {"text": "هكذا انقضت تلك الساعة التي جمعتني بسلمى للمرة", "bbox": [290, 1028, 1215, 1132], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الأولى وهكذا شاءت السماء وعنقتني علَى حين غفلة من", "bbox": [290, 1131, 1319, 1238], "conf": 87.4, "heading": false, "id": null},
+  {"text": "عبودية الحيرة والحداثة لتسيرني حرًّاً ي موكب المحبة", "bbox": [293, 1243, 1314, 1336], "conf": 86.4, "heading": false, "id": null},
+  {"text": "فالمحبة هي الحرية الوحيدة في هذا العالم لانها ترفع النفس", "bbox": [295, 1351, 1314, 1448], "conf": 88.8, "heading": false, "id": null},
+  {"text": "الى مقام سام لا تبلغه شرائع البشر وتقاليدهم ولا تسود", "bbox": [293, 1462, 1321, 1551], "conf": 90.2, "heading": false, "id": null},
+  {"text": "عليه نواميس الطبيعة واحكامها", "bbox": [772, 1566, 1316, 1647], "conf": 91.3, "heading": false, "id": null},
+  {"text": "ولما وقفت للانصراف اقترب مني فارس كرامه وقال", "bbox": [300, 1667, 1215, 1756], "conf": 88.8, "heading": false, "id": null},
+  {"text": "بصوت تعانقه رنة الاخلاص « الآن وقد عرفت الطريق", "bbox": [298, 1775, 1316, 1864], "conf": 90.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

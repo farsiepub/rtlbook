@@ -1,0 +1,26 @@
+{
+ "number": 136,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٣٠—", "bbox": [541, 328, 719, 386], "conf": 84.0, "heading": false, "id": null},
+  {"text": "لتجعله اشد لمعاناً »", "bbox": [825, 395, 1144, 493], "conf": 86.1, "heading": false, "id": null},
+  {"text": "ولم تترك لي سلمى مجالاً للكلام والاحتجاج بل نظرت", "bbox": [124, 509, 1042, 608], "conf": 90.1, "heading": false, "id": null},
+  {"text": "اليّ وقد ابرقت عيناها فاحاطت اشعتهما بوجداني واتشحت", "bbox": [125, 620, 1140, 707], "conf": 90.9, "heading": false, "id": null},
+  {"text": "ملامج وجهها بنقاب من الهيبة والجلال فبانت كمليكة", "bbox": [124, 714, 1139, 821], "conf": 89.7, "heading": false, "id": null},
+  {"text": "توحي الصمت والتخشع ، ثم ارتمت علَى صدري بانعطاف", "bbox": [124, 825, 1143, 924], "conf": 90.4, "heading": false, "id": null},
+  {"text": "كليّ ما عهدته فيها قبل تلك الساعة وطوَّقت عنقي بزندها", "bbox": [120, 936, 1126, 1023], "conf": 85.2, "heading": false, "id": null},
+  {"text": "الاملس وقبلت شفتيّ قبلة طويلة عميقة محرقة ايقظت", "bbox": [122, 1038, 1140, 1125], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الحياة في جسدي واثارت الاسرار الخفية في نفسي وجعلت", "bbox": [122, 1141, 1141, 1233], "conf": 90.0, "heading": false, "id": null},
+  {"text": "الذات الوضعية التي ادعوها ( انا ) ان تتمرد علَى العالم بأسره", "bbox": [125, 1245, 1143, 1340], "conf": 87.6, "heading": false, "id": null},
+  {"text": "لتخضع صامتة امام الناموس العلوي الذي اتخذ صدر سلمى", "bbox": [120, 1352, 1138, 1446], "conf": 87.3, "heading": false, "id": null},
+  {"text": "هيكلاً ونفسها مذبحاً.", "bbox": [735, 1450, 1138, 1545], "conf": 89.2, "heading": false, "id": null},
+  {"text": "ولما غربت الشمس وامحت اشعتها الاخيرة عن تلك", "bbox": [127, 1668, 1037, 1747], "conf": 89.4, "heading": false, "id": null},
+  {"text": "الحدائق والبساتين انتفضت سلمى ووقفت في وسط الهيكل", "bbox": [125, 1772, 1143, 1858], "conf": 88.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

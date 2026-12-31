@@ -1,0 +1,27 @@
+{
+ "number": 23,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "-١٧ـ", "bbox": [641, 365, 1140, 439], "conf": 33.1, "heading": false, "id": null},
+  {"text": "هو رئيس دين في بلاد الاديان والمذاهب تخافه الارواح", "bbox": [210, 446, 1237, 550], "conf": 89.8, "heading": false, "id": null},
+  {"text": "والاجساد وتخرّ لديه ساجدةً مثلما تنحني رقاب الانعام امام", "bbox": [215, 555, 1236, 644], "conf": 90.0, "heading": false, "id": null},
+  {"text": "الجزار . ولهذا المطران ابن اخ تتصارع في نفسه عناصر", "bbox": [220, 658, 1241, 754], "conf": 85.3, "heading": false, "id": null},
+  {"text": "المفاسد والمكاره مثلما تتقلب العقارب والافاعي علَى جوانب", "bbox": [220, 764, 1241, 856], "conf": 88.8, "heading": false, "id": null},
+  {"text": "الكهوف والمستنقعات وليس بعيداً اليوم الذي ينتصب فيه", "bbox": [213, 868, 1241, 962], "conf": 90.3, "heading": false, "id": null},
+  {"text": "المطران بملابسه الحبرية جاعلا ابن اخيه عن يمينه وابنة", "bbox": [215, 979, 1236, 1060], "conf": 88.5, "heading": false, "id": null},
+  {"text": "فارس كرامه عن شماله رافعاً بيده الاثيمة اكليل الزواج", "bbox": [210, 1072, 1242, 1179], "conf": 89.5, "heading": false, "id": null},
+  {"text": "فوق رأسيهما مقيداً بسلاسل التكهين والتعزيم جسداً طاهراً", "bbox": [210, 1179, 1241, 1275], "conf": 89.4, "heading": false, "id": null},
+  {"text": "بجيفة منتنة جامعاً في قبضة الشريعة الفاسدة روحاً سماوية", "bbox": [213, 1287, 1236, 1376], "conf": 91.0, "heading": false, "id": null},
+  {"text": "بذات ترابية واضعاً قلب النهار في صدر الليل .. هذا كل", "bbox": [215, 1393, 1236, 1482], "conf": 88.9, "heading": false, "id": null},
+  {"text": "ما استطيع ان اقوله لك الان عن فارس كرامه وابنته فلا", "bbox": [215, 1497, 1234, 1590], "conf": 88.7, "heading": false, "id": null},
+  {"text": "تسلني اكثر من ذلك لان ذكر المصيبة يدنيها مثلما يقرب", "bbox": [213, 1600, 1239, 1701], "conf": 91.3, "heading": false, "id": null},
+  {"text": "الموتَ الخوفُ من الموت »", "bbox": [757, 1711, 1241, 1795], "conf": 84.2, "heading": false, "id": null},
+  {"text": "وحوّل صديقي وجهه ونظر من النافذة الى الفضاء", "bbox": [213, 1812, 1142, 1916], "conf": 88.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

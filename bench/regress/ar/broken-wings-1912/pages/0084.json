@@ -1,0 +1,27 @@
+{
+ "number": 84,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٧٨ —", "bbox": [510, 391, 688, 451], "conf": 78.1, "heading": false, "id": null},
+  {"text": "كعروس جميلة يلاعب النسيم اثوابها تظهر في المساء كعمود", "bbox": [95, 463, 1105, 572], "conf": 87.6, "heading": false, "id": null},
+  {"text": "دخان يتصاعد نحو اللاشيء . والصخر الكبير الذي يجلس", "bbox": [98, 574, 1107, 671], "conf": 89.8, "heading": false, "id": null},
+  {"text": "عند الظهيرة كجبار قوي يهزأ بعاديات الزمن يبدو في الليل", "bbox": [98, 678, 1107, 775], "conf": 89.0, "heading": false, "id": null},
+  {"text": "كفقير بائس يفترش الثرى وبلتحف الفضاء . والساقية التي", "bbox": [98, 789, 1100, 876], "conf": 89.7, "heading": false, "id": null},
+  {"text": "نراها عند الصباح متلمعةً كذوب اللجين ونسمعها مترنمة", "bbox": [103, 893, 1109, 980], "conf": 89.6, "heading": false, "id": null},
+  {"text": "باغنية الخلود نخالها في المساء مجرى دموع يتفجر من بين", "bbox": [95, 997, 1112, 1091], "conf": 91.9, "heading": false, "id": null},
+  {"text": "اضلع الوادي ونسمعها تندب وتنوح كالثكلى . ولبنان الذي", "bbox": [96, 1098, 1114, 1195], "conf": 90.5, "heading": false, "id": null},
+  {"text": "ظهر منذ اسبوع بكل مظاهر الجلال والرونق عندما كان", "bbox": [98, 1202, 1112, 1296], "conf": 91.6, "heading": false, "id": null},
+  {"text": "القمر بدراً والنفس راضيةً قد بان في تلك الليلة كئيباً", "bbox": [93, 1303, 1116, 1397], "conf": 90.1, "heading": false, "id": null},
+  {"text": "منهوكاً مستوحشاً امام قمر ضئيلناقص هائم ٍ في عرض", "bbox": [95, 1409, 1112, 1511], "conf": 80.0, "heading": false, "id": null},
+  {"text": "السماء وقلب خافق معتل في داخل الصدر", "bbox": [364, 1515, 1117, 1610], "conf": 88.9, "heading": false, "id": null},
+  {"text": "وقفنا للوداع وقد وقف بيننا الحب واليأس شبحين", "bbox": [96, 1617, 1018, 1714], "conf": 88.7, "heading": false, "id": null},
+  {"text": "هائلين هذا باسط جناحيه فوق رأسينا وذاك قابض", "bbox": [100, 1718, 1114, 1817], "conf": 87.4, "heading": false, "id": null},
+  {"text": "باظافره علَى عنقينا. هذا يبكي مرتاعاً وذاك يضحك ساخراً.", "bbox": [100, 1822, 1114, 1928], "conf": 88.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

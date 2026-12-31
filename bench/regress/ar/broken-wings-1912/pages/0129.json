@@ -1,0 +1,27 @@
+{
+ "number": 129,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٢٣ —", "bbox": [589, 304, 776, 372], "conf": 25.5, "heading": false, "id": null},
+  {"text": "فلم يبق غير الاستسلام الى مشيئة عبيد الموت ؟ »", "bbox": [302, 393, 1191, 493], "conf": 88.7, "heading": false, "id": null},
+  {"text": "فاجابت بلهجة يساورها القنوط والحسرة « لم يبق", "bbox": [174, 495, 1095, 596], "conf": 88.7, "heading": false, "id": null},
+  {"text": "امامنا غير الوداع والتفرق »", "bbox": [708, 603, 1194, 698], "conf": 88.6, "heading": false, "id": null},
+  {"text": "فاخذت يدها وقد تمردت روحي في داخلي وتبدد", "bbox": [167, 707, 1095, 802], "conf": 91.5, "heading": false, "id": null},
+  {"text": "الدخان عن شعلة فتوتي فقلت متهيجاً « قد استسلمنا", "bbox": [168, 816, 1191, 895], "conf": 87.5, "heading": false, "id": null},
+  {"text": "طويلاً الى اهواء الناس يا سلمى .. منذ تلك الساعة التي", "bbox": [167, 917, 1191, 1009], "conf": 89.1, "heading": false, "id": null},
+  {"text": "جمعتنا حتى الان ونحن ننقاد الى العميان ونركع امام", "bbox": [163, 1023, 1193, 1117], "conf": 90.3, "heading": false, "id": null},
+  {"text": "اصنامهم . مذ عرفتك ونحن في يد المطران بولس غالب", "bbox": [168, 1132, 1188, 1219], "conf": 89.4, "heading": false, "id": null},
+  {"text": "مثل كرتين يلعب بنا كيفما اراد ويقذفنا حيثما شاء ، فهل", "bbox": [168, 1233, 1188, 1320], "conf": 90.3, "heading": false, "id": null},
+  {"text": "نبقى خاضعين لديه محدقين بظلمة نفسه حتى يلوكنا القبر", "bbox": [163, 1335, 1189, 1429], "conf": 90.3, "heading": false, "id": null},
+  {"text": "وتبتلعنا الارض ؟ هل وهبنا الله نسمة الحياة لنضعها تحت", "bbox": [167, 1441, 1191, 1533], "conf": 89.9, "heading": false, "id": null},
+  {"text": "اقدام الموت ، واعطانا الحرية لنجعلها ظلا للاستعباد ؟ ان", "bbox": [170, 1552, 1193, 1634], "conf": 89.3, "heading": false, "id": null},
+  {"text": "من يخمد نار نفسه بيده يكون كافراً بالسماء التي اوقدتها .", "bbox": [177, 1653, 1193, 1743], "conf": 87.5, "heading": false, "id": null},
+  {"text": "ومن يصبر على الضيم ولا بتمرد علَى الظلم يكون حليف", "bbox": [170, 1762, 1203, 1856], "conf": 86.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 131,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٢٥ —", "bbox": [621, 391, 817, 456], "conf": 29.6, "heading": false, "id": null},
+  {"text": "جديدة مكتنفة بالطهر والتفاهم ، فلا تلوثنا الثعابين بانفاسها", "bbox": [204, 478, 1227, 565], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ولا تدوسنا الضواري باقدامها . لا تتزددي يا سلمى فهذه", "bbox": [211, 586, 1227, 671], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الدقائق اثمن من تيجان الملوك واسمى من سرائر الملائكة .", "bbox": [215, 683, 1227, 775], "conf": 88.8, "heading": false, "id": null},
+  {"text": "قومي نتبع عمود النور فيقودنا من هذه الصحراء القاحلة الى", "bbox": [205, 789, 1232, 893], "conf": 90.5, "heading": false, "id": null},
+  {"text": "حقول تنبت الازاهر والرياحين»", "bbox": [621, 903, 1222, 982], "conf": 90.4, "heading": false, "id": null},
+  {"text": "فهزّت رأسها وقد شخصت عيناها بشيء غير منظور", "bbox": [215, 999, 1131, 1096], "conf": 90.6, "heading": false, "id": null},
+  {"text": "في فضاء ذلك الهيكل ، وسالت على شفتيها ابتسامة محزنة", "bbox": [206, 1108, 1229, 1195], "conf": 90.0, "heading": false, "id": null},
+  {"text": "تعلن ما في داخل نفسها من الشدة والألم ، ثم قالت بهدو", "bbox": [211, 1212, 1224, 1306], "conf": 89.5, "heading": false, "id": null},
+  {"text": "« لا لا يا حبيبي ، ان السماء قد وضعت ـفي يدي كأساً", "bbox": [198, 1303, 1227, 1412], "conf": 82.6, "heading": false, "id": null},
+  {"text": "مفعمةً بالخلّ والعلقم وقد تجرعتها صرفاً ولم يبق فيها غير", "bbox": [210, 1412, 1225, 1518], "conf": 88.2, "heading": false, "id": null},
+  {"text": "قطرات قليلة سوف اشربها متجلدةً لأرى ما في قعر", "bbox": [211, 1523, 1227, 1617], "conf": 90.5, "heading": false, "id": null},
+  {"text": "الكأس من الاسرار والخفايا . اما تلك الحياة الجديدة", "bbox": [204, 1624, 1227, 1718], "conf": 88.3, "heading": false, "id": null},
+  {"text": "العلوية المكتنفة بالمحبة والراحة والطمأنينة فانا لا استحقها ولا", "bbox": [203, 1733, 1225, 1825], "conf": 90.2, "heading": false, "id": null},
+  {"text": "اقوى علَى احتمال افراحها وملذاتها ، لان الطائر المكسور", "bbox": [213, 1839, 1227, 1938], "conf": 89.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

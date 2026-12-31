@@ -1,0 +1,27 @@
+{
+ "number": 83,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٧٧ —", "bbox": [654, 343, 839, 403], "conf": 3.6, "heading": false, "id": null},
+  {"text": "ولم ينبس احدنا ببنت شفة في ما بقي من تلك الليلة", "bbox": [225, 427, 1153, 521], "conf": 89.1, "heading": false, "id": null},
+  {"text": "لان اللوعة اذا عظمت تصير خرساء فبقينا ساكتين جامدين", "bbox": [228, 531, 1253, 618], "conf": 88.7, "heading": false, "id": null},
+  {"text": "كعمودي رخام قبرهما الزلزال في التراب . ولم يعد احدنا", "bbox": [223, 632, 1244, 729], "conf": 88.9, "heading": false, "id": null},
+  {"text": "يريد ان يسمع الآخر متكلماً لان خيوط قلبينا قد وهت", "bbox": [225, 736, 1251, 838], "conf": 88.5, "heading": false, "id": null},
+  {"text": "حتى صار التنهد دون الكلام يقطعها", "bbox": [621, 852, 1248, 939], "conf": 90.4, "heading": false, "id": null},
+  {"text": "انتصف الليل ونمت رهبة السكوت وطلع القمر ناقصاً", "bbox": [225, 946, 1160, 1048], "conf": 89.3, "heading": false, "id": null},
+  {"text": "من وراء صنين وبان بين النجوم كوجه ميت شاحب غارق", "bbox": [230, 1060, 1251, 1146], "conf": 89.2, "heading": false, "id": null},
+  {"text": "في المساند السوداء بين شموع ضئيلة تحيط بنعشه . وظهر", "bbox": [237, 1166, 1251, 1253], "conf": 90.0, "heading": false, "id": null},
+  {"text": "لبنان كشيخ لوت ظهره الاعوام واناخت هيكله الاحزان", "bbox": [225, 1265, 1248, 1359], "conf": 87.6, "heading": false, "id": null},
+  {"text": "وهجر اجفانه الرقاد فبات يساهر الدجى ويترقب الفجر", "bbox": [239, 1373, 1251, 1463], "conf": 91.2, "heading": false, "id": null},
+  {"text": "كملك مخلوع جالس علَى رماد عرشه بين خرائب قصره .", "bbox": [230, 1475, 1231, 1569], "conf": 88.9, "heading": false, "id": null},
+  {"text": "ان الجبال والاشجار والانهار تتبدل هيئاتها ومظاهرها", "bbox": [225, 1581, 1248, 1670], "conf": 89.2, "heading": false, "id": null},
+  {"text": "بتقلب الحالات والازمنة مثلما تتغير ملامح وجه الانسان", "bbox": [230, 1689, 1251, 1779], "conf": 89.3, "heading": false, "id": null},
+  {"text": "بتغيير افكاره وعواطفه . فشجرة الحور التي تتعالى في النهار", "bbox": [237, 1796, 1248, 1883], "conf": 87.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

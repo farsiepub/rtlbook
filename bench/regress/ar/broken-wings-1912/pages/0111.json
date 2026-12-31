@@ -1,0 +1,22 @@
+{
+ "number": 111,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [[439, 1611, 953, 1623]],
+ "lines": [
+  {"text": "ـ ١٠٥ـ", "bbox": [630, 343, 812, 401], "conf": 19.8, "heading": false, "id": null},
+  {"text": "سوى اشباحها السوداء ولا اسمع من انغام الامم غير الندب", "bbox": [211, 425, 1234, 521], "conf": 90.4, "heading": false, "id": null},
+  {"text": "والنواح ، فسفر ايوب كان عندي اجمل من مزامير داود", "bbox": [208, 533, 1229, 620], "conf": 89.8, "heading": false, "id": null},
+  {"text": "ومراثي ارميا كانت احبّ لديّ من نشيد سليمان ونكبة", "bbox": [211, 640, 1224, 719], "conf": 89.8, "heading": false, "id": null},
+  {"text": "البرامكة اشد وقعاً في نفسي من عظمة العباسيين وقصيدة", "bbox": [203, 731, 1232, 835], "conf": 88.5, "heading": false, "id": null},
+  {"text": "ابن زريق اكثر تأثيرا من رباعيات الخيامي ورواية هملت", "bbox": [206, 837, 1232, 939], "conf": 88.7, "heading": false, "id": null},
+  {"text": "اقرب الى قلبي من كل ما كتبه الافرنج.", "bbox": [498, 943, 1237, 1053], "conf": 90.6, "heading": false, "id": null},
+  {"text": "كذا يضعف القنوط بصيرتنا فلا نرى غير اشباحنا", "bbox": [199, 1055, 1133, 1144], "conf": 89.0, "heading": false, "id": null},
+  {"text": "الرهيبة وهكذا يصمّ اليأس آذاننا فلا نسمع غير طرقات", "bbox": [199, 1154, 1234, 1257], "conf": 88.4, "heading": false, "id": null},
+  {"text": "قلوبنا المضطربة . .", "bbox": [889, 1267, 1231, 1349], "conf": 84.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,26 @@
+{
+ "number": 56,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "الاشجار والحيرة تتلاعب بعواطفي مثلما تتلاعب العواصف", "bbox": [192, 450, 1210, 546], "conf": 91.3, "heading": false, "id": null},
+  {"text": "باوراق الخريف . ثم اتبعتهما الى القاعة - وكيلا اظهر", "bbox": [200, 558, 1202, 645], "conf": 89.2, "heading": false, "id": null},
+  {"text": "بمظهر طفيلي يميل الى استطلاع الخصوصيات اخذت يد", "bbox": [190, 665, 1202, 753], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الشيخ مودعاً ونظرت الى سلمى نظرة غريق تلف نحو", "bbox": [200, 770, 1205, 857], "conf": 87.5, "heading": false, "id": null},
+  {"text": "نجم لامعٍ في قبة الفلك . ثم خرجتُ دون ان يشعرا", "bbox": [185, 869, 1207, 967], "conf": 83.7, "heading": false, "id": null},
+  {"text": "بخروجي ولكنني ما بلغتُ اطراف الحديقة حتى سمعتُ", "bbox": [190, 977, 1202, 1064], "conf": 87.8, "heading": false, "id": null},
+  {"text": "صوت الشيخ منادياً فالتفتُ واذا به يتبعني فعدت الى", "bbox": [186, 1076, 1197, 1171], "conf": 88.4, "heading": false, "id": null},
+  {"text": "لقائه ولما دنوت منه امسك بيدي وقال بصوت مرتعش", "bbox": [190, 1181, 1195, 1276], "conf": 89.8, "heading": false, "id": null},
+  {"text": "«سامحني يا ابني فقد جعلت ختام ليلتك مكتنفاً بالدموع", "bbox": [183, 1288, 1192, 1376], "conf": 87.6, "heading": false, "id": null},
+  {"text": "– ولكنك سوف تجيءُ اليَّ دائمًاً – أليس كذلك ؟ ألا", "bbox": [178, 1383, 1192, 1478], "conf": 84.8, "heading": false, "id": null},
+  {"text": "تزورني عندما يصير هذا المكان خالياً الا من الشيخوخة", "bbox": [178, 1485, 1198, 1588], "conf": 88.3, "heading": false, "id": null},
+  {"text": "المحزنة ؟ ان الشباب الغض لا يستأنس بالشيخوخة الذابلة", "bbox": [180, 1595, 1195, 1685], "conf": 88.7, "heading": false, "id": null},
+  {"text": "كما ان الصباح لا يلتقي بالمساء - اما انت فسوف تجيء", "bbox": [178, 1700, 1193, 1802], "conf": 89.1, "heading": false, "id": null},
+  {"text": "اليّ لتذكرني بايام الصبا التي صرفتها بقرب ابيك وتعيد علَى", "bbox": [175, 1804, 1195, 1910], "conf": 89.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

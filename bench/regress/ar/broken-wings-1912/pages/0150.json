@@ -1,0 +1,27 @@
+{
+ "number": 150,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ١٤٤-", "bbox": [632, 360, 810, 420], "conf": 74.9, "heading": false, "id": null},
+  {"text": "بينهم وهم لا يعرفونني ولا يدرون ما بي", "bbox": [553, 449, 1229, 541], "conf": 91.3, "heading": false, "id": null},
+  {"text": "بلغوا المقبرة فانتصب المطران بولس غالب يرتل ويعزم", "bbox": [215, 548, 1134, 647], "conf": 90.3, "heading": false, "id": null},
+  {"text": "ووقف الكهان حوله ينغمون ويسبحون وعلى وجوههم", "bbox": [209, 649, 1235, 758], "conf": 90.6, "heading": false, "id": null},
+  {"text": "الكالحة نقاب من الخلو والغفول", "bbox": [668, 755, 1234, 843], "conf": 83.7, "heading": false, "id": null},
+  {"text": "ولما انزلوا التابوت الى اعماق الحفرة همس احد الواقفين", "bbox": [220, 864, 1134, 949], "conf": 89.5, "heading": false, "id": null},
+  {"text": "قائلاً « هذه اول مرة رأيت جسدين يضمهما تابوت واحد»", "bbox": [213, 963, 1239, 1055], "conf": 87.2, "heading": false, "id": null},
+  {"text": "وقال آخر «كأن طفلها قدجاء ليأخذها وينقذها من", "bbox": [213, 1064, 1138, 1159], "conf": 89.2, "heading": false, "id": null},
+  {"text": "مظالم زوجها وقساوته »", "bbox": [814, 1173, 1237, 1267], "conf": 90.1, "heading": false, "id": null},
+  {"text": "وقال آخر « تأملوا بوجه منصور بك فهو ينظر الى", "bbox": [213, 1269, 1146, 1374], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الفضاء بعينين زجاجيتين كأنه لم يفقد زوجته وطفله في", "bbox": [213, 1381, 1243, 1475], "conf": 89.0, "heading": false, "id": null},
+  {"text": "يوم واحد »", "bbox": [1009, 1488, 1243, 1591], "conf": 90.2, "heading": false, "id": null},
+  {"text": "وقال اخر « غداً يزوجه عمه المطران ثانية من امرأة", "bbox": [215, 1581, 1148, 1685], "conf": 88.0, "heading": false, "id": null},
+  {"text": "اخرى اوفر ثروة واقوى جسماً »", "bbox": [641, 1692, 1244, 1789], "conf": 87.8, "heading": false, "id": null},
+  {"text": "وظلّ الكهان يرتلون ويسبحون حتى فرغ حفار القبور", "bbox": [215, 1803, 1141, 1895], "conf": 89.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

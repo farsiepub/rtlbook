@@ -1,0 +1,28 @@
+{
+ "number": 114,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [[156, 1365, 1157, 1370]],
+ "lines": [
+  {"text": "–١٠٨ـ", "bbox": [570, 335, 759, 403], "conf": 30.8, "heading": false, "id": null},
+  {"text": "القرن الخامس او السادس للمسيح (١)", "bbox": [495, 420, 1174, 514], "conf": 87.7, "heading": false, "id": null},
+  {"text": "وفي الجدار الغربي كوّتان مستديرتان يدخل منهما", "bbox": [155, 524, 1074, 618], "conf": 91.0, "heading": false, "id": null},
+  {"text": "شعاع الشمس عند اصيل النهار وينسكب علَى الصورتين", "bbox": [155, 627, 1174, 724], "conf": 89.7, "heading": false, "id": null},
+  {"text": "فتظهران كأنهما قد طليتا بماء الذهب .", "bbox": [495, 731, 1172, 823], "conf": 88.1, "heading": false, "id": null},
+  {"text": "وفي وسط المعبد حجر من الرخام مربع الشكل علَى", "bbox": [160, 840, 1076, 934], "conf": 88.5, "heading": false, "id": null},
+  {"text": "جوانبه نقوش ووسامات قديمة الطراز قد انحجب بعضها", "bbox": [156, 951, 1167, 1031], "conf": 89.8, "heading": false, "id": null},
+  {"text": "تحت كتلات متحجرة من الدماء تدل علَى ان الاقدمين", "bbox": [152, 1040, 1170, 1140], "conf": 89.7, "heading": false, "id": null},
+  {"text": "كانوا بنحرون ذبائحهم على هذا الحجر ويصبون فوقه قرابين", "bbox": [151, 1151, 1162, 1246], "conf": 91.0, "heading": false, "id": null},
+  {"text": "الخمر والعطر والزيت .", "bbox": [785, 1250, 1170, 1347], "conf": 87.2, "heading": false, "id": null},
+  {"text": "(١) من المعلوم عند الاثريين ان اكثر الكنائس المسيحية في", "bbox": [145, 1390, 1094, 1476], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الشرق كانت هياكل ومعابد لآلهة الفينيقيين واليونان الاقدمين .", "bbox": [158, 1477, 1166, 1552], "conf": 88.8, "heading": false, "id": null},
+  {"text": "ومما يستدعي التأمل وينبه الخيال انقلاب الهيكل كنيسة ثم", "bbox": [148, 1556, 1166, 1631], "conf": 90.3, "heading": false, "id": null},
+  {"text": "صيرورته جامعاً . ففي دمشق وانطاكية والاستانة أبنية عديدة", "bbox": [145, 1631, 1166, 1716], "conf": 89.0, "heading": false, "id": null},
+  {"text": "ردّدت زواياها ترانيم الوثنيين ثم طليت سقوفها ببخور المسيحيين", "bbox": [147, 1721, 1164, 1796], "conf": 88.7, "heading": false, "id": null},
+  {"text": "ثم تبطنت جدرانها بصلوات المسلمين .", "bbox": [610, 1798, 1162, 1878], "conf": 89.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

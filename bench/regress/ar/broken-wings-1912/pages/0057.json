@@ -1,0 +1,27 @@
+{
+ "number": 57,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— أ٥ —", "bbox": [705, 331, 893, 399], "conf": 17.9, "heading": false, "id": null},
+  {"text": "مسمعي اخبار الحياة التي لم تعد تحسبني من ابنائها .. أليس", "bbox": [289, 411, 1307, 517], "conf": 87.8, "heading": false, "id": null},
+  {"text": "كذلك ؟ ألا تزورني عندما تذهب سلمى واصبح وحيداً", "bbox": [284, 519, 1294, 621], "conf": 88.3, "heading": false, "id": null},
+  {"text": "منفرداً في هذا المنزل البعيد عن المنازل ؟ »", "bbox": [547, 631, 1304, 718], "conf": 87.5, "heading": false, "id": null},
+  {"text": "لفظ الكلمات الاخيرة بصوت منخفض منقطع ولما", "bbox": [276, 720, 1211, 836], "conf": 89.8, "heading": false, "id": null},
+  {"text": "أخذت يده وهززتها صامتاً احسست بقطرات من الدموع", "bbox": [284, 830, 1310, 938], "conf": 88.6, "heading": false, "id": null},
+  {"text": "السخينة قد تساقطت علَى يدي من اجفانه فارتعشت نفسي", "bbox": [281, 937, 1309, 1043], "conf": 90.8, "heading": false, "id": null},
+  {"text": "في داخلي وشعرت نحوه بعاطفة بنوية عذبة محزنة تتمايل", "bbox": [285, 1052, 1306, 1140], "conf": 91.5, "heading": false, "id": null},
+  {"text": "بين ضلوعي وتتصاعد كاللهات الى شفتيّ ثم تعود كالغصات", "bbox": [282, 1154, 1306, 1249], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الى اعماق قلبي — ولما رفعت رأسي ورأى ان دموعه قد", "bbox": [282, 1262, 1306, 1349], "conf": 90.4, "heading": false, "id": null},
+  {"text": "استدرت الدموع من اجفاني انحنى قليلاً ولمس بشفتيه", "bbox": [287, 1369, 1306, 1456], "conf": 90.1, "heading": false, "id": null},
+  {"text": "المرتجفتين اعالي جبهتي ثم قال محولاً وجهه نحو باب المنزل", "bbox": [285, 1469, 1309, 1564], "conf": 87.4, "heading": false, "id": null},
+  {"text": "« مساء الخير ... مساء الخير يا ابني »", "bbox": [650, 1573, 1304, 1668], "conf": 85.2, "heading": false, "id": null},
+  {"text": "ان دمعة واحدة تتلمع علَى وجنة شيخ متجعدة لهي", "bbox": [279, 1678, 1213, 1780], "conf": 88.1, "heading": false, "id": null},
+  {"text": "اشد تأثيراً في النفس من كل ما تهرقه اجفان الفتيان", "bbox": [405, 1775, 1302, 1878], "conf": 88.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 134,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٢٨ـ", "bbox": [604, 352, 791, 420], "conf": 25.5, "heading": false, "id": null},
+  {"text": "بكاء ملك اضاع ملكه وغنيّ فقد كنوزه ، ولكنني ما", "bbox": [179, 434, 1205, 536], "conf": 88.3, "heading": false, "id": null},
+  {"text": "لبثتُ ان رأيت وجهك من خلال دموعي وابصرت", "bbox": [189, 543, 1201, 635], "conf": 87.9, "heading": false, "id": null},
+  {"text": "عينيك محدقتين بي فتذكرت ما قلته لي مرة وهو (هلمي", "bbox": [191, 647, 1203, 744], "conf": 88.5, "heading": false, "id": null},
+  {"text": "يا سلمى نقف امام الاعداء متلقين شفار السيوف بصدورنا", "bbox": [189, 763, 1198, 835], "conf": 89.3, "heading": false, "id": null},
+  {"text": "بظهورنا فان صرعنا نمت كالشهداء وان تغلبنا نعش كالابطال،", "bbox": [192, 857, 1200, 944], "conf": 88.6, "heading": false, "id": null},
+  {"text": "لان عذاب النفس بثباتها امام المصاعب والمتاعب", "bbox": [192, 963, 1203, 1050], "conf": 89.8, "heading": false, "id": null},
+  {"text": "هو اشرف من تقهقرها الى حيث الأمن والطمأنينة ) ..", "bbox": [194, 1062, 1201, 1156], "conf": 90.1, "heading": false, "id": null},
+  {"text": "هذه الكلمات قلتها لي يا حبيبي عندما كانت اجنحة الموت", "bbox": [189, 1171, 1200, 1257], "conf": 89.1, "heading": false, "id": null},
+  {"text": "ترفرف حول مضجع والدي ، وقد ذكرتها بالامس وقد كانت", "bbox": [186, 1269, 1206, 1371], "conf": 91.0, "heading": false, "id": null},
+  {"text": "اجنحة اليأس تصفق حول وأسي، فتقويت وتشجعتُ", "bbox": [189, 1376, 1205, 1470], "conf": 88.6, "heading": false, "id": null},
+  {"text": "وشعرت وانا في ظلمة السجن بنوع من الحرية النفيسة", "bbox": [184, 1487, 1205, 1574], "conf": 88.5, "heading": false, "id": null},
+  {"text": "التي تستهون الشدائد وتستصغر الاحزان ، ورأيت حبنا", "bbox": [184, 1583, 1208, 1680], "conf": 90.9, "heading": false, "id": null},
+  {"text": "عميقاً كالبحر عالياً كالنجوم متسعاً كالفضاء ، وقد جئت", "bbox": [189, 1692, 1205, 1779], "conf": 89.2, "heading": false, "id": null},
+  {"text": "اليوم اليك وفي نفسي المتوجعة المنهوكة قوة جديدة وهي", "bbox": [182, 1796, 1208, 1895], "conf": 89.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

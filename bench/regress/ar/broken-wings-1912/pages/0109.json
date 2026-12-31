@@ -1,0 +1,27 @@
+{
+ "number": 109,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "—١٠٣ —", "bbox": [611, 333, 803, 398], "conf": 24.2, "heading": false, "id": null},
+  {"text": "عندما انتصف ذلك الليل المخيف فتح فارس كرامه", "bbox": [189, 422, 1114, 509], "conf": 89.8, "heading": false, "id": null},
+  {"text": "عينيه الغارقتين في ظلمة النزاع — فتحهما لآخر مرة –", "bbox": [196, 524, 1215, 616], "conf": 88.3, "heading": false, "id": null},
+  {"text": "وحولهما نحو ابنته الجاثية بجانب مضجعه ، ثم حاول الكلام", "bbox": [194, 630, 1217, 724], "conf": 87.3, "heading": false, "id": null},
+  {"text": "فلم يستطع لان الموت كان قد تشرب صوته فخرجت هذه", "bbox": [192, 736, 1219, 830], "conf": 88.3, "heading": false, "id": null},
+  {"text": "الالفاظ لهاثاً عميقاً من بين شفتيه « ها قد ذهب الليل . .", "bbox": [201, 835, 1218, 932], "conf": 87.5, "heading": false, "id": null},
+  {"text": "وجاءَ الصباح ... يا سلمى .. يا ... يا سلمى ....»", "bbox": [249, 946, 1215, 1038], "conf": 74.3, "heading": false, "id": null},
+  {"text": "ثم نكس رأسه وابيض وجهه وابتسمت شفتاه واسلم", "bbox": [188, 1042, 1124, 1159], "conf": 91.3, "heading": false, "id": null},
+  {"text": "الروح .", "bbox": [1049, 1141, 1241, 1274], "conf": 90.3, "heading": false, "id": null},
+  {"text": "ومدَّت سلمى يدها ولمست يد والدها فوجدتها باردة", "bbox": [192, 1262, 1124, 1349], "conf": 89.3, "heading": false, "id": null},
+  {"text": "كالثلج فرفعت رأسها ونظرت اليه فرأت وجهه مبرقعاً", "bbox": [189, 1356, 1210, 1458], "conf": 89.2, "heading": false, "id": null},
+  {"text": "بنقاب الموت فجمدت الحياة في جسدها وجفت الدموع", "bbox": [194, 1470, 1218, 1564], "conf": 91.2, "heading": false, "id": null},
+  {"text": "في محاجرها ، فلم تحترك ولم تصرخ ولم تتأوه بل بقيت محدقة", "bbox": [189, 1576, 1222, 1670], "conf": 88.9, "heading": false, "id": null},
+  {"text": "به بعينين جامدتين كعيني التمثال ، ثم تراخت اعضاؤها", "bbox": [187, 1680, 1222, 1774], "conf": 88.1, "heading": false, "id": null},
+  {"text": "مثلما تتراخى طيات الثوب البليل ، وهبطت حتى لمست", "bbox": [194, 1786, 1220, 1880], "conf": 88.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

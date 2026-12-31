@@ -1,0 +1,26 @@
+{
+ "number": 106,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "الدمع مرارة والقلب احتراقاً »", "bbox": [631, 374, 1156, 481], "conf": 88.6, "heading": false, "id": null},
+  {"text": "كنتُ اسمع سلمى ملكلمةً وعواطفي تنمو وصدري يضيق", "bbox": [132, 480, 1047, 584], "conf": 81.5, "heading": false, "id": null},
+  {"text": "حتى شعرت بان اضلعي تكاد تتفجر حناجر وفوهات .", "bbox": [146, 594, 1148, 683], "conf": 87.3, "heading": false, "id": null},
+  {"text": "اما الشيخ فكان ينظر اليها وجسده المهزول يهبط ببطء بين", "bbox": [139, 700, 1150, 787], "conf": 89.8, "heading": false, "id": null},
+  {"text": "الوسائد والمساند ونفسه المتعبة ترتجف كشعلة السراج امام", "bbox": [134, 794, 1153, 901], "conf": 89.4, "heading": false, "id": null},
+  {"text": "الريح . ثم بسط ذراعيه وقال بهدوء « دعيني اذهب بسلام", "bbox": [134, 907, 1153, 1002], "conf": 88.6, "heading": false, "id": null},
+  {"text": "ياولدي . لقد لمحت عيناي ما وراء الغيوم فلن احولهما نحو", "bbox": [137, 1016, 1145, 1096], "conf": 90.3, "heading": false, "id": null},
+  {"text": "هذه الكهوف .. دعيني أطير فقد كسرت باجنحتي قضبان", "bbox": [134, 1105, 1148, 1209], "conf": 88.5, "heading": false, "id": null},
+  {"text": "هذا القفص. قد نادتني أمك ياسلمى فلا توقفيني .. ها قد", "bbox": [132, 1216, 1148, 1308], "conf": 87.2, "heading": false, "id": null},
+  {"text": "طاب الريح وتبدَّد الضباب عن وجه البحر فرفعت السفينة", "bbox": [134, 1325, 1148, 1412], "conf": 88.5, "heading": false, "id": null},
+  {"text": "شراعها وتأهبت للمسير فلا توقفيها ولا تنزعي دفتها .. دعي", "bbox": [134, 1426, 1148, 1518], "conf": 88.9, "heading": false, "id": null},
+  {"text": "جسدي يرقد مع الذين رقدوا ودعي روحي تستيقظ لان", "bbox": [134, 1532, 1143, 1627], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الفجر قد لاح والحلم قد انتهى ... قبلي روحي بروحك ..", "bbox": [136, 1634, 1150, 1733], "conf": 88.6, "heading": false, "id": null},
+  {"text": "قبليني قبلة رجاء وأمل .. ولا تسكبي قطرة من مرارة", "bbox": [127, 1733, 1153, 1839], "conf": 89.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

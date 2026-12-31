@@ -1,0 +1,27 @@
+{
+ "number": 71,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "5— ٦٥ —", "bbox": [680, 353, 1175, 429], "conf": 74.0, "heading": false, "id": null},
+  {"text": "اعرف عنها شيئاً.انا مثل عمياء تتلمس بيدها الجدران مخافة", "bbox": [259, 428, 1279, 524], "conf": 86.1, "heading": false, "id": null},
+  {"text": "السقوط . انا جارية انزلني مال والدي الى ساحة النخاسين", "bbox": [257, 541, 1277, 631], "conf": 89.9, "heading": false, "id": null},
+  {"text": "فابتاعني رجل من بين الرجال . انا لا احب هذا الرجل", "bbox": [255, 650, 1274, 738], "conf": 90.7, "heading": false, "id": null},
+  {"text": "لانني اجهله وانت تعلم ان المحبة والجهالة لا تلتقيان ولكنني", "bbox": [257, 748, 1277, 848], "conf": 89.6, "heading": false, "id": null},
+  {"text": "سوف اتعلم محبته . سوف اطيعه واخدمه واجعله سعيداً .", "bbox": [264, 850, 1272, 953], "conf": 90.5, "heading": false, "id": null},
+  {"text": "سوف اهبه كل ما تقدر المرأة الضعيفة ان تهب الرجل", "bbox": [257, 962, 1274, 1052], "conf": 89.2, "heading": false, "id": null},
+  {"text": "القوي . اما انت فلم تزل في ربيع العمر ، امامك الحياة", "bbox": [250, 1064, 1277, 1159], "conf": 86.9, "heading": false, "id": null},
+  {"text": "طريقاً وسيعة مفروشة بالازهار والرياحين . سوف تخرج", "bbox": [249, 1166, 1272, 1269], "conf": 89.1, "heading": false, "id": null},
+  {"text": "الى ساحة العالم حاملاً قلبك مشعالاً منقداً .سوف تفتكر", "bbox": [262, 1274, 1269, 1361], "conf": 84.5, "heading": false, "id": null},
+  {"text": "بحرية وبحرية تتكلم وتفعل . سوف تكتب اسمك على", "bbox": [250, 1378, 1272, 1473], "conf": 89.4, "heading": false, "id": null},
+  {"text": "وجه الحياة لانك رجل .سوف تعيش سيداً لان فاقة والدك", "bbox": [252, 1486, 1269, 1573], "conf": 88.4, "heading": false, "id": null},
+  {"text": "لا تجعلك عبداً ، وامواله لا تنزل بك الى سوق النخاسين حيث", "bbox": [252, 1585, 1272, 1681], "conf": 90.2, "heading": false, "id": null},
+  {"text": "تباع البنات وتشرى . سوف تقترن بالصبية التي تختارها", "bbox": [245, 1690, 1265, 1790], "conf": 90.8, "heading": false, "id": null},
+  {"text": "نفسك من بين الصبايا فتسكنها صدرك قبل ان تسكنها", "bbox": [245, 1797, 1267, 1890], "conf": 90.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

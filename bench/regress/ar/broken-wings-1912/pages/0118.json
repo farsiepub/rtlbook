@@ -1,0 +1,27 @@
+{
+ "number": 118,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١١٢ —", "bbox": [563, 302, 762, 352], "conf": 90.4, "heading": false, "id": null},
+  {"text": "ونتباحث في مرامي الكتب التي كنا نقرأها ذاكرين", "bbox": [146, 372, 1162, 473], "conf": 90.1, "heading": false, "id": null},
+  {"text": "حسناتها وسيئاتها وما تنطوي عليه من الصور الخيالية", "bbox": [141, 488, 1157, 574], "conf": 89.2, "heading": false, "id": null},
+  {"text": "والمبادئ الاجتماعية ، فتتكلم سلى عن منزلة المرأة في", "bbox": [146, 589, 1157, 676], "conf": 88.8, "heading": false, "id": null},
+  {"text": "الجامعة البشرية وعن تأثير الاجيال الغابرة علَى اخلاقها", "bbox": [144, 693, 1160, 780], "conf": 89.8, "heading": false, "id": null},
+  {"text": "واميالها وعن العلاقة الزوجية في ايامنا هذه وما يحيط بها", "bbox": [139, 799, 1157, 888], "conf": 87.4, "heading": false, "id": null},
+  {"text": "من الامراض والمفاسد . واني اذكر قولها مرة « ان الكتاب", "bbox": [146, 903, 1155, 990], "conf": 88.0, "heading": false, "id": null},
+  {"text": "والشعراء يحاولون ادراك حقيقة المرأة ولكنهم للان لم", "bbox": [139, 1004, 1155, 1101], "conf": 90.5, "heading": false, "id": null},
+  {"text": "يفهموا اسرار قلبها ومخبات صدرها لانهم ينظرون اليها من", "bbox": [139, 1108, 1155, 1204], "conf": 90.0, "heading": false, "id": null},
+  {"text": "وراء نقاب الشهوات فلا يرون غير خطوط جسدها او", "bbox": [151, 1221, 1155, 1301], "conf": 90.3, "heading": false, "id": null},
+  {"text": "يضعونها تحت مكبرات الكره فلا يجدون فيها غير الضعف", "bbox": [141, 1323, 1155, 1410], "conf": 89.7, "heading": false, "id": null},
+  {"text": "والاستسلام ،", "bbox": [886, 1421, 1163, 1523], "conf": 65.3, "heading": false, "id": null},
+  {"text": "وقولها لي مرةً اخرى وقد اشارت بيدها الى الرسمين", "bbox": [139, 1530, 1054, 1617], "conf": 89.5, "heading": false, "id": null},
+  {"text": "المحفورين علَى جدران الهيكل « في قلب هذه الصخرة قد", "bbox": [134, 1634, 1152, 1721], "conf": 88.2, "heading": false, "id": null},
+  {"text": "نقشت الاجيال رمزين يظهران خلاصة اميال المرأة", "bbox": [134, 1728, 1160, 1830], "conf": 87.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

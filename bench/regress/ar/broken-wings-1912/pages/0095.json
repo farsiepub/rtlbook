@@ -1,0 +1,27 @@
+{
+ "number": 95,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٩ —", "bbox": [594, 338, 781, 405], "conf": 22.4, "heading": false, "id": null},
+  {"text": "واللدانة قد نحلتا حتى بدت عظام اصابعهما من تحت", "bbox": [182, 425, 1198, 514], "conf": 90.5, "heading": false, "id": null},
+  {"text": "الجلد كقضبان عارية ترتعش امام العاصفة", "bbox": [438, 531, 1196, 618], "conf": 90.8, "heading": false, "id": null},
+  {"text": "ولما دنوت منه سائلاً عن حاله حوَّل وجهه المهزول", "bbox": [182, 635, 1097, 724], "conf": 86.1, "heading": false, "id": null},
+  {"text": "نحوي وظهر علَى شفتيه المرتجفتين خيال ابتسامة محزنة ،", "bbox": [175, 741, 1196, 828], "conf": 89.2, "heading": false, "id": null},
+  {"text": "وبصوت ضعيف خافت خلته آتياً من وراء الجدران قال", "bbox": [179, 840, 1198, 934], "conf": 88.2, "heading": false, "id": null},
+  {"text": "« اذهب - اذهب يا ابني الى تلك الغرفة وامسح دموع", "bbox": [177, 951, 1201, 1050], "conf": 89.3, "heading": false, "id": null},
+  {"text": "سلمى وسكن روعها ثم عد بها اليَّ لتجلس بجانب فراشي . .»", "bbox": [177, 1055, 1196, 1149], "conf": 88.7, "heading": false, "id": null},
+  {"text": "دخلتُ الغرفة المحاذية فوجدت سلمى منطرحةً علَى", "bbox": [179, 1158, 1100, 1255], "conf": 85.9, "heading": false, "id": null},
+  {"text": "مقعد وقد غمرت رأسها بزنديها وغرقت وجهها بالمساند", "bbox": [175, 1262, 1200, 1354], "conf": 89.7, "heading": false, "id": null},
+  {"text": "وأمسكت انفاسها كيلا يسمع والدها نحيبها ، فاقتربتُ منها", "bbox": [169, 1361, 1201, 1468], "conf": 89.5, "heading": false, "id": null},
+  {"text": "ببطء ولفظت اسمها بصوت اقرب الى التنهد منه الى الهمس،", "bbox": [177, 1475, 1198, 1567], "conf": 88.9, "heading": false, "id": null},
+  {"text": "فاحتركت مضطربةً كنائم تراوده الاحلام المخيفة ثم استوت", "bbox": [174, 1571, 1201, 1678], "conf": 87.9, "heading": false, "id": null},
+  {"text": "على مقعدها ونظرت اليّ بعينين شاخصتين جامدتين كأنها ترى", "bbox": [175, 1687, 1198, 1776], "conf": 87.8, "heading": false, "id": null},
+  {"text": "شبحاً في عالم الرؤيا ولا تصدّق حقيقة وجودي في ذلك المكان", "bbox": [172, 1788, 1200, 1883], "conf": 88.2, "heading": false, "id": null}
+ ],
+ "notes": []
+}

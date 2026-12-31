@@ -1,0 +1,27 @@
+{
+ "number": 70,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٦٤ —", "bbox": [557, 385, 732, 443], "conf": 52.9, "heading": false, "id": null},
+  {"text": "فاجبتها وقد تخيلتُ القنوط شبحاً مظلماً قابضاً علَى", "bbox": [146, 465, 1056, 558], "conf": 87.0, "heading": false, "id": null},
+  {"text": "عنق حبنا ليميته في طفوليته «سيظل هذا الطائر حائماً", "bbox": [138, 572, 1151, 658], "conf": 88.6, "heading": false, "id": null},
+  {"text": "مرفرفاً فوق الينبوع حتى يضنيه العطش فيرديه او يقبض", "bbox": [138, 674, 1148, 772], "conf": 89.6, "heading": false, "id": null},
+  {"text": "عليه الثعبان المخيف فيمزّقه ويلتهمهُ »", "bbox": [505, 782, 1150, 862], "conf": 81.5, "heading": false, "id": null},
+  {"text": "فقالت متأثرةً وصوتها يرتجف كالأوتار الفضية «لا.", "bbox": [146, 879, 1071, 969], "conf": 89.2, "heading": false, "id": null},
+  {"text": "لا يا صديقي فليبق هذا الطائر حياً . ليبقى هذا البلبل مغرداً", "bbox": [131, 981, 1153, 1081], "conf": 87.7, "heading": false, "id": null},
+  {"text": "حتى المساء . حتى ينتهي الربيع . حتى ينتهي العالم . حتى تنتهي", "bbox": [134, 1098, 1148, 1186], "conf": 82.0, "heading": false, "id": null},
+  {"text": "الدهور . لا تخرسه لان صوته يحييني ولا توقف جناحيه لان", "bbox": [134, 1198, 1148, 1286], "conf": 88.4, "heading": false, "id": null},
+  {"text": "حفيفهما يزيل الضباب عن قلبي »", "bbox": [554, 1305, 1145, 1393], "conf": 89.9, "heading": false, "id": null},
+  {"text": "فهمست متنهداً « الظماء يقتله يا سلى والخوف يميته»", "bbox": [131, 1405, 1051, 1493], "conf": 88.1, "heading": false, "id": null},
+  {"text": "فاجابت والكلام يتدفق بسرعةٍ من بين شفتيها", "bbox": [134, 1515, 1046, 1595], "conf": 87.2, "heading": false, "id": null},
+  {"text": "المرتعشتين «ان ظماءَ الروح اعذب من ارتواء المادَّة وخوف", "bbox": [136, 1617, 1146, 1702], "conf": 89.5, "heading": false, "id": null},
+  {"text": "النفس احب من طمأنينة الجسد .. ولكن اسمع يا حبيبي", "bbox": [128, 1709, 1148, 1815], "conf": 88.2, "heading": false, "id": null},
+  {"text": "- اسمعني جيداً - انا واقفة الان في باب حياة جديدة لا", "bbox": [121, 1819, 1143, 1912], "conf": 88.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

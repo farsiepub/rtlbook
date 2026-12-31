@@ -1,0 +1,26 @@
+{
+ "number": 46,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "التي ثلت العروش وخربت الممالك كانت خاطراً يتمايل في", "bbox": [178, 477, 1195, 565], "conf": 88.9, "heading": false, "id": null},
+  {"text": "رأس رجل واحد. التعاليم السامية التي غيرت مسير الحياة", "bbox": [175, 580, 1193, 677], "conf": 89.7, "heading": false, "id": null},
+  {"text": "البشرية كانت ميلاً شعرياً في نفس رجل واحد منفصل", "bbox": [183, 682, 1195, 780], "conf": 87.6, "heading": false, "id": null},
+  {"text": "بنبوغه عن محيطه . فكر واحد اقام الاهرام وعاطفة واحدة", "bbox": [180, 787, 1190, 879], "conf": 89.0, "heading": false, "id": null},
+  {"text": "خربت ترواده وخاطر واحد اوجد مجد الاسلام وكلمة", "bbox": [180, 889, 1198, 986], "conf": 89.6, "heading": false, "id": null},
+  {"text": "واحدة احرقت مكتبة الاسكندرية", "bbox": [544, 996, 1197, 1084], "conf": 91.6, "heading": false, "id": null},
+  {"text": "فكر واحد يجيئك في سكينة الليل ويسير بك الى", "bbox": [180, 1098, 1101, 1194], "conf": 90.6, "heading": false, "id": null},
+  {"text": "المجد او الى الجنون . نظرة واحدة من اطراف اجفان امرأة", "bbox": [180, 1201, 1200, 1293], "conf": 88.4, "heading": false, "id": null},
+  {"text": "تجعلك اسعد الناس او اتعسهم . كلمة واحدة تخرج من بين", "bbox": [178, 1308, 1200, 1405], "conf": 90.2, "heading": false, "id": null},
+  {"text": "شفتي رجل تصيرك غنياً بعد الفقر او فقيراً بعد الغنى .. كلمة", "bbox": [180, 1407, 1198, 1508], "conf": 87.4, "heading": false, "id": null},
+  {"text": "واحدة لفظتها سلمى كرامه في تلك الليلة الهادئة اوقفتني", "bbox": [183, 1517, 1200, 1612], "conf": 90.8, "heading": false, "id": null},
+  {"text": "بين ماضيَّ ومستقبلي وقوف سفينة بين لجة البحار وطبقات", "bbox": [183, 1619, 1200, 1717], "conf": 88.6, "heading": false, "id": null},
+  {"text": "الفضاء .كلمة واحدة معنوية قد ايقظتني من سبات الحداثة", "bbox": [180, 1724, 1203, 1819], "conf": 89.8, "heading": false, "id": null},
+  {"text": "والخلو وسارت بايامي علَى طريقٍ جديدة الى مسارح", "bbox": [178, 1831, 1203, 1934], "conf": 90.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,24 @@
+{
+ "number": 112,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "مممو ك", "bbox": [247, 253, 752, 553], "conf": 0.0, "heading": false, "id": null},
+  {"text": "بيع لل كري", "bbox": [122, 499, 473, 787], "conf": 0.0, "heading": false, "id": null},
+  {"text": "بين عشتروت والمسيع مل) كمرحكريم", "bbox": [0, 507, 942, 842], "conf": 18.9, "heading": false, "id": null},
+  {"text": "بين تلك البساتين والتلول التي تصل اطراف بيروت", "bbox": [151, 932, 1059, 1011], "conf": 88.7, "heading": false, "id": null},
+  {"text": "باذيال لبنان يوجد معبد صغير قديم العهد محفور في قلب", "bbox": [151, 1030, 1162, 1122], "conf": 89.1, "heading": false, "id": null},
+  {"text": "صخرة بيضاء قائمة بين اشجار الزيتون واللوز والصفصاف ،", "bbox": [144, 1132, 1160, 1221], "conf": 89.1, "heading": false, "id": null},
+  {"text": "ومع ان هذا المعبد لا يبعد اكثر من نصف ميل عن طريق", "bbox": [141, 1233, 1162, 1335], "conf": 90.9, "heading": false, "id": null},
+  {"text": "المركبات فقد قلّ من عرفه من محبي الآثار والخرائب", "bbox": [143, 1335, 1167, 1436], "conf": 88.6, "heading": false, "id": null},
+  {"text": "القديمة ، فهو مثل اشياء كثيرة خطيرة في سوريا مختبى", "bbox": [144, 1448, 1162, 1535], "conf": 88.3, "heading": false, "id": null},
+  {"text": "وراء ستائر الاهمال ، فكأن الاهمال قد ابقاه محجوباً عن", "bbox": [146, 1549, 1157, 1636], "conf": 89.8, "heading": false, "id": null},
+  {"text": "عيون الأثريين ليجعله خلوةً لنفوس المتعبين ومزارًاً للمحبين", "bbox": [139, 1653, 1160, 1747], "conf": 87.6, "heading": false, "id": null},
+  {"text": "المستوحشين .", "bbox": [904, 1759, 1166, 1859], "conf": 89.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

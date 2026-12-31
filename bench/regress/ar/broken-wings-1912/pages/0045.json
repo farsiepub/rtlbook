@@ -1,0 +1,27 @@
+{
+ "number": 45,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٣٩ —", "bbox": [631, 380, 807, 438], "conf": 59.6, "heading": false, "id": null},
+  {"text": "ونظرت نحو النافذة فبقيت انا صامتاً مفكراً بكلماتها مصوراً", "bbox": [200, 453, 1230, 555], "conf": 90.3, "heading": false, "id": null},
+  {"text": "لكل مقطع معنى راسماً لكل معنى حقيقة . ثم عادت", "bbox": [205, 570, 1227, 665], "conf": 89.6, "heading": false, "id": null},
+  {"text": "واحدقت بي كانها ندمت على ما قالت فحاولت استرجاع", "bbox": [208, 675, 1230, 770], "conf": 86.0, "heading": false, "id": null},
+  {"text": "كلماتها من اذنيّ بسحر اجفانها . ولكن سحر تلك الاجفان لم", "bbox": [200, 772, 1227, 872], "conf": 88.6, "heading": false, "id": null},
+  {"text": "يسترجع تلك الالفاظ الاليعيذها الى اعماق صدري اكثر", "bbox": [210, 874, 1233, 987], "conf": 89.7, "heading": false, "id": null},
+  {"text": "وضوحاً واشد تأثيراً وليبقيها هناك ملتصقه بقلبي متموجة", "bbox": [218, 986, 1232, 1084], "conf": 89.6, "heading": false, "id": null},
+  {"text": "مع عواطفي الى آخر الحياة", "bbox": [773, 1088, 1236, 1196], "conf": 91.7, "heading": false, "id": null},
+  {"text": "كل شيء عظيم وجميل في هذا العالم يتولد من فكر", "bbox": [220, 1193, 1134, 1298], "conf": 90.2, "heading": false, "id": null},
+  {"text": "واحد او من حاسة واحدة في داخل الانسان .كل ما", "bbox": [210, 1305, 1230, 1391], "conf": 88.3, "heading": false, "id": null},
+  {"text": "نراه اليوم من اعمال الاجيال الغابرة كان قبل ظهوره فكراً", "bbox": [205, 1403, 1235, 1505], "conf": 88.9, "heading": false, "id": null},
+  {"text": "خفياً في عاقلة رجل او عاطفة لطيفة في صدر امرأة . .", "bbox": [218, 1512, 1230, 1600], "conf": 87.0, "heading": false, "id": null},
+  {"text": "الثورات الهائلة التي اجرت الدماء كالسواقي وجعلت الحرية", "bbox": [210, 1622, 1235, 1710], "conf": 88.2, "heading": false, "id": null},
+  {"text": "تعبد كالالهة كانت فكراً خيالياً مرتعشاً بين تلافيف دماغ", "bbox": [212, 1714, 1233, 1822], "conf": 85.9, "heading": false, "id": null},
+  {"text": "رجل فرد عائش بين الوف من الرجال . الحروب الموجعة", "bbox": [210, 1831, 1237, 1924], "conf": 89.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

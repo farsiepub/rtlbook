@@ -1,0 +1,27 @@
+{
+ "number": 116,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ١١٠—", "bbox": [546, 311, 733, 379], "conf": 28.9, "heading": false, "id": null},
+  {"text": "الذين عاشوا وعشقوا وعبدوا الجمال بشخص عشتروت", "bbox": [139, 401, 1155, 488], "conf": 88.3, "heading": false, "id": null},
+  {"text": "فحرقوا البخور امام تماثيلها وهرقوا الطيوب علَى مذابحها ثم", "bbox": [134, 502, 1158, 601], "conf": 88.6, "heading": false, "id": null},
+  {"text": "طوتهم الارض فلم يبق منهم سوى اسم تردده الايام امام", "bbox": [134, 613, 1157, 710], "conf": 90.1, "heading": false, "id": null},
+  {"text": "وجه الابدية .", "bbox": [903, 712, 1160, 804], "conf": 88.5, "heading": false, "id": null},
+  {"text": "كم يصعب عليّ الان ان ادون بالكلام ذكرى تلك", "bbox": [139, 806, 1062, 915], "conf": 86.9, "heading": false, "id": null},
+  {"text": "الساعات التي كانت تجمعني بسلمى — تلك الساعات العلوية", "bbox": [139, 922, 1160, 1009], "conf": 88.4, "heading": false, "id": null},
+  {"text": "المكتنفة باللذة والألم والفرح والحزن والأمل واليأس", "bbox": [141, 1019, 1160, 1115], "conf": 89.8, "heading": false, "id": null},
+  {"text": "وكل ما يجعل الانسان انساناً والحياة لغزاً ابدياً . ولكن كم", "bbox": [134, 1120, 1160, 1229], "conf": 87.5, "heading": false, "id": null},
+  {"text": "يصعب عليّ ان اذكرها ولا ارسم بالكلام الضئيل خيالاً", "bbox": [146, 1231, 1160, 1332], "conf": 85.8, "heading": false, "id": null},
+  {"text": "من خيالاتها ليبقى مثلاً لابناء الحب والكآبة", "bbox": [376, 1335, 1157, 1426], "conf": 88.7, "heading": false, "id": null},
+  {"text": "كنا نختلي في ذلك الهيكل القديم فنجلس في بابه", "bbox": [141, 1438, 1062, 1538], "conf": 89.3, "heading": false, "id": null},
+  {"text": "ساندين ظهرينا الى جداره مرددين صدى ماضينا مستقصين", "bbox": [139, 1547, 1157, 1639], "conf": 89.9, "heading": false, "id": null},
+  {"text": "مآتي حاضرنا خائفين مستقبلنا. ثم نتدرج الى اظهار ما في", "bbox": [138, 1643, 1160, 1750], "conf": 89.9, "heading": false, "id": null},
+  {"text": "اعماق نفسينا فيشكو كل منا لوعته وحرقة قلبه وما يقاسيه", "bbox": [139, 1750, 1162, 1849], "conf": 88.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

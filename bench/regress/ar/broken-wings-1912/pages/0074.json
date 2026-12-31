@@ -1,0 +1,27 @@
+{
+ "number": 74,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ٦٨ —", "bbox": [567, 363, 750, 424], "conf": 70.3, "heading": false, "id": null},
+  {"text": "أنحسب هذا الاسبوع ساعة سكرٍ ما لبثت ان قضت", "bbox": [146, 433, 1171, 543], "conf": 89.7, "heading": false, "id": null},
+  {"text": "بالصحو والانتباه ؟ ...... ارفع رأسك لارى عينيك", "bbox": [148, 545, 1166, 646], "conf": 84.6, "heading": false, "id": null},
+  {"text": "يا حبيبي . افتح شفتيك لاسمع صوتك . تكلم . اخبرني .", "bbox": [156, 658, 1163, 753], "conf": 87.8, "heading": false, "id": null},
+  {"text": "حدثني .هل تذكرني بعد ان تغرّق العاصفة سفينتي ايامنا؟", "bbox": [146, 762, 1160, 850], "conf": 89.3, "heading": false, "id": null},
+  {"text": "هل تسمع حفيف اجنحتي في سكينة الليل . هل تشعر", "bbox": [156, 869, 1160, 957], "conf": 89.0, "heading": false, "id": null},
+  {"text": "بانفاسي متموجة على وجهك وعنقك ؟ هل تصغي لتنهداتي", "bbox": [148, 972, 1160, 1059], "conf": 89.1, "heading": false, "id": null},
+  {"text": "متصاعدةً بالتوجع منخفضة بالغصات ؟ وهل ترى خيالي", "bbox": [143, 1072, 1158, 1167], "conf": 88.9, "heading": false, "id": null},
+  {"text": "قادماً مع خيالات الظلام مضمحلاً مع ضباب الصباح ؟", "bbox": [143, 1174, 1158, 1271], "conf": 88.7, "heading": false, "id": null},
+  {"text": "قل لي يا حبيبي — قل لي ماذا تكون لي بعد ان كنت", "bbox": [143, 1279, 1163, 1374], "conf": 87.9, "heading": false, "id": null},
+  {"text": "نوراً لعينيَّ ونغمة لاذني وجناحاً لروحي : ماذا تكون ؟ »", "bbox": [183, 1381, 1155, 1476], "conf": 75.0, "heading": false, "id": null},
+  {"text": "فاجبتها وحبات قلبي تذوب في عينيّ « ساكون لك", "bbox": [146, 1486, 1064, 1583], "conf": 89.2, "heading": false, "id": null},
+  {"text": "يا سلمى مثلما تريدينني ان اكون »", "bbox": [586, 1593, 1155, 1683], "conf": 89.7, "heading": false, "id": null},
+  {"text": "فقالت « اريدك ان تحبني . اريدك ان تحبني الى نهاية", "bbox": [141, 1697, 1059, 1790], "conf": 88.3, "heading": false, "id": null},
+  {"text": "ايامي . اريدك ان تحبني مثلما يحب الشاعر افكاره المحزنة .", "bbox": [146, 1805, 1163, 1892], "conf": 88.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

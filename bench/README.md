@@ -36,16 +36,16 @@ pages of a 1932 printing, 0.3% of letters. Since 0.29.0: an exported story, 1 le
 | Check | Runs | Reads | Fails on |
 |---|---|---|---|
 | **Tests** (`make test`) | Every push (CI) | Made-up sentences; hand-checked pages | A broken rule, or lower accuracy |
-| **Snapshot tests** (in `make test`) | Every push (CI) | 5 public-domain books, saved OCR | Any changed paragraph, heading, couplet or note |
+| **Snapshot tests** (in `make test`) | Every push (CI) | 6 public-domain books, saved OCR | Any changed paragraph, heading, couplet or note |
 | **Regression** (`make regress`) | On one book while working on an OCR change (`BOOK=…`); all the books in CI, below | The same books from their PDFs, plus local ones | Any change, until a person accepts it |
-| **Full regression** | Every push that changes code (CI), a job a book; a release's tag reuses main's result | Every book with a public scan (*Buried Alive* 1963, *Neyrangestan* 1963, *Stray Dog* 1963, *Three Drops of Blood* 1962) from its PDF, line finding included | More errors in a scored book (a slowdown only reported) |
+| **Full regression** | Every push that changes code (CI), a job a book; a release's tag reuses main's result | Every book with a public scan (*Buried Alive* 1963, *Neyrangestan* 1963, *Stray Dog* 1963, *Three Drops of Blood* 1962; in Arabic *The Broken Wings* 1912) from its PDF, line finding included | More errors in a scored book (a slowdown only reported) |
 
 The full regression reads the books from their scans, so it sees what the saved pages can't: line finding, cutting
 and reading. Each release's numbers are kept in `bench/releases/vX.Y.Z.json` and on its GitHub Release, and `make
 bench-page` graphs them release by release, a line per book (`output/releases.html`, not committed), then the
 readers compared on the same books (`bench/readers/`). Reading them:
-- **Never over two languages:** each has its own totals and graphs. Arabic's checked texts (Wikisource's) use modern
-  spellings, so its figures on old print look higher than the reading is: of 21 alefs read without the hamza the text
+- **Never over two languages:** each has its own totals and graphs. Arabic Wikisource's texts use modern
+  spellings, so figures against them on old print look higher than the reading is: of 21 alefs read without the hamza the text
   has, 20 are printed without it (*The Broken Wings*, 1912). So Arabic also has a second figure, *but for alef's hamza*
   (`cer_bare_alef`), with hamza and madda left out of both texts.
 - **Arabic is reported, not failed,** by the full regression (`REPORTED` in `regress.py`), until its baselines are

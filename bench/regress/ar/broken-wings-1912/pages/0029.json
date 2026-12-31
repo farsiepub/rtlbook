@@ -1,0 +1,27 @@
+{
+ "number": 29,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٢٣ —", "bbox": [641, 343, 825, 402], "conf": 75.8, "heading": false, "id": null},
+  {"text": "الدهر وانوائه . وغرسة ضعيفة لينة لم تر غير الربيع ولم", "bbox": [217, 426, 1246, 528], "conf": 88.0, "heading": false, "id": null},
+  {"text": "ترتعش الا بمرور نسيم الفجر", "bbox": [752, 530, 1246, 629], "conf": 90.1, "heading": false, "id": null},
+  {"text": "اما سلمى فكانت ساكتة تنظر اليَّ تارةً وطوراً الى", "bbox": [225, 631, 1147, 725], "conf": 81.5, "heading": false, "id": null},
+  {"text": "ابيها كأنها تقرأ في وجهينا اول فصل من رواية الحياة", "bbox": [220, 735, 1246, 833], "conf": 90.5, "heading": false, "id": null},
+  {"text": "وآخر فصل منها", "bbox": [945, 838, 1247, 940], "conf": 91.9, "heading": false, "id": null},
+  {"text": "قضى ذلك النهار متنهداً انفاسه بين تلك الحدائق", "bbox": [254, 952, 1149, 1040], "conf": 90.5, "heading": false, "id": null},
+  {"text": "والبساتين وغابت الشمس تاركة خيال قبلة صفراء علَى قمم", "bbox": [218, 1055, 1246, 1151], "conf": 90.5, "heading": false, "id": null},
+  {"text": "لبنان المتعالية قبالة ذلك المنزل وفارس كرامه يتلو عليّ", "bbox": [227, 1156, 1247, 1255], "conf": 87.7, "heading": false, "id": null},
+  {"text": "اخباره فيذهلني وانا اترنم امامه باغاني شبيبتي فاطربه ،", "bbox": [225, 1272, 1241, 1354], "conf": 90.3, "heading": false, "id": null},
+  {"text": "وسلى جالسة بقرب تلك النافذة تنظر الينا بعينيها الحزينتين", "bbox": [222, 1371, 1244, 1462], "conf": 91.2, "heading": false, "id": null},
+  {"text": "ولا تحترك وتسمع احاديثنا ولا تتكلم كانها عرفت ان للجمال", "bbox": [223, 1477, 1244, 1566], "conf": 88.4, "heading": false, "id": null},
+  {"text": "لغة سماوية تترفع عن الاصوات والمقاطيع التي تحدثها الشفاه", "bbox": [223, 1585, 1246, 1674], "conf": 90.0, "heading": false, "id": null},
+  {"text": "والالسنة ــ لغة خالدة تضمّ اليها جميع انغام البشر وتجعلها", "bbox": [220, 1684, 1254, 1785], "conf": 89.3, "heading": false, "id": null},
+  {"text": "شعوراً صامتاً مثلما تجتذب البحيرة الهادئة اغاني السواقي الى", "bbox": [229, 1785, 1251, 1884], "conf": 88.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

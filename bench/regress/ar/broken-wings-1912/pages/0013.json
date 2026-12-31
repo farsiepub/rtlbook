@@ -1,0 +1,27 @@
+{
+ "number": 13,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٧ —", "bbox": [658, 330, 813, 392], "conf": 12.0, "heading": false, "id": null},
+  {"text": "وفتح ابوابه وأنار زواياه ، فالحب قد عتق لساني فلكلمت", "bbox": [224, 387, 1252, 518], "conf": 84.2, "heading": false, "id": null},
+  {"text": "ومزّق اجفاني فبكيت وفتح حنجرتي فتنهدت وشكوت", "bbox": [302, 513, 1251, 614], "conf": 90.7, "heading": false, "id": null},
+  {"text": "انتم ايها الناس تذكرون الحقول والبساتين والساحات", "bbox": [227, 619, 1150, 723], "conf": 91.5, "heading": false, "id": null},
+  {"text": "وجوانب الشوارع التي رأت العابكم وسمعت همس طهركم ،", "bbox": [230, 725, 1249, 829], "conf": 90.1, "heading": false, "id": null},
+  {"text": "وانا ايضاً اذكر تلك البقعة الجميلة من شمال لبنان، فما أغمضتُ", "bbox": [227, 826, 1244, 922], "conf": 88.0, "heading": false, "id": null},
+  {"text": "عينيَّ عن هذا المحيط الا ورأيتُ تلك الاودية المملوءة", "bbox": [217, 924, 1247, 1043], "conf": 89.0, "heading": false, "id": null},
+  {"text": "سحراً وهيبةً ، وتلك الجبال المتعالية بالمجد والعظمة نحو", "bbox": [223, 1043, 1244, 1132], "conf": 89.4, "heading": false, "id": null},
+  {"text": "العلاء، ولاصممتُ أُذنيَ عن ضجة هذا الاجتماع الا وسمعتُ", "bbox": [222, 1142, 1246, 1243], "conf": 87.4, "heading": false, "id": null},
+  {"text": "خرير تلك السواقي وحفيف تلك الغصون . ولكن هذه", "bbox": [220, 1255, 1241, 1346], "conf": 88.6, "heading": false, "id": null},
+  {"text": "المحاسن التي اذكرها الان واشوق اليها شوق الرضيع الى", "bbox": [217, 1356, 1242, 1460], "conf": 91.1, "heading": false, "id": null},
+  {"text": "ذراعي أمه هي هي التي كانت تعذّب روحي المسجونة ـفي", "bbox": [218, 1465, 1239, 1553], "conf": 87.9, "heading": false, "id": null},
+  {"text": "ظلمة الحداثة مثلما يتعذَّب البازي بين قضبان قفصه عندما", "bbox": [213, 1568, 1239, 1657], "conf": 87.6, "heading": false, "id": null},
+  {"text": "يرى اسراب البزاة تسبح حرّةً في الخلاء الوسيع - وهي", "bbox": [210, 1677, 1239, 1773], "conf": 88.2, "heading": false, "id": null},
+  {"text": "التي كانت تملأ صدري باوجاع التأمل ومرارة التفكير", "bbox": [206, 1780, 1244, 1876], "conf": 90.2, "heading": false, "id": null}
+ ],
+ "notes": []
+}

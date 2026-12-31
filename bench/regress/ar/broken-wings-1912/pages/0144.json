@@ -1,0 +1,27 @@
+{
+ "number": 144,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٣٨—", "bbox": [616, 335, 807, 401], "conf": 60.3, "heading": false, "id": null},
+  {"text": "والاوجاع ، فانتصب الموت والحياة يتصارعان بجانب", "bbox": [206, 427, 1215, 507], "conf": 89.7, "heading": false, "id": null},
+  {"text": "فراشها ، ووقف الطبيب والقابلة ليقدما الى هذا العالم ضيفاً", "bbox": [199, 524, 1220, 616], "conf": 89.4, "heading": false, "id": null},
+  {"text": "جديداً ، وسكنت حركة عابري الطريق وانخفضت نغمة", "bbox": [199, 628, 1212, 714], "conf": 91.1, "heading": false, "id": null},
+  {"text": "امواج البحر ولم يعد يسمع في ذلك الحي سوى صراخ هائل", "bbox": [199, 736, 1217, 830], "conf": 89.9, "heading": false, "id": null},
+  {"text": "يتصاعد من نوافذ منزل منصور بك غالب .. صراخ", "bbox": [201, 842, 1213, 934], "conf": 87.7, "heading": false, "id": null},
+  {"text": "انفصال الحياة عن الحياة .. صراخ محبة البقاء في فضاء", "bbox": [206, 949, 1215, 1028], "conf": 88.9, "heading": false, "id": null},
+  {"text": "اللاشيء والعدم . . صراخ قوة الانسان المحدودة امام سكينة", "bbox": [196, 1042, 1218, 1144], "conf": 88.3, "heading": false, "id": null},
+  {"text": "القوى الغير المتناهية .. صراخ سلمى الضعيفة المنطرحة", "bbox": [194, 1156, 1215, 1243], "conf": 89.1, "heading": false, "id": null},
+  {"text": "تحت اقدام جبارين الموت والحياة .", "bbox": [597, 1257, 1215, 1344], "conf": 88.9, "heading": false, "id": null},
+  {"text": "عندما لاح الفجر ولدت سلمى ابناً ، ولما سمعت اهلاله", "bbox": [191, 1351, 1115, 1456], "conf": 89.5, "heading": false, "id": null},
+  {"text": "فتحت عينيها المغلفتين بالألم ونظرت حوليها فرأت الاوجه", "bbox": [191, 1458, 1213, 1557], "conf": 91.5, "heading": false, "id": null},
+  {"text": "متهللةً في جوانب تلك الغرفة ، .. ولما نظرت ثانيةً رأت", "bbox": [196, 1564, 1203, 1661], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الحياة والموت ما زالا يتصار عان بقرب مضجعها فعادت", "bbox": [196, 1675, 1205, 1760], "conf": 88.8, "heading": false, "id": null},
+  {"text": "واغمضت عينيها وصرخت لاول مرة « يا ولدي » .", "bbox": [321, 1786, 1203, 1866], "conf": 90.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

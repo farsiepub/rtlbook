@@ -1,0 +1,27 @@
+{
+ "number": 40,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٣٤ —", "bbox": [599, 329, 782, 390], "conf": 47.5, "heading": false, "id": null},
+  {"text": "داخلها شعوراً جديداً عذباً يكتنف محبتها لي مثلما تحتضن", "bbox": [187, 409, 1200, 507], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الام طفلها", "bbox": [998, 506, 1218, 622], "conf": 91.8, "heading": false, "id": null},
+  {"text": "جلسنا الى المائدة ناكل ونشرب ونتحدث — جلسنا", "bbox": [188, 619, 1101, 709], "conf": 90.7, "heading": false, "id": null},
+  {"text": "في تلك الغرفة نتلذذ بالوان الطعام الشهية وانواع الخمور", "bbox": [200, 726, 1205, 818], "conf": 89.2, "heading": false, "id": null},
+  {"text": "المعتقة وارواحنا تسبح علَى غير معرفة منا في عالم بعيد عن", "bbox": [188, 830, 1207, 928], "conf": 90.0, "heading": false, "id": null},
+  {"text": "هذا العالم وتحلم بماتي المستقبل وتتأهب للوقوف امام مخاوفه", "bbox": [190, 935, 1202, 1023], "conf": 89.2, "heading": false, "id": null},
+  {"text": "واهواله . ثلاثة اشخاص تختلف افكارهم باختلاف مقاصدهم", "bbox": [188, 1037, 1205, 1133], "conf": 89.9, "heading": false, "id": null},
+  {"text": "من الحياة وتتفق سرائرهم باتفاق قلوبهم بالمودة والمحبة .", "bbox": [200, 1150, 1202, 1230], "conf": 88.3, "heading": false, "id": null},
+  {"text": "ثلاثة من الضعفاء الابرياء يشعرون كثيراً ويعرفون قليلاً", "bbox": [203, 1249, 1202, 1330], "conf": 91.0, "heading": false, "id": null},
+  {"text": "وهذه هي المأساة المستتبة علَى مرسح النفس . شيج جليل", "bbox": [192, 1347, 1208, 1452], "conf": 86.7, "heading": false, "id": null},
+  {"text": "شريف يحب ابنته ولا يحفل بغير سعادتها - وصبية ـفي", "bbox": [198, 1461, 1205, 1542], "conf": 88.2, "heading": false, "id": null},
+  {"text": "العشرين من عمرها ترى المستقبل قريباً بعيداً وتحدق به", "bbox": [193, 1556, 1207, 1649], "conf": 89.3, "heading": false, "id": null},
+  {"text": "لترى ما يخبئ لها من الغبطة والشقاء – وفتى كثير", "bbox": [200, 1666, 1210, 1754], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الاحلام والهواجس لم يذق بعد خمر الحياة ولا خلها يحرّك", "bbox": [193, 1766, 1212, 1866], "conf": 88.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 60,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ٥٤-", "bbox": [569, 392, 732, 443], "conf": 75.8, "heading": false, "id": null},
+  {"text": "يخابره بأمور الارامل والايتام بل احضره بمركبته الخصوصية", "bbox": [139, 468, 1155, 563], "conf": 90.0, "heading": false, "id": null},
+  {"text": "الفخمة ليطلب منه ابنته سلمى عروساً لابن اخيه منصور", "bbox": [143, 567, 1156, 672], "conf": 90.3, "heading": false, "id": null},
+  {"text": "بك غالب", "bbox": [960, 677, 1160, 774], "conf": 92.0, "heading": false, "id": null},
+  {"text": "كان فارس كرامه رجلاً غنياً ولم يكن له وريث سوى", "bbox": [140, 779, 1050, 877], "conf": 88.7, "heading": false, "id": null},
+  {"text": "ابنته سلمى وقد اختارها المطران زوجة لابن اخيه لا لجمال", "bbox": [143, 889, 1151, 974], "conf": 86.7, "heading": false, "id": null},
+  {"text": "وجهها ونبالة روحها بل لانها غنية موسرة تكفل باموالها", "bbox": [138, 994, 1151, 1081], "conf": 88.1, "heading": false, "id": null},
+  {"text": "الطائلة مستقبل منصور بك وتساعده باملاكها الوسيعة على", "bbox": [141, 1098, 1153, 1186], "conf": 89.1, "heading": false, "id": null},
+  {"text": "ايجاد مقام رفيع بين الخاصة والاشراف", "bbox": [492, 1206, 1148, 1293], "conf": 91.0, "heading": false, "id": null},
+  {"text": "ان رؤساء الدين في الشرق لا يكتفون بما يحصلون", "bbox": [139, 1310, 1054, 1391], "conf": 90.3, "heading": false, "id": null},
+  {"text": "عليه نفوسهم من المجد والسؤدد بل يفعلون كل ما في", "bbox": [136, 1410, 1148, 1500], "conf": 88.6, "heading": false, "id": null},
+  {"text": "وسعهم ليجعلوا انسباءهم في مقدمة الشعب ومن المستبدين به", "bbox": [131, 1510, 1156, 1612], "conf": 90.9, "heading": false, "id": null},
+  {"text": "والمستدرين قواه وامواله ٠ان محد الامير ينتقل بالارث الى", "bbox": [139, 1627, 1143, 1700], "conf": 89.7, "heading": false, "id": null},
+  {"text": "ابنه البكر بعد موته اما مجد الرئيس الديني فينتقل بالعدوى", "bbox": [131, 1722, 1151, 1815], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الى الاخوة وابناء الاخوة في حياته . وهكذا يصبح الاسقف", "bbox": [131, 1826, 1151, 1919], "conf": 87.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

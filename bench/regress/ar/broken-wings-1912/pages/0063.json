@@ -1,0 +1,27 @@
+{
+ "number": 63,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٥٧ —", "bbox": [690, 341, 873, 399], "conf": 13.6, "heading": false, "id": null},
+  {"text": "ان اموال الاباء تكون في اكثر المواطن مجلبةً لشقاء", "bbox": [274, 416, 1195, 509], "conf": 89.9, "heading": false, "id": null},
+  {"text": "البنين . تلك الخزائن الوسيعة التي يملاها نشاط الوالد", "bbox": [274, 526, 1297, 616], "conf": 87.6, "heading": false, "id": null},
+  {"text": "وحرص الأم تنقلب حبوساً ضيقة مظلمة لنفوس الورثة .", "bbox": [279, 628, 1294, 723], "conf": 90.2, "heading": false, "id": null},
+  {"text": "ذلك الاله العظيم الذي يعبده الناس بشكل الدينار ينقلب", "bbox": [280, 740, 1291, 828], "conf": 90.0, "heading": false, "id": null},
+  {"text": "شيطاناً مخيفاً يعذب النفوس ويميت القلوب . وسلمى كرامه", "bbox": [272, 838, 1296, 933], "conf": 89.1, "heading": false, "id": null},
+  {"text": "هي كالكثيرات من بنات جنسها اللواتي يذهبنَ ضحية", "bbox": [270, 943, 1301, 1037], "conf": 87.6, "heading": false, "id": null},
+  {"text": "ثروة الوالد واماني العريس . فلو لم يكن فارس كرامه رجلاً", "bbox": [285, 1055, 1296, 1142], "conf": 87.3, "heading": false, "id": null},
+  {"text": "غنياً لكانت سلمى اليوم حية تفرح مثلنا بنور الشمس", "bbox": [395, 1154, 1294, 1254], "conf": 88.3, "heading": false, "id": null},
+  {"text": "مرّ اسبوع وحب سلى يجالسني في المساء منشداً على", "bbox": [275, 1264, 1195, 1359], "conf": 89.4, "heading": false, "id": null},
+  {"text": "مسمعي اغاني السعادة وينبهني عند الفجر ليريني معاني الحياة", "bbox": [274, 1366, 1294, 1461], "conf": 90.8, "heading": false, "id": null},
+  {"text": "واسرار الكيان . حبٌّ علوي لا يعرف الحسد لانه غنى", "bbox": [279, 1464, 1297, 1566], "conf": 87.0, "heading": false, "id": null},
+  {"text": "ولا يوجع الجسد لانه في داخل الروح . ميلٌ قوي يغمر", "bbox": [282, 1576, 1299, 1671], "conf": 87.0, "heading": false, "id": null},
+  {"text": "النفس بالقناعة . مجاعة عميقة تملأ القلب بالاكتفاء . عاطفة", "bbox": [274, 1678, 1301, 1768], "conf": 87.3, "heading": false, "id": null},
+  {"text": "تولد الشوق ولكنها لا تثيره . فتون جعلني ارى الارض", "bbox": [279, 1787, 1299, 1883], "conf": 88.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 50,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٤٤ —", "bbox": [586, 373, 772, 434], "conf": 46.1, "heading": false, "id": null},
+  {"text": "خيال ابتسامة محزنة ثم همست قائلة « قد عرفتُ الان", "bbox": [178, 451, 1185, 546], "conf": 88.7, "heading": false, "id": null},
+  {"text": "بانه يوجد شيء اعلى من السماء واعمق من البحر واقوى من", "bbox": [168, 558, 1185, 653], "conf": 88.2, "heading": false, "id": null},
+  {"text": "الحياة والموت والزمن . قد عرفت الان ما لم اكن اعرفه", "bbox": [168, 655, 1190, 758], "conf": 89.4, "heading": false, "id": null},
+  {"text": "بالامس ولا احلم بهِ »", "bbox": [776, 764, 1188, 867], "conf": 87.7, "heading": false, "id": null},
+  {"text": "منذ تلك الدقيقة صارت سلمى كرامه اعزّ من", "bbox": [178, 874, 1086, 962], "conf": 88.5, "heading": false, "id": null},
+  {"text": "صديق واقرب من الاخت واحب من الحبيبة . صارت", "bbox": [168, 981, 1180, 1062], "conf": 90.0, "heading": false, "id": null},
+  {"text": "فكراً سامياً يتبع عاقلتي وعاطفة رقيقة تكتنف قلبي وحلماً", "bbox": [158, 1069, 1187, 1181], "conf": 89.0, "heading": false, "id": null},
+  {"text": "جميلاً يجاور نفسي", "bbox": [837, 1180, 1189, 1287], "conf": 89.2, "heading": false, "id": null},
+  {"text": "ما اجهل الناس الذين يتوهمون ان المحبة تتولد بالمعاشرة", "bbox": [163, 1293, 1101, 1374], "conf": 88.2, "heading": false, "id": null},
+  {"text": "الطويلة والمرافقة المستمرة . ان المحبة الحقيقية هي ابنة التفاهم", "bbox": [161, 1395, 1180, 1481], "conf": 88.0, "heading": false, "id": null},
+  {"text": "الروحي وان لم يتم هذا التفاهم بلحظة واحدة لا يتم بعام ولا", "bbox": [156, 1498, 1185, 1593], "conf": 88.7, "heading": false, "id": null},
+  {"text": "بجيل كامل", "bbox": [967, 1600, 1185, 1695], "conf": 91.9, "heading": false, "id": null},
+  {"text": "ورفعت سلمى رأسها ونظرت نحو الافق البعيد حيث", "bbox": [158, 1702, 1081, 1797], "conf": 89.9, "heading": false, "id": null},
+  {"text": "تلتقي خطوط صنين باذيال الفضاء ثم قالت « لقد كنتَ", "bbox": [157, 1799, 1181, 1910], "conf": 88.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,23 @@
+{
+ "number": 12,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "الكآبة الخرساء", "bbox": [529, 601, 981, 750], "conf": 89.2, "heading": false, "id": null},
+  {"text": "انتم ايها الناس تذكرون فجر الشبيبة فرحين باسترجاع", "bbox": [247, 856, 1169, 952], "conf": 89.0, "heading": false, "id": null},
+  {"text": "رسومه متأسفين علَى انقضائه ، اما انا فاذكره مثلما يذكر", "bbox": [246, 954, 1261, 1050], "conf": 89.8, "heading": false, "id": null},
+  {"text": "الحرُّ المعتوق جدران سجنه وثقل قيوده . انتم تدعون", "bbox": [251, 1060, 1261, 1157], "conf": 87.9, "heading": false, "id": null},
+  {"text": "تلك السنين التي تجيء بين الطفولية والشباب عهداً ذهبياً", "bbox": [241, 1159, 1264, 1265], "conf": 89.6, "heading": false, "id": null},
+  {"text": "يهزأ بمتاعب الدهر وهواجسه ويطير مرفرفاً فوق رؤوس", "bbox": [230, 1240, 1273, 1378], "conf": 89.0, "heading": false, "id": null},
+  {"text": "المشاغل والهموم مثلما تجتاز النحلة فوق المستنقعات الخبيثة", "bbox": [242, 1376, 1261, 1465], "conf": 89.0, "heading": false, "id": null},
+  {"text": "سائرةً نحو البساتين المزهرة ، اما انا فلا استطيع ان ادعو", "bbox": [239, 1477, 1258, 1578], "conf": 87.6, "heading": false, "id": null},
+  {"text": "سني الصبا سوى عهد آلام خفية خرساء كانت تقطن", "bbox": [249, 1580, 1261, 1682], "conf": 89.1, "heading": false, "id": null},
+  {"text": "قلبي وتثور كالعواصف في جوانبه وتتكاثر نامية بنموه ولم", "bbox": [237, 1691, 1258, 1780], "conf": 90.7, "heading": false, "id": null},
+  {"text": "تجد منفذاً تنصرف منه الى عالم المعرفة حتى دخل اليه الحب", "bbox": [242, 1792, 1256, 1886], "conf": 90.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

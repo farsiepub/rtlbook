@@ -1,0 +1,27 @@
+{
+ "number": 44,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٣٨ —", "bbox": [589, 409, 769, 468], "conf": 91.3, "heading": false, "id": null},
+  {"text": "شعاع النفس الى النفس وتنقل همس القلب الى القلب ؟ أليست", "bbox": [176, 492, 1190, 580], "conf": 90.0, "heading": false, "id": null},
+  {"text": "هي السكينة التي تفصلنا عن ذواتنا فنسبح في فضاء الروح", "bbox": [173, 596, 1191, 694], "conf": 88.8, "heading": false, "id": null},
+  {"text": "غير المحدود مقتربين من الملاء الاعلى شاعرين بان اجسادنا", "bbox": [178, 706, 1188, 787], "conf": 90.6, "heading": false, "id": null},
+  {"text": "لا تفوق السجون الضيقة وهذا العالم لا يمتاز عن المنفى", "bbox": [175, 803, 1193, 901], "conf": 90.2, "heading": false, "id": null},
+  {"text": "البعيد ؟", "bbox": [1027, 904, 1202, 1001], "conf": 90.0, "heading": false, "id": null},
+  {"text": "ونظرت سلمى اليّ وقد باحت اجفانها بسرائر نفسها", "bbox": [181, 1020, 1091, 1101], "conf": 89.5, "heading": false, "id": null},
+  {"text": "ثم قالت بهدوء سحري « تعال نخرج الى الحديقة ونجلس", "bbox": [180, 1118, 1190, 1210], "conf": 90.0, "heading": false, "id": null},
+  {"text": "بين الاشجار لنرى القمر طالعاً من وراء الجبل »", "bbox": [383, 1225, 1187, 1305], "conf": 89.8, "heading": false, "id": null},
+  {"text": "فوقفت مطيعاً وقلت ممانعاً « أليس الافضل ان نبقي", "bbox": [178, 1317, 1099, 1423], "conf": 88.7, "heading": false, "id": null},
+  {"text": "ههنا يا سلمى حتى يطلع القمر وينير الحديقة ؟ اما الان", "bbox": [180, 1429, 1190, 1525], "conf": 86.6, "heading": false, "id": null},
+  {"text": "فالظلام يحجب الاشجار والازهار فلانستطيع ان نرى شيئا »", "bbox": [183, 1532, 1195, 1629], "conf": 86.3, "heading": false, "id": null},
+  {"text": "فاجابت « اذا حجب الظلام الاشجار والرياحين عن العين", "bbox": [180, 1639, 1193, 1732], "conf": 89.4, "heading": false, "id": null},
+  {"text": "فالظلام لا يحجب الحب عن النفس »", "bbox": [532, 1744, 1193, 1834], "conf": 87.2, "heading": false, "id": null},
+  {"text": "قالت هذه الكلمات بلهجة غريبة ثم حولت عينيها", "bbox": [175, 1841, 1102, 1946], "conf": 91.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

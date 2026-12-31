@@ -1,0 +1,27 @@
+{
+ "number": 98,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٩٢ —", "bbox": [525, 379, 702, 437], "conf": 86.1, "heading": false, "id": null},
+  {"text": "فنظرت اليَّ نظرةً ملؤها الحنان والرأفة والانعطاف", "bbox": [108, 454, 1033, 548], "conf": 89.9, "heading": false, "id": null},
+  {"text": "ثم قالت « أتطلب مني الصبر والتجلد وفي عينيك معنى", "bbox": [105, 560, 1136, 656], "conf": 89.2, "heading": false, "id": null},
+  {"text": "اليأس والقنوط . أيعطي الفقير الجائع خبزه الى الجائع الفقير .", "bbox": [117, 661, 1129, 768], "conf": 89.4, "heading": false, "id": null},
+  {"text": "او يصف العليل دواءً لعليل آخر وهو احرى بالدواء ؟ »", "bbox": [134, 772, 1126, 862], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ثم وقفت وسارت امامي منحنية الرأس الى غرفة والدها", "bbox": [105, 873, 1028, 970], "conf": 91.2, "heading": false, "id": null},
+  {"text": "جلسنا بقرب مضجع الشيخ العليل وسلمى تتكلف", "bbox": [105, 980, 1026, 1081], "conf": 88.2, "heading": false, "id": null},
+  {"text": "الابتسام وهدوء البال وهو يتكلف الراحة والقوة ، وكل", "bbox": [108, 1089, 1126, 1175], "conf": 90.7, "heading": false, "id": null},
+  {"text": "منهما شاعر بلوعة الاخر عالم بضعفه سامع غصات قلبه ،", "bbox": [103, 1190, 1124, 1284], "conf": 90.3, "heading": false, "id": null},
+  {"text": "فكانا مثل قوّتين متضارعتين تفنيان بعضهما بعضاً في", "bbox": [108, 1291, 1124, 1386], "conf": 85.9, "heading": false, "id": null},
+  {"text": "السكينة . والددنف يذوب ضنى لتعاسة ابنته وابنة محبة", "bbox": [105, 1395, 1124, 1489], "conf": 89.0, "heading": false, "id": null},
+  {"text": "تذبل متوجعة بعلة والدها . نفس راحلة ونفس يائسة", "bbox": [105, 1504, 1121, 1591], "conf": 89.6, "heading": false, "id": null},
+  {"text": "تتعانقان امام الحب والموت وانا بينهما اتحمل ما بي وأقاسي", "bbox": [105, 1602, 1126, 1702], "conf": 90.2, "heading": false, "id": null},
+  {"text": "ما بهما . ثلاثة جمعتهم يد القضاء ثم قبضت عليهم بشدة", "bbox": [103, 1716, 1119, 1803], "conf": 87.4, "heading": false, "id": null},
+  {"text": "حتى سحقتهم . شيخ يمثل بيتاً قديمًاً هدمه الطوفان ، وصبية", "bbox": [93, 1805, 1122, 1922], "conf": 86.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

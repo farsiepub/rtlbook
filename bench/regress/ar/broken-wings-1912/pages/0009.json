@@ -1,0 +1,27 @@
+{
+ "number": 9,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٣ —", "bbox": [629, 382, 784, 441], "conf": 15.8, "heading": false, "id": null},
+  {"text": "كالمرآة امام هذه الاشباح ... حواءُ الاولى أخرجت آدم", "bbox": [186, 456, 1210, 562], "conf": 86.9, "heading": false, "id": null},
+  {"text": "من الفردوس بارادتها وانقياده اما سلمى كرامه فأدخلتني الى جنة", "bbox": [189, 569, 1215, 661], "conf": 88.8, "heading": false, "id": null},
+  {"text": "الحب والطهر بحلاوتها واستعدادي ، ولكن ما اصاب", "bbox": [191, 676, 1215, 764], "conf": 87.6, "heading": false, "id": null},
+  {"text": "الانسان الاول قد اصابني والسيف الناري الذي طرده من", "bbox": [189, 782, 1215, 873], "conf": 89.7, "heading": false, "id": null},
+  {"text": "الفردوس هو كالسيف الذي أخافني بلمعان حده وأبعدني", "bbox": [189, 885, 1217, 974], "conf": 88.8, "heading": false, "id": null},
+  {"text": "كرهاً عن جنة المحبة قبل ان اخالف وصية وقبل ان اذوق", "bbox": [183, 986, 1208, 1085], "conf": 89.6, "heading": false, "id": null},
+  {"text": "طعم ثمار الخير والشر", "bbox": [837, 1097, 1212, 1188], "conf": 90.0, "heading": false, "id": null},
+  {"text": "واليوم ، وقد مرت الاعوامُ المظلمة طامسةً باقدامها", "bbox": [186, 1191, 1121, 1297], "conf": 89.3, "heading": false, "id": null},
+  {"text": "رسوم تلك الايام ، لم يبق لي من ذلك الحلم الجميل سوى", "bbox": [186, 1307, 1215, 1403], "conf": 89.4, "heading": false, "id": null},
+  {"text": "تذكارات موجعة ترفرف كالاجنحة غير المنظورة حول", "bbox": [193, 1408, 1210, 1502], "conf": 89.9, "heading": false, "id": null},
+  {"text": "رأسي ، مثيرةً تنهدات الاسى في اعماق صدري ، مستقطرة", "bbox": [191, 1509, 1210, 1608], "conf": 89.5, "heading": false, "id": null},
+  {"text": "دموع اليأس والاسف من اجفاني . .. وسلمى - سلمى الجميلة", "bbox": [189, 1617, 1210, 1711], "conf": 77.2, "heading": false, "id": null},
+  {"text": "العذبة قد ذهبت الى ما وراء الشفق الازرق ولم يبق من", "bbox": [191, 1723, 1215, 1820], "conf": 89.8, "heading": false, "id": null},
+  {"text": "آثارها في هذا العالم سوى غصات اليمة في قلبي وقبر رخامي", "bbox": [186, 1822, 1220, 1931], "conf": 89.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

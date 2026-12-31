@@ -1,0 +1,27 @@
+{
+ "number": 54,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٤٨ —", "bbox": [621, 360, 804, 421], "conf": 37.2, "heading": false, "id": null},
+  {"text": "بمسيره بين الحيرة والشقاء فعرفنا بان الوالد الشيخ قد عاد من", "bbox": [205, 448, 1222, 536], "conf": 88.9, "heading": false, "id": null},
+  {"text": "دار المطران فنهضنا وسرنا بين الاشجار ننتظر وصوله", "bbox": [334, 550, 1217, 636], "conf": 91.8, "heading": false, "id": null},
+  {"text": "وبلغت المركبة مدخل الحديقة فترجل فارس كرامه", "bbox": [205, 648, 1121, 740], "conf": 90.2, "heading": false, "id": null},
+  {"text": "وسار نحونا منحني الرأس بطئ الحركة ونظير متعب رازح", "bbox": [202, 752, 1220, 860], "conf": 90.4, "heading": false, "id": null},
+  {"text": "تحت حملٍ ثقيلٍتقدم نحو سلمى ووضع كلتا يديه علَى", "bbox": [205, 864, 1218, 960], "conf": 85.2, "heading": false, "id": null},
+  {"text": "كتفيها واحدق بوجهها طويلاً كأنه يخاف ان تغيب", "bbox": [202, 962, 1213, 1060], "conf": 89.8, "heading": false, "id": null},
+  {"text": "صورتها عن عينيه الضئيلتين . ثم انسكبت دموعه على وجنتيه", "bbox": [200, 1072, 1217, 1162], "conf": 88.6, "heading": false, "id": null},
+  {"text": "المتجعدتين وارتجفت شفتاه بابتسامة محزنة وقال بصوت", "bbox": [205, 1176, 1218, 1264], "conf": 89.7, "heading": false, "id": null},
+  {"text": "مخنوق « عما قريب يا سلمى - عما قريب تخرجين من بين", "bbox": [203, 1283, 1215, 1369], "conf": 89.3, "heading": false, "id": null},
+  {"text": "ذراعي والدك الى ذراعي رجل آخر - عما قريب تسير", "bbox": [208, 1383, 1215, 1473], "conf": 89.9, "heading": false, "id": null},
+  {"text": "بك سنة الله من هذا المنزل المنفرد الى ساحة العالم الوسيعة", "bbox": [202, 1485, 1213, 1576], "conf": 88.2, "heading": false, "id": null},
+  {"text": "فتصبح هذه الحديقة مشتاقة الى وطء قدميك ويصير", "bbox": [210, 1595, 1215, 1683], "conf": 90.7, "heading": false, "id": null},
+  {"text": "والدك غريباً عنك لقد لفظ القدر كلمته يا سلمى", "bbox": [200, 1693, 1215, 1785], "conf": 87.3, "heading": false, "id": null},
+  {"text": "فلتباركك السماء وتحرسك»", "bbox": [680, 1805, 1215, 1885], "conf": 90.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

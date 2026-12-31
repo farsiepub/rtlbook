@@ -1,0 +1,27 @@
+{
+ "number": 99,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٩٣ —", "bbox": [664, 297, 846, 357], "conf": 38.8, "heading": false, "id": null},
+  {"text": "تحاكي زنبقةً قطع عنقها حدُّ المنجل ، وفتىً يشابه غرسة", "bbox": [242, 372, 1263, 478], "conf": 85.2, "heading": false, "id": null},
+  {"text": "ضعيفة لوت قامتها الثلوج ، وجميعنا مثل العوبة بين", "bbox": [237, 488, 1265, 582], "conf": 90.3, "heading": false, "id": null},
+  {"text": "اصابع الدهر", "bbox": [1018, 591, 1272, 702], "conf": 91.7, "heading": false, "id": null},
+  {"text": "وتحرّك الشيخ اذ ذاك بين اللحف ومدّ يده النحيلة", "bbox": [235, 695, 1167, 789], "conf": 88.2, "heading": false, "id": null},
+  {"text": "نحو سلمى وبصوت اودعه كل ما في قلب الاب من الرقة", "bbox": [237, 799, 1261, 893], "conf": 87.5, "heading": false, "id": null},
+  {"text": "والرأفة وكل ما في صدر العليل من السقم والألم قال", "bbox": [239, 903, 1258, 1002], "conf": 88.1, "heading": false, "id": null},
+  {"text": "«ضعي يدك في يدي ياسلمى »", "bbox": [680, 1016, 1260, 1105], "conf": 89.1, "heading": false, "id": null},
+  {"text": "فمدَّت يدها والقتها بين اصابعه فضمها بلطف ثم زاد", "bbox": [237, 1115, 1167, 1209], "conf": 87.3, "heading": false, "id": null},
+  {"text": "قائلاً « لقد شبعت من السنين ياولدي . قد عشت طويلاً", "bbox": [242, 1219, 1261, 1313], "conf": 89.0, "heading": false, "id": null},
+  {"text": "وتلذذت بكل ما تثمره الفصول وتمتعت بكل ما تبرزه", "bbox": [239, 1322, 1258, 1419], "conf": 90.5, "heading": false, "id": null},
+  {"text": "الايام والليالي . قد لاحقت الفراش صبياً وعانقت الحبّ", "bbox": [237, 1429, 1260, 1523], "conf": 89.3, "heading": false, "id": null},
+  {"text": "فتىً وجمعت المال كهلاً وكنت في جميع هذه الادوار", "bbox": [229, 1528, 1266, 1639], "conf": 87.4, "heading": false, "id": null},
+  {"text": "سعيداً مغبوطًاً.. فقدت أُمك ياسلمى قبل ان تبلغي الثالثة", "bbox": [232, 1636, 1261, 1738], "conf": 86.3, "heading": false, "id": null},
+  {"text": "ولكنها أبقتك لي كنزاً ثميناً فكنت تنمين بسرعة نمو الهلال،", "bbox": [234, 1735, 1263, 1847], "conf": 88.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

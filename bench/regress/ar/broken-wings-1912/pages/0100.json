@@ -1,0 +1,27 @@
+{
+ "number": 100,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٩٤ -", "bbox": [518, 335, 692, 393], "conf": 50.6, "heading": false, "id": null},
+  {"text": "وتنعكس علَى وجهك ملامج أمك مثلما تنعكس اشعة", "bbox": [93, 410, 1112, 507], "conf": 89.8, "heading": false, "id": null},
+  {"text": "النجوم في حوض ماء هادىء ، وتظهر اخلاقها ومزاياها", "bbox": [96, 524, 1114, 611], "conf": 89.1, "heading": false, "id": null},
+  {"text": "باعمالك واقوالك ظهور الحلى الذهبية من وراء النقاب", "bbox": [98, 628, 1112, 714], "conf": 91.0, "heading": false, "id": null},
+  {"text": "الرقيق، فتعزيت بك ياولدي لانك كنت مثلها جميلة", "bbox": [96, 729, 1114, 818], "conf": 90.1, "heading": false, "id": null},
+  {"text": "وحكيمة .. والآن قد صرت شيخاً طاعناً وراحة الشيوخ", "bbox": [90, 818, 1117, 934], "conf": 89.0, "heading": false, "id": null},
+  {"text": "بين اجنحة الموت الناعمة ، فتعزي يا ولدي لانني بقيت لاراك", "bbox": [101, 944, 1107, 1023], "conf": 90.2, "heading": false, "id": null},
+  {"text": "امرأة كاملة وافرحي لانني سابقى بك حياً بعد موتي . ان", "bbox": [93, 1035, 1114, 1137], "conf": 86.3, "heading": false, "id": null},
+  {"text": "ذهابي الآن هو مثل ذهابي غداً او بعده ، لان ايامنا مثل", "bbox": [96, 1144, 1110, 1236], "conf": 89.9, "heading": false, "id": null},
+  {"text": "اوراق الخريف تتساقط وتتبدّد امام وجه الشمس ، فان", "bbox": [105, 1257, 1112, 1337], "conf": 90.0, "heading": false, "id": null},
+  {"text": "اسرعت بي الساعات الى الابدية فلأنها علمت بان روحي", "bbox": [96, 1354, 1114, 1446], "conf": 90.6, "heading": false, "id": null},
+  {"text": "قد اشتاقت الى لقاء أمك ...»", "bbox": [529, 1453, 1114, 1540], "conf": 89.3, "heading": false, "id": null},
+  {"text": "لفظ الكلمات الاخيرة بنغمة مفعمة بحلاوة الحنين", "bbox": [95, 1554, 1014, 1651], "conf": 91.6, "heading": false, "id": null},
+  {"text": "والرجاء ولاحت على وجهه المنقبض اشعة شبيهة بذلك", "bbox": [96, 1670, 1112, 1757], "conf": 89.2, "heading": false, "id": null},
+  {"text": "النور الذي ينبثق من اجفان الاطفال . ثم مدّيده بين", "bbox": [93, 1774, 1116, 1868], "conf": 89.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

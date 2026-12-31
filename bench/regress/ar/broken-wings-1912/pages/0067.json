@@ -1,0 +1,27 @@
+{
+ "number": 67,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "أـ ٦١ —", "bbox": [663, 353, 841, 414], "conf": 3.9, "heading": false, "id": null},
+  {"text": "وذبلت وتبرقعت بنقاب القنوط . رأيت الشفتين اللتين", "bbox": [245, 433, 1262, 526], "conf": 89.2, "heading": false, "id": null},
+  {"text": "كانتا كزهرة اقاح تسيل عليهما الحلاوة قد يبستا وصارتا", "bbox": [238, 538, 1252, 633], "conf": 89.8, "heading": false, "id": null},
+  {"text": "كوردتين مرتجفتين ابقاهما الخريف على طرف الغصن .", "bbox": [254, 648, 1255, 743], "conf": 90.6, "heading": false, "id": null},
+  {"text": "رأيت العنق الذي كان مرفوعاً كعمود العاج قد انحنى الى", "bbox": [239, 743, 1260, 848], "conf": 90.1, "heading": false, "id": null},
+  {"text": "الامام كأنه لم يعد قادراً علَى حمل ما يجول في تلافيف", "bbox": [242, 855, 1264, 950], "conf": 90.3, "heading": false, "id": null},
+  {"text": "الرأس", "bbox": [1126, 943, 1274, 1059], "conf": 92.0, "heading": false, "id": null},
+  {"text": "رأيت هذه الانقلابات الموجعة في ملامح سلمى —", "bbox": [242, 1059, 1161, 1167], "conf": 89.8, "heading": false, "id": null},
+  {"text": "رأيتها جميعها ولكنها لم تكن في نظري الاكسحابة رقيقة", "bbox": [235, 1167, 1257, 1262], "conf": 88.5, "heading": false, "id": null},
+  {"text": "توشح القمر فتزيد منظره حسناً وهيبة . ان الملامح التي", "bbox": [240, 1279, 1262, 1376], "conf": 87.2, "heading": false, "id": null},
+  {"text": "تبيح اسرار الذات المعنوية تكسب الوجه جمالاً وملاحةً مهما", "bbox": [237, 1381, 1255, 1476], "conf": 86.0, "heading": false, "id": null},
+  {"text": "كانت تلك الاسرار موجعة وأليمة . اما الوجوه التي لا", "bbox": [239, 1485, 1242, 1581], "conf": 87.4, "heading": false, "id": null},
+  {"text": "تتكلم بصمتها عن غوامض النفس وخفاياها فلا تكون", "bbox": [250, 1588, 1260, 1688], "conf": 89.7, "heading": false, "id": null},
+  {"text": "جميلة مهما كانت متناسقة الخطوط متناسبة الاعضاء . ان", "bbox": [245, 1697, 1257, 1783], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الكؤوس لا تستميل شفاهنا حتى يشف بلورها عن لون", "bbox": [247, 1797, 1262, 1900], "conf": 88.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

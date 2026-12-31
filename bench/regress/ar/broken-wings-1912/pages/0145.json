@@ -1,0 +1,27 @@
+{
+ "number": 145,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "١٣٩ —", "bbox": [594, 326, 779, 393], "conf": 25.0, "heading": false, "id": null},
+  {"text": "ولفت القابلة الطفل بالاقمطة الحريرية ووضعته", "bbox": [177, 417, 1093, 500], "conf": 91.3, "heading": false, "id": null},
+  {"text": "حذاء امه ، اما الطبيب فظل ينظر بعينين حزينتين نحو", "bbox": [184, 521, 1196, 613], "conf": 88.1, "heading": false, "id": null},
+  {"text": "سلمى ويهزّ رأسه صامتاً بين الدقيقة والاخرى .", "bbox": [376, 623, 1193, 712], "conf": 89.0, "heading": false, "id": null},
+  {"text": "وايقظت نغمة الفرح بعض الجيران فجاءوا بملابس", "bbox": [177, 734, 1097, 821], "conf": 90.9, "heading": false, "id": null},
+  {"text": "النوم ليهنئوا الوالد بولده ، اما الطبيب فبقي ينظر بعينين", "bbox": [177, 840, 1203, 932], "conf": 87.7, "heading": false, "id": null},
+  {"text": "كئيبتين نحو الوالدة وطفلها.", "bbox": [692, 939, 1189, 1028], "conf": 90.7, "heading": false, "id": null},
+  {"text": "واسرع الخدم نحو منصور بك ليبشروه بقدوم وريثه", "bbox": [177, 1055, 1092, 1134], "conf": 91.7, "heading": false, "id": null},
+  {"text": "ويملأوا ايديهم من عطاياه ، اما الطبيب فلبث واقفاً ينظر", "bbox": [189, 1151, 1196, 1243], "conf": 87.3, "heading": false, "id": null},
+  {"text": "بعينين يأستين الى سلمى وابنها .", "bbox": [632, 1260, 1196, 1347], "conf": 86.2, "heading": false, "id": null},
+  {"text": "ولما طلعت الشمس قربت سلمى ولدها من ثدبيها", "bbox": [172, 1359, 1098, 1456], "conf": 89.7, "heading": false, "id": null},
+  {"text": "ففتح عينيه لاول مرة ونظر في عينيها ثم اختلج واغمضهما", "bbox": [172, 1470, 1196, 1557], "conf": 89.9, "heading": false, "id": null},
+  {"text": "لآخر مرة . فدنا الطبيب وأخذه من بين ذراعيها وانسكبت", "bbox": [175, 1566, 1196, 1661], "conf": 89.4, "heading": false, "id": null},
+  {"text": "علَى وجنتيه دمعتان كبيرتان ثم همس في سرّه قائلاً « هو", "bbox": [177, 1675, 1198, 1769], "conf": 88.7, "heading": false, "id": null},
+  {"text": "زائر راحل ! »", "bbox": [915, 1784, 1200, 1875], "conf": 90.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

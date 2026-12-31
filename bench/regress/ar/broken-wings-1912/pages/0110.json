@@ -1,0 +1,26 @@
+{
+ "number": 110,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٠٤ —", "bbox": [556, 338, 755, 396], "conf": 35.0, "heading": false, "id": null},
+  {"text": "جبهتها الارض ثم قالت بهدوء « اشفق يا رب وشدد جميع", "bbox": [148, 415, 1175, 522], "conf": 91.1, "heading": false, "id": null},
+  {"text": "الاجنحة المكسورة »", "bbox": [818, 516, 1177, 613], "conf": 91.2, "heading": false, "id": null},
+  {"text": "مات فارس كرامه وعانقت الابدية روحه واسترجع", "bbox": [152, 724, 1072, 833], "conf": 91.8, "heading": false, "id": null},
+  {"text": "التراب جسده واستولى منصور بك علَى امواله وظلت ابنته", "bbox": [153, 833, 1174, 927], "conf": 89.0, "heading": false, "id": null},
+  {"text": "اسيرة تعاستها ترى الحياة مأساة هائلة تمثلها المخاوف امام", "bbox": [151, 936, 1174, 1031], "conf": 88.5, "heading": false, "id": null},
+  {"text": "عينيها .", "bbox": [1013, 1040, 1179, 1139], "conf": 91.1, "heading": false, "id": null},
+  {"text": "اما انا فكنت ضائعاً بين احلامي وهواجسي تتناوبني", "bbox": [150, 1134, 1077, 1246], "conf": 90.3, "heading": false, "id": null},
+  {"text": "الايام والليالي مثلما تنتاب النسور والعقبان لحمان الفريسة .", "bbox": [158, 1253, 1172, 1340], "conf": 88.7, "heading": false, "id": null},
+  {"text": "فكم حاولت ان افقد ذاتي بين صفحات الكتب لعلني", "bbox": [153, 1349, 1177, 1451], "conf": 90.7, "heading": false, "id": null},
+  {"text": "استأنس بخيالات الذين طواهم الدهر ، وكم جرّبت ان", "bbox": [158, 1455, 1172, 1554], "conf": 88.9, "heading": false, "id": null},
+  {"text": "انسى حاضري لاعود بقرآءة الاسفار الى مسارح الاجيال", "bbox": [156, 1566, 1172, 1653], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الغابرة فلم يجدني كل ذلك نفعاً بل كنت كمن يحاول", "bbox": [151, 1660, 1174, 1762], "conf": 88.5, "heading": false, "id": null},
+  {"text": "اخماد النار بالزيت ، لانني لم اكن أرى من مواكب الاجيال", "bbox": [151, 1769, 1174, 1863], "conf": 88.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

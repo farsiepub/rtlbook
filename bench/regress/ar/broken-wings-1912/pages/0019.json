@@ -1,0 +1,27 @@
+{
+ "number": 19,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٣ —", "bbox": [699, 382, 883, 441], "conf": 65.0, "heading": false, "id": null},
+  {"text": "مع جداول اليهودية باناشيد سليمان الخالدة ، مرددة مع ارز", "bbox": [275, 463, 1307, 575], "conf": 88.8, "heading": false, "id": null},
+  {"text": "لبنان تذكارات المجد القديم", "bbox": [818, 572, 1304, 671], "conf": 91.9, "heading": false, "id": null},
+  {"text": "وبيروت في الربيع اجمل منها في ما بقي من الفصول", "bbox": [283, 678, 1207, 772], "conf": 88.1, "heading": false, "id": null},
+  {"text": "لانها تخلو فيه من اوحال الشتاء وغبار الصيف وتصبح بين", "bbox": [281, 784, 1314, 873], "conf": 88.8, "heading": false, "id": null},
+  {"text": "امطار الاول وحرارة الثاني كصبية حسناء قد اغتسلت بمياه", "bbox": [283, 885, 1306, 974], "conf": 90.2, "heading": false, "id": null},
+  {"text": "الغدير ثم جلست علَى ضفته تجفف جسدها باشعة الشمس", "bbox": [307, 989, 1304, 1083], "conf": 88.9, "heading": false, "id": null},
+  {"text": "ففي يوم من تلك الايام المفعمة بانفاس نيسان المسكرة", "bbox": [280, 1087, 1210, 1196], "conf": 89.7, "heading": false, "id": null},
+  {"text": "وابتساماته المحبية ، ذهبت لزيارة صديق يسكن بيتاً بعيداً", "bbox": [278, 1196, 1304, 1290], "conf": 89.2, "heading": false, "id": null},
+  {"text": "عن ضجة الاجتماع . وبينما نحن تتحدث راسمين بالكلام", "bbox": [278, 1302, 1309, 1406], "conf": 89.0, "heading": false, "id": null},
+  {"text": "خطوط آمالنا وامانينا دخل علينا شيخ جليل في الخامسة", "bbox": [276, 1408, 1299, 1502], "conf": 89.8, "heading": false, "id": null},
+  {"text": "والستين من عمره تدل ملابسه البسيطة وملامحه المتجعدة", "bbox": [278, 1514, 1300, 1603], "conf": 91.9, "heading": false, "id": null},
+  {"text": "علَى الهيبة والوقار ، فوقفتُ احتراماً وقبيل ان اصافحه مسلماً", "bbox": [285, 1615, 1304, 1711], "conf": 87.1, "heading": false, "id": null},
+  {"text": "تقدَّم صديقي وقال « حضرته فارس افندي كرامه » ثم لفظ", "bbox": [276, 1723, 1307, 1822], "conf": 88.6, "heading": false, "id": null},
+  {"text": "اسمي مشفوعاً بكلمة ثناء ، فاحدق بي الشيخ هنيهة لامساً", "bbox": [273, 1822, 1314, 1928], "conf": 84.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

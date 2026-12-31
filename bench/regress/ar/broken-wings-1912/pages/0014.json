@@ -1,0 +1,26 @@
+{
+ "number": 14,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "وتنسج باصابع الخيرة والالتباس نقاباً من اليأس والقنوط", "bbox": [217, 439, 1240, 550], "conf": 89.3, "heading": false, "id": null},
+  {"text": "حول قلبي — فلم اذهب الى البرية الاوعدت منها كئيباً", "bbox": [217, 545, 1240, 654], "conf": 89.5, "heading": false, "id": null},
+  {"text": "جاهلاً اسباب الكابة . ولا نظرت مساء الى الغيوم المتلوّنة", "bbox": [220, 658, 1236, 752], "conf": 85.7, "heading": false, "id": null},
+  {"text": "باشعة الشمس الاوشعرت بانقباض متلف بنمو لجهلي معاني", "bbox": [225, 762, 1239, 858], "conf": 86.6, "heading": false, "id": null},
+  {"text": "الانقباض. ولا سمعت تغريدة الشحرور او أغنية الغدير", "bbox": [227, 868, 1239, 957], "conf": 89.0, "heading": false, "id": null},
+  {"text": "الاووقفت حزيناً لجهلي موحيات الحزن", "bbox": [525, 971, 1241, 1063], "conf": 90.1, "heading": false, "id": null},
+  {"text": "يقولون ان الغباوة مهد الخلو والخلومرقد الراحة —", "bbox": [225, 1077, 1140, 1164], "conf": 89.8, "heading": false, "id": null},
+  {"text": "وقد يكون ذلك صحيحاً عند الذين يولدون امواتاً ويعيشون", "bbox": [225, 1179, 1241, 1267], "conf": 88.8, "heading": false, "id": null},
+  {"text": "كالاجساد الهامدة الباردة فوق التراب ، ولكن اذا كانت", "bbox": [227, 1285, 1229, 1366], "conf": 88.1, "heading": false, "id": null},
+  {"text": "الغباوة العمياء قاطنةً في جورا العواطف المستيقظة تكون", "bbox": [237, 1383, 1244, 1477], "conf": 89.5, "heading": false, "id": null},
+  {"text": "الغباوة اقسى من الهاوية وامر من الموت . والصبي الحساس", "bbox": [230, 1497, 1241, 1585], "conf": 90.2, "heading": false, "id": null},
+  {"text": "الذي يشعر كثيراً ويعرف قليلاً هو اتعس المخلوقات امام", "bbox": [222, 1593, 1244, 1692], "conf": 90.0, "heading": false, "id": null},
+  {"text": "وجه الشمس لان نفسه تظل واقفة بين قوتين هائلتين", "bbox": [225, 1701, 1244, 1793], "conf": 90.4, "heading": false, "id": null},
+  {"text": "متباينتين قوة خفية تحلق به السحاب وتريه محاسن", "bbox": [235, 1807, 1244, 1899], "conf": 90.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

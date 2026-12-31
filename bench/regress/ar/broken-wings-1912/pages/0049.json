@@ -1,0 +1,27 @@
+{
+ "number": 49,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٤٣ —", "bbox": [651, 395, 836, 455], "conf": 80.4, "heading": false, "id": null},
+  {"text": "فنظرت الى عينيها المنيرتين ومثل اخرس فاجأ", "bbox": [235, 470, 1153, 567], "conf": 89.0, "heading": false, "id": null},
+  {"text": "النطق شفتيه اجبتها قائلاً « ألم تسمعيني متكلماً مذجئت", "bbox": [238, 582, 1254, 670], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الى هذا المكان — أو لم تسمعي كل ما قلته مذ خرجنا الى", "bbox": [235, 689, 1252, 777], "conf": 88.3, "heading": false, "id": null},
+  {"text": "هذه الحديقة ؟ ان نفسك التي تسمع همس الازهار واغاني", "bbox": [233, 794, 1254, 889], "conf": 90.5, "heading": false, "id": null},
+  {"text": "السكينة تستطيع ان تسمع صراخ روحي وضجيج قلبي »", "bbox": [281, 893, 1258, 1004], "conf": 86.4, "heading": false, "id": null},
+  {"text": "فحجبت وجهها بيديها ثم قالت بصوت منقطع «قد", "bbox": [228, 1003, 1158, 1098], "conf": 88.4, "heading": false, "id": null},
+  {"text": "سمعتك .. نعم سمعتك .. سمعت صوتاً صارخاً خارجاً من", "bbox": [235, 1098, 1260, 1201], "conf": 86.0, "heading": false, "id": null},
+  {"text": "احشاء الليل وضجة هائلةً منبثقة من قلب النهار »", "bbox": [378, 1208, 1257, 1303], "conf": 87.6, "heading": false, "id": null},
+  {"text": "فقلت بسرعة وقد نسيت ماضي حياتي ونسيت كياني", "bbox": [235, 1313, 1165, 1410], "conf": 91.8, "heading": false, "id": null},
+  {"text": "ونسيت كل شيء ولم اعد اعرف سوى سلمى ولا اشعر", "bbox": [240, 1422, 1262, 1517], "conf": 89.2, "heading": false, "id": null},
+  {"text": "بغير وجودها «وانا قد سمعتك يا سلمى - سمعت نغمة", "bbox": [233, 1529, 1264, 1617], "conf": 88.4, "heading": false, "id": null},
+  {"text": "عظيمة محيية جارحة تتموج لها دقائق الفضاء وتهتز بارتعاشها", "bbox": [230, 1629, 1264, 1727], "conf": 90.8, "heading": false, "id": null},
+  {"text": "اسس الارض »", "bbox": [962, 1736, 1269, 1829], "conf": 90.7, "heading": false, "id": null},
+  {"text": "فاغمضت سلمى اجفانها وظهر علَى شفتيها القرمزيتين", "bbox": [237, 1836, 1168, 1941], "conf": 89.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 102,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ٩٦ -", "bbox": [549, 328, 728, 389], "conf": 34.4, "heading": false, "id": null},
+  {"text": "بالأمل والحب والانعطاف وكل ما في القلب البشري من", "bbox": [129, 403, 1143, 507], "conf": 86.7, "heading": false, "id": null},
+  {"text": "الرقة والحلاوة والعذوبة . الأم هي كل شيء في هذه", "bbox": [129, 516, 1145, 603], "conf": 82.8, "heading": false, "id": null},
+  {"text": "هذه الحياة — هي التعزية في الحزن والرجاء في اليأس والقوة", "bbox": [132, 625, 1140, 705], "conf": 88.5, "heading": false, "id": null},
+  {"text": "في الضعف — هي ينبوع الحنو والرأفة والشفقة والغفران ،", "bbox": [124, 724, 1143, 816], "conf": 87.1, "heading": false, "id": null},
+  {"text": "فالذي يفقد أُمه يفقد صدراً يسند اليه رأسه ويداً تباركه", "bbox": [129, 823, 1141, 917], "conf": 87.6, "heading": false, "id": null},
+  {"text": "وعينا تحرسهُ ...", "bbox": [829, 924, 1145, 1023], "conf": 82.9, "heading": false, "id": null},
+  {"text": "كل شيء في الطبيعة يرمز ويتكلم عن الامومة", "bbox": [122, 1038, 1042, 1130], "conf": 90.0, "heading": false, "id": null},
+  {"text": "فالشمس هي أم هذه الارض ترضعها حرارتها وتحتضنها", "bbox": [117, 1137, 1141, 1241], "conf": 88.5, "heading": false, "id": null},
+  {"text": "بنورها ولا تغادرها عند المساء الا بعد ان تنوّمها على نغمة", "bbox": [117, 1248, 1138, 1335], "conf": 88.2, "heading": false, "id": null},
+  {"text": "امواج البحر وترنيمة العصافير والسواقي ، وهذه الارض هي", "bbox": [120, 1356, 1140, 1443], "conf": 88.4, "heading": false, "id": null},
+  {"text": "أُمُّ للاشجار والازهار تلدها وترضعها ثم تفطمها .", "bbox": [124, 1438, 1151, 1559], "conf": 83.4, "heading": false, "id": null},
+  {"text": "والاشجار والازهار تصير بدورها أمهات حنونات للاثمار", "bbox": [120, 1557, 1138, 1649], "conf": 88.1, "heading": false, "id": null},
+  {"text": "الشهية والبزور الحية . وأم كل شيء في الكيان هي الروح", "bbox": [117, 1658, 1141, 1760], "conf": 88.1, "heading": false, "id": null},
+  {"text": "الكلية الازلية الابدية المملوءة بالجمال والمحبة", "bbox": [381, 1772, 1136, 1851], "conf": 90.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,18 @@
+{
+ "number": 17,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١١ —", "bbox": [680, 348, 864, 409], "conf": 13.5, "heading": false, "id": null},
+  {"text": "في تلك السنة شاهدت ملائكة السماء تنظر الي من", "bbox": [254, 422, 1186, 523], "conf": 91.5, "heading": false, "id": null},
+  {"text": "وراء اجفان امرأة جميلة وفيها رأيت ابالسة الجحيم يضجون", "bbox": [249, 527, 1285, 636], "conf": 90.5, "heading": false, "id": null},
+  {"text": "ويتراكضون في صدر رجل مجرم — ومن لا يشاهد الملائكة", "bbox": [249, 629, 1285, 740], "conf": 89.4, "heading": false, "id": null},
+  {"text": "والشياطين في محاسن الحياة ومكروهاتها يظل قلبه بعيداً عن", "bbox": [254, 742, 1282, 838], "conf": 88.1, "heading": false, "id": null},
+  {"text": "المعرفة ونفسه فارغة من العواطف", "bbox": [690, 851, 1285, 939], "conf": 91.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

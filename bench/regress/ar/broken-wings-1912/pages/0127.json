@@ -1,0 +1,27 @@
+{
+ "number": 127,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٢١—", "bbox": [601, 294, 783, 355], "conf": 26.5, "heading": false, "id": null},
+  {"text": "اليأسُ لا تحترك وكل ما اقدر ان اقوله لك هو اني اخاف", "bbox": [179, 371, 1211, 476], "conf": 87.4, "heading": false, "id": null},
+  {"text": "عليك من الوقوع في شرك الذين نصبوا لي الحبائل", "bbox": [184, 487, 1208, 579], "conf": 88.5, "heading": false, "id": null},
+  {"text": "واصطادوني »", "bbox": [944, 589, 1212, 681], "conf": 86.7, "heading": false, "id": null},
+  {"text": "فقلت « ماذا تعنين يا سلمى ومن هم الذين تخافين عليّ", "bbox": [187, 690, 1112, 792], "conf": 88.1, "heading": false, "id": null},
+  {"text": "منهم ؟ »", "bbox": [1015, 793, 1225, 918], "conf": 80.1, "heading": false, "id": null},
+  {"text": "فسترت وجهها بيديها وتأوهت ملتاعةً ثم قالت", "bbox": [187, 900, 1114, 994], "conf": 88.7, "heading": false, "id": null},
+  {"text": "مترددةً « ان المطران بولس غالب قد صار يعلم بانني اخرج", "bbox": [181, 1004, 1211, 1113], "conf": 90.4, "heading": false, "id": null},
+  {"text": "مرّةً في الشهر من القبر الذي وضعني فيه »", "bbox": [452, 1115, 1210, 1207], "conf": 87.6, "heading": false, "id": null},
+  {"text": "فقلتُ « وهل علم المطران بانك تلتقين بي في هذا", "bbox": [177, 1216, 1117, 1323], "conf": 84.8, "heading": false, "id": null},
+  {"text": "المكان ؟ »", "bbox": [1009, 1313, 1215, 1410], "conf": 81.6, "heading": false, "id": null},
+  {"text": "فاجابت « لو علم بذلك لما رأيتني الان جالسةً بقربك ،", "bbox": [184, 1424, 1133, 1518], "conf": 89.8, "heading": false, "id": null},
+  {"text": "ولكن الشكوك تخامره والظنون تتلاعب بافكاره وقد", "bbox": [187, 1533, 1210, 1622], "conf": 89.8, "heading": false, "id": null},
+  {"text": "بثّ عليّ العيون لترقبني واو عز الى خدمه ليتجسسوا", "bbox": [182, 1641, 1210, 1735], "conf": 88.2, "heading": false, "id": null},
+  {"text": "حركاتي حتى صرت اشعر بان للمنزل الذي اسكنه", "bbox": [187, 1747, 1210, 1834], "conf": 91.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

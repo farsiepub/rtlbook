@@ -1,0 +1,24 @@
+{
+ "number": 7,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ال دامه، 72", "bbox": [337, 564, 657, 659], "conf": 0.0, "heading": false, "id": null},
+  {"text": "توطئة", "bbox": [629, 631, 866, 757], "conf": 92.0, "heading": false, "id": null},
+  {"text": "كنتُ في الثامنة عشرة عندما فتح الحبُّ عيني باشعته", "bbox": [232, 855, 1177, 964], "conf": 89.4, "heading": false, "id": null},
+  {"text": "السحرية ، ولمس نفسي لاول مرة باصابعه النارية . وكانت", "bbox": [240, 974, 1263, 1063], "conf": 89.9, "heading": false, "id": null},
+  {"text": "سلمى كرامه المرأة الاولى التي ايقظت روحي بمحاسنها ، ومشت", "bbox": [239, 1070, 1263, 1171], "conf": 88.0, "heading": false, "id": null},
+  {"text": "امامي الى جنة العواطف العلوية حيث تمرُّ الايام كالاحلام", "bbox": [239, 1176, 1268, 1282], "conf": 84.5, "heading": false, "id": null},
+  {"text": "وتنقضي الليالي كالاعراس", "bbox": [786, 1287, 1265, 1378], "conf": 87.2, "heading": false, "id": null},
+  {"text": "سلمى كرامه هي التي علمتني عبادة الجمال بجمالها ، وأرتني", "bbox": [236, 1380, 1169, 1494], "conf": 89.7, "heading": false, "id": null},
+  {"text": "خفايا الحب بانعطافها ، وهي التي أنشدت على مسمعي اول", "bbox": [237, 1492, 1261, 1595], "conf": 83.7, "heading": false, "id": null},
+  {"text": "بيت من قصيدة الحياة المعنوية", "bbox": [716, 1608, 1263, 1691], "conf": 89.4, "heading": false, "id": null},
+  {"text": "ايُّ فتىً لا يذكر الصبية الاولى التي أبدلت غفلة", "bbox": [225, 1681, 1181, 1810], "conf": 88.6, "heading": false, "id": null},
+  {"text": "شبيبته بيقظة هائلة بلطفها ، جارحة بعذوبتها ، فتاكة", "bbox": [237, 1805, 1271, 1906], "conf": 90.2, "heading": false, "id": null}
+ ],
+ "notes": []
+}

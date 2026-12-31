@@ -1,0 +1,27 @@
+{
+ "number": 132,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٢٦—", "bbox": [568, 389, 752, 449], "conf": 80.3, "heading": false, "id": null},
+  {"text": "الجناحين يدب متنقلاً بين الصخور ولكنه لا يستطيع ان", "bbox": [150, 468, 1172, 572], "conf": 88.4, "heading": false, "id": null},
+  {"text": "يسبح محلقاً في الفضاء ، والعيون الرمداء تحدق بالاشياء", "bbox": [151, 569, 1170, 671], "conf": 91.0, "heading": false, "id": null},
+  {"text": "الضئيلة ولكنها لا تقوى علَى النظر الى الانوار الساطعة ،", "bbox": [149, 683, 1169, 770], "conf": 87.9, "heading": false, "id": null},
+  {"text": "فلا تحدثني عن السعادة لان ذكرها يؤلمني كالتعاسة ، ولا", "bbox": [151, 787, 1169, 874], "conf": 89.9, "heading": false, "id": null},
+  {"text": "تصوّر لي الهناء لان ظله يخيفني كالشقاء .. ولكن انظر", "bbox": [160, 888, 1167, 980], "conf": 87.2, "heading": false, "id": null},
+  {"text": "اليّ لأريك الشعلة المقدسة التي اوقدتها السماء بين رماد", "bbox": [151, 994, 1169, 1086], "conf": 87.5, "heading": false, "id": null},
+  {"text": "صدري .. انت تعلم بانني احبك محبة الأم وحيدها وهي", "bbox": [151, 1100, 1169, 1195], "conf": 90.2, "heading": false, "id": null},
+  {"text": "المحبة التي علمتني ان احميك حتى ومن نفسي . هي المحبة", "bbox": [148, 1207, 1169, 1296], "conf": 88.5, "heading": false, "id": null},
+  {"text": "المطهرة بالنار التي توقفني الان عن اتباعك الى اقاصي", "bbox": [151, 1310, 1169, 1402], "conf": 88.4, "heading": false, "id": null},
+  {"text": "الارض وتجعلني ان اميت عواطفي واميالي لكي تحيى انت", "bbox": [149, 1414, 1172, 1508], "conf": 89.6, "heading": false, "id": null},
+  {"text": "حرًّاً نزيهاً وتظل في مأمن من لوم الناس وتقولاتهم", "bbox": [143, 1511, 1170, 1615], "conf": 82.5, "heading": false, "id": null},
+  {"text": "الفاسدة . ان المخبة المحدودة تطلب امتلاك المحبوب اما", "bbox": [146, 1622, 1169, 1706], "conf": 89.0, "heading": false, "id": null},
+  {"text": "المحبة الغير المتناهية فلا تطلب غير ذاتها . المحبة التي تجيء", "bbox": [148, 1721, 1172, 1825], "conf": 84.4, "heading": false, "id": null},
+  {"text": "بين يقظة الشباب وغفلته تستكفي باللقاء وتقنع بالوصل", "bbox": [144, 1832, 1169, 1926], "conf": 88.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

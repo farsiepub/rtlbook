@@ -1,0 +1,27 @@
+{
+ "number": 53,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٤٧ –", "bbox": [680, 334, 868, 395], "conf": 19.3, "heading": false, "id": null},
+  {"text": "المتضامة بالتفاهم »", "bbox": [965, 416, 1291, 507], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ورفعت سلمى يدها بلطف عن رأسي تاركةً بين", "bbox": [267, 514, 1196, 619], "conf": 87.4, "heading": false, "id": null},
+  {"text": "مغارس الشعر تموجات كهربائية يتلاعب بها نسيم الليل", "bbox": [269, 621, 1289, 726], "conf": 91.4, "heading": false, "id": null},
+  {"text": "فيزيدها نموًّاً وحراكاً . فأخذت تلك اليد براحتيّ ونظير", "bbox": [274, 726, 1289, 823], "conf": 85.4, "heading": false, "id": null},
+  {"text": "متعبد يتبرك بلثم المذبح وضعتها على شفتيّ الملتهبتين وقبلتها", "bbox": [269, 835, 1289, 928], "conf": 90.6, "heading": false, "id": null},
+  {"text": "قبلة طويلة عميقة خرساء تذيب بحرارتها كل ما في القلب", "bbox": [277, 943, 1296, 1030], "conf": 90.4, "heading": false, "id": null},
+  {"text": "البشري من الاحساس وتنبه بعذوبتها كل ما في النفس", "bbox": [272, 1045, 1294, 1137], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الالهية من الطهر", "bbox": [988, 1144, 1300, 1243], "conf": 89.3, "heading": false, "id": null},
+  {"text": "ومرت علينا ساعة كل دقيقة منها عام شغف ومحبة", "bbox": [270, 1257, 1195, 1344], "conf": 90.0, "heading": false, "id": null},
+  {"text": "تساورنا سكينة الليل وتغمرنا اشعة القمر وتحيط بنا الاشجار", "bbox": [282, 1356, 1289, 1447], "conf": 90.5, "heading": false, "id": null},
+  {"text": "والرياحين حتى اذا ما بلغنا تلك الخالة التي ينسى فيها الانسان", "bbox": [275, 1466, 1291, 1554], "conf": 87.5, "heading": false, "id": null},
+  {"text": "كل شيء سوى حقيقة الحب سمعنا وقع حوافو وهدير", "bbox": [279, 1571, 1289, 1666], "conf": 89.6, "heading": false, "id": null},
+  {"text": "مركبة تقترب منا مسرعةً فانتبهنا من تلك الغيبوبة اللذيذة", "bbox": [270, 1673, 1292, 1763], "conf": 90.0, "heading": false, "id": null},
+  {"text": "وهبطت بنا اليقظة من عالم الاحلام الى هذا العالم الواقف", "bbox": [272, 1783, 1296, 1870], "conf": 90.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,26 @@
+{
+ "number": 61,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "المسيحي والامام المسلم والكاهن البرهمي كافاعي البحر التي", "bbox": [240, 443, 1259, 536], "conf": 86.3, "heading": false, "id": null},
+  {"text": "تقبض على الفريسة بمقابض كثيرة وتمتص دماءها بافواه", "bbox": [242, 553, 1257, 633], "conf": 89.0, "heading": false, "id": null},
+  {"text": "عديدة", "bbox": [1131, 660, 1264, 733], "conf": 92.0, "heading": false, "id": null},
+  {"text": "عندما طلب المطران بولس يد سلمى من والدها لم يجبه", "bbox": [240, 755, 1160, 843], "conf": 89.8, "heading": false, "id": null},
+  {"text": "ذلك الشيخ بغير السكوت العميق والدموع السخينة وا", "bbox": [240, 862, 1259, 950], "conf": 90.2, "heading": false, "id": null},
+  {"text": "والدلا يشقّ عليه فراق ابنته حتى ولو كانت ذاهبة الى بيت", "bbox": [242, 967, 1259, 1052], "conf": 87.5, "heading": false, "id": null},
+  {"text": "جاره او الى قصر ملك . اي رجل لا ترتعش اعماق نفسه", "bbox": [240, 1074, 1259, 1159], "conf": 88.7, "heading": false, "id": null},
+  {"text": "بالغصات عندما يفصله ناموس الطبيعة عن الابنة التي", "bbox": [240, 1176, 1259, 1266], "conf": 89.5, "heading": false, "id": null},
+  {"text": "لاعبها طفلة وهذبها صبيةً ورافقها امرأة . ان كآبة الوالدين", "bbox": [238, 1279, 1259, 1366], "conf": 87.1, "heading": false, "id": null},
+  {"text": "لزواج الابنة يضارع فرحهم بزواج الابن لان هذا يكسب", "bbox": [237, 1383, 1264, 1481], "conf": 90.5, "heading": false, "id": null},
+  {"text": "العائلة عضواً جديداً اما ذاك فيسلبها عضواً قديماً عزيزاً", "bbox": [302, 1488, 1262, 1576], "conf": 89.2, "heading": false, "id": null},
+  {"text": "اجاب الشيخُ طلب المطران مضطرًّا وانحنى امام", "bbox": [235, 1595, 1165, 1688], "conf": 87.4, "heading": false, "id": null},
+  {"text": "مشيئته قهراً عما في داخل نفسه من الممانعة . وكان قد اجتمع", "bbox": [239, 1697, 1260, 1798], "conf": 88.6, "heading": false, "id": null},
+  {"text": "بابن اخيه منصور بك وسمع الناس بتحدثون عنه فعرف", "bbox": [228, 1807, 1264, 1902], "conf": 89.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

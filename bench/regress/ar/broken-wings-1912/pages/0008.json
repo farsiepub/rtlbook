@@ -1,0 +1,28 @@
+{
+ "number": 8,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "بحلاوتها ؟ من منالا يذوب حنيناً الى تلك الساعة الغريبة", "bbox": [193, 449, 1212, 540], "conf": 90.7, "heading": false, "id": null},
+  {"text": "التي اذا انتبه فيها فجأةً رأى كليته قد ا نقلبت وتحوَّلت واعماقهُ", "bbox": [191, 550, 1215, 646], "conf": 86.1, "heading": false, "id": null},
+  {"text": "قد اتسعت وانبسطت وتبطنت بانفعالات لذيذة بكل ما", "bbox": [191, 668, 1210, 742], "conf": 90.3, "heading": false, "id": null},
+  {"text": "فيها من مرارة الكتمان ، مستحبة بكل ما يكتنفها من الدموع", "bbox": [191, 759, 1215, 863], "conf": 91.0, "heading": false, "id": null},
+  {"text": "والشوق والسهاد", "bbox": [905, 873, 1212, 957], "conf": 92.0, "heading": false, "id": null},
+  {"text": "لكل فتى سلى تظهر علَى حين غفلة في ربيع حياته", "bbox": [196, 969, 1123, 1070], "conf": 88.8, "heading": false, "id": null},
+  {"text": "وتجعل لانفراده معنى شعرياً وتبدّل وحشة ايامه بالانس،", "bbox": [198, 1082, 1210, 1164], "conf": 89.8, "heading": false, "id": null},
+  {"text": "وسكينة لياليه بالانغام", "bbox": [818, 1181, 1212, 1272], "conf": 91.4, "heading": false, "id": null},
+  {"text": "كنت حائراً بين تأثيرات الطبيعة وموحيات الكتب", "bbox": [198, 1282, 1108, 1371], "conf": 88.9, "heading": false, "id": null},
+  {"text": "والاسفار عندما سمعت الحب يهمس بشفتي سلمى في آذان", "bbox": [196, 1388, 1210, 1484], "conf": 87.1, "heading": false, "id": null},
+  {"text": "نفسي ، وكانت حياتي خالية مقفرة باردة شبيهة بسبات", "bbox": [196, 1494, 1210, 1588], "conf": 90.8, "heading": false, "id": null},
+  {"text": "آدم في الفردوس عندما رأيت سلمى منتصبة امامي كعمود", "bbox": [194, 1595, 1219, 1691], "conf": 90.2, "heading": false, "id": null},
+  {"text": "النور ، فسلمى كرامه هي حواء هذا القلب المملوء بالاسرار", "bbox": [194, 1704, 1212, 1793], "conf": 89.7, "heading": false, "id": null},
+  {"text": "والعجائب وهي التي أفهمته كنه هذا الوجود واوقفته", "bbox": [181, 1795, 1212, 1906], "conf": 89.7, "heading": false, "id": null},
+  {"text": "RRC", "bbox": [24, 1931, 138, 1992], "conf": 89.7, "heading": false, "id": null},
+  {"text": "ن٢", "bbox": [25, 1967, 144, 2043], "conf": 0.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

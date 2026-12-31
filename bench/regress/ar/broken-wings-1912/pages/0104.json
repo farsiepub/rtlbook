@@ -1,0 +1,27 @@
+{
+ "number": 104,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٩٨ -", "bbox": [551, 299, 733, 360], "conf": 28.4, "heading": false, "id": null},
+  {"text": "مصغية صاغرة كأن ذاتها المعنوية قد استحالت الى اعين", "bbox": [134, 374, 1155, 476], "conf": 91.0, "heading": false, "id": null},
+  {"text": "محدقة وآذان واعية", "bbox": [814, 480, 1155, 572], "conf": 91.6, "heading": false, "id": null},
+  {"text": "فقال والدها « كنت طفلة رضيعة عندما فقدت", "bbox": [139, 586, 1052, 676], "conf": 88.5, "heading": false, "id": null},
+  {"text": "امك والدها الشيخ فحزنت لفقده وبكت بكاء حكيم", "bbox": [139, 688, 1155, 799], "conf": 89.8, "heading": false, "id": null},
+  {"text": "متجلدٍ ولكنها لم تعد من جانب قبره حتى جلست بجانبي في", "bbox": [129, 796, 1148, 901], "conf": 90.1, "heading": false, "id": null},
+  {"text": "هذه الغرفة وأخذت يدي براحتيها وقالت (قدمات والدي", "bbox": [131, 903, 1148, 995], "conf": 88.9, "heading": false, "id": null},
+  {"text": "يا فارس وانت باق لي وهذه هي تعزيتي . ان القلب بعواطفه", "bbox": [129, 1011, 1145, 1098], "conf": 90.6, "heading": false, "id": null},
+  {"text": "المتشعبة يماثل الارزة باغصانها المتفرقة فاذا ما فقدت شجرة", "bbox": [134, 1115, 1145, 1195], "conf": 90.2, "heading": false, "id": null},
+  {"text": "الأرز غصناً قوياً تتألم ولكنها لا تموت بل تحوّل قواها", "bbox": [126, 1209, 1148, 1306], "conf": 85.7, "heading": false, "id": null},
+  {"text": "الحيوية الى الغصن المجاور لينمو ويتعالى ويملا بفروعه الغضة", "bbox": [132, 1323, 1148, 1412], "conf": 87.8, "heading": false, "id": null},
+  {"text": "مكان الغصن المقطوع ) . هذا ما قالته والدتك يا سلمى", "bbox": [129, 1426, 1148, 1518], "conf": 87.5, "heading": false, "id": null},
+  {"text": "عندما مات ابوها وهذا ما يجب عليك ان تقوليه عندما", "bbox": [137, 1535, 1148, 1615], "conf": 89.5, "heading": false, "id": null},
+  {"text": "يأخذ الموت جسدي الى راحة القبر وروحي الى ظلّ الله »", "bbox": [131, 1622, 1153, 1731], "conf": 88.7, "heading": false, "id": null},
+  {"text": "فاجابت سلمى متفجعة « فقدت امي والدها فبقيت", "bbox": [144, 1740, 1054, 1827], "conf": 89.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

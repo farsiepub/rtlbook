@@ -1,0 +1,26 @@
+{
+ "number": 126,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "اللواتي تقودهنّ الفاقة الى اسواق النخاسين فيتعطرن", "bbox": [201, 384, 1205, 471], "conf": 89.9, "heading": false, "id": null},
+  {"text": "ويتكحلن ليبعن اجسادهنَّ بالخبز المعجون بالدماء والدموع »", "bbox": [189, 482, 1203, 587], "conf": 89.5, "heading": false, "id": null},
+  {"text": "فقلتُ « اذاً ماذا يصدّك عن المجيء الى هذا المعبد", "bbox": [191, 589, 1107, 683], "conf": 83.9, "heading": false, "id": null},
+  {"text": "والجلوس بجانبي امام هيبة الله واشباح الاجيال؟ هل مللت", "bbox": [194, 700, 1203, 787], "conf": 88.6, "heading": false, "id": null},
+  {"text": "النظر الى خقايا نفسي فطلبت روحكِ الوداع والتفريق؟»", "bbox": [189, 804, 1205, 896], "conf": 89.0, "heading": false, "id": null},
+  {"text": "فاجابت والدمع يراود اجفانها « لا يا حبيبي . ان", "bbox": [196, 905, 1109, 999], "conf": 88.8, "heading": false, "id": null},
+  {"text": "روحي لم تطلب فراقك لانك شطرها ولا ملت عيني", "bbox": [192, 1009, 1208, 1105], "conf": 90.5, "heading": false, "id": null},
+  {"text": "النظر اليك لانك نورهما . ولكن اذا كان القضاء قد حكم", "bbox": [189, 1113, 1210, 1207], "conf": 89.3, "heading": false, "id": null},
+  {"text": "عليّ ان اسير على عقبات الحياة مثقلة بالقيود والسلاسل", "bbox": [187, 1216, 1205, 1318], "conf": 88.3, "heading": false, "id": null},
+  {"text": "فهل ارضى بان يكون نصيبك من القضاء مثل نصيبي ؟ »", "bbox": [201, 1325, 1205, 1414], "conf": 89.2, "heading": false, "id": null},
+  {"text": "فقلت « تكلمي يا سلمى واخبريني عن كل شيء ولا", "bbox": [184, 1426, 1110, 1521], "conf": 87.4, "heading": false, "id": null},
+  {"text": "تتركيني ضائعًاً بين هذه المعميّات »", "bbox": [589, 1523, 1205, 1622], "conf": 85.4, "heading": false, "id": null},
+  {"text": "فاجابت « لا اقدر ان اقول كل شيء لان اللسان", "bbox": [199, 1634, 1112, 1726], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الذي اخرسته الاوجاع لا يتكلم والشفاه التي ختم عليها", "bbox": [187, 1740, 1210, 1837], "conf": 88.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

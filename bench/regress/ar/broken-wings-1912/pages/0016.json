@@ -1,0 +1,27 @@
+{
+ "number": 16,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ٠ ١ —", "bbox": [639, 335, 815, 394], "conf": 0.0, "heading": false, "id": null},
+  {"text": "افتقاري الى الرفاق لانني كنت اجدهم اينما ذهبت ، بل", "bbox": [217, 416, 1234, 513], "conf": 88.1, "heading": false, "id": null},
+  {"text": "هي من اعراض علة طبيعية في النفس كانت تحبب اليّ", "bbox": [223, 525, 1236, 614], "conf": 88.6, "heading": false, "id": null},
+  {"text": "الوحدة والانفراد وتميت في روحي الاميال الى الملاهي", "bbox": [220, 631, 1229, 715], "conf": 89.4, "heading": false, "id": null},
+  {"text": "والالعاب وتخلع عن كتفيّ اجنحة الصبا وتجعلني امام الوجود", "bbox": [217, 732, 1229, 829], "conf": 88.7, "heading": false, "id": null},
+  {"text": "لحوض مياه بين الجبال يعكس بهدوءه المحزن رسوم الاشباح", "bbox": [217, 833, 1218, 935], "conf": 85.8, "heading": false, "id": null},
+  {"text": "والوان الغيوم وخطوط الاغصان ولكنه لا يجد ممراً يسير", "bbox": [220, 937, 1227, 1031], "conf": 89.5, "heading": false, "id": null},
+  {"text": "فيه جدولاً مترنماً الى البحر", "bbox": [777, 1040, 1229, 1132], "conf": 86.5, "heading": false, "id": null},
+  {"text": "هكذا كانت حياتي قبل ان ابلغ الثامنة عشرة ، فتلك", "bbox": [212, 1141, 1126, 1243], "conf": 86.1, "heading": false, "id": null},
+  {"text": "السنة هي من ماضيَّ بمقام القمة من الجبل لانها اوقفتني", "bbox": [215, 1250, 1227, 1346], "conf": 88.7, "heading": false, "id": null},
+  {"text": "متأملاً تجاه هذا العالم وأرتني سبل البشر ومروج اميالهم", "bbox": [207, 1348, 1227, 1460], "conf": 89.2, "heading": false, "id": null},
+  {"text": "وعقبات متاعبهم وكهوف شرائعهم وتقاليدهم", "bbox": [443, 1465, 1224, 1553], "conf": 90.0, "heading": false, "id": null},
+  {"text": "في تلك السنة ولدتُ ثانية والمرء ان لم تحبل به الكابة", "bbox": [210, 1563, 1130, 1652], "conf": 87.3, "heading": false, "id": null},
+  {"text": "وبتمخض به اليأس وتضعه المحبة في مهد الاحلام تظل", "bbox": [213, 1669, 1222, 1758], "conf": 87.6, "heading": false, "id": null},
+  {"text": "حياته كصفحة خالية بيضاء في كتاب الكيان", "bbox": [428, 1765, 1222, 1862], "conf": 90.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

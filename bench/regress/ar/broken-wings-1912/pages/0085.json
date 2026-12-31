@@ -1,0 +1,27 @@
+{
+ "number": 85,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٧٩ —", "bbox": [668, 401, 843, 461], "conf": 31.1, "heading": false, "id": null},
+  {"text": "ولما اخذت يد سلمى ووضعتها علَى شفتيّ متبركاً دنت مني", "bbox": [242, 475, 1273, 584], "conf": 87.8, "heading": false, "id": null},
+  {"text": "ولثمت مفرق شعري ثم عادت وارتمت علَى المقعد الخشبي", "bbox": [249, 586, 1273, 686], "conf": 88.5, "heading": false, "id": null},
+  {"text": "واطبقت اجفانها وهمست ببطء « اشفق يا رب وشدد", "bbox": [249, 702, 1267, 782], "conf": 89.4, "heading": false, "id": null},
+  {"text": "جميع الاجنحة المتكسرة »", "bbox": [833, 794, 1268, 898], "conf": 87.5, "heading": false, "id": null},
+  {"text": "انفصلت عن سلمى وخرجت من تلك الحديقة", "bbox": [246, 903, 1174, 995], "conf": 89.5, "heading": false, "id": null},
+  {"text": "شاعراً بنقاب كثيف يوشي مداركي الحسية مثلما يغمر", "bbox": [253, 1001, 1270, 1106], "conf": 87.2, "heading": false, "id": null},
+  {"text": "الضباب وجه البحيرة . وسرت وخيالات الاشجار القائمة علَى", "bbox": [249, 1110, 1268, 1204], "conf": 89.0, "heading": false, "id": null},
+  {"text": "جانبي الطريق تحترك امامي كأنها اشباح قد انبثقت من", "bbox": [242, 1219, 1265, 1313], "conf": 88.8, "heading": false, "id": null},
+  {"text": "شقوق الارض لتخيفني ، واشعة القمر الضعيفة ترتعش بين", "bbox": [242, 1325, 1268, 1417], "conf": 89.5, "heading": false, "id": null},
+  {"text": "الغصون كأنها سهام دقيقة تريشها ارواح الجان السابحة في", "bbox": [239, 1424, 1268, 1523], "conf": 87.8, "heading": false, "id": null},
+  {"text": "الفضاء نحو صدري ، والسكينة العميقة تخيم عليَّ كأنها", "bbox": [234, 1523, 1273, 1641], "conf": 88.1, "heading": false, "id": null},
+  {"text": "اكفٌّ سوداء ثقيلة القتها الظلمة علَى جسدي .كل ما في", "bbox": [239, 1629, 1266, 1736], "conf": 87.4, "heading": false, "id": null},
+  {"text": "الوجود وكل معنى في الحياة وكل سر في النفس قد صار", "bbox": [249, 1747, 1265, 1834], "conf": 90.6, "heading": false, "id": null},
+  {"text": "قبيحاً رهيباً هائلاً ، فالنور المعنوي الذي اراني جمال العالم", "bbox": [232, 1841, 1268, 1948], "conf": 87.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

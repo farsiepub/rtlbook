@@ -1,0 +1,26 @@
+{
+ "number": 18,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١٢ —", "bbox": [615, 387, 779, 439], "conf": 84.5, "heading": false, "id": null},
+  {"text": "٢٣٨٧", "bbox": [651, 505, 723, 584], "conf": 0.0, "heading": false, "id": null},
+  {"text": "يدُ القضاء اسةَ همَلٌ", "bbox": [262, 604, 832, 763], "conf": 20.7, "heading": false, "id": null},
+  {"text": "زاه", "bbox": [189, 772, 273, 861], "conf": 27.7, "heading": false, "id": null},
+  {"text": "كنت في بيروت في ربيع تلك السنة المملوءة بالغرائب،", "bbox": [186, 870, 1121, 977], "conf": 89.7, "heading": false, "id": null},
+  {"text": "وكان نيسان قد أنبت الازهار والاعشاب فظهرت في بساتين", "bbox": [183, 979, 1203, 1075], "conf": 89.5, "heading": false, "id": null},
+  {"text": "المدينة كأنها اسرار تعلنها الارض للسماء . وكانت اشجار", "bbox": [181, 1080, 1200, 1176], "conf": 91.1, "heading": false, "id": null},
+  {"text": "اللوز والتفاح قد اكتست بجلل بيضاء معطرة فبانت بين", "bbox": [181, 1191, 1200, 1280], "conf": 91.3, "heading": false, "id": null},
+  {"text": "المنازل كأنها حوريات بملابس ناصعة قد بعثت بهنَّ الطبيعة", "bbox": [176, 1289, 1203, 1391], "conf": 87.0, "heading": false, "id": null},
+  {"text": "عرائس وزوجات لابناء الشعر والخيال", "bbox": [525, 1398, 1198, 1492], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الربيع جميل في كل مكان ولكنه اكثر من جميل في", "bbox": [176, 1494, 1106, 1603], "conf": 89.9, "heading": false, "id": null},
+  {"text": "سوريا ... الربيع روح اله غير معروف تتطوف في الارض", "bbox": [176, 1607, 1200, 1709], "conf": 88.7, "heading": false, "id": null},
+  {"text": "مسرعة وعندما تبلغ سوريا تسير ببطء متلفتة الى الوراء", "bbox": [181, 1711, 1196, 1808], "conf": 89.1, "heading": false, "id": null},
+  {"text": "مستأنسة بارواح الملوك والانبياء الحائمة في الفضاء ، مترنمة", "bbox": [179, 1810, 1200, 1911], "conf": 90.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

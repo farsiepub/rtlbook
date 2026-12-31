@@ -1,0 +1,27 @@
+{
+ "number": 79,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٧٣ —", "bbox": [680, 312, 858, 373], "conf": 36.1, "heading": false, "id": null},
+  {"text": "ان الذين لم يهبهم الحبُّ اجنحةً لا يستطيعون ان", "bbox": [257, 389, 1186, 495], "conf": 88.0, "heading": false, "id": null},
+  {"text": "يطيروا الى ما وراء الغيوم ليروا ذلك العالم السحري الذي", "bbox": [260, 507, 1277, 594], "conf": 90.1, "heading": false, "id": null},
+  {"text": "طافت فيه روحي وروح سلمى في تلك الساعة المحزنة بافراحها", "bbox": [257, 609, 1279, 697], "conf": 88.1, "heading": false, "id": null},
+  {"text": "المفرحة باوجاعها . ان الذين لم يتخذهم الحب اتباعاً لا يسمعون", "bbox": [260, 711, 1282, 799], "conf": 87.4, "heading": false, "id": null},
+  {"text": "الحب متكلماً ، فهذه الحكاية لم تكتب لهم ، فهم وان", "bbox": [267, 808, 1285, 914], "conf": 89.8, "heading": false, "id": null},
+  {"text": "فهموا معاني هذه الصفحات الضئيلة لا يمكنهم ان يروا ما", "bbox": [255, 921, 1279, 1013], "conf": 89.8, "heading": false, "id": null},
+  {"text": "يسيل بين سطورها من الاشباح والخيالات التي لا تلبس", "bbox": [260, 1030, 1279, 1118], "conf": 90.6, "heading": false, "id": null},
+  {"text": "الحبر ثوباً ولا تتخذ الورق مسكناً. ولكن ايُّ بشري لم", "bbox": [254, 1123, 1282, 1225], "conf": 83.1, "heading": false, "id": null},
+  {"text": "يرشف من خمرة الحب في احدى كاساته ؟ اية نفس لم", "bbox": [255, 1240, 1277, 1327], "conf": 90.3, "heading": false, "id": null},
+  {"text": "تقف متهيبةً في ذلك الهيكل المنير المرصوف بحبات القلوب", "bbox": [260, 1339, 1282, 1430], "conf": 89.1, "heading": false, "id": null},
+  {"text": "المسقوف بالاسرار والاحلام والعواطف ؟ اي زهرة لم", "bbox": [255, 1447, 1282, 1539], "conf": 88.1, "heading": false, "id": null},
+  {"text": "يسكب الصباح قطرة من الندى بين اوراقها ، واي ساقية", "bbox": [257, 1554, 1277, 1641], "conf": 90.7, "heading": false, "id": null},
+  {"text": "تضل طريقها ولا تذهب الى البحر ؟", "bbox": [643, 1656, 1274, 1744], "conf": 90.1, "heading": false, "id": null},
+  {"text": "ورفعت سلمى اذ ذاك رأسها نحو السماء المزينة", "bbox": [260, 1761, 1183, 1848], "conf": 90.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

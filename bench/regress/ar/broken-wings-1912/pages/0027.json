@@ -1,0 +1,27 @@
+{
+ "number": 27,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٢١ —", "bbox": [719, 355, 905, 417], "conf": 81.6, "heading": false, "id": null},
+  {"text": "في تلك الدقيقة ظهرت من بين ستائر الباب المخملية", "bbox": [293, 441, 1219, 523], "conf": 90.4, "heading": false, "id": null},
+  {"text": "صبية ترتدي ثوباً من الحرير الابيض الناعم ومشت نحوي", "bbox": [293, 545, 1321, 634], "conf": 88.1, "heading": false, "id": null},
+  {"text": "ببطء فوقفتُ ووقف الشيخ قائلاً « هذه ابنتي سلمى»", "bbox": [298, 651, 1319, 740], "conf": 88.8, "heading": false, "id": null},
+  {"text": "وبعد ان لفظ اسمي شفعه بقوله « ان ذاك الصديق القديم", "bbox": [293, 752, 1326, 848], "conf": 90.5, "heading": false, "id": null},
+  {"text": "الذي حجبته عني الايام قد عادت وأبانته لي بشخص ابنه", "bbox": [295, 858, 1321, 947], "conf": 89.9, "heading": false, "id": null},
+  {"text": "فانا أراه الان ولا أراه » . فتقدَّمت الصبية اليَّ وأحدقت", "bbox": [300, 954, 1324, 1050], "conf": 88.1, "heading": false, "id": null},
+  {"text": "بعينيّ هنيهة كأنها تريد ان تستنطقهما عن حقيقة امري", "bbox": [295, 1065, 1323, 1164], "conf": 89.6, "heading": false, "id": null},
+  {"text": "وتعلم منهما اسباب مجيئي الى ذلك المكان ثم اخذت يدي", "bbox": [293, 1169, 1326, 1280], "conf": 88.7, "heading": false, "id": null},
+  {"text": "بيد تضارع زنبقة الحقل بياضاً ونعومة فأحسست عند", "bbox": [292, 1275, 1321, 1371], "conf": 89.8, "heading": false, "id": null},
+  {"text": "ملامسة الاكف بعاطفة غريبة جديدة اشبه شيء بالفكر", "bbox": [297, 1378, 1326, 1479], "conf": 91.4, "heading": false, "id": null},
+  {"text": "الشعري عند ابتداء تكوينه في مخيلة الكاتب", "bbox": [542, 1492, 1323, 1573], "conf": 90.8, "heading": false, "id": null},
+  {"text": "جلسنا جميعاً ساكتين كأن سلمى قد أدخلت معها الى", "bbox": [300, 1585, 1225, 1682], "conf": 87.8, "heading": false, "id": null},
+  {"text": "تلك الغرفة روحاً علوية توعز الصمت والتهيب وكأنها", "bbox": [290, 1694, 1323, 1790], "conf": 89.5, "heading": false, "id": null},
+  {"text": "شعرت بذلك فالتفتت نحوي وقالت مبتسمةً «كثيراً ما", "bbox": [288, 1800, 1324, 1894], "conf": 89.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 43,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٣٧ —", "bbox": [628, 353, 811, 412], "conf": 90.8, "heading": false, "id": null},
+  {"text": "عن بصرها وراء ستائر الظلام واضمحل ارتجاج الدواليب", "bbox": [213, 443, 1230, 524], "conf": 89.5, "heading": false, "id": null},
+  {"text": "بتباعد المسافة وتشرب السكون حرتقة سنابك الخيل . ثم", "bbox": [205, 543, 1232, 631], "conf": 90.4, "heading": false, "id": null},
+  {"text": "جلست قبالتي على مقعد موشى بنسيج من الحرير الاخضر", "bbox": [215, 650, 1230, 738], "conf": 86.5, "heading": false, "id": null},
+  {"text": "فبانت باثوابها الناصعة كزنبقة لوت قامتها نسمات الصباح", "bbox": [207, 745, 1235, 853], "conf": 90.5, "heading": false, "id": null},
+  {"text": "علَى بساط من الاعشاب", "bbox": [804, 855, 1232, 945], "conf": 88.3, "heading": false, "id": null},
+  {"text": "كذا شاءت السماء فخلوت بسلمى ليلاً في منزل منفرد", "bbox": [212, 957, 1146, 1047], "conf": 88.4, "heading": false, "id": null},
+  {"text": "تخفره الاشجار وتغمره السكينة وتسير في جوانبه خيالات", "bbox": [210, 1062, 1237, 1155], "conf": 90.9, "heading": false, "id": null},
+  {"text": "الحب والطهر والجمال", "bbox": [854, 1167, 1235, 1257], "conf": 89.8, "heading": false, "id": null},
+  {"text": "ومرت دقائق وكلانا صامت حائر مفتكر يترقب", "bbox": [213, 1274, 1140, 1361], "conf": 89.1, "heading": false, "id": null},
+  {"text": "الآخر ليبدأ بالكلام . ولكن هل هو الكلام الذي يحدث", "bbox": [209, 1368, 1235, 1479], "conf": 89.3, "heading": false, "id": null},
+  {"text": "التفاهم بين الارواح المتحابة ؟ هل هي الاصوات والمقاطيع", "bbox": [210, 1480, 1240, 1591], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الخارجة من الشفاه والالسنة التي تقرب بين القلوب", "bbox": [215, 1588, 1235, 1683], "conf": 90.1, "heading": false, "id": null},
+  {"text": "والعقول ؟ أفلا يوجد شيءُ اسمى مما تلده الافواه واطهر", "bbox": [220, 1692, 1238, 1790], "conf": 88.6, "heading": false, "id": null},
+  {"text": "مما تهتز به اوتار الحناجر ؟ أليست هي السكينة التي تحمل", "bbox": [212, 1792, 1238, 1897], "conf": 88.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

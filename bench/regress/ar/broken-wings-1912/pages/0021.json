@@ -1,0 +1,27 @@
+{
+ "number": 21,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ١٥ —", "bbox": [690, 407, 864, 466], "conf": 52.6, "heading": false, "id": null},
+  {"text": "والمستقبل يبدولاعينهم متشحاً بضباب الزوال وظلمة القبر", "bbox": [259, 488, 1287, 582], "conf": 87.4, "heading": false, "id": null},
+  {"text": "وبعد ساعة مرَّت بين الاحاديث والتذكارات مرور", "bbox": [261, 597, 1190, 685], "conf": 88.8, "heading": false, "id": null},
+  {"text": "ظل الاغصان علَى الاعشاب ، وقف فارس كرامه للانصراف،", "bbox": [266, 705, 1282, 787], "conf": 88.6, "heading": false, "id": null},
+  {"text": "ولما دنوت منه مودعاً اخذيدي بيمينه ووضع شماله علَى كتفي", "bbox": [264, 801, 1290, 902], "conf": 88.7, "heading": false, "id": null},
+  {"text": "قائلاً « انا لم أَرَ والدك منذ عشرين سنة ولكنني ارجوان", "bbox": [261, 905, 1304, 1009], "conf": 88.2, "heading": false, "id": null},
+  {"text": "استعيض عن بعاده الطويل بزياراتك الكثيرة »", "bbox": [443, 1021, 1287, 1102], "conf": 88.4, "heading": false, "id": null},
+  {"text": "فانحنيتُ شاكراً واعداً بتتميم ما يجب علَى الابن نحو", "bbox": [259, 1114, 1188, 1218], "conf": 87.2, "heading": false, "id": null},
+  {"text": "صديق ابيه", "bbox": [1069, 1228, 1285, 1317], "conf": 92.0, "heading": false, "id": null},
+  {"text": "ولما خرج فارس كرامه استزدت صاحبي من اخباره", "bbox": [259, 1329, 1183, 1425], "conf": 91.8, "heading": false, "id": null},
+  {"text": "فقال بلهجة يساورها التحذر « لا اعرف رجلاً سواه ـفي", "bbox": [261, 1435, 1280, 1524], "conf": 88.1, "heading": false, "id": null},
+  {"text": "بيروت قد جعلته الثروة فاضلاً والفضيلة مثرياً. هو واحد", "bbox": [254, 1538, 1280, 1630], "conf": 89.3, "heading": false, "id": null},
+  {"text": "من القليلين الذين يجيئون هذا العالم ويغادرونه قبل ان", "bbox": [266, 1649, 1275, 1736], "conf": 88.8, "heading": false, "id": null},
+  {"text": "يلامسوا بالاذى نفس مخلوق – ولكن هولاء الرجال", "bbox": [256, 1748, 1273, 1842], "conf": 87.8, "heading": false, "id": null},
+  {"text": "يكونون غالباً تعساء مظلومين لانهم يجهلون سبل الاحتيال", "bbox": [251, 1849, 1276, 1955], "conf": 90.2, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 93,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٧ -", "bbox": [647, 338, 836, 396], "conf": 45.4, "heading": false, "id": null},
+  {"text": "الموت ولكن أليست المرأة الضعيفة هي رمز الامة المظلومة ؟", "bbox": [220, 410, 1253, 504], "conf": 90.4, "heading": false, "id": null},
+  {"text": "أليست المرأة المتوجعة بين اميال نفسها وقيود جسدها هي", "bbox": [222, 519, 1251, 618], "conf": 90.6, "heading": false, "id": null},
+  {"text": "كالأمة المتعذبة بين حكامها وكهانها ؟ أو ليست العواطف", "bbox": [225, 618, 1241, 719], "conf": 89.4, "heading": false, "id": null},
+  {"text": "الخفية التي تذهب بالصبية الجميلة الى ظلمة القبر هي", "bbox": [223, 736, 1248, 823], "conf": 87.0, "heading": false, "id": null},
+  {"text": "كالعواصف الشديدة التي تغمر حياة الشعوب بالتراب ؟", "bbox": [225, 840, 1243, 927], "conf": 89.1, "heading": false, "id": null},
+  {"text": "ان المرأة من الأمة بمنزلة الشعاع من السراج وهل يكون", "bbox": [225, 939, 1251, 1038], "conf": 90.8, "heading": false, "id": null},
+  {"text": "شعاع السراج ضئيلاً اذا لم يكن زيته شحيحاً ؟", "bbox": [436, 1045, 1251, 1149], "conf": 89.6, "heading": false, "id": null},
+  {"text": ". . ا . .", "bbox": [635, 1171, 843, 1221], "conf": 1.8, "heading": false, "id": null},
+  {"text": "مضت ايام الخريف وعرَّت الرياح الاشجار متلاعبةً", "bbox": [225, 1255, 1150, 1354], "conf": 87.8, "heading": false, "id": null},
+  {"text": "باوراقها الصفراء مثلما تداعب الانواء زبد البحر ، وجاء", "bbox": [225, 1366, 1248, 1453], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الشتاء باكياً منتحباً وانا في بيروت ولا رفيق لي سوى احلام", "bbox": [220, 1460, 1249, 1567], "conf": 89.6, "heading": false, "id": null},
+  {"text": "تتصاعد بنفسي تارةً فتبلغها الكواكب وتنخفض بقلبي طوراً", "bbox": [220, 1574, 1248, 1670], "conf": 87.8, "heading": false, "id": null},
+  {"text": "فتلحده بجوف الارض", "bbox": [826, 1679, 1249, 1774], "conf": 91.4, "heading": false, "id": null},
+  {"text": "ان النفس الكئيبة تجد راحةً بالعزلة والانفراد فتهجر", "bbox": [213, 1781, 1153, 1880], "conf": 88.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

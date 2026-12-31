@@ -1,0 +1,27 @@
+{
+ "number": 90,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٤ —", "bbox": [573, 294, 759, 352], "conf": 42.8, "heading": false, "id": null},
+  {"text": "نحو روح امه الساكنة في الابدية ، فالصبابة التي كانت", "bbox": [153, 374, 1172, 471], "conf": 90.5, "heading": false, "id": null},
+  {"text": "تمتلك كليتي قد تحولت الى كابة عمياء لا ترى غير نفسها.", "bbox": [156, 480, 1172, 574], "conf": 90.8, "heading": false, "id": null},
+  {"text": "والولع الذي كان يستدر الدموع من عينيّ قد انقلب ولهاً", "bbox": [145, 579, 1170, 686], "conf": 87.8, "heading": false, "id": null},
+  {"text": "يستقطر الدم من قلبي . وأنة الحنين التي كانت تملاء ضلوعي", "bbox": [153, 693, 1167, 780], "conf": 89.7, "heading": false, "id": null},
+  {"text": "اصبحت صلاة عميقة تقدمها روحي في السكينة امام السماء", "bbox": [158, 796, 1165, 881], "conf": 89.1, "heading": false, "id": null},
+  {"text": "مستمدة السعادة لسلمى والغبطة لبعلها والطمانينة لوالدها .", "bbox": [158, 895, 1167, 985], "conf": 89.4, "heading": false, "id": null},
+  {"text": "ولكن باطلاً كنت اشفق وابتهل واصلي لان تعاسة سلمى", "bbox": [148, 994, 1165, 1096], "conf": 88.0, "heading": false, "id": null},
+  {"text": "كانت علة في داخل النفس لا يشفيها سوى الموت . اما", "bbox": [146, 1108, 1155, 1195], "conf": 89.6, "heading": false, "id": null},
+  {"text": "بعلها فكان من اولئك الرجال الذين يحصلون بغير تعب على", "bbox": [151, 1214, 1162, 1301], "conf": 90.8, "heading": false, "id": null},
+  {"text": "كل ما يجعل الحياة هنيئة ولا يقنعون بل يطمحون دائماً", "bbox": [144, 1311, 1162, 1405], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الى ما ليس لهم وهكذا يظلون معذبين بمطامعهم الى نهاية", "bbox": [141, 1419, 1167, 1513], "conf": 88.4, "heading": false, "id": null},
+  {"text": "ايامهم . وباطلاً كنت ارجو الطمانينة لفارس كرامه لان", "bbox": [146, 1518, 1162, 1617], "conf": 89.1, "heading": false, "id": null},
+  {"text": "صهره لم يستلم يد ابنته ويحصل علَى اموالها الطائلة حتى", "bbox": [143, 1624, 1162, 1726], "conf": 88.9, "heading": false, "id": null},
+  {"text": "نسيه وهجره بل صار يطلب حتفه توصلاً الى ما بقي من ثروته", "bbox": [143, 1730, 1162, 1832], "conf": 90.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

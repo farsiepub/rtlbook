@@ -1,0 +1,27 @@
+{
+ "number": 65,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ٥٩ —", "bbox": [643, 360, 834, 419], "conf": 49.5, "heading": false, "id": null},
+  {"text": "وفي نهاية الاسبوع وقد سكرت نفسي بخمرة عواطفي", "bbox": [225, 443, 1146, 541], "conf": 90.1, "heading": false, "id": null},
+  {"text": "سرتُ مساءً الى منزل سلمى كرامه — ذلك الهيكل الذي", "bbox": [228, 553, 1244, 633], "conf": 89.0, "heading": false, "id": null},
+  {"text": "اقامه الجمال وقدسه الحب لتسجد فيه النفس مصليةً", "bbox": [230, 650, 1245, 741], "conf": 89.0, "heading": false, "id": null},
+  {"text": "ويركع القلب خاشعاً - ولما بلغته ودخلت الى تلك الحديقة", "bbox": [220, 752, 1247, 853], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الهادئة احسست بوجود قوة تستهويني وتستميلني وتبعدني", "bbox": [225, 862, 1247, 957], "conf": 90.0, "heading": false, "id": null},
+  {"text": "عن هذا العالم وتدنيني ببطء الى عالم سحري خال من", "bbox": [233, 972, 1247, 1059], "conf": 89.5, "heading": false, "id": null},
+  {"text": "العراك والجهاد. ومثل متصوّف جذبته السماء الى مسارح", "bbox": [227, 1074, 1252, 1169], "conf": 87.3, "heading": false, "id": null},
+  {"text": "الرؤيا وجدتني سائراً بين تلك الاشجار المحتبكة والزهور", "bbox": [230, 1179, 1247, 1266], "conf": 87.3, "heading": false, "id": null},
+  {"text": "المتعانقة . حتى اذا ما اقتربت من باب الدار التفت واذا", "bbox": [220, 1286, 1247, 1366], "conf": 89.1, "heading": false, "id": null},
+  {"text": "بسلمى جالسة على ذلك المقعد بظلال شجرة الياسمين حيث", "bbox": [222, 1388, 1245, 1478], "conf": 89.4, "heading": false, "id": null},
+  {"text": "جلسنا منذ اسبوع في تلك الليلة التي اختارتها الالهة من بين", "bbox": [225, 1498, 1247, 1585], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الليالي وجعلتها بدء سعادتي وشقائي — فدنوت منها صامتاً", "bbox": [220, 1595, 1247, 1690], "conf": 91.0, "heading": false, "id": null},
+  {"text": "فلم تحتزك ولم تتكلم كأنها علمت بقدومي قبل قدومي . ولما", "bbox": [218, 1700, 1252, 1800], "conf": 87.6, "heading": false, "id": null},
+  {"text": "جلست بجانبها احدقت بعينيّ دقيقة وتنهدت تنهدة طويلة", "bbox": [223, 1812, 1249, 1900], "conf": 88.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

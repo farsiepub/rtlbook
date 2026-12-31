@@ -1,0 +1,27 @@
+{
+ "number": 91,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٥ —", "bbox": [606, 381, 786, 442], "conf": 40.7, "heading": false, "id": null},
+  {"text": "كان منصور بك شبيها بعمه المطران بولس غالب", "bbox": [184, 466, 1102, 558], "conf": 91.0, "heading": false, "id": null},
+  {"text": "وكانت اخلاقه كاخلاقه ونفسه صورة مصغرة لنفسه ولم", "bbox": [179, 569, 1210, 664], "conf": 89.5, "heading": false, "id": null},
+  {"text": "يكن الفرق بينهما الا بما يفرق الرياء عن الانحطاط . كان", "bbox": [182, 676, 1203, 763], "conf": 89.5, "heading": false, "id": null},
+  {"text": "المطران يبلغ امانيه مستتراً باثوابه البنفسجية ويشبع مطامعه", "bbox": [184, 784, 1208, 871], "conf": 89.8, "heading": false, "id": null},
+  {"text": "محتمياً بالصليب الذهبي المعلق علَى صدره اما ابن اخيه", "bbox": [184, 886, 1205, 980], "conf": 86.6, "heading": false, "id": null},
+  {"text": "فكان يفعل كل ذلك جهاراً وعنوة . كان المطران يذهب", "bbox": [189, 992, 1210, 1079], "conf": 86.6, "heading": false, "id": null},
+  {"text": "الى الكنيسة في الصباح ويصرف ما بقي من النهار منتزعاً", "bbox": [187, 1096, 1217, 1190], "conf": 85.7, "heading": false, "id": null},
+  {"text": "الاموال من الارامل واليتامى وبسطاء القلب ، اما منصور", "bbox": [182, 1202, 1210, 1294], "conf": 87.6, "heading": false, "id": null},
+  {"text": "بك فكان يقضي النهار كله متبعاً ملذاته ملاحقاً شهواته", "bbox": [187, 1303, 1208, 1395], "conf": 89.7, "heading": false, "id": null},
+  {"text": "في تلك الازقة المظلمة حيث يختمر الهواء بانفاس الفساد .", "bbox": [201, 1417, 1210, 1496], "conf": 90.6, "heading": false, "id": null},
+  {"text": "كان المطران يقف يوم الاحد امام المذبح ويعظ المؤمنين بما لا", "bbox": [187, 1518, 1198, 1612], "conf": 89.3, "heading": false, "id": null},
+  {"text": "يتعظ به ويصرف ايام الاسبوع مشتغلاً بسياسة البلاد .", "bbox": [194, 1629, 1212, 1716], "conf": 90.9, "heading": false, "id": null},
+  {"text": "اما ابن اخيه فكان يصرف جميع ايامه متاجراً بنفوذ عمه", "bbox": [182, 1728, 1219, 1822], "conf": 90.2, "heading": false, "id": null},
+  {"text": "بين طالبي الوظائف ومريدي الوجاهة . كان المطران لصاً", "bbox": [181, 1827, 1218, 1931], "conf": 88.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

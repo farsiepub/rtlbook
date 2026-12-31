@@ -1,0 +1,27 @@
+{
+ "number": 24,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١٨ —", "bbox": [653, 387, 835, 446], "conf": 30.6, "heading": false, "id": null},
+  {"text": "كأنه يبحث عن اسرار الايام والليالي بين دقائق الاثير", "bbox": [289, 451, 1250, 575], "conf": 86.8, "heading": false, "id": null},
+  {"text": "فقمت اذ ذاك من مكاني ولما أخذتُ يده مودعاً قلت", "bbox": [237, 570, 1154, 658], "conf": 87.2, "heading": false, "id": null},
+  {"text": "له « غداً أزور فارس كرامه قياماً بوعدي له واحتراماً", "bbox": [229, 663, 1256, 769], "conf": 84.9, "heading": false, "id": null},
+  {"text": "للتذكارات التي ابقتها صداقته لوالدي »", "bbox": [566, 784, 1253, 873], "conf": 90.6, "heading": false, "id": null},
+  {"text": "فبهت بي الشاب دقيقة وقد تغيرت ملامحه كأن", "bbox": [234, 870, 1162, 979], "conf": 90.8, "heading": false, "id": null},
+  {"text": "كلماتي القليلة البسيطة قد اوحت اليه فكراً جديداً هائلاً،", "bbox": [232, 981, 1251, 1077], "conf": 87.9, "heading": false, "id": null},
+  {"text": "ثم نظر في عينيّ نظرة طويلة غريبة - نظرة محبة وشفقة", "bbox": [225, 1095, 1249, 1186], "conf": 87.9, "heading": false, "id": null},
+  {"text": "وخوف - نظرة نبي يرى في اعماق الارواح ما لا تعرفه", "bbox": [225, 1198, 1249, 1295], "conf": 88.8, "heading": false, "id": null},
+  {"text": "الارواح ، ثم ارتعشت شفتاه قليلاً ولكنه لم يقل شيئاً", "bbox": [222, 1297, 1253, 1398], "conf": 88.3, "heading": false, "id": null},
+  {"text": "فتركته وسرت نحو الباب بافكار متضعضعة، وقبيل ان", "bbox": [229, 1403, 1249, 1499], "conf": 90.9, "heading": false, "id": null},
+  {"text": "التفت الى الوراء رأيت عينيه ما زالتا تتبعانني بتلك النظرة", "bbox": [234, 1509, 1251, 1603], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الغريبة - تلك النظرة التي لم افهم معانيها حتى عتقت نفسي", "bbox": [232, 1617, 1254, 1714], "conf": 86.6, "heading": false, "id": null},
+  {"text": "من عالم المقابيس والكمية وطارت الى مسارح الملا الاعلى", "bbox": [232, 1721, 1246, 1815], "conf": 88.9, "heading": false, "id": null},
+  {"text": "حيث تتفاهم القلوب بالنظرات وتنمو الارواح بالتفاهم", "bbox": [339, 1825, 1248, 1923], "conf": 89.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

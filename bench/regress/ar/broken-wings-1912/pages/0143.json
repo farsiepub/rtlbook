@@ -1,0 +1,27 @@
+{
+ "number": 143,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٣٧ —", "bbox": [570, 331, 781, 396], "conf": 83.4, "heading": false, "id": null},
+  {"text": "الربيع من الجمال ، وكل ما في مجيء الفجر من المسرة يجتمع", "bbox": [161, 418, 1193, 521], "conf": 88.6, "heading": false, "id": null},
+  {"text": "بين اضلع المرأة التي احرمها الله ثم اعطاها .", "bbox": [433, 519, 1191, 620], "conf": 88.0, "heading": false, "id": null},
+  {"text": "لا يوجد نور اشد سطوعاً واكثر لمعاناً من الاشعة التي", "bbox": [165, 623, 1095, 719], "conf": 87.5, "heading": false, "id": null},
+  {"text": "ببعثها الجنين السجين في ظلمة الاحشاء .", "bbox": [515, 729, 1191, 821], "conf": 87.5, "heading": false, "id": null},
+  {"text": "وكان نيسان قد جاء متنقلاً بين الروابي والمنحدرات", "bbox": [168, 837, 1095, 924], "conf": 86.0, "heading": false, "id": null},
+  {"text": "عند ما تمت ايام سلمى لتلد بكرها ، وكأن الطبيعة قد وافقتها", "bbox": [165, 941, 1193, 1031], "conf": 89.9, "heading": false, "id": null},
+  {"text": "وعاهدتها فأخذت تضع حمل ازاهرها وتلف باقمطة الحرارة", "bbox": [163, 1047, 1196, 1142], "conf": 91.4, "heading": false, "id": null},
+  {"text": "اطفال الاعشاب والرياحين .", "bbox": [687, 1153, 1191, 1241], "conf": 89.0, "heading": false, "id": null},
+  {"text": "مضت شهورُ الانتظار وسلمى تترقب الخلاص مثلما", "bbox": [165, 1260, 1095, 1347], "conf": 88.6, "heading": false, "id": null},
+  {"text": "يترقب المسافر طلوع كوكب الصباح ، وتنظر الى المستقبل", "bbox": [168, 1359, 1196, 1458], "conf": 89.4, "heading": false, "id": null},
+  {"text": "من وراء دموعها فتراه مشعشعاً وقد طالما ظهرت الاشياء", "bbox": [172, 1467, 1196, 1557], "conf": 90.8, "heading": false, "id": null},
+  {"text": "القاتمة متلمعة من خلال الدموع .", "bbox": [608, 1569, 1201, 1670], "conf": 90.3, "heading": false, "id": null},
+  {"text": "ففي ليلة وقد طافت اشباح الظلام بين تلك المنازل", "bbox": [170, 1677, 1112, 1779], "conf": 90.1, "heading": false, "id": null},
+  {"text": "في رأس بيروت ، انطرحت سلمى علَى مضجع المخاض", "bbox": [170, 1776, 1206, 1888], "conf": 87.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

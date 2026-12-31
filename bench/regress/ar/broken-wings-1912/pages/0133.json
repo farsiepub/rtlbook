@@ -1,0 +1,27 @@
+{
+ "number": 133,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٢٧—", "bbox": [582, 352, 776, 418], "conf": 50.5, "heading": false, "id": null},
+  {"text": "وتنمو بالقبل والعناق ، اما المحبة التي تولد في احضان", "bbox": [179, 439, 1198, 531], "conf": 90.2, "heading": false, "id": null},
+  {"text": "اللانهاية وتهبط مع اسرار الليل فلا تقنع بغير الأبدية ولا", "bbox": [165, 543, 1198, 640], "conf": 88.6, "heading": false, "id": null},
+  {"text": "تستكفي بغير الخلود ولا تقف متهيبة امام شيء سو", "bbox": [170, 649, 1189, 746], "conf": 90.8, "heading": false, "id": null},
+  {"text": "الالوهية ... عندما عرفت بالامس بان المطران بولس", "bbox": [167, 753, 1191, 847], "conf": 86.1, "heading": false, "id": null},
+  {"text": "غالب يريد ان يمنعني عن الخروج من منزل ابن اخيه", "bbox": [167, 862, 1191, 953], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ويسلبني اللذة الوحيدة التي عرفتها منذ تزوجت ، وقفت", "bbox": [172, 973, 1191, 1052], "conf": 90.1, "heading": false, "id": null},
+  {"text": "امام نافذة غرفتي ونظرت نحو البحر مفكرةً بما وراءه من", "bbox": [168, 1072, 1188, 1158], "conf": 87.3, "heading": false, "id": null},
+  {"text": "البلاد الوسيعة والحرية المعنوية والاستقلال الشخصي ،", "bbox": [172, 1178, 1188, 1265], "conf": 88.6, "heading": false, "id": null},
+  {"text": "وتخيلت نفسي عائشة بقربك ، محاطة بخيالات روحك ،", "bbox": [170, 1284, 1186, 1364], "conf": 88.4, "heading": false, "id": null},
+  {"text": "مغمورة بانعطافك ، ولكن هذه الاحلام التي تنير صدور", "bbox": [172, 1385, 1191, 1480], "conf": 91.2, "heading": false, "id": null},
+  {"text": "النساء المظلومات وتجعلهنّ ان يتمردنَ عَلَى التقاليد الباطلة", "bbox": [165, 1492, 1191, 1581], "conf": 87.5, "heading": false, "id": null},
+  {"text": "ليعشن في ظل الحق والحرية لم تمرّ في خاطري حتى جعلتني", "bbox": [167, 1595, 1186, 1692], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ان استصغر نفسي واستضعفها وان أرى محبتنا واهية", "bbox": [168, 1706, 1191, 1786], "conf": 90.9, "heading": false, "id": null},
+  {"text": "محدودة لا تستطيع الوقوف امام وجه الشمس ، فبكيت", "bbox": [165, 1803, 1193, 1904], "conf": 89.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

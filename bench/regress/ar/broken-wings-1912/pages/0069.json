@@ -1,0 +1,27 @@
+{
+ "number": 69,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٦٣ —", "bbox": [722, 353, 901, 414], "conf": 58.8, "heading": false, "id": null},
+  {"text": "سيكون رفيقاً لي حتى القبر - قد ذهب الرجل الذي", "bbox": [304, 433, 1314, 529], "conf": 87.4, "heading": false, "id": null},
+  {"text": "اختارته السماء سبباً لوجودي ليلتقي بالرجل الذي انتقته", "bbox": [299, 541, 1321, 633], "conf": 89.6, "heading": false, "id": null},
+  {"text": "الارض سيداً علَى ايامي الآتية ، ففي قلب هذه المدينة", "bbox": [299, 645, 1321, 738], "conf": 88.4, "heading": false, "id": null},
+  {"text": "يجتمع الان الشيخ الذي رافق شبيبتي بالشاب الذي", "bbox": [297, 750, 1321, 850], "conf": 89.8, "heading": false, "id": null},
+  {"text": "سيرافق ما بقي لي من السنين ، وفي هذه الليلة يتفق الوالد", "bbox": [299, 857, 1319, 952], "conf": 89.4, "heading": false, "id": null},
+  {"text": "والخطيب علَى يوم القران الذي سيكون قريباً مهما جعلاه", "bbox": [299, 959, 1321, 1055], "conf": 87.2, "heading": false, "id": null},
+  {"text": "بعيداً ، فما اغرب هذه الساعة وما اشد تأثيرها ... في مثل", "bbox": [297, 1064, 1316, 1154], "conf": 89.3, "heading": false, "id": null},
+  {"text": "هذه الليلة من الاسبوع الغابر، وفي ظلال هذه الياسمينة", "bbox": [297, 1176, 1311, 1257], "conf": 90.1, "heading": false, "id": null},
+  {"text": "قد عانق الحب روحي لأول مرة بينما كان القدر يخط", "bbox": [294, 1276, 1316, 1364], "conf": 85.4, "heading": false, "id": null},
+  {"text": "اول كلمة من حكاية مستقبلي في دار المطران بولس غالب .", "bbox": [304, 1378, 1312, 1474], "conf": 90.4, "heading": false, "id": null},
+  {"text": "وفي هذه الساعة وقد جلس والدي وخطيبي ليضفرا اكليل", "bbox": [294, 1488, 1311, 1578], "conf": 88.5, "heading": false, "id": null},
+  {"text": "زواجي اراك جالساً بجانبي واشعرُ بنفسك متموجة حولي", "bbox": [289, 1593, 1309, 1683], "conf": 88.4, "heading": false, "id": null},
+  {"text": "كطائر ظامىء يحوم مرفرفاً فوق ينبوع ماء يخفره ثعبان", "bbox": [291, 1692, 1297, 1790], "conf": 89.4, "heading": false, "id": null},
+  {"text": "جائع مخيف ، فما اعظم هذه الليلة وما اعمق اسرارها »", "bbox": [361, 1802, 1306, 1897], "conf": 88.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 135,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "9 ـ١٢٩ـ", "bbox": [599, 326, 1092, 403], "conf": 19.9, "heading": false, "id": null},
+  {"text": "المقدرة علَى تضحية الأمر العظيم للحصول علَى امر اعظم", "bbox": [172, 408, 1200, 504], "conf": 88.2, "heading": false, "id": null},
+  {"text": "— تضحية سعادتي بقربك لكي تبقى انت شريفاً بعرف", "bbox": [172, 512, 1200, 611], "conf": 89.0, "heading": false, "id": null},
+  {"text": "الناس بعيداً عن غدرهم واضطهادهم ... كنت اجيء", "bbox": [172, 618, 1200, 712], "conf": 87.3, "heading": false, "id": null},
+  {"text": "بالامس الى هذا المكان والقيود الثقيلة تغل قدمي", "bbox": [177, 729, 1198, 816], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الضعيفتين اما اليوم فقد جئت شاعرة بعزم يهزأ بثقل", "bbox": [177, 830, 1208, 924], "conf": 90.2, "heading": false, "id": null},
+  {"text": "القيود ويستقصر الطريق . كنت اجيء مثل طيف طارق", "bbox": [172, 934, 1205, 1028], "conf": 87.4, "heading": false, "id": null},
+  {"text": "خائف ، اما اليوم فقد جئت مثل امرأة حية تشعر بوجوب", "bbox": [172, 1038, 1200, 1137], "conf": 89.2, "heading": false, "id": null},
+  {"text": "التضحية وتعرف قيمة الاوجاع وتزيد ان تحمي من تحبه", "bbox": [175, 1146, 1201, 1241], "conf": 90.9, "heading": false, "id": null},
+  {"text": "من الناس الاغبياء ومن نفسها الجائعة . كنت اجلس", "bbox": [172, 1245, 1210, 1344], "conf": 88.4, "heading": false, "id": null},
+  {"text": "حذاءك مثل ظلّ مرتجف وقد أتيتُ اليوم لأريك حقيقتي", "bbox": [172, 1344, 1204, 1458], "conf": 85.2, "heading": false, "id": null},
+  {"text": "امام عشتروت المقدسة ويسوع المصلوب .انا شجرة نابتة في", "bbox": [172, 1463, 1205, 1557], "conf": 88.6, "heading": false, "id": null},
+  {"text": "الظل وقد مددت اغصاني اليوم لكي ترتعش ساعة في نور", "bbox": [184, 1561, 1208, 1666], "conf": 88.1, "heading": false, "id": null},
+  {"text": "النهار .. قد جئت لاودعك يا حبيبي فليكن وداعنا عظيماً", "bbox": [172, 1668, 1208, 1762], "conf": 89.3, "heading": false, "id": null},
+  {"text": "وهائلاً مثل حبنا — ليكن وداعنا كالنار التي تهصر الذهب", "bbox": [172, 1774, 1208, 1875], "conf": 90.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

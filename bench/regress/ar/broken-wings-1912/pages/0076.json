@@ -1,0 +1,27 @@
+{
+ "number": 76,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٧٠ —", "bbox": [584, 343, 760, 402], "conf": 35.4, "heading": false, "id": null},
+  {"text": "تصغي الشواطئ لحكاية الامواج .. ساذكرك يا سلمى مثلما", "bbox": [151, 426, 1173, 516], "conf": 81.5, "heading": false, "id": null},
+  {"text": "يذكر الغريب المستوحشُ وطنه المحبوب ، والفقيرُ الجائع", "bbox": [153, 528, 1173, 626], "conf": 88.5, "heading": false, "id": null},
+  {"text": "مائدةَ الطعام الشهية ، والملك المخلوع ايام عزّه ومجده ،", "bbox": [151, 636, 1170, 726], "conf": 87.3, "heading": false, "id": null},
+  {"text": "والاسير الكئيب ساعات الحرية والطمأنينة .سوف افتكر", "bbox": [168, 735, 1173, 823], "conf": 86.5, "heading": false, "id": null},
+  {"text": "بك مثلما يفكر الزارع باغمار السنابل وغلة البيادر ، والراعي", "bbox": [155, 838, 1171, 935], "conf": 89.0, "heading": false, "id": null},
+  {"text": "الصالح بالمروج الخضراء والمناهل العذبة »", "bbox": [455, 950, 1170, 1037], "conf": 87.6, "heading": false, "id": null},
+  {"text": "كنت اتكلم وسلمى تنظر الى اعماق الليل وتتأوه بين", "bbox": [153, 1045, 1071, 1140], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الآونة والاخرى ونبضات قلبها تتسارع وتتهامل كأنها", "bbox": [153, 1147, 1173, 1244], "conf": 90.7, "heading": false, "id": null},
+  {"text": "امواج بحر بين صعود وهبوط ، ثم قالت « غداً تصير الحقيقة", "bbox": [155, 1254, 1171, 1354], "conf": 89.8, "heading": false, "id": null},
+  {"text": "خيالاً واليقظة حلماً فهل يكتفي المشتاق بعناق الخيال", "bbox": [156, 1356, 1175, 1457], "conf": 88.1, "heading": false, "id": null},
+  {"text": "ويرتوي الظمان من جداول الاحلام ؟ »", "bbox": [457, 1466, 1170, 1559], "conf": 86.7, "heading": false, "id": null},
+  {"text": "فاجبتها قائلاً « غداً يسير بك القدر الى احضان", "bbox": [166, 1571, 1074, 1659], "conf": 74.1, "heading": false, "id": null},
+  {"text": "العائلة المملوءة بالراحة والهدؤ ، ويسير بي الى ساحة العالم", "bbox": [153, 1675, 1175, 1768], "conf": 89.1, "heading": false, "id": null},
+  {"text": "حيث الجهاد والقتال . انت الى منزل رجل يسعد بجمالك", "bbox": [163, 1788, 1170, 1868], "conf": 88.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 66,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٦٠ —", "bbox": [623, 392, 795, 453], "conf": 82.8, "heading": false, "id": null},
+  {"text": "عميقة ثم عادت ونظرت الى الشفق البعيد حيث تعبث", "bbox": [195, 480, 1210, 560], "conf": 90.2, "heading": false, "id": null},
+  {"text": "اوائل الليل باواخر النهار . وبعد هنيهة مملؤة بتلك السكينة", "bbox": [190, 575, 1210, 667], "conf": 90.9, "heading": false, "id": null},
+  {"text": "السحرية التي تضم نفوسنا الى مواكب الارواح غير", "bbox": [198, 679, 1213, 782], "conf": 89.7, "heading": false, "id": null},
+  {"text": "المنظورة ، حولت سلمى وجهها نحوي واخذت يدي بيد", "bbox": [195, 786, 1210, 882], "conf": 88.5, "heading": false, "id": null},
+  {"text": "مرتعشة باردة ، وبصوتٍ يشابه تأوه جائع لا يقوى علَى", "bbox": [190, 891, 1212, 986], "conf": 87.7, "heading": false, "id": null},
+  {"text": "الكلام قالت « انظر الى وجهي يا صديقي. انظر الى وجهي", "bbox": [190, 993, 1211, 1094], "conf": 89.3, "heading": false, "id": null},
+  {"text": "جيداً وتأمله طويلاً واقرأ فيه كل ما تريد ان تفهمه مني", "bbox": [190, 1093, 1206, 1194], "conf": 86.2, "heading": false, "id": null},
+  {"text": "بالكلام ... انظر الى وجهي يا حبيبي .. انظر جيداً", "bbox": [188, 1203, 1207, 1298], "conf": 87.0, "heading": false, "id": null},
+  {"text": "يا أَخي . . »", "bbox": [960, 1293, 1212, 1405], "conf": 65.6, "heading": false, "id": null},
+  {"text": "فنظرتُ الى وجهها — نظرتُ طويلاً فرأيت تلك", "bbox": [190, 1403, 1109, 1500], "conf": 87.6, "heading": false, "id": null},
+  {"text": "الاجفان التي كانت منذ ايام قليلة تبتسم كالشفاه وتحترك", "bbox": [188, 1515, 1207, 1603], "conf": 89.6, "heading": false, "id": null},
+  {"text": "كأجنحة الشحرور قد غارت وجمدت واكتحلت بخيلات", "bbox": [185, 1607, 1205, 1710], "conf": 89.5, "heading": false, "id": null},
+  {"text": "التوجع والألم. رأيت تلك البشرة التي كانت بالامس مثل", "bbox": [183, 1722, 1207, 1817], "conf": 91.2, "heading": false, "id": null},
+  {"text": "ثنايا الزنبقة البيضاء الفارحة بقبلات الشمس قد اصفرت", "bbox": [183, 1829, 1203, 1917], "conf": 90.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

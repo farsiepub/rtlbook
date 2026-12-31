@@ -1,0 +1,26 @@
+{
+ "number": 41,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "جناحيه ليطير سابحاً في فضاء المحبة والمعرفة ولكنه لا", "bbox": [210, 387, 1239, 475], "conf": 89.5, "heading": false, "id": null},
+  {"text": "يستطيع النهوض لضعفه . ثلاثة جالسون حول مائدة انيقة", "bbox": [217, 492, 1243, 592], "conf": 88.4, "heading": false, "id": null},
+  {"text": "في منزل منفرد عن المدينة تخيم عليه سكينة الدجى وتحدق", "bbox": [222, 599, 1245, 689], "conf": 89.9, "heading": false, "id": null},
+  {"text": "به عيون السماء . ثلاثة ياكلون ويشربون وفي اعماق", "bbox": [225, 709, 1245, 792], "conf": 89.3, "heading": false, "id": null},
+  {"text": "صحونهم وكؤوسهم قد اخفى القدر المرارة والاشواك", "bbox": [324, 806, 1247, 901], "conf": 90.1, "heading": false, "id": null},
+  {"text": "ولم ننته من العشاء حتى دخلت علينا احدى", "bbox": [222, 913, 1153, 1006], "conf": 90.0, "heading": false, "id": null},
+  {"text": "الخادمات وخاطبت فارس كرامه قائلةً « في الباب رجل", "bbox": [225, 1013, 1245, 1111], "conf": 87.6, "heading": false, "id": null},
+  {"text": "يطلب مقابلتك يا سيدي »", "bbox": [754, 1125, 1248, 1211], "conf": 91.5, "heading": false, "id": null},
+  {"text": "فسألها بسرعة « من هو هذا الرجل » فاجابت « اظنه", "bbox": [225, 1218, 1153, 1318], "conf": 88.6, "heading": false, "id": null},
+  {"text": "خادم المطران يا سيدي » . فسكت دقيقة واحدق بعيني", "bbox": [225, 1330, 1250, 1435], "conf": 90.6, "heading": false, "id": null},
+  {"text": "ابنته نظير نبي ينظر الى وجه السماء ليرى ما تخبئه من", "bbox": [238, 1439, 1252, 1527], "conf": 88.1, "heading": false, "id": null},
+  {"text": "الاسرار ثم التفت نحو الخادمة وقال « دعيه يدخل »", "bbox": [331, 1544, 1252, 1634], "conf": 90.1, "heading": false, "id": null},
+  {"text": "فعادت الخادمة وبعد هنيهة ظهر رجل باثواب", "bbox": [237, 1649, 1151, 1739], "conf": 89.3, "heading": false, "id": null},
+  {"text": "مزركشة وشارب معكوف الطرفين فسلم منحنياً وخاطب", "bbox": [232, 1746, 1250, 1849], "conf": 91.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

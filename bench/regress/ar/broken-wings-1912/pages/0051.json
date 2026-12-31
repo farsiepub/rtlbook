@@ -1,0 +1,26 @@
+{
+ "number": 51,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "لي بالامس مثل اخٍ اقترب منه مطمئنةً واجلس بجانبه", "bbox": [286, 445, 1314, 548], "conf": 89.4, "heading": false, "id": null},
+  {"text": "في ظلال والدي . اما الان فقد شعرت بوجود شيء اقوى", "bbox": [289, 563, 1309, 643], "conf": 88.9, "heading": false, "id": null},
+  {"text": "واعذب من العلاقة الاخوية . قد شعرت بعاطفة غريبة", "bbox": [287, 665, 1311, 745], "conf": 91.1, "heading": false, "id": null},
+  {"text": "مجردة عن كل علاقة . عاطفة قوية عميقة مخيفة لذيذة تملاأ", "bbox": [294, 762, 1312, 855], "conf": 88.6, "heading": false, "id": null},
+  {"text": "قلبي حزناً وفرحاً »", "bbox": [963, 852, 1318, 970], "conf": 82.6, "heading": false, "id": null},
+  {"text": "فاجبتها « أليست هذه العاطفة التي نخافها ونرتجف", "bbox": [294, 969, 1215, 1064], "conf": 90.0, "heading": false, "id": null},
+  {"text": "لمرورها في صدورنا جزءًا من الناموس الكلي الذ", "bbox": [292, 1081, 1311, 1169], "conf": 87.1, "heading": false, "id": null},
+  {"text": "يسير القمر حول الارض والارض حول الشمس والشمس", "bbox": [289, 1184, 1309, 1276], "conf": 85.7, "heading": false, "id": null},
+  {"text": "وما يحيط بها حول الله ؟ »", "bbox": [833, 1285, 1312, 1384], "conf": 86.5, "heading": false, "id": null},
+  {"text": "فوضعت يدها علَى رأسي وغرست اصابعها بشعري", "bbox": [287, 1393, 1217, 1488], "conf": 88.4, "heading": false, "id": null},
+  {"text": "وقد تهلل وجهها وترقرقت الدموع في عينيها مثلما تلمع", "bbox": [289, 1498, 1316, 1600], "conf": 88.3, "heading": false, "id": null},
+  {"text": "قطرات الندي علَى اطراف اوراق النرجس ثم قالت «من", "bbox": [289, 1607, 1314, 1695], "conf": 88.6, "heading": false, "id": null},
+  {"text": "من البشر يصدق حكايتنا — من منهم يصدق باننا في", "bbox": [292, 1712, 1311, 1800], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الساعة التي تجئ بين غروب الشمس وطلوع القمر قد قطعنا", "bbox": [282, 1814, 1314, 1909], "conf": 88.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

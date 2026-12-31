@@ -1,0 +1,25 @@
+{
+ "number": 37,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٣١-", "bbox": [705, 368, 881, 429], "conf": 6.6, "heading": false, "id": null},
+  {"text": "وقد اوجدت الكابة بين روحي وروح سلمى صلة", "bbox": [275, 453, 1205, 548], "conf": 90.4, "heading": false, "id": null},
+  {"text": "المشابهة فكان كلانا يرى في وجه الثاني ما يشعر به قلبه ،", "bbox": [280, 563, 1299, 643], "conf": 87.6, "heading": false, "id": null},
+  {"text": "ويسمع بصوته صد مخبات صدره ، فكأن الالهة قد", "bbox": [274, 652, 1305, 760], "conf": 88.7, "heading": false, "id": null},
+  {"text": "جعلت كل واحد منا نصفاً للاخر يلتصق به بالطهر فيصير", "bbox": [272, 770, 1296, 857], "conf": 89.4, "heading": false, "id": null},
+  {"text": "انساناً كاملاً ، وينفصل عنه فيشعر بنقص موجع في روحه", "bbox": [276, 867, 1300, 970], "conf": 89.4, "heading": false, "id": null},
+  {"text": "ان النفس الحزينة المتألمة تجد راحة بانضمامها الى نفس", "bbox": [277, 979, 1205, 1067], "conf": 90.3, "heading": false, "id": null},
+  {"text": "اخرى تماثلها بالشعور وتشاركها بالاحساس مثلما يستأنس", "bbox": [280, 1084, 1296, 1171], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الغريب بالغريب في ارض بعيدة عن وطنيهما - فالقلوب", "bbox": [280, 1196, 1296, 1276], "conf": 89.4, "heading": false, "id": null},
+  {"text": "التي تدنيها اوجاع الكابة بعضها من بعض لا تفرقها بهجة", "bbox": [275, 1296, 1296, 1383], "conf": 90.3, "heading": false, "id": null},
+  {"text": "الافراح وبهرجتها فرابطة الحزن اقوى في النفوس من", "bbox": [272, 1398, 1296, 1493], "conf": 88.5, "heading": false, "id": null},
+  {"text": "روابط الغبطة والسرور . والحب الذي تغسله العيون", "bbox": [284, 1507, 1289, 1593], "conf": 89.6, "heading": false, "id": null},
+  {"text": "بدموعها يظل طاهراً وجميلاً وخالداً", "bbox": [655, 1602, 1294, 1698], "conf": 88.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

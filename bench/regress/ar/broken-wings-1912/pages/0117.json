@@ -1,0 +1,27 @@
+{
+ "number": 117,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١١١ —", "bbox": [621, 309, 819, 374], "conf": 10.7, "heading": false, "id": null},
+  {"text": "من الجزع والحسرة ، ثم يصبر واحدنا الاخر باسطاً امامه", "bbox": [203, 391, 1232, 495], "conf": 86.0, "heading": false, "id": null},
+  {"text": "كل ما جيوب الأمل من الاوهام المفرحة والاحلام", "bbox": [206, 497, 1229, 596], "conf": 88.2, "heading": false, "id": null},
+  {"text": "العذبة ، فيهدأ روعنا وتجفّ دموعنا وتنفرج ملامحنا ثم", "bbox": [208, 608, 1232, 702], "conf": 86.2, "heading": false, "id": null},
+  {"text": "نبتسم متناسيين كل شيء سوى الحب وافراحه منصرفين", "bbox": [203, 709, 1230, 811], "conf": 89.4, "heading": false, "id": null},
+  {"text": "عن كل امر الا النفس واميالها . ثم نتعانق فنذوب شغفاً", "bbox": [206, 813, 1229, 910], "conf": 88.2, "heading": false, "id": null},
+  {"text": "وهياماً. ثم تقبل سلمى مفرق شعري بطهر وانعطاف فتملأ", "bbox": [215, 915, 1229, 1014], "conf": 88.2, "heading": false, "id": null},
+  {"text": "قلبي شعاعاً واقبل اطراف اصابعها البيضاء فتغمض عينيها", "bbox": [206, 1026, 1234, 1120], "conf": 89.5, "heading": false, "id": null},
+  {"text": "وتلوي عنقها العاجي وتتورد وجنتاها باحمرار لطيف يشابه", "bbox": [213, 1139, 1227, 1219], "conf": 90.6, "heading": false, "id": null},
+  {"text": "الاشعة الأولى التي يلقيها الفجر علَى جباه الروابي . ثم نسكت", "bbox": [211, 1233, 1232, 1330], "conf": 88.1, "heading": false, "id": null},
+  {"text": "وننظر طويلاً نحو الشفق البعيد حيث الغيوم المتلونة بانوار", "bbox": [208, 1344, 1229, 1436], "conf": 88.9, "heading": false, "id": null},
+  {"text": "المغرب البرتقالية .", "bbox": [915, 1445, 1234, 1533], "conf": 81.2, "heading": false, "id": null},
+  {"text": "ولم تكن اجتماعاتنا مقتصرةً على مبادلة العواطف وبث", "bbox": [211, 1549, 1131, 1644], "conf": 85.9, "heading": false, "id": null},
+  {"text": "الشكوى بل كنا ننتقل علَى غير معرفة منا الى العموميات", "bbox": [213, 1656, 1234, 1748], "conf": 90.8, "heading": false, "id": null},
+  {"text": "فنتبادل الاراء والافكار في شؤون هذا العالم الغريب", "bbox": [213, 1759, 1237, 1859], "conf": 88.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

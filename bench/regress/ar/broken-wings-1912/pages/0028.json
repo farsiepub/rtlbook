@@ -1,0 +1,27 @@
+{
+ "number": 28,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٢٢ —", "bbox": [559, 372, 740, 431], "conf": 62.5, "heading": false, "id": null},
+  {"text": "حدثني والدي عن ابيك معيداً علَى مسمعي حكايات شبابهما ،", "bbox": [140, 451, 1161, 547], "conf": 88.4, "heading": false, "id": null},
+  {"text": "فان كان والدك قد اسمعك بتلك الوقائع لا يكون هذا اللقاء", "bbox": [138, 550, 1164, 658], "conf": 88.9, "heading": false, "id": null},
+  {"text": "هو الاول بيننا »", "bbox": [859, 663, 1159, 750], "conf": 88.9, "heading": false, "id": null},
+  {"text": "فسرَّ الشيخ بكلمات ابنته وانبسطت ملامحه ثم قال", "bbox": [135, 757, 1063, 871], "conf": 89.4, "heading": false, "id": null},
+  {"text": "« ان سلمى روحية الاميال والمذاهب فهي ترى جميع الاشياء", "bbox": [140, 868, 1159, 974], "conf": 89.8, "heading": false, "id": null},
+  {"text": "سابحةً في عالم النفس »", "bbox": [751, 971, 1160, 1070], "conf": 87.3, "heading": false, "id": null},
+  {"text": "وهكذا عاد فارس كرامه الى محادثتي باهتمام كليّ ورقة", "bbox": [137, 1070, 1063, 1179], "conf": 89.6, "heading": false, "id": null},
+  {"text": "متناهية كأنه وجد في سرًّاً سحرياً يرجعه علَى اجنحة", "bbox": [137, 1168, 1164, 1285], "conf": 88.2, "heading": false, "id": null},
+  {"text": "الذكرى الى ربيع ايامه الغابرة", "bbox": [631, 1282, 1162, 1388], "conf": 91.4, "heading": false, "id": null},
+  {"text": "كان ذلك الشيخ يحدق بي مسترجعاً اشباح شبابه", "bbox": [142, 1388, 1058, 1492], "conf": 90.4, "heading": false, "id": null},
+  {"text": "وانا اتأمله حالمًا بمستقبلي. كان ينظر اليّ مثلما تخيم اغصان", "bbox": [142, 1489, 1162, 1601], "conf": 86.7, "heading": false, "id": null},
+  {"text": "الشجرة العالية المملوءة بماتي الفصول فوق غرسة صغيرة", "bbox": [144, 1597, 1160, 1697], "conf": 88.8, "heading": false, "id": null},
+  {"text": "مفعمة بعزم هاجع وحياة عمياء . شجرة مسنة راسخة الاعراق", "bbox": [140, 1696, 1167, 1815], "conf": 87.6, "heading": false, "id": null},
+  {"text": "قد اختبرت صيف العمر وشتاءه ووقفت امام عواصف", "bbox": [145, 1812, 1169, 1909], "conf": 90.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

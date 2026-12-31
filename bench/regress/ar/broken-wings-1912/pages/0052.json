@@ -1,0 +1,27 @@
+{
+ "number": 52,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٤٦ –", "bbox": [576, 370, 760, 429], "conf": 40.5, "heading": false, "id": null},
+  {"text": "العقبات واجترنا المعابر الكائنة بين الشك واليقين . من", "bbox": [176, 455, 1178, 543], "conf": 87.7, "heading": false, "id": null},
+  {"text": "منهم يعتقد بان نيسان الذي جمعنا لاول مرة هو الشهر", "bbox": [173, 567, 1170, 648], "conf": 91.5, "heading": false, "id": null},
+  {"text": "الذي اوقفنا في قدس اقداس الحياة ؟ »", "bbox": [495, 662, 1180, 748], "conf": 88.0, "heading": false, "id": null},
+  {"text": "قالت هذه الكلمات ويدها ما برحت عَلَى رأسي المنحني", "bbox": [163, 752, 1109, 862], "conf": 87.4, "heading": false, "id": null},
+  {"text": "ولو تخيرت في تلك الدقيقة لما فضلت تيجان الملوك واكاليل", "bbox": [166, 869, 1180, 957], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الغار على تلك اليد الحريرية المتلاعبة بشعري - ثم اجبتها قائلا", "bbox": [168, 977, 1180, 1064], "conf": 90.6, "heading": false, "id": null},
+  {"text": "« ان البشر لا يصدقون حكايتنا لانهم لا يعلمون بان المحبة", "bbox": [161, 1084, 1168, 1164], "conf": 88.1, "heading": false, "id": null},
+  {"text": "هي الزهرة الوحيدة التي تنبت وتنمو بغير معاونة الفصول .", "bbox": [166, 1186, 1173, 1276], "conf": 88.4, "heading": false, "id": null},
+  {"text": "ولكن هل هو نيسان الذي جمعنا لاول مرة وهل هي هذه", "bbox": [160, 1288, 1175, 1381], "conf": 89.5, "heading": false, "id": null},
+  {"text": "الساعة التي اوقفتنا في قدس اقداس الحياة ؟ اما جمعت", "bbox": [161, 1393, 1178, 1481], "conf": 89.4, "heading": false, "id": null},
+  {"text": "روحينا قبضة الله قبل ان تصيرنا الولادة اسيري الايام والليالي ؟", "bbox": [161, 1498, 1178, 1585], "conf": 90.0, "heading": false, "id": null},
+  {"text": "ان حياة الانسان يا سلمى لا تبتدئ في الرحم كما انها لا", "bbox": [163, 1605, 1180, 1685], "conf": 88.7, "heading": false, "id": null},
+  {"text": "تنتهي امام القبر وهذا الفضاء الوسيع المملو باشعة القمر", "bbox": [170, 1702, 1180, 1802], "conf": 88.4, "heading": false, "id": null},
+  {"text": "والكواكب لا يخلو من الارواح المتعانقة بالمحبة والنفوس", "bbox": [160, 1804, 1178, 1907], "conf": 91.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

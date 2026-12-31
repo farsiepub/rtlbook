@@ -1,0 +1,27 @@
+{
+ "number": 119,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "-١١٣ـ", "bbox": [632, 326, 1109, 398], "conf": 4.5, "heading": false, "id": null},
+  {"text": "ويستجليان غوامض نفسها المتراوحة بين الحب والحزن", "bbox": [223, 420, 1227, 500], "conf": 89.4, "heading": false, "id": null},
+  {"text": "- بين الانعطاف والتضحية - بين عشتروت الجالسة", "bbox": [211, 524, 1227, 603], "conf": 90.1, "heading": false, "id": null},
+  {"text": "علَى العرش ومريم الواقفة امام الصليب ... ان الرجل", "bbox": [211, 623, 1220, 722], "conf": 89.5, "heading": false, "id": null},
+  {"text": "يشتري المجد والعظمة والشهرة ولكن هي المرأة التي تدفع", "bbox": [205, 714, 1230, 835], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الثمن »", "bbox": [1090, 821, 1251, 934], "conf": 90.7, "heading": false, "id": null},
+  {"text": "ولم يدر باجتماعاتنا السرّية احدٌ سوى الله واسراب", "bbox": [213, 931, 1139, 1033], "conf": 89.5, "heading": false, "id": null},
+  {"text": "العصافير المتطايرة بين تلك البساتين ، فسلمى كانت تجئ", "bbox": [215, 1038, 1237, 1137], "conf": 90.8, "heading": false, "id": null},
+  {"text": "بمركبتها الى المكان المدعو بحديقة الباشا ثم تسير الهوينا", "bbox": [208, 1144, 1234, 1243], "conf": 88.7, "heading": false, "id": null},
+  {"text": "علَى الممرات المنفردة حتى تبلغ المعبد الصغير فتدخله", "bbox": [208, 1253, 1234, 1347], "conf": 89.5, "heading": false, "id": null},
+  {"text": "مستندة علَى مظلتها وعلَى وجهها لوائج الأمن والطمانينة", "bbox": [211, 1354, 1232, 1453], "conf": 88.7, "heading": false, "id": null},
+  {"text": "فتجدني منتظراً مترقباً مشتاقاً بكل ما في الشوق من الجوع", "bbox": [213, 1455, 1235, 1562], "conf": 89.2, "heading": false, "id": null},
+  {"text": "والعطش .", "bbox": [1025, 1562, 1239, 1665], "conf": 90.9, "heading": false, "id": null},
+  {"text": "ولم نخف قط عين الرقيب ولا شعرنا بوخز الضمير لان", "bbox": [211, 1672, 1131, 1764], "conf": 90.4, "heading": false, "id": null},
+  {"text": "النفس اذا تطهرت بالنار واغتسلت بالدموع تترفع عما", "bbox": [206, 1776, 1239, 1878], "conf": 89.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

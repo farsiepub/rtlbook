@@ -1,0 +1,27 @@
+{
+ "number": 36,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٣٠ —", "bbox": [668, 385, 841, 436], "conf": 33.7, "heading": false, "id": null},
+  {"text": "بيضاء متقدة سابحة بين الارض واللانهاية . جمال سلمى كان", "bbox": [252, 468, 1262, 548], "conf": 88.5, "heading": false, "id": null},
+  {"text": "نوعاً من ذلك النبوغ الشعري الذي نشاهد اشباحه في", "bbox": [247, 562, 1265, 665], "conf": 89.6, "heading": false, "id": null},
+  {"text": "القصائد السامية والرسوم والانغام الخالدة . واصحاب النبوغ", "bbox": [249, 665, 1270, 770], "conf": 87.1, "heading": false, "id": null},
+  {"text": "تعساء مهما تسامت ارواحهم تظل مكتنفةً بغلاف من", "bbox": [247, 774, 1267, 869], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الدموع", "bbox": [1110, 872, 1280, 991], "conf": 92.0, "heading": false, "id": null},
+  {"text": "وكانت سلمى كثيرة التفكير قليلة الكلام ، لكن", "bbox": [242, 976, 1171, 1079], "conf": 87.7, "heading": false, "id": null},
+  {"text": "سكوتها كان موسيقياً ينتقل بجليسها الى مسارح الاحلام", "bbox": [244, 1086, 1260, 1184], "conf": 88.8, "heading": false, "id": null},
+  {"text": "البعيدة ويجعله ان يصغى لنبضات قلبه ويرى خيالات", "bbox": [252, 1198, 1267, 1279], "conf": 89.4, "heading": false, "id": null},
+  {"text": "افكاره وعواطفه منتصبة امام عينيه", "bbox": [640, 1296, 1267, 1386], "conf": 89.5, "heading": false, "id": null},
+  {"text": "اما الصفة التي كانت تعانق مزايا سلمى وتساور اخلاقها", "bbox": [247, 1405, 1168, 1486], "conf": 87.8, "heading": false, "id": null},
+  {"text": "فهي الكآبة العميقة الجارحة ، فالكآبة كانت وشاحاً معنوياً", "bbox": [242, 1493, 1270, 1598], "conf": 81.7, "heading": false, "id": null},
+  {"text": "ترتديه فتزيد محاسن جسدها هيبةً وغرابة وتظهر اشعة", "bbox": [245, 1607, 1264, 1698], "conf": 90.0, "heading": false, "id": null},
+  {"text": "نفسها من خلال خيوطه فخطوط شجرة مزهرة من وراء", "bbox": [252, 1712, 1264, 1805], "conf": 89.1, "heading": false, "id": null},
+  {"text": "ضباب الصباح", "bbox": [989, 1814, 1275, 1929], "conf": 84.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

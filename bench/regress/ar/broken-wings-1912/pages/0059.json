@@ -1,0 +1,24 @@
+{
+ "number": 59,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "٧ ٥٢ ساح", "bbox": [249, 431, 834, 641], "conf": 0.0, "heading": false, "id": null},
+  {"text": "بحيرة النار مة ٦محر", "bbox": [101, 579, 940, 740], "conf": 55.6, "heading": false, "id": null},
+  {"text": "كل ما يفعله الانسان سرًّا في ظلمة الليل يظهره", "bbox": [282, 845, 1205, 943], "conf": 86.7, "heading": false, "id": null},
+  {"text": "الانسان علناً في نور النهار . الكلمات التي تهمسها شفاهنا في", "bbox": [284, 950, 1309, 1047], "conf": 87.9, "heading": false, "id": null},
+  {"text": "السكينة تصير علَى غير معرفة منا حديثاً عمومياً . الاعمال", "bbox": [284, 1054, 1311, 1152], "conf": 88.5, "heading": false, "id": null},
+  {"text": "التي نحاول اليوم اخفاء ها في زوايا المنازل تتجسم غداً", "bbox": [280, 1164, 1311, 1259], "conf": 84.9, "heading": false, "id": null},
+  {"text": "وتنتصب في منعفطات الشوارع", "bbox": [741, 1268, 1312, 1374], "conf": 91.7, "heading": false, "id": null},
+  {"text": "كذا اعلنت اشباح الدجى مقاصد المطران بولس", "bbox": [289, 1376, 1198, 1474], "conf": 90.2, "heading": false, "id": null},
+  {"text": "غالب من اجتماعه بفارس كرامه ، وهكذا حملت دقائق", "bbox": [284, 1481, 1304, 1573], "conf": 88.0, "heading": false, "id": null},
+  {"text": "الاثير اقواله واحاديثه الى احياء المدينة حتى بلغت مسمعي", "bbox": [291, 1583, 1310, 1686], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ما طلب المطران بولس غالب مقابلة فارس كرامه في", "bbox": [284, 1693, 1205, 1783], "conf": 90.5, "heading": false, "id": null},
+  {"text": "تلك الليلة المقمرة ليفاوضه بشؤون الفقراء والمعوزين او", "bbox": [281, 1795, 1309, 1893], "conf": 91.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

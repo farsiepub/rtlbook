@@ -1,0 +1,26 @@
+{
+ "number": 108,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١٠٢ —", "bbox": [534, 345, 736, 403], "conf": 85.8, "heading": false, "id": null},
+  {"text": "وتتناسى ... قل لابيك ان يذكرني . . سله فيخبرك عن ماتي", "bbox": [144, 425, 1152, 512], "conf": 81.8, "heading": false, "id": null},
+  {"text": "ايامي عندما كان الشباب يحلق بنا الغيوم .. قل له انني", "bbox": [139, 531, 1153, 625], "conf": 87.8, "heading": false, "id": null},
+  {"text": "احببته بشخص ابنه في آخر ساعة من حياتي ...»", "bbox": [283, 637, 1150, 717], "conf": 91.1, "heading": false, "id": null},
+  {"text": "وسكت دقيقة وظلت اشباح الفاظه تدبّ علَى جدران", "bbox": [138, 734, 1076, 830], "conf": 91.1, "heading": false, "id": null},
+  {"text": "الغرفة ثم عاد فنظر اليّ والى سلمى بوقت واحد وقال همساً", "bbox": [136, 842, 1153, 937], "conf": 89.1, "heading": false, "id": null},
+  {"text": "«لا تدعوا طبيباً ليطيل بمساحيقه ساعات سجني لان ايام", "bbox": [134, 943, 1155, 1045], "conf": 89.3, "heading": false, "id": null},
+  {"text": "العبودية قد مضت فطلبت روحي حرّية الفضاء .. ولا", "bbox": [139, 1057, 1152, 1137], "conf": 86.7, "heading": false, "id": null},
+  {"text": "تدعوا كاهنا الى جانب فراشي لان « تعازيمه» لا تكفر عن", "bbox": [139, 1154, 1155, 1248], "conf": 88.8, "heading": false, "id": null},
+  {"text": "ذنوبي ان كنت خاطئاً ولا تسرع بي الى الجنة ان كنت", "bbox": [139, 1255, 1155, 1354], "conf": 87.6, "heading": false, "id": null},
+  {"text": "بارًّاً .. ان ارادة البشر لا تغير مشيئة الله كما ان المنجمين لا", "bbox": [136, 1364, 1153, 1453], "conf": 85.6, "heading": false, "id": null},
+  {"text": "يحولون مسير النجوم ... اما بعد موتي فليفعل الاطباء", "bbox": [136, 1470, 1153, 1564], "conf": 88.3, "heading": false, "id": null},
+  {"text": "والكهان ما شاءوا فاللجة تنادي اللجة اما السفينة فتظل سائرةً", "bbox": [141, 1574, 1152, 1661], "conf": 89.9, "heading": false, "id": null},
+  {"text": "حتى تبلغ الساحل .. .»", "bbox": [708, 1677, 1158, 1784], "conf": 86.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

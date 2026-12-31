@@ -1,0 +1,27 @@
+{
+ "number": 125,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١١٩ —", "bbox": [585, 307, 783, 357], "conf": 87.7, "heading": false, "id": null},
+  {"text": "ودعني ازود نفسي منك فقد دنت الساعة التي تفرقنا الى", "bbox": [163, 386, 1193, 485], "conf": 89.1, "heading": false, "id": null},
+  {"text": "الأبد »", "bbox": [1035, 475, 1203, 577], "conf": 85.9, "heading": false, "id": null},
+  {"text": "فصرخت قائلاً « ماذا تعنين يا سلى وأية قوّة", "bbox": [168, 589, 1097, 683], "conf": 82.7, "heading": false, "id": null},
+  {"text": "تستطيع ان تفرقنا الى الأبد ؟ »", "bbox": [619, 690, 1192, 797], "conf": 85.6, "heading": false, "id": null},
+  {"text": "فاجابت ان القوة العمياء التي فرقتنا بالامس ستفرقنا", "bbox": [165, 806, 1092, 893], "conf": 87.3, "heading": false, "id": null},
+  {"text": "اليوم . القوة الخرساء التي تتخذ الشرائع البشرية ترجماناً عنها", "bbox": [165, 905, 1196, 1007], "conf": 87.7, "heading": false, "id": null},
+  {"text": "قد بنت بايدي عبيد الحياة حاجزاً منيعًاً بيني وبينك .", "bbox": [179, 1014, 1198, 1106], "conf": 89.5, "heading": false, "id": null},
+  {"text": "القوة التي اوجدت الشياطين واقامتهم اولياء علَى ارواح", "bbox": [170, 1117, 1198, 1221], "conf": 87.6, "heading": false, "id": null},
+  {"text": "الناس قد حتمت عليّ ان لا اخرج من ذلك المنزل المبني من", "bbox": [170, 1224, 1198, 1325], "conf": 88.6, "heading": false, "id": null},
+  {"text": "العظام والجماجم »", "bbox": [859, 1322, 1199, 1429], "conf": 89.7, "heading": false, "id": null},
+  {"text": "فسألتها قائلاً « هل علم زوجك باجتماعاتنا فصرتِ", "bbox": [167, 1431, 1095, 1535], "conf": 85.5, "heading": false, "id": null},
+  {"text": "تخشين غضبه وانتقامه ؟ »", "bbox": [721, 1542, 1191, 1627], "conf": 83.7, "heading": false, "id": null},
+  {"text": "فاجابت « ان زوجي لا يحفل بي ولا يدري كيف", "bbox": [172, 1646, 1097, 1733], "conf": 90.7, "heading": false, "id": null},
+  {"text": "اصرف ايامي فهو مشغول عني باولئك الصبايا المسكينات", "bbox": [168, 1750, 1198, 1844], "conf": 90.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

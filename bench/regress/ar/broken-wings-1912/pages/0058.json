@@ -1,0 +1,27 @@
+{
+ "number": 58,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٥٢ —", "bbox": [554, 382, 720, 431], "conf": 91.4, "heading": false, "id": null},
+  {"text": "ان دموع الشباب العزيرة هي مما يفيض من جوانب", "bbox": [129, 465, 1044, 553], "conf": 90.6, "heading": false, "id": null},
+  {"text": "القلوب المترعة. اما دموع الشيوخ فهي فضلات العمر", "bbox": [136, 565, 1143, 658], "conf": 87.5, "heading": false, "id": null},
+  {"text": "تنسكب من الاحداق . هي بقية الحياة في الاجساد الواهنة", "bbox": [126, 662, 1138, 758], "conf": 87.9, "heading": false, "id": null},
+  {"text": "الدموع في اجفان الشبيبة كقطرات الندى علَى اوراق", "bbox": [131, 774, 1140, 862], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الوردة اما الدموع على وجنة الشيخوخة فاشبه باوراق الخريف", "bbox": [131, 882, 1140, 969], "conf": 88.7, "heading": false, "id": null},
+  {"text": "المصفرّة التي تنثرها الارياح وتذريها عند ما يقترب شتاء الحياة", "bbox": [126, 984, 1140, 1072], "conf": 88.9, "heading": false, "id": null},
+  {"text": "واختفى فارس كرامه وراء مصارع الباب وخرجت", "bbox": [129, 1089, 1042, 1176], "conf": 89.0, "heading": false, "id": null},
+  {"text": "انا من تلك الحديقة وصوت سلمى يتموج في اذنيّ وجمالها", "bbox": [126, 1191, 1143, 1281], "conf": 88.3, "heading": false, "id": null},
+  {"text": "يسير كالخيال امام عينيّ ودموع والدها تجف ببطء علَى", "bbox": [129, 1293, 1138, 1388], "conf": 89.3, "heading": false, "id": null},
+  {"text": "يدي . خرجت من ذلك المكان خروج آدم من الفردوس", "bbox": [126, 1398, 1136, 1493], "conf": 89.3, "heading": false, "id": null},
+  {"text": "ولكن حواء هذا القلب لم تكن بجانبي لتجعل العالم كله", "bbox": [123, 1498, 1136, 1600], "conf": 88.5, "heading": false, "id": null},
+  {"text": "فردوساً.. خرجت شاعراً بان تلك الليلة التي ولدت فيها", "bbox": [123, 1602, 1138, 1698], "conf": 89.5, "heading": false, "id": null},
+  {"text": "ثانيةً هي الليلة التي لمحت فيها وجه الموت لاول مرّة", "bbox": [252, 1710, 1141, 1800], "conf": 87.9, "heading": false, "id": null},
+  {"text": "كذا تحيي الشمس الحقول بحرارتها وبحرارتها تميتها", "bbox": [183, 1812, 1042, 1914], "conf": 88.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 89,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٣ —", "bbox": [606, 348, 793, 405], "conf": 82.0, "heading": false, "id": null},
+  {"text": "وتزوج منصور بك غالب من سلى فسكنا معاً في", "bbox": [179, 422, 1112, 529], "conf": 87.6, "heading": false, "id": null},
+  {"text": "منزل فخم قائم على شاطئ البحر في راس بيروت حيث يقطن", "bbox": [187, 538, 1205, 625], "conf": 89.7, "heading": false, "id": null},
+  {"text": "وجهاء القوم والاغنياء ، وبقي فارس كرامه وحده في ذلك", "bbox": [182, 640, 1210, 736], "conf": 90.5, "heading": false, "id": null},
+  {"text": "البيت المنفرد بين الحدائق والبساتين انفراد الراعي بين اغنامه", "bbox": [187, 751, 1210, 830], "conf": 90.3, "heading": false, "id": null},
+  {"text": "ومضت ايام العرس وانقضت ليالي الافراح ومرّ", "bbox": [189, 849, 1215, 949], "conf": 89.6, "heading": false, "id": null},
+  {"text": "الشهرُ الذي يدعوه الناس عسلاً تاركاً وراءه شهور الخلّ", "bbox": [189, 956, 1210, 1043], "conf": 89.2, "heading": false, "id": null},
+  {"text": "والعلقم مثلما تترك امجادُ الحروب جماجم القتلى في", "bbox": [187, 1060, 1212, 1154], "conf": 85.2, "heading": false, "id": null},
+  {"text": "البرية البعيدة ٠٠ ان بهرجة الاعراس الشرقية تصعد بنفوس", "bbox": [189, 1168, 1212, 1258], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الفتيان والصبايا صعود النسر الى ماوراء الغيوم ثم تهبط", "bbox": [189, 1269, 1213, 1366], "conf": 89.3, "heading": false, "id": null},
+  {"text": "بهم هبوط حجر الرحى الى اعماق اليم ، بل هي مثل آثار", "bbox": [186, 1373, 1218, 1477], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الاقدام علَى رمال الشاطئ لا تلبث ان تمحوها الامواج", "bbox": [263, 1479, 1215, 1581], "conf": 88.4, "heading": false, "id": null},
+  {"text": "وذهب الربيع وتلاه الصيف وجاء الخريف ومحبتي", "bbox": [187, 1591, 1116, 1685], "conf": 86.8, "heading": false, "id": null},
+  {"text": "لسلمى تتدرج من شغف فتى في صباح العمر بامرأة حسناء", "bbox": [192, 1689, 1210, 1786], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الى نوع من تلك العبادة الخرساء التي يشعر بها الصبي اليتيم", "bbox": [179, 1795, 1215, 1900], "conf": 89.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

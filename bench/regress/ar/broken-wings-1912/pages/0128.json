@@ -1,0 +1,27 @@
+{
+ "number": 128,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٢٢ —", "bbox": [592, 311, 786, 377], "conf": 18.2, "heading": false, "id": null},
+  {"text": "والطرقات التي اسير عليها نواظر تحدق بي واصابعٌ تشير", "bbox": [172, 396, 1200, 500], "conf": 85.9, "heading": false, "id": null},
+  {"text": "اليَّ وآذان تسمع همس افكاري »", "bbox": [608, 499, 1199, 601], "conf": 83.2, "heading": false, "id": null},
+  {"text": "واطرقت هنيهةً ثم زادت والدمع ينسكب علَى وجنتيها", "bbox": [175, 601, 1122, 702], "conf": 89.7, "heading": false, "id": null},
+  {"text": "« انا لا اخاف علَى نفسي من المطران لان الغريق لا يخشى", "bbox": [179, 709, 1193, 804], "conf": 85.7, "heading": false, "id": null},
+  {"text": "البلل ، ولكنني اخاف عليك وانت حر كنور الشمس", "bbox": [177, 813, 1196, 907], "conf": 87.8, "heading": false, "id": null},
+  {"text": "ان تقع مثلي في اشراكه فيقبض عليك باظافره وينهشك", "bbox": [175, 920, 1198, 1014], "conf": 90.9, "heading": false, "id": null},
+  {"text": "بانيابه .. انا لا اخاف من الدهر لانه افرغ جميع سهامه في", "bbox": [172, 1023, 1196, 1122], "conf": 90.2, "heading": false, "id": null},
+  {"text": "صدري ولكنني اخاف عليك وانت في ربيع العمر ان", "bbox": [182, 1125, 1193, 1226], "conf": 88.1, "heading": false, "id": null},
+  {"text": "تلسع الافعى قدميك وتوقفك عن المسير نحوقمة الجبل", "bbox": [180, 1233, 1191, 1325], "conf": 88.8, "heading": false, "id": null},
+  {"text": "حيث ينتظرك المستقبل بافراحه وامجاده »", "bbox": [465, 1342, 1189, 1426], "conf": 90.1, "heading": false, "id": null},
+  {"text": "فقلتُ « ان من لا تلسعه افاعي الايام وتنهشه ذئاب", "bbox": [180, 1443, 1092, 1530], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الليالي يظل مغروراً بالايام والليالي . ولكن اسمعي يا سلمى ،", "bbox": [180, 1547, 1191, 1634], "conf": 84.9, "heading": false, "id": null},
+  {"text": "اسمعيني جيداً ، أليس امامنا غير الفراق لنتقي صغارة الناس", "bbox": [175, 1646, 1193, 1745], "conf": 88.9, "heading": false, "id": null},
+  {"text": "وشرورهم ؟ هل سدَّت امامنا سبل الحب والحياة والحرية", "bbox": [172, 1750, 1189, 1854], "conf": 86.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

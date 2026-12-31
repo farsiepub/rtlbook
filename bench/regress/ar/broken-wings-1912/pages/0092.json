@@ -1,0 +1,27 @@
+{
+ "number": 92,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٦ —", "bbox": [584, 326, 775, 396], "conf": 27.6, "heading": false, "id": null},
+  {"text": "يسير مختبئاً بستائر الليل اما منصور بك فكان محتالاً", "bbox": [170, 403, 1189, 505], "conf": 87.9, "heading": false, "id": null},
+  {"text": "يمشي بشجاعة في نور النهار", "bbox": [723, 512, 1191, 613], "conf": 90.9, "heading": false, "id": null},
+  {"text": "كذا تبيد الشعوب بين اللصوص والمحتالين مثلما تفنى", "bbox": [167, 620, 1083, 715], "conf": 86.9, "heading": false, "id": null},
+  {"text": "القطعان بين انياب الذئاب وقواطع الجزارين ، وهكذا", "bbox": [165, 724, 1188, 821], "conf": 89.0, "heading": false, "id": null},
+  {"text": "تستسلم الامم الشرقية الى ذوي النفوس المعوجة والاخلاق", "bbox": [163, 830, 1184, 927], "conf": 91.4, "heading": false, "id": null},
+  {"text": "الفاسدة فتتراجع الى الوراء ثم تهبط الى الحضيض فيمر", "bbox": [175, 939, 1186, 1026], "conf": 89.4, "heading": false, "id": null},
+  {"text": "الدهر ويسحقها باقدامه مثلما تسحق مطارق الحديد آنية", "bbox": [167, 1035, 1186, 1130], "conf": 91.1, "heading": false, "id": null},
+  {"text": "الفخار . .", "bbox": [1016, 1127, 1198, 1233], "conf": 80.4, "heading": false, "id": null},
+  {"text": "وماذا يا ترى يجعلني الان ان اشغل هذه الصفحات", "bbox": [168, 1253, 1081, 1332], "conf": 88.1, "heading": false, "id": null},
+  {"text": "بالكلام عن امم بائسة يائسة وانا قد خصصتها لتدوين", "bbox": [161, 1354, 1181, 1441], "conf": 89.3, "heading": false, "id": null},
+  {"text": "حكاية امرأة تاعسة وتصوير خيالات قلب وجيع لم يلمسه", "bbox": [155, 1453, 1181, 1552], "conf": 89.4, "heading": false, "id": null},
+  {"text": "الحب بافراحه حتى صفعه باحزانه ؟.. لماذا تراود الدموع", "bbox": [162, 1559, 1184, 1656], "conf": 89.7, "heading": false, "id": null},
+  {"text": "اجفاني لذكر شعوب خاملة مظلومة وانا قد وقفت دموعي", "bbox": [160, 1660, 1182, 1757], "conf": 90.2, "heading": false, "id": null},
+  {"text": "على ذكرى ايام امرأة ضعيفة لم تعانق الحياة حتى احتضنها", "bbox": [151, 1767, 1181, 1863], "conf": 88.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

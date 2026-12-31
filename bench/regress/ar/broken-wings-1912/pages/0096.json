@@ -1,0 +1,27 @@
+{
+ "number": 96,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٩٠ -", "bbox": [582, 309, 755, 360], "conf": 20.0, "heading": false, "id": null},
+  {"text": "وبعد سكوت عميق أرجعنا بتأثيراته السحرية الى", "bbox": [151, 376, 1069, 478], "conf": 90.3, "heading": false, "id": null},
+  {"text": "تلك الساعات التي سكرنا فيها من خمرة الآلهة مسحت", "bbox": [153, 490, 1165, 579], "conf": 89.8, "heading": false, "id": null},
+  {"text": "سلمى دموعها باطراف بنانها وقالت متحسرةً « أرأيت كيف", "bbox": [153, 594, 1162, 686], "conf": 90.0, "heading": false, "id": null},
+  {"text": "تبدَّلت الايام ؟ أرأيت كيف أضلنا الدهر فسرنا مسرعين", "bbox": [146, 690, 1162, 792], "conf": 90.2, "heading": false, "id": null},
+  {"text": "الى هذه الكهوف المفزعة ؟ في هذا المكان جمعنا الربيع في", "bbox": [143, 804, 1167, 898], "conf": 88.5, "heading": false, "id": null},
+  {"text": "قبضة الحب وفي هذا المكان يجمعنا الان الشتاء امام عرش", "bbox": [146, 907, 1162, 1002], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الموت ، فما ابهى ذلك النهار وما اشد ظلمة هذا الليل »", "bbox": [237, 1019, 1157, 1098], "conf": 89.9, "heading": false, "id": null},
+  {"text": "قالت هذه الكلمات وقد ابتلعت الغصات اواخرها ،", "bbox": [143, 1110, 1064, 1205], "conf": 89.1, "heading": false, "id": null},
+  {"text": "ثم عادت وسترت وجهها بيديها كأن ذكرى الماضي قد", "bbox": [134, 1216, 1160, 1315], "conf": 89.2, "heading": false, "id": null},
+  {"text": "تجسدت ووقفت امامها فلم تشأ ان تراها فوضعت يدي على", "bbox": [144, 1330, 1157, 1417], "conf": 90.4, "heading": false, "id": null},
+  {"text": "شعرها قائلاً « تعالي يا سلمى — تعالي ننتصب كالابراج", "bbox": [141, 1431, 1155, 1525], "conf": 82.8, "heading": false, "id": null},
+  {"text": "امام الزوبعة . هلي نقف كالجنود امام الاعداء متلقين شفار", "bbox": [139, 1537, 1152, 1624], "conf": 88.8, "heading": false, "id": null},
+  {"text": "السيوف بصدورنا لا بظهورنا ، فان صرعنا نموت كالشهداء،", "bbox": [139, 1644, 1152, 1723], "conf": 87.8, "heading": false, "id": null},
+  {"text": "وإن تغلبنا نعيش كالابطال .. ان عذاب النفس بسباتها", "bbox": [134, 1747, 1157, 1834], "conf": 89.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

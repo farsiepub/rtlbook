@@ -1,0 +1,27 @@
+{
+ "number": 10,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ٤ -", "bbox": [709, 375, 864, 434], "conf": 0.0, "heading": false, "id": null},
+  {"text": "منتصب في ظلال اشجار السرو. فذلك القبر وهذا القلب", "bbox": [278, 464, 1287, 545], "conf": 89.5, "heading": false, "id": null},
+  {"text": "هما كل ما بقي ليحدث الوجود عن سلمى كرامه . غير ان", "bbox": [271, 560, 1294, 656], "conf": 90.4, "heading": false, "id": null},
+  {"text": "السكينة التي تخفر القبور لا تفشي ذلك السر المصون الذي", "bbox": [271, 666, 1290, 762], "conf": 89.7, "heading": false, "id": null},
+  {"text": "أخفته الالهة في ظلمة التابوت ، والاغصان التي امتصت", "bbox": [273, 764, 1288, 868], "conf": 89.6, "heading": false, "id": null},
+  {"text": "عناصر الجسد لا تبيح بحفيفها مكنونات الحفرة . اما غصات", "bbox": [269, 875, 1285, 964], "conf": 88.8, "heading": false, "id": null},
+  {"text": "واوجاع هذا القلب فهي التي تتكلم وهي التي تنسكب الان", "bbox": [268, 976, 1290, 1078], "conf": 88.2, "heading": false, "id": null},
+  {"text": "مع قطرات الحبر السوداء معلنة للنور اشباح تلك المأساة التي", "bbox": [266, 1075, 1295, 1196], "conf": 90.7, "heading": false, "id": null},
+  {"text": "مثلها الحب والجمال والموت", "bbox": [813, 1191, 1282, 1275], "conf": 87.4, "heading": false, "id": null},
+  {"text": "فيا اصدقاء شبيبتي المنتشرين في بيروت اذا مررتم بتلك", "bbox": [271, 1292, 1188, 1386], "conf": 91.4, "heading": false, "id": null},
+  {"text": "المقبرة القريبة من غابة الصنوبر ادخلوها صامتين وسيروا", "bbox": [266, 1400, 1285, 1484], "conf": 89.0, "heading": false, "id": null},
+  {"text": "ببطء كيلا تزعج اقدامكم رفات الراقدين تحت اطباق", "bbox": [269, 1499, 1282, 1595], "conf": 90.6, "heading": false, "id": null},
+  {"text": "الثرى وقفوا متهيبين بجانب قبر سلمى وحيوا عني التراب الذي", "bbox": [266, 1608, 1285, 1696], "conf": 88.4, "heading": false, "id": null},
+  {"text": "ضم جثمانها ثم اذكروني بتنهدة قائلين في نفوسكم : ههنا", "bbox": [258, 1706, 1283, 1812], "conf": 90.7, "heading": false, "id": null},
+  {"text": "دفنت آمال ذلك الفتى الذي نفته صروف الدهر الى ما", "bbox": [259, 1810, 1280, 1906], "conf": 87.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}

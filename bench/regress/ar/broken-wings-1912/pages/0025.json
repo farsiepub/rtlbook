@@ -1,0 +1,25 @@
+{
+ "number": 25,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "اصمامه", "bbox": [343, 370, 915, 609], "conf": 0.0, "heading": false, "id": null},
+  {"text": "المكل وسلكة", "bbox": [303, 479, 863, 725], "conf": 0.0, "heading": false, "id": null},
+  {"text": "في باب الهيكل حسة رَسَ", "bbox": [89, 537, 1007, 740], "conf": 21.3, "heading": false, "id": null},
+  {"text": "وبعد ايام وقد مللت الوحدة وتعبت اجفاني من", "bbox": [319, 855, 1232, 952], "conf": 90.3, "heading": false, "id": null},
+  {"text": "النظر الى اوجه الكتب العابسة علوت مركبة طالباً منزل", "bbox": [312, 957, 1333, 1050], "conf": 90.6, "heading": false, "id": null},
+  {"text": "فارس كرامه ، حتى اذا ما بلغت بي غابة الصنوبر حيث", "bbox": [307, 1068, 1333, 1159], "conf": 90.1, "heading": false, "id": null},
+  {"text": "يذهب القوم للتنزه حوّل السائق وجهة فرسيه عن الطريق", "bbox": [302, 1174, 1328, 1265], "conf": 88.8, "heading": false, "id": null},
+  {"text": "العمومية فسارا خبباً علَى ممر تظلله اشجار الصفصاف وتتمايل", "bbox": [305, 1277, 1331, 1366], "conf": 88.5, "heading": false, "id": null},
+  {"text": "على جانبيه الاعشاب والدوالي المتعرشة وازاهر نيسان المبتسمة", "bbox": [300, 1383, 1323, 1472], "conf": 91.4, "heading": false, "id": null},
+  {"text": "بثغور حمراء كالياقوت وزرقاء كالزمرد وصفراء كالذهب", "bbox": [302, 1489, 1326, 1578], "conf": 90.1, "heading": false, "id": null},
+  {"text": "وبعد دقيقة وقفت المركبة امام منزل منفرد تحيط به", "bbox": [302, 1595, 1229, 1684], "conf": 88.9, "heading": false, "id": null},
+  {"text": "حديقة مترامية الاطراف تتعانق في جوانبها الاغصان وتعطر", "bbox": [300, 1696, 1324, 1790], "conf": 90.5, "heading": false, "id": null},
+  {"text": "فضاءها رائحة الورد والفل والياسمين", "bbox": [684, 1800, 1324, 1894], "conf": 90.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

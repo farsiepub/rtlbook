@@ -1,0 +1,27 @@
+{
+ "number": 103,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ٩٧-", "bbox": [328, 297, 810, 374], "conf": 25.9, "heading": false, "id": null},
+  {"text": "وسلمى كرامه لم تكن تعرف امها لانها ماتت وهي طفلة", "bbox": [199, 379, 1126, 473], "conf": 89.6, "heading": false, "id": null},
+  {"text": "وقد شهقت متأثرةً عندما رأت رسمها ونادتها « يا اماه »", "bbox": [203, 483, 1224, 574], "conf": 88.7, "heading": false, "id": null},
+  {"text": "اسر ارادتها لان لفظة الأم تختبئ في قلوبنا مثلما تختبئ", "bbox": [206, 586, 1229, 688], "conf": 87.2, "heading": false, "id": null},
+  {"text": "النواة في قلب الارض وتنبثق من بين شفاهنا في ساعات", "bbox": [206, 702, 1224, 782], "conf": 90.1, "heading": false, "id": null},
+  {"text": "الحزن والفرح كما يتصاعد العطر من قلب الوردة في الفضاء", "bbox": [206, 801, 1227, 895], "conf": 90.7, "heading": false, "id": null},
+  {"text": "الصافي والممطر", "bbox": [961, 907, 1229, 992], "conf": 87.0, "heading": false, "id": null},
+  {"text": "كانت سلمى تحدق برسم أمها ثم تقبله بلهفة ثم تلزَّه الى", "bbox": [203, 1006, 1119, 1108], "conf": 90.7, "heading": false, "id": null},
+  {"text": "صدرها الخفوق ثم تتأوه متنهدةً ومع كل تنهدة تفقد جزءًا", "bbox": [199, 1112, 1222, 1214], "conf": 87.3, "heading": false, "id": null},
+  {"text": "من قواها حتى اذا ما وهت الحياةُ في جسدها النحيل هوت", "bbox": [206, 1224, 1224, 1311], "conf": 87.9, "heading": false, "id": null},
+  {"text": "وسقطت بجانب سرير ابيها ، فوضع كلتايديه على رأسها", "bbox": [201, 1325, 1229, 1419], "conf": 89.9, "heading": false, "id": null},
+  {"text": "قائلاً « قد أريتك يا ولدي شبحَ امكِ عَلَى صفحة من", "bbox": [201, 1424, 1232, 1530], "conf": 82.3, "heading": false, "id": null},
+  {"text": "الورق فاصغي اليَّ لاسمعكِ اقوالها »", "bbox": [594, 1535, 1225, 1629], "conf": 86.2, "heading": false, "id": null},
+  {"text": "فرفعت سلمى رأسها مثلما تفعل الفراخ في العش عندما", "bbox": [199, 1644, 1128, 1731], "conf": 88.7, "heading": false, "id": null},
+  {"text": "تسمع حفيف اجنحة العصفورة بين القضبان ، ونظرت اليه", "bbox": [201, 1742, 1223, 1847], "conf": 90.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

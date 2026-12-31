@@ -1,0 +1,27 @@
+{
+ "number": 48,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٤٢ —", "bbox": [581, 392, 769, 453], "conf": 79.5, "heading": false, "id": null},
+  {"text": "عدن بسقوط آدم وحواء . هو لفظة شعرية لا اسم لجبل", "bbox": [170, 475, 1183, 570], "conf": 89.7, "heading": false, "id": null},
+  {"text": "— لفظة ترمز عن عاطفة ـفي النفس وتستحضر الى الفكر", "bbox": [181, 580, 1183, 667], "conf": 87.8, "heading": false, "id": null},
+  {"text": "رسو غاباتٍ من الارز يفوح منها العطر والبخور ، وابراج", "bbox": [168, 687, 1180, 782], "conf": 87.2, "heading": false, "id": null},
+  {"text": "من النحاس والرخام تتعالى بالمجد والعظمة ، واسراب من", "bbox": [178, 789, 1180, 879], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الغزلان تتهادى بين الطلول والاودية . وانا قد رأيت لبنان", "bbox": [171, 896, 1183, 977], "conf": 88.9, "heading": false, "id": null},
+  {"text": "في تلك الليلة مثل فكر شعري خيالي منتصب كالحلم بين", "bbox": [160, 988, 1191, 1106], "conf": 89.5, "heading": false, "id": null},
+  {"text": "اليقظة واليقظة", "bbox": [910, 1101, 1190, 1184], "conf": 88.4, "heading": false, "id": null},
+  {"text": "كذا تتغير الاشياء امام اعيننا بتغيير عواطفنا ، وهكذا", "bbox": [168, 1203, 1091, 1291], "conf": 90.3, "heading": false, "id": null},
+  {"text": "نتوهم الاشياء متشحةً بالسحر والجمال عندما لا يكون السحر", "bbox": [166, 1308, 1188, 1403], "conf": 86.7, "heading": false, "id": null},
+  {"text": "والجمال الا في نفوسنا", "bbox": [804, 1410, 1186, 1498], "conf": 87.6, "heading": false, "id": null},
+  {"text": "والتفتت اليّ سلمى وقد غمر نور القمر وجهها وعنقها", "bbox": [161, 1515, 1089, 1607], "conf": 90.4, "heading": false, "id": null},
+  {"text": "ومعصميها فبانت كتمثال من العاج نحتته اصابع متعبد", "bbox": [163, 1619, 1190, 1722], "conf": 87.4, "heading": false, "id": null},
+  {"text": "لعشتروت ربة الحسن والمحبة « لماذا لا تتكلم - لماذا لا", "bbox": [166, 1727, 1188, 1814], "conf": 88.3, "heading": false, "id": null},
+  {"text": "تحدثني عن ماضي حياتك ؟ »", "bbox": [648, 1829, 1190, 1926], "conf": 86.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

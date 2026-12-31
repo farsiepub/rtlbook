@@ -1,0 +1,27 @@
+{
+ "number": 113,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ١٠٧ —", "bbox": [611, 345, 819, 410], "conf": 34.5, "heading": false, "id": null},
+  {"text": "والداخل الى هذا المعبد العجيب يرى علَى الجدار", "bbox": [211, 432, 1119, 519], "conf": 89.7, "heading": false, "id": null},
+  {"text": "الشرقي منه صورةً فينيقية الشواهد والبينات محفورة في", "bbox": [203, 536, 1224, 625], "conf": 88.0, "heading": false, "id": null},
+  {"text": "في الصخر قد محت اصابع الدهر بعض خطوطها ولوّنت", "bbox": [201, 640, 1224, 734], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الفصول معالمها . وهي تمثل عشتروت ربة الحب والجمال", "bbox": [204, 746, 1224, 833], "conf": 90.9, "heading": false, "id": null},
+  {"text": "جالسة علَى عرش فخم ومن حولها سبع عذارى عاريات", "bbox": [201, 849, 1220, 949], "conf": 89.4, "heading": false, "id": null},
+  {"text": "واقفات بهيئات مختلفة ، فالواحدة منهن تحمل مشعالاً", "bbox": [204, 951, 1227, 1047], "conf": 88.1, "heading": false, "id": null},
+  {"text": "والثانية قيثارةً والثالثة مبخرةً والرابعة جرة من الخمر", "bbox": [211, 1062, 1224, 1149], "conf": 88.3, "heading": false, "id": null},
+  {"text": "والخامسة غصناً من الورد والسادسة اكليلاً من الغار", "bbox": [208, 1166, 1224, 1253], "conf": 90.6, "heading": false, "id": null},
+  {"text": "والسابعة قوساً وسهاماً وجميعهنّ ناظرات الى عشتروت", "bbox": [201, 1272, 1222, 1359], "conf": 88.2, "heading": false, "id": null},
+  {"text": "وعلى وجوههنّ سيماء الخضوع والامتثال .", "bbox": [498, 1376, 1225, 1475], "conf": 89.3, "heading": false, "id": null},
+  {"text": "وعلَى الجدار الثاني صورة اخرى احدث عهداً واكثر", "bbox": [196, 1474, 1129, 1576], "conf": 89.6, "heading": false, "id": null},
+  {"text": "ظهوراً تمثل يسوع الناصري مصلوباً والى جانبه امه الحزينة", "bbox": [199, 1588, 1224, 1675], "conf": 89.3, "heading": false, "id": null},
+  {"text": "ومريم المجدلية وامرأتان ثانيتان تنتخبان . وهذه الصورة", "bbox": [198, 1684, 1232, 1789], "conf": 90.1, "heading": false, "id": null},
+  {"text": "البيزنطية الاسلوب والقرائن تدل علَى كونها حفرت في", "bbox": [201, 1793, 1234, 1892], "conf": 88.9, "heading": false, "id": null}
+ ],
+ "notes": []
+}

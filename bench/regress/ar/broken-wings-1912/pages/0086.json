@@ -1,0 +1,22 @@
+{
+ "number": 86,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٠ —", "bbox": [532, 415, 712, 475], "conf": 84.6, "heading": false, "id": null},
+  {"text": "وبهجة الكائنات قد انقلب ناراً تحرق كبدي بلهيبها وتستر", "bbox": [120, 490, 1129, 589], "conf": 89.7, "heading": false, "id": null},
+  {"text": "نفسي بدخلنها ، والنغمة التي كانت تضم اليها اصوات", "bbox": [110, 598, 1129, 698], "conf": 89.4, "heading": false, "id": null},
+  {"text": "المخلوقات وتجعلها نشيداً علوياً قد استحالت في تلك الساعة", "bbox": [110, 702, 1126, 792], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الى ضجيج اروع من زمجرة الأسد واعمق من صراخ الهاوية", "bbox": [105, 806, 1129, 905], "conf": 90.2, "heading": false, "id": null},
+  {"text": "بلغتُ غرفتي وارتميت علَى فراشي كطائر رماه الصياد", "bbox": [108, 915, 1025, 1009], "conf": 88.4, "heading": false, "id": null},
+  {"text": "فسقط بين السياج والسهم في قلبه ، وظلت عاقلتي تتراوح", "bbox": [110, 1018, 1126, 1118], "conf": 89.6, "heading": false, "id": null},
+  {"text": "بين يقظة مخيفة ونوم مزعج وروحي في داخلي تردد في", "bbox": [110, 1125, 1126, 1219], "conf": 89.8, "heading": false, "id": null},
+  {"text": "الحالتين كلمات سلمى « اشفق يا رب وشدد جميع الاجنحة", "bbox": [98, 1216, 1129, 1330], "conf": 87.8, "heading": false, "id": null},
+  {"text": "المتكسرة »", "bbox": [920, 1311, 1136, 1424], "conf": 87.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

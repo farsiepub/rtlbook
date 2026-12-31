@@ -1,0 +1,27 @@
+{
+ "number": 26,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٢٠ —", "bbox": [554, 358, 731, 417], "conf": 87.5, "heading": false, "id": null},
+  {"text": "ما سرت بضع خطوات في تلك الحديقة حتى ظهر", "bbox": [130, 439, 1050, 535], "conf": 88.1, "heading": false, "id": null},
+  {"text": "فارس كرامه في باب المنزل خارجاً للقائي كأن هدير المركبة", "bbox": [133, 540, 1149, 629], "conf": 88.2, "heading": false, "id": null},
+  {"text": "في تلك البقعة المنفردة قد اعلن له قدومي — فهش متأهلاً", "bbox": [138, 648, 1152, 737], "conf": 89.7, "heading": false, "id": null},
+  {"text": "وقادني مترحباً الى داخل الدار ونظير والد مشتاق اجلسني", "bbox": [135, 747, 1152, 853], "conf": 88.7, "heading": false, "id": null},
+  {"text": "بقربه يحدثني مستفسراً عن ماضيّ مستطلعا مقاصدي في مستقبلي", "bbox": [138, 861, 1152, 949], "conf": 89.2, "heading": false, "id": null},
+  {"text": "فكنتُ أجيبه بتلك اللهجة المفعمة بنغمة الاحلام والاماني", "bbox": [133, 956, 1152, 1053], "conf": 89.5, "heading": false, "id": null},
+  {"text": "التي يترنم بها الفتيان قبل ان تقذفهم امواج الخيال الى شاطئ", "bbox": [135, 1068, 1149, 1159], "conf": 89.5, "heading": false, "id": null},
+  {"text": "العمل حيث الجهاد والنزاع .. للشبيبة اجنحة ذات ريش", "bbox": [130, 1171, 1150, 1265], "conf": 87.8, "heading": false, "id": null},
+  {"text": "من الشعر واعصاب من الاوهام ترتفع بالفتيان الى ما وراء", "bbox": [135, 1282, 1147, 1363], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الغيوم فيرون الكيان مغموراً باشعة متلونة بالوان قوس القزح", "bbox": [130, 1378, 1150, 1472], "conf": 90.3, "heading": false, "id": null},
+  {"text": "ويسمعون الحياة مرتلة اغاني المجد والعظمة ولكن تلك", "bbox": [131, 1484, 1147, 1568], "conf": 90.7, "heading": false, "id": null},
+  {"text": "الاجنحة الشعرية لا تلبث ان تمزقها عواصف الاختبار", "bbox": [126, 1588, 1145, 1674], "conf": 88.0, "heading": false, "id": null},
+  {"text": "فيهبطون الى عالم الحقيقة — وعالم الحقيقة مرآة غريبة يرى", "bbox": [126, 1694, 1147, 1783], "conf": 87.3, "heading": false, "id": null},
+  {"text": "فيها المرء نفسه مصغرة مشوهة", "bbox": [605, 1800, 1149, 1884], "conf": 89.2, "heading": false, "id": null}
+ ],
+ "notes": []
+}

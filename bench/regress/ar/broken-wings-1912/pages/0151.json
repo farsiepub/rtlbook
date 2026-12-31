@@ -1,0 +1,27 @@
+{
+ "number": 151,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "١٤٥ ـ", "bbox": [527, 398, 716, 466], "conf": 38.2, "heading": false, "id": null},
+  {"text": "من ردم الحفرة فاخذ المشيعون اذ ذاك يقتربون واحداً", "bbox": [107, 475, 1136, 584], "conf": 88.9, "heading": false, "id": null},
+  {"text": "واحداً من المطران وابن اخيه يصبرونهما ويؤاسونهما", "bbox": [110, 591, 1134, 683], "conf": 90.0, "heading": false, "id": null},
+  {"text": "بمستعذبات الكلام ، اما انا فبقيت واقفاً منفرداً وحدي", "bbox": [113, 698, 1136, 784], "conf": 88.3, "heading": false, "id": null},
+  {"text": "وليس من يعزيني علَى مصيبتي كأن سلمى وطفلها لم يكونا", "bbox": [115, 799, 1138, 900], "conf": 89.1, "heading": false, "id": null},
+  {"text": "اقرب الناس اليَّ", "bbox": [829, 907, 1140, 999], "conf": 88.5, "heading": false, "id": null},
+  {"text": "عاد المشيعون وبقي حفار القبور منتصباً بجانب القبر", "bbox": [110, 1011, 1037, 1105], "conf": 88.4, "heading": false, "id": null},
+  {"text": "الجديد وفي يده رفشه ومحفره ، فدنوت منه وسألته قائلاً", "bbox": [117, 1110, 1140, 1204], "conf": 90.4, "heading": false, "id": null},
+  {"text": "« أتذكراين قبر فارس كرامه »", "bbox": [579, 1214, 1136, 1316], "conf": 84.1, "heading": false, "id": null},
+  {"text": "فنظر اليّ طويلاً ثم اشار نحو قبر سلمى وقال « في", "bbox": [110, 1330, 1035, 1417], "conf": 89.5, "heading": false, "id": null},
+  {"text": "هذه الحفرة قد مددت ابنته على صدره ، وعلى صدر ابنته", "bbox": [110, 1433, 1134, 1528], "conf": 90.6, "heading": false, "id": null},
+  {"text": "قد مددت طفلها ، وفوق الجميع قد وضعتُ التراب بهذا", "bbox": [108, 1537, 1140, 1634], "conf": 87.9, "heading": false, "id": null},
+  {"text": "الرفش »", "bbox": [962, 1638, 1146, 1741], "conf": 91.2, "heading": false, "id": null},
+  {"text": "فاجبته « وفي هذه الحفرة ايضاً قد دفنت قلبي ايها", "bbox": [105, 1745, 1037, 1839], "conf": 89.5, "heading": false, "id": null},
+  {"text": "الرجل فما اقوى ساعديك »", "bbox": [647, 1854, 1136, 1943], "conf": 91.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

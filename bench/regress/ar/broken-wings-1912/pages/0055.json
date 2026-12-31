@@ -1,0 +1,27 @@
+{
+ "number": 55,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "4 ـ٤٩ـ", "bbox": [656, 343, 1153, 414], "conf": 22.2, "heading": false, "id": null},
+  {"text": "سمعت سلمى هذه الكلمات فتغيرت ملامحها وجمدت", "bbox": [238, 421, 1165, 509], "conf": 90.2, "heading": false, "id": null},
+  {"text": "عيناها كأنها رأت شبح الموت منتصباً امامها . ثم شهقت", "bbox": [240, 526, 1257, 621], "conf": 89.0, "heading": false, "id": null},
+  {"text": "وتململت متوجعة كعصفور رماه الصياد فهبط على", "bbox": [242, 636, 1254, 726], "conf": 90.9, "heading": false, "id": null},
+  {"text": "الحضيض مرتجفاً بآلامه - وبصوت تقطعه الغصات", "bbox": [235, 733, 1262, 828], "conf": 87.4, "heading": false, "id": null},
+  {"text": "العميقة صرخت قائلةً « ماذا تقول ؟ ماذا تعني ؟ الى اين", "bbox": [235, 840, 1267, 943], "conf": 87.1, "heading": false, "id": null},
+  {"text": "تريد ان تبعث بي ؟ »", "bbox": [860, 954, 1263, 1040], "conf": 90.8, "heading": false, "id": null},
+  {"text": "ثم شخصت به كأنها تريد ان تزيل بنظراتها الغلاف", "bbox": [240, 1057, 1168, 1145], "conf": 89.5, "heading": false, "id": null},
+  {"text": "عن مخبات صدره . وبعد دقيقة مثقلة بعوامل ذلك السكون", "bbox": [240, 1159, 1259, 1247], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الشبيه بصراخ القبور قالت متأوهةً « قد فهمت الان ..", "bbox": [245, 1261, 1259, 1354], "conf": 89.0, "heading": false, "id": null},
+  {"text": "قد عرفت كل شيء .. ان المطران قد فرغ من حبك", "bbox": [242, 1369, 1262, 1461], "conf": 90.4, "heading": false, "id": null},
+  {"text": "قضبان القفص الذي اعده لهذا الطائر المكسور الجناحين", "bbox": [240, 1476, 1262, 1564], "conf": 88.9, "heading": false, "id": null},
+  {"text": "فهل هذه هي ارادتك يا والدي ؟ »", "bbox": [636, 1583, 1257, 1666], "conf": 90.2, "heading": false, "id": null},
+  {"text": "فلم يجبها بغير التنهدات العميقة ثم ادخلها الدار واشعة", "bbox": [234, 1678, 1168, 1783], "conf": 89.4, "heading": false, "id": null},
+  {"text": "الحنو تنسكب من ملامحه المضطربة فبقيت انا واقفاً بين", "bbox": [240, 1788, 1254, 1875], "conf": 90.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 15,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ٩ -", "bbox": [651, 345, 803, 407], "conf": 0.0, "heading": false, "id": null},
+  {"text": "الكائنات من وراء ضباب الاحلام ، وقوة ظاهرة تقيده", "bbox": [220, 431, 1246, 518], "conf": 89.2, "heading": false, "id": null},
+  {"text": "بالارض وتغمر بصيرته بالغبار وتتركه ضائعاً خائفاً في", "bbox": [215, 525, 1249, 626], "conf": 88.8, "heading": false, "id": null},
+  {"text": "ظلمة حالكة", "bbox": [1034, 623, 1257, 725], "conf": 91.7, "heading": false, "id": null},
+  {"text": "للكآبة اياد حريرية الملامس قوية الاعصاب تقبض", "bbox": [222, 734, 1152, 841], "conf": 88.7, "heading": false, "id": null},
+  {"text": "علَى القلوب وتؤلمها بالوحدة ، فالوحدة حليفة الكآبة كما انها", "bbox": [220, 843, 1251, 939], "conf": 89.3, "heading": false, "id": null},
+  {"text": "اليفة كل حركة روحية . ونفس الصبي المنتصبة امام عوامل", "bbox": [227, 949, 1251, 1048], "conf": 90.5, "heading": false, "id": null},
+  {"text": "الوحدة وتأثيرات الكآبة شبيهة بالزنبقة البيضاء عند خروجها", "bbox": [224, 1050, 1254, 1152], "conf": 89.6, "heading": false, "id": null},
+  {"text": "من الكمام ترتعش امام النسيم وتفتح قلبها لاشعة الفجر وتضم", "bbox": [222, 1156, 1249, 1270], "conf": 90.2, "heading": false, "id": null},
+  {"text": "اوراقها بمرور خيالات المساء ، فإن لم يكن للصبي من الملاهي", "bbox": [230, 1267, 1254, 1361], "conf": 91.0, "heading": false, "id": null},
+  {"text": "ما يشغل فكرته ومن الرفاق من يشاركه في الاميال كانت", "bbox": [232, 1368, 1251, 1462], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الحياة امامه كحبس ضيق لا يرى في جوانبه غير انوال", "bbox": [229, 1467, 1256, 1576], "conf": 89.6, "heading": false, "id": null},
+  {"text": "العناكب ولا يسمع من زواياه سوى دبيب الحشرات", "bbox": [326, 1570, 1256, 1682], "conf": 91.0, "heading": false, "id": null},
+  {"text": "اما تلك الكآبة التي اتبعت ايام حداثتي فلم تكن ناتجة", "bbox": [227, 1684, 1162, 1785], "conf": 87.2, "heading": false, "id": null},
+  {"text": "عن حاجتي الى الملاهي لانها كانت متوفرة لديَّ . ولا عن", "bbox": [230, 1793, 1261, 1889], "conf": 90.2, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,17 @@
+{
+ "number": 122,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١١٦—", "bbox": [611, 348, 793, 408], "conf": 66.0, "heading": false, "id": null},
+  {"text": "عني فالنفس التي شاهدت وجه الموت لا تذعرها وجوه", "bbox": [187, 430, 1210, 529], "conf": 90.3, "heading": false, "id": null},
+  {"text": "اللصوص ، والجندي الذي رأى السيوف محتبكةً فوق", "bbox": [187, 528, 1213, 628], "conf": 88.1, "heading": false, "id": null},
+  {"text": "رأسه وسواقي الدماء تجري تحت قدميه لا يجفل بالحجارة", "bbox": [187, 635, 1210, 731], "conf": 90.4, "heading": false, "id": null},
+  {"text": "التي يرشقه بها صبيان الازقة .", "bbox": [681, 738, 1216, 845], "conf": 88.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

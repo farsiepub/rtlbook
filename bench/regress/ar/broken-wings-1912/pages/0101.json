@@ -1,0 +1,27 @@
+{
+ "number": 101,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ٩٥ ـ", "bbox": [652, 360, 827, 418], "conf": 23.3, "heading": false, "id": null},
+  {"text": "المساند المحيطة برأسه وانتشل صورة صغيرة قديمة يمنطقها", "bbox": [222, 439, 1249, 531], "conf": 91.1, "heading": false, "id": null},
+  {"text": "اطارٌ من الذهب قد نعمت حدوده ملامس الايدي ومحت", "bbox": [230, 543, 1246, 637], "conf": 86.6, "heading": false, "id": null},
+  {"text": "نقوشهُ قبَل الشفاه ، ثم قال بدون ان يحول عينيه عن", "bbox": [230, 652, 1251, 746], "conf": 87.3, "heading": false, "id": null},
+  {"text": "الرسم « اقتربي ياسلمى اقتربي مني ياولدي لاريك خيال", "bbox": [227, 753, 1251, 855], "conf": 87.7, "heading": false, "id": null},
+  {"text": "أُمك . تعالي وانظري ظلها علَى صفحة من الورق »", "bbox": [328, 857, 1256, 958], "conf": 84.4, "heading": false, "id": null},
+  {"text": "فدنت سلمى ماسحة الدموع من مقلتيها كيلا تحول", "bbox": [228, 965, 1157, 1060], "conf": 90.7, "heading": false, "id": null},
+  {"text": "بين ناظرها والرسم الضئيل ، وبعد ان احدقت به طويلاً", "bbox": [232, 1076, 1246, 1163], "conf": 89.9, "heading": false, "id": null},
+  {"text": "كأنه مرآة تعكس معانيها وشكل وجهها قرَّبتهُ من شفتيها", "bbox": [220, 1168, 1237, 1272], "conf": 89.4, "heading": false, "id": null},
+  {"text": "وقبلته بلهفة مراراً متوالية ثم صرخت قائلة « يا أماه . يا أماه .", "bbox": [225, 1267, 1249, 1376], "conf": 88.3, "heading": false, "id": null},
+  {"text": "يا أُماه » ولم تزد علَى هذه الكلمة بل عادت ووضعت الرسم", "bbox": [212, 1368, 1247, 1499], "conf": 88.1, "heading": false, "id": null},
+  {"text": "علَى شفتيها المرتعشتين كأنها تريد ان تبث فيه الحياة", "bbox": [216, 1492, 1243, 1586], "conf": 89.1, "heading": false, "id": null},
+  {"text": "بانفاسها الحارّة", "bbox": [958, 1598, 1239, 1682], "conf": 90.5, "heading": false, "id": null},
+  {"text": "ان اعذب ما تحدثه الشفاه البشرية هو لفظة ( الأم )", "bbox": [215, 1694, 1150, 1796], "conf": 89.3, "heading": false, "id": null},
+  {"text": "واجمل مناداة هي ( يا أمي ) . كلمة صغيرة كبيرة مملوءة", "bbox": [208, 1798, 1241, 1904], "conf": 86.2, "heading": false, "id": null}
+ ],
+ "notes": []
+}

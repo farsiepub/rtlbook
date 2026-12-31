@@ -1,0 +1,27 @@
+{
+ "number": 97,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ٩١ -", "bbox": [661, 352, 846, 413], "conf": 20.5, "heading": false, "id": null},
+  {"text": "امام المصاعب والمتاعب لهو اشرف من تقهقرها الى حيث", "bbox": [237, 442, 1260, 521], "conf": 89.8, "heading": false, "id": null},
+  {"text": "الامن والطمأنينة . فالفراشة التي تظل مرفرفة حول السراج", "bbox": [234, 540, 1261, 637], "conf": 89.6, "heading": false, "id": null},
+  {"text": "حتى تحترق هي اسمى من الخلد الذي يعيش براحة وسلامة", "bbox": [235, 652, 1258, 731], "conf": 89.8, "heading": false, "id": null},
+  {"text": "في نفقه المظلم . والنواة التي لا تحتمل برد الشتاء وثورات", "bbox": [235, 755, 1263, 842], "conf": 90.6, "heading": false, "id": null},
+  {"text": "العناصر لا تقوى على شقّ الارض ولن تفرح بجمال", "bbox": [237, 857, 1260, 949], "conf": 90.1, "heading": false, "id": null},
+  {"text": "نيسان ... هلي نسير ياسلمى بقدم ثابتة على هذه الطريق", "bbox": [237, 968, 1258, 1047], "conf": 90.5, "heading": false, "id": null},
+  {"text": "الوعرة رافعين اعيننا نحو الشمس كيلا نرى الجماجم المطروحة", "bbox": [232, 1064, 1263, 1156], "conf": 90.1, "heading": false, "id": null},
+  {"text": "بين الصخور، والافاعي المنسابة بين الاشواك ، فان اوقفنا", "bbox": [232, 1175, 1258, 1258], "conf": 89.6, "heading": false, "id": null},
+  {"text": "الخوف في منتصف الطريق اسمعتنا اشباحُ الليل صراخ", "bbox": [242, 1279, 1263, 1371], "conf": 88.9, "heading": false, "id": null},
+  {"text": "الاستهزاء والسخرية وان بلغنا قمة الجبل بشجاعة تترنم معنا", "bbox": [235, 1388, 1263, 1467], "conf": 90.8, "heading": false, "id": null},
+  {"text": "ارواح الفضاء بانشودة النصر والاستظهار .. خففي عنك", "bbox": [240, 1492, 1263, 1578], "conf": 89.5, "heading": false, "id": null},
+  {"text": "ياسلمى وجففي دموعك واخفي هذه الكابة الظاهرة علَى", "bbox": [237, 1591, 1265, 1685], "conf": 89.1, "heading": false, "id": null},
+  {"text": "محياك وقومي نجلس بجانب فراش والدك لان حياته من", "bbox": [240, 1704, 1260, 1784], "conf": 89.5, "heading": false, "id": null},
+  {"text": "حياتك وشفاءَه بابتسامك", "bbox": [771, 1808, 1260, 1887], "conf": 87.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

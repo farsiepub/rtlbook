@@ -40,3 +40,21 @@ Arabic-script letters, on the pages the check reads (two, more until 300 letters
 **Decision:** ة alone, at 0.8%, the simpler rule.
 **Not checked:** a modern Arabic novel, Urdu, old print that leaves the dots off ة (it would be called not Arabic).
 **Look again** when an Arabic book is told it doesn't fit.
+
+### A whole novel: what is misread
+*2026-12-31.* *The Broken Wings* (1912), 146 pages, PG-OCR Arabic v1 on PP-OCRv6's lines, against its
+[checked text](../bench/regress/ar/broken-wings-1912/README.md): 0.12% of letters misread, in 81 places. 46 of them are only dots:
+
+| Dots | Places | |
+|---|---|---|
+| Real dots missed | 26 | Mostly two dots set one above the other, read as one: ي as ب, ت as ن |
+| A speck read as a dot | 17 | Mostly in the bowl of ح; 12–45% of a usual dot's size here |
+| Other | 3 | |
+
+- **Wikisource's proofread text** differs from the print in far more places (375 where the reader is right), so it can't be
+  the checked text by itself.
+- **Handwriting and stamps** add more wrong letters (150) than the print does (92).
+
+**Decision:** nothing in the engine for one book; dropping specks by size could drop real dots.
+**Not checked:** whether Waraqa v1 reads these 81 places better.
+**Look again** when a second Arabic book shows the same.

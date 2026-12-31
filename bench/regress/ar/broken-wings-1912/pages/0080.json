@@ -1,0 +1,27 @@
+{
+ "number": 80,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٧٤ -", "bbox": [553, 304, 731, 364], "conf": 83.4, "heading": false, "id": null},
+  {"text": "بالكواكب ومدت يديها الى الامام وكبرت عيناها وارتجفت", "bbox": [128, 371, 1148, 488], "conf": 90.3, "heading": false, "id": null},
+  {"text": "شفتاها وظهر علَى وجهها المصفر كل ما نفس المرأة", "bbox": [127, 483, 1148, 584], "conf": 89.3, "heading": false, "id": null},
+  {"text": "المظلومة من الشكوى والقنوط والألم ثم صرخت قائلة", "bbox": [127, 594, 1148, 686], "conf": 90.6, "heading": false, "id": null},
+  {"text": "« ماذا فعلت المرأة يارب فاستحقت غضبك؟ ماذا اتت من", "bbox": [126, 692, 1143, 787], "conf": 90.2, "heading": false, "id": null},
+  {"text": "الذنوب ليتبعها سخطك الى آخر الدهور ؟ هل اقترفت جرماً", "bbox": [125, 801, 1145, 888], "conf": 86.3, "heading": false, "id": null},
+  {"text": "لا نهاية لفظاعته ليكون عقابك لها بغير نهاية ؟ انت قوي", "bbox": [131, 905, 1146, 999], "conf": 87.2, "heading": false, "id": null},
+  {"text": "يا رب وهي ضعيفة فلماذا تبيدها بالاوجاع ؟ انت عظيم", "bbox": [129, 1011, 1143, 1106], "conf": 87.4, "heading": false, "id": null},
+  {"text": "وهي تدب حول عرشك فلما ذا تسحقها بقدميك ؟ انت عاصفة", "bbox": [122, 1115, 1143, 1202], "conf": 88.4, "heading": false, "id": null},
+  {"text": "شديدة وهي كالغبار امام وجهك فلماذا تذريها علَى الثلوج .", "bbox": [137, 1221, 1148, 1315], "conf": 87.7, "heading": false, "id": null},
+  {"text": "انت جبارٌ وهي بائسة فلماذا تحاربها ؟ انت بصير عليم وهي", "bbox": [124, 1320, 1144, 1422], "conf": 86.6, "heading": false, "id": null},
+  {"text": "تائهة عمياء فلماذا تهلكها ؟ انت توجدها بالمحبة فكيف بالمحبة", "bbox": [125, 1426, 1143, 1513], "conf": 89.1, "heading": false, "id": null},
+  {"text": "تفنيها ؟ بيمينك ترفعها اليك وبشمالك تدفعها الى الهاوية", "bbox": [122, 1537, 1140, 1617], "conf": 88.9, "heading": false, "id": null},
+  {"text": "وهي جاهلة لا تدري أنّى ترفعها وكيف تدفعها . في فمها", "bbox": [120, 1636, 1140, 1723], "conf": 88.4, "heading": false, "id": null},
+  {"text": "تنفخ نسمة الحياة وفي قلبها تزرع بزور الموت . على سبل", "bbox": [127, 1743, 1140, 1837], "conf": 88.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

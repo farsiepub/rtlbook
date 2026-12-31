@@ -1,0 +1,26 @@
+{
+ "number": 32,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٢٦ —", "bbox": [594, 356, 774, 414], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الى هذا المنزل يجب ان تأتي اليه شاعراً بالثقة التي تقودك", "bbox": [178, 429, 1190, 529], "conf": 88.5, "heading": false, "id": null},
+  {"text": "الى بيت ابيك وان تحتسبني وسلمى كوالد واخت لك —", "bbox": [178, 538, 1195, 636], "conf": 86.9, "heading": false, "id": null},
+  {"text": "أليس كذلك يا سلمى ؟ »", "bbox": [754, 638, 1195, 731], "conf": 91.3, "heading": false, "id": null},
+  {"text": "فاحنت سلمى رأسها ايجاباً ثم نظرت اليّ نظرة غريب", "bbox": [180, 740, 1097, 848], "conf": 88.9, "heading": false, "id": null},
+  {"text": "ضائع وجد رفيقاً يعرفه", "bbox": [774, 850, 1192, 947], "conf": 91.1, "heading": false, "id": null},
+  {"text": "ان تلك الكلمات التي قالها لي فارس كرامه هي النغمة", "bbox": [178, 950, 1104, 1050], "conf": 89.6, "heading": false, "id": null},
+  {"text": "الاولى التي اوقفتني بجانب ابنته امام عرش المحبة . هي", "bbox": [181, 1064, 1195, 1152], "conf": 88.7, "heading": false, "id": null},
+  {"text": "استهلال الاغنية السماوية التي انتهب بالندب والرثاء –", "bbox": [183, 1171, 1192, 1252], "conf": 88.3, "heading": false, "id": null},
+  {"text": "هي القوة التي شجعت روحينا فاقتربنا من النور والنار. هي", "bbox": [180, 1269, 1195, 1361], "conf": 88.2, "heading": false, "id": null},
+  {"text": "الأناء الذي شربنا فيه الكوثر والعلقم", "bbox": [538, 1363, 1201, 1471], "conf": 90.1, "heading": false, "id": null},
+  {"text": "وخرجتُ فشيعني الشيخ الى اطراف الحديقة فودعتهما", "bbox": [180, 1481, 1121, 1573], "conf": 90.7, "heading": false, "id": null},
+  {"text": "وقلبي يخفق في داخلي مثلما ترتعش شفتا العطشان بملامسة", "bbox": [180, 1583, 1200, 1678], "conf": 90.9, "heading": false, "id": null},
+  {"text": "حافة الكأس", "bbox": [961, 1670, 1211, 1784], "conf": 90.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

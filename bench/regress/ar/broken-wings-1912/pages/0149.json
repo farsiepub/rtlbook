@@ -1,0 +1,26 @@
+{
+ "number": 149,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ١٤٣—", "bbox": [565, 350, 757, 418], "conf": 36.0, "heading": false, "id": null},
+  {"text": "هذا الكهف المظلم »", "bbox": [818, 429, 1182, 544], "conf": 89.6, "heading": false, "id": null},
+  {"text": "وبعد دقيقة دخلت اشعة الشمس من بين ستائر النافذة", "bbox": [148, 543, 1071, 632], "conf": 88.4, "heading": false, "id": null},
+  {"text": "وانسكبت علَى جسدين هامدين منطرحين علَى مضجع", "bbox": [148, 647, 1172, 751], "conf": 89.6, "heading": false, "id": null},
+  {"text": "تخفره هيبة الامومة وتظلله اجنحة الموت", "bbox": [482, 758, 1164, 837], "conf": 89.5, "heading": false, "id": null},
+  {"text": "فخرج الطبيب باكياً من تلك الغرفة ، ولما بلغ القاعة", "bbox": [144, 857, 1073, 951], "conf": 87.4, "heading": false, "id": null},
+  {"text": "الكبرى تبدلت تهاليل المهنئين بالصراخ والعويل ، اما منصور", "bbox": [143, 963, 1170, 1060], "conf": 90.1, "heading": false, "id": null},
+  {"text": "بك غالب فلم يصرخ ولم يتنهد ولم يذرف دمعة ولم يفه بكلمة", "bbox": [143, 1064, 1170, 1168], "conf": 90.6, "heading": false, "id": null},
+  {"text": "بل لبث جامداً منتصباً كالصنم قابضاً بيمينه على كاس الشراب", "bbox": [144, 1173, 1169, 1270], "conf": 88.4, "heading": false, "id": null},
+  {"text": "وفي اليوم التالي كفنت سلمى باثواب عرسها البيضاء", "bbox": [144, 1381, 1064, 1477], "conf": 90.0, "heading": false, "id": null},
+  {"text": "ووضعت في تابوت موشى بالمخمل الناصع ، اما طفلها فكانت", "bbox": [141, 1492, 1172, 1586], "conf": 90.1, "heading": false, "id": null},
+  {"text": "اقمطته اكفانه وتابوته ذراعي أمه وقبره صدرها الهادىء", "bbox": [191, 1588, 1165, 1685], "conf": 88.3, "heading": false, "id": null},
+  {"text": "حملوا الجثتين في نعش واحد ومشوا ببطء متلف يشابه", "bbox": [141, 1701, 1062, 1791], "conf": 88.2, "heading": false, "id": null},
+  {"text": "طرقات القلوب في صدور المنازعين فسار المشيعون وسرت", "bbox": [144, 1808, 1169, 1897], "conf": 87.5, "heading": false, "id": null}
+ ],
+ "notes": []
+}

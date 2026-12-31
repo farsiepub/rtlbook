@@ -1,0 +1,27 @@
+{
+ "number": 72,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٦٦ —", "bbox": [574, 397, 750, 458], "conf": 47.4, "heading": false, "id": null},
+  {"text": "منزلك وتشاركها بافكارك قبل ان تساهمها الايام الليالي »", "bbox": [180, 480, 1171, 575], "conf": 89.2, "heading": false, "id": null},
+  {"text": "وسكتت دقيقة كيما تسترجع انفاسها ثم زادت بصوت", "bbox": [155, 579, 1092, 687], "conf": 91.0, "heading": false, "id": null},
+  {"text": "تتابعه الغصات « ولكن أههنا تفرّقنا سبل الحياة لتذهب", "bbox": [156, 687, 1168, 779], "conf": 87.6, "heading": false, "id": null},
+  {"text": "بك الى امجاد الرجل وتسير بي الى واجبات المرأة ؟", "bbox": [153, 791, 1166, 887], "conf": 90.8, "heading": false, "id": null},
+  {"text": "أهكذا ينقضي الحلم الجميل وتندثر الحقيقة العذبة ؟ أهكذا", "bbox": [148, 889, 1175, 994], "conf": 90.6, "heading": false, "id": null},
+  {"text": "تبتلع اللجة نغمة الشخرور وتنثر الرياح اوراق الوردة وتسحق", "bbox": [148, 996, 1168, 1103], "conf": 89.1, "heading": false, "id": null},
+  {"text": "الاقدام كأس الخمر ؟ أباطلاً اوقفتنا تلك الليلة امام وجه", "bbox": [148, 1098, 1168, 1201], "conf": 88.3, "heading": false, "id": null},
+  {"text": "القمر وباطلاً ضمنا الروح في ظلال هذه الياسمينة ؟ هل", "bbox": [146, 1210, 1168, 1305], "conf": 88.9, "heading": false, "id": null},
+  {"text": "تسرّ عنا بالصعود نحو الكواكب فكلت اجنحتنا وهبطت بنا", "bbox": [143, 1315, 1160, 1403], "conf": 89.9, "heading": false, "id": null},
+  {"text": "الى الهاوية ؟ هل فاجأنا الحب نائماً فاستيقظ غاضباً ليعاقبنا", "bbox": [146, 1412, 1166, 1508], "conf": 89.4, "heading": false, "id": null},
+  {"text": "ام هيجت انفاسنا نسمات الليل فانقلبت ريحاً شديدةً", "bbox": [155, 1519, 1168, 1617], "conf": 89.8, "heading": false, "id": null},
+  {"text": "لتمزّقنا وتجرفنا كالغبار الى اعماق الوادي ؟ لم نخالف وصية", "bbox": [148, 1629, 1163, 1717], "conf": 88.2, "heading": false, "id": null},
+  {"text": "ولم نذق ثمراً فكيف نخرج من هذه الجنة — لم نتامر ولم", "bbox": [148, 1729, 1163, 1827], "conf": 88.3, "heading": false, "id": null},
+  {"text": "نتمرد فلما ذا نهبط الى الجحيم ؟ .. لا لا والف لا ولا . ان", "bbox": [146, 1834, 1166, 1936], "conf": 86.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

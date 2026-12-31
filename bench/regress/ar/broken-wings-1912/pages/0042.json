@@ -1,0 +1,27 @@
+{
+ "number": 42,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ٣٦ —", "bbox": [643, 353, 819, 412], "conf": 90.2, "heading": false, "id": null},
+  {"text": "فارس كرامه قائلاً « قد بعثني سيادة المطران بمركبته", "bbox": [225, 433, 1245, 526], "conf": 89.4, "heading": false, "id": null},
+  {"text": "الخصوصية لاطلب اليك ان تتكرم بالذهاب اليه فهو يريد", "bbox": [222, 536, 1245, 633], "conf": 90.0, "heading": false, "id": null},
+  {"text": "ان يباحثك بأمور ذات اهمية »", "bbox": [670, 645, 1245, 731], "conf": 89.5, "heading": false, "id": null},
+  {"text": "فانتصب الشيخ وقد تغيرت ملامحه وانحجبت بشاشة", "bbox": [222, 750, 1146, 840], "conf": 87.2, "heading": false, "id": null},
+  {"text": "وجهه وراء نقاب من التأمل والتفكير ثم اقترب مني وقال", "bbox": [230, 860, 1239, 940], "conf": 90.7, "heading": false, "id": null},
+  {"text": "بصوت تساوره الرقة والحلاوة « ارجو ان اعود والقاك", "bbox": [225, 957, 1242, 1047], "conf": 88.8, "heading": false, "id": null},
+  {"text": "ههنا ، فسلمى ستجد بك مؤنساً ببعد باحاديثه وحشة الليل ،", "bbox": [222, 1059, 1240, 1150], "conf": 90.1, "heading": false, "id": null},
+  {"text": "ويزيل بانغام نفسه تأثير الوحدة والانفراد» ثم التفت نحو", "bbox": [230, 1169, 1239, 1257], "conf": 88.5, "heading": false, "id": null},
+  {"text": "ابنته وزاد مبتسماً « أليس كذلك يا سلمى ؟ »", "bbox": [411, 1269, 1242, 1357], "conf": 90.3, "heading": false, "id": null},
+  {"text": "فاحنت الصبية رأسها وقد توردت وجنتاها قليلاً", "bbox": [230, 1374, 1145, 1461], "conf": 88.9, "heading": false, "id": null},
+  {"text": "وبصوت يضارع نغمة الناي رقة قالت «سوف اجهد", "bbox": [220, 1478, 1240, 1571], "conf": 89.3, "heading": false, "id": null},
+  {"text": "النفس لكي اجعل ضيفنا مسروراً يا والدي »", "bbox": [450, 1580, 1242, 1676], "conf": 89.3, "heading": false, "id": null},
+  {"text": "وخرج الشيخ مصحوباً بخادم المطران وظلت سلمى", "bbox": [220, 1685, 1143, 1785], "conf": 88.6, "heading": false, "id": null},
+  {"text": "واقفةً تنظر من النافذة نحو الطريق حتى اختفت المركبة", "bbox": [222, 1790, 1242, 1885], "conf": 89.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

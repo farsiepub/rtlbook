@@ -1,0 +1,24 @@
+{
+ "number": 11,
+ "route": "ocr",
+ "width": 1471,
+ "height": 2367,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "وراء البحار ، وههنا توارت امانيه وانزوت افراحه وغارت", "bbox": [210, 456, 1231, 538], "conf": 91.7, "heading": false, "id": null},
+  {"text": "دموعه واضمحلت ابتساماته ، وبين هذه المدافن الخرساء", "bbox": [213, 560, 1231, 641], "conf": 88.6, "heading": false, "id": null},
+  {"text": "تنمو كابته مع اشجار السرو والصفصاف ، وفوق هذا القبر", "bbox": [198, 656, 1234, 754], "conf": 87.8, "heading": false, "id": null},
+  {"text": "ترفرف روحه كل ليلة مستأنسة بالذكرى ، مردّدة مع", "bbox": [201, 762, 1234, 868], "conf": 88.7, "heading": false, "id": null},
+  {"text": "اشباح الوحشة ندبات الحزن والاسى، نائحة مع الغصون", "bbox": [208, 870, 1236, 969], "conf": 88.6, "heading": false, "id": null},
+  {"text": "على صبية كانت بالامس نغمةً شجية بين شفتي الحياة فاصبحت", "bbox": [208, 976, 1231, 1065], "conf": 89.2, "heading": false, "id": null},
+  {"text": "اليوم سرًّاً صامتاً في صدر الارض", "bbox": [634, 1077, 1234, 1176], "conf": 89.2, "heading": false, "id": null},
+  {"text": "استحلفكم يارفاق الصبا بالنساء اللواتي احبتهن قلوبكم", "bbox": [203, 1176, 1142, 1295], "conf": 85.9, "heading": false, "id": null},
+  {"text": "ان تضعوا اكاليل الازهار علَى قبر المرأة التي أحبها قلبي —", "bbox": [213, 1290, 1239, 1386], "conf": 87.6, "heading": false, "id": null},
+  {"text": "فرب زهرة تلقونها علَى ضريح منسيّ تكون كقطرة الندى", "bbox": [210, 1395, 1234, 1489], "conf": 88.6, "heading": false, "id": null},
+  {"text": "التي تسكبها اجفان الصباح بين اوراق الوردة الذابلة", "bbox": [324, 1502, 1239, 1598], "conf": 90.3, "heading": false, "id": null},
+  {"text": "k", "bbox": [658, 1721, 774, 1783], "conf": 0.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

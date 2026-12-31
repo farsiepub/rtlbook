@@ -1,0 +1,27 @@
+{
+ "number": 64,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٥٨ —", "bbox": [576, 370, 757, 429], "conf": 47.0, "heading": false, "id": null},
+  {"text": "نعيماً والعمر حلماً جميلاً . فكنت اسير صباحاً في الحقول", "bbox": [158, 446, 1170, 541], "conf": 81.2, "heading": false, "id": null},
+  {"text": "وأرى في يقظة الطبيعة رمز الخلود . واجلس علَى شاطئ", "bbox": [160, 555, 1171, 650], "conf": 88.5, "heading": false, "id": null},
+  {"text": "البحر واسمع من امواجه اغاني الابدية وامشي ـفي شوارع", "bbox": [153, 665, 1173, 760], "conf": 88.1, "heading": false, "id": null},
+  {"text": "المدينة واجد في طلعات العابرين وحركات المشتغلين محاسن", "bbox": [156, 767, 1170, 860], "conf": 89.8, "heading": false, "id": null},
+  {"text": "الحياة وبهجة العمران", "bbox": [784, 872, 1166, 957], "conf": 89.9, "heading": false, "id": null},
+  {"text": "تلك ايام مضت كالاشباح واضمحلت كالضباب ولم", "bbox": [146, 969, 1069, 1072], "conf": 88.2, "heading": false, "id": null},
+  {"text": "يبق لي منها سوى الذكرى الاليمة — فالعين التي كنت", "bbox": [153, 1076, 1166, 1176], "conf": 88.2, "heading": false, "id": null},
+  {"text": "ارى بها جمال الربيع ويقظة الحقول لم تعد تحدق بغير", "bbox": [153, 1186, 1165, 1279], "conf": 89.8, "heading": false, "id": null},
+  {"text": "غضب العواصف ويأس الشتاء . والأذن التي كنت اسمع", "bbox": [148, 1278, 1163, 1384], "conf": 89.6, "heading": false, "id": null},
+  {"text": "بها اغنية الامواج لم تعد تصغي لغير أنة الاعماق وعويل", "bbox": [146, 1388, 1163, 1488], "conf": 90.4, "heading": false, "id": null},
+  {"text": "الهاوية . والنفس التي كانت تقف متهيبة امام نشاط البشر", "bbox": [148, 1498, 1163, 1585], "conf": 85.1, "heading": false, "id": null},
+  {"text": "ومجد العمران لم تعد تشعر بغير شقاء الفقراء وتعاسة", "bbox": [143, 1600, 1160, 1690], "conf": 90.9, "heading": false, "id": null},
+  {"text": "الساقطين . فما احلى ايام الحب وما اعذب احلامها . وما امرّ", "bbox": [151, 1705, 1160, 1797], "conf": 87.7, "heading": false, "id": null},
+  {"text": "ليالي الحزن وما اكثر مخاوفها", "bbox": [653, 1807, 1158, 1897], "conf": 90.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,26 @@
+{
+ "number": 33,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "أقاليف اسمرنةهم م", "bbox": [80, 363, 764, 648], "conf": 0.0, "heading": false, "id": null},
+  {"text": "٥", "bbox": [648, 451, 703, 514], "conf": 74.2, "heading": false, "id": null},
+  {"text": "الشعلة البيضاء", "bbox": [215, 531, 861, 690], "conf": 91.4, "heading": false, "id": null},
+  {"text": "وانقضى نيسان وانا ازور منزل فارس كرامه والتقي", "bbox": [171, 755, 1089, 852], "conf": 91.0, "heading": false, "id": null},
+  {"text": "بسلمى واجلس قبالها في تلك الحديقة متأملاً محاسنها ، معجباً", "bbox": [171, 860, 1185, 950], "conf": 87.3, "heading": false, "id": null},
+  {"text": "بمواهبها ، مصغياً لسكينة كآبتها شاعراً بوجود ايادٍ خفية", "bbox": [166, 964, 1190, 1059], "conf": 84.6, "heading": false, "id": null},
+  {"text": "تجتذبني اليها . فكل زيارة كانت تبين لي معنى جديداً", "bbox": [158, 1069, 1188, 1167], "conf": 88.2, "heading": false, "id": null},
+  {"text": "من معاني جمالها وسرًّاً علوياً من اسرار روحها ، حتى", "bbox": [160, 1174, 1190, 1276], "conf": 87.7, "heading": false, "id": null},
+  {"text": "اصبحت امام عينيَّ كتابًا اقرأ سطوره واستظهر آياته", "bbox": [163, 1269, 1196, 1384], "conf": 87.6, "heading": false, "id": null},
+  {"text": "واترنم بنغمته ولا استطيع الوصول الى نهايته", "bbox": [418, 1395, 1190, 1483], "conf": 91.7, "heading": false, "id": null},
+  {"text": "ان المرأة التي تمنحها الالهة جمال النفس مشفوعاً بجمال", "bbox": [166, 1490, 1096, 1585], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الجسد هي حقيقة ظاهرة غامضة نفهمها بالمحبة ونلمسها بالطهر", "bbox": [163, 1603, 1190, 1690], "conf": 89.5, "heading": false, "id": null},
+  {"text": "وعندما نحاول وصفها بالكلام تختفي عن بصائرنا وراء ضباب", "bbox": [166, 1705, 1195, 1802], "conf": 88.3, "heading": false, "id": null},
+  {"text": "الحيرة والالتباس . وسلمى كرامه كانت جميلة النفس والجسد", "bbox": [163, 1809, 1190, 1902], "conf": 88.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

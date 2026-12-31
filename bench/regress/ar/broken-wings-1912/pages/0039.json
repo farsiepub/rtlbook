@@ -1,0 +1,27 @@
+{
+ "number": 39,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ٣٣ ـ", "bbox": [690, 314, 1185, 395], "conf": 0.0, "heading": false, "id": null},
+  {"text": "شجرة فبانت بثوبها الابيض كواحدة من عرائس الخيال", "bbox": [265, 399, 1286, 487], "conf": 88.7, "heading": false, "id": null},
+  {"text": "تخفر ذلك المكان . فدنوت منها صامتاً وجلست بقربها", "bbox": [260, 502, 1282, 594], "conf": 88.6, "heading": false, "id": null},
+  {"text": "جلوس مجوسي متهيب امام النار المقدسة . ولما حاولت", "bbox": [262, 611, 1279, 704], "conf": 90.3, "heading": false, "id": null},
+  {"text": "الكلام وجدت لساني منعقداً وشفتيَّ جامدتين فاستأنستُ", "bbox": [267, 708, 1285, 806], "conf": 86.1, "heading": false, "id": null},
+  {"text": "بالسكوت لان الشعور العميق غير المتناهي يفقد شيئاً من", "bbox": [262, 818, 1284, 906], "conf": 88.5, "heading": false, "id": null},
+  {"text": "خاصته المعنوية عندما بتجسم بالالفاظ المحدودة . ولكنني", "bbox": [262, 923, 1284, 1018], "conf": 90.7, "heading": false, "id": null},
+  {"text": "شعرت بان سلمى كانت تسمع في السكينة مناجاة قلبي المتواصلة", "bbox": [262, 1033, 1289, 1120], "conf": 90.5, "heading": false, "id": null},
+  {"text": "وتشاهد في عينيّ اشباح نفسي المرتعشة", "bbox": [591, 1132, 1284, 1230], "conf": 90.0, "heading": false, "id": null},
+  {"text": "وبعد هنيهة خرج فارس كرامه الى الحديقة ومشى", "bbox": [260, 1237, 1188, 1332], "conf": 88.0, "heading": false, "id": null},
+  {"text": "نحونا مرحباً بي كعادته باسطاً يده اليَّ كأنه يريد ان", "bbox": [274, 1339, 1282, 1432], "conf": 87.5, "heading": false, "id": null},
+  {"text": "ببارك بها ذلك السر الخفي الذي يربط روحي بروح ابنته", "bbox": [262, 1449, 1280, 1547], "conf": 88.7, "heading": false, "id": null},
+  {"text": "ثم قال مبتسماً «هلما يا ولديَّ الى العشاء فالطعام ينتظرنا »", "bbox": [260, 1556, 1279, 1644], "conf": 89.1, "heading": false, "id": null},
+  {"text": "فقمنا وتبعناه وسلمى تنظر اليّ من وراء اجفان مكحولة", "bbox": [262, 1654, 1284, 1749], "conf": 89.8, "heading": false, "id": null},
+  {"text": "بالرقة والانعطاف كأن لفظة « ياولدي » قد ايقظت ـيفي", "bbox": [260, 1761, 1284, 1848], "conf": 86.0, "heading": false, "id": null}
+ ],
+ "notes": []
+}

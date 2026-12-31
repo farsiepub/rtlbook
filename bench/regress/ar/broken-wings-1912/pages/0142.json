@@ -1,0 +1,27 @@
+{
+ "number": 142,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٣٦—", "bbox": [625, 328, 807, 389], "conf": 89.0, "heading": false, "id": null},
+  {"text": "وقد صلت سلمى متوجعة حتى ملأت الفضاء صلاة", "bbox": [213, 415, 1124, 495], "conf": 88.9, "heading": false, "id": null},
+  {"text": "وابتهالاً ، وتضرعت مستغيثة حتى بدد صراخها الغيوم ،", "bbox": [205, 509, 1230, 616], "conf": 88.2, "heading": false, "id": null},
+  {"text": "فسمعت السماء نداءها وبثت في احشائها نغمةً مختمرة", "bbox": [210, 615, 1232, 710], "conf": 89.2, "heading": false, "id": null},
+  {"text": "بالحلاوة والعذوبة واعدتها بعد خمسة اعوام من زواجها", "bbox": [208, 726, 1229, 818], "conf": 88.3, "heading": false, "id": null},
+  {"text": "لتصيرها اماً وتحو ذلها وعارها .", "bbox": [702, 830, 1227, 912], "conf": 89.2, "heading": false, "id": null},
+  {"text": "الشجرة النابتة في الكهف قد ازهرت لتثمر .", "bbox": [400, 932, 1131, 1019], "conf": 90.1, "heading": false, "id": null},
+  {"text": "البلبل المسجون في القفص قدهمّ ليحوك عشاً من", "bbox": [225, 1033, 1136, 1135], "conf": 88.7, "heading": false, "id": null},
+  {"text": "ريش جناحيه .", "bbox": [950, 1144, 1235, 1238], "conf": 90.6, "heading": false, "id": null},
+  {"text": "القيثارة التي طرحت تحت الاقدام قد وضعت في مهب", "bbox": [220, 1248, 1157, 1337], "conf": 89.1, "heading": false, "id": null},
+  {"text": "نسيم المشرق ليحرك بامواجه ما بقي من اوتارها.", "bbox": [421, 1354, 1236, 1443], "conf": 91.3, "heading": false, "id": null},
+  {"text": "سلمى كرامه المسكينة قد مدَّت ذراعيها المكبلتين", "bbox": [223, 1455, 1138, 1542], "conf": 89.1, "heading": false, "id": null},
+  {"text": "بالسلاسل لتقتبل موهبة السماء .", "bbox": [666, 1564, 1237, 1649], "conf": 89.6, "heading": false, "id": null},
+  {"text": "وليس بين افراح الحياة ما يضارع فرح المرأة العاقر", "bbox": [232, 1658, 1146, 1762], "conf": 89.1, "heading": false, "id": null},
+  {"text": "عندما تهيئها النواميس الازلية لتصيرها اماً . كل ما في يقظة", "bbox": [220, 1767, 1241, 1861], "conf": 88.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

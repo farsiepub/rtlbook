@@ -1,0 +1,27 @@
+{
+ "number": 105,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "ـ ٩٩ -", "bbox": [623, 297, 800, 357], "conf": 34.2, "heading": false, "id": null},
+  {"text": "انت لها فمن يبقى لي اذا فقدتك يا والدي ؟ مات والدها", "bbox": [191, 381, 1222, 473], "conf": 89.2, "heading": false, "id": null},
+  {"text": "وهي في ظلال زوج محب فاضل امين - مات والدها فبقي", "bbox": [194, 490, 1224, 584], "conf": 89.1, "heading": false, "id": null},
+  {"text": "لها طفلة تغمر رأسها الصغير بثدييها وتطوق عنقها بذراعيها", "bbox": [191, 589, 1222, 683], "conf": 89.5, "heading": false, "id": null},
+  {"text": "فمن يبقى لي اذا فقدتك يا والدي ؟ انت أبي وأمي ورفيق", "bbox": [196, 693, 1227, 792], "conf": 87.9, "heading": false, "id": null},
+  {"text": "حداثتي ومهذب شبيبتي فبمن استعيض اذا ما ذهبت عني؟»", "bbox": [196, 809, 1222, 895], "conf": 90.1, "heading": false, "id": null},
+  {"text": "قالت هذا وحوَّلت عينيها الدامعتين نحوي وامسكت", "bbox": [206, 912, 1126, 992], "conf": 88.0, "heading": false, "id": null},
+  {"text": "بيمينها طرف ثوبي ثم قالت « ليس لي غير هذا الصديق", "bbox": [213, 1019, 1224, 1105], "conf": 87.9, "heading": false, "id": null},
+  {"text": "يا والدي ولن يبقى لي سواه اذا ما تركتني، فهل اتعزى به", "bbox": [196, 1120, 1227, 1214], "conf": 86.6, "heading": false, "id": null},
+  {"text": "وهو متعذب مثلي ؟ هل يتعزى كسير القلب بالقلب الكسير ؟", "bbox": [210, 1221, 1230, 1318], "conf": 86.8, "heading": false, "id": null},
+  {"text": "ان الحزينة لا تتصبر بحزن جارتها كما ان الحمامة لا تطير", "bbox": [213, 1330, 1231, 1417], "conf": 87.5, "heading": false, "id": null},
+  {"text": "باجنحة مكسورة ... هو رفيق لنفسي ولكنني قد اثقلت", "bbox": [208, 1434, 1227, 1525], "conf": 89.1, "heading": false, "id": null},
+  {"text": "عاتقه باشجاني حتى لويت ظهره وسملت عينيه بعبراتي فلم", "bbox": [200, 1532, 1228, 1642], "conf": 89.8, "heading": false, "id": null},
+  {"text": "يعد يرى غير الظلمة . هو اخ احبه ويحبني ولكنه مثل جميع", "bbox": [203, 1641, 1230, 1745], "conf": 88.7, "heading": false, "id": null},
+  {"text": "الاخوة يشترك بالمصيبة ولا يخففها ويساعد بالبكاء فيزيد", "bbox": [203, 1750, 1232, 1842], "conf": 91.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 138,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "–١٣٢ —", "bbox": [611, 333, 803, 401], "conf": 70.9, "heading": false, "id": null},
+  {"text": "ترى ظل الله مرَّةً لا تخشى بعد ذلك اشباح الابالسة ،", "bbox": [194, 415, 1217, 512], "conf": 87.6, "heading": false, "id": null},
+  {"text": "والعين التي تكتحل بلمحة واحدة من الملا الاعلى لا تغمضها", "bbox": [194, 524, 1217, 618], "conf": 86.1, "heading": false, "id": null},
+  {"text": "اوجاع هذا العالم»", "bbox": [884, 625, 1217, 726], "conf": 88.2, "heading": false, "id": null},
+  {"text": "وخرجت سلمى من ذاك المعبد ملتفة بملابسها الحريرية", "bbox": [194, 734, 1138, 823], "conf": 89.5, "heading": false, "id": null},
+  {"text": "وتركتني حائراً ضائعاً مفكراً مجذوباً الى مسارح الرؤيا", "bbox": [189, 825, 1213, 937], "conf": 87.7, "heading": false, "id": null},
+  {"text": "حيث تجلس الآلهة علَى العروش وتدون الملائكة اعمال", "bbox": [196, 939, 1210, 1033], "conf": 88.4, "heading": false, "id": null},
+  {"text": "البشر وتتلو الارواح مأساة الحياة وتترنم عرائس الخيال", "bbox": [194, 1043, 1212, 1139], "conf": 88.6, "heading": false, "id": null},
+  {"text": "بأناشيد الحب والحزن والخلود.", "bbox": [673, 1146, 1210, 1236], "conf": 91.8, "heading": false, "id": null},
+  {"text": "ولما صحوت من هذه السكرة وكان الليل قد غمر", "bbox": [204, 1255, 1114, 1342], "conf": 89.1, "heading": false, "id": null},
+  {"text": "الوجود بامواجه القاتمة، وجدتني هائماً بين تلك البساتين", "bbox": [196, 1359, 1215, 1451], "conf": 89.5, "heading": false, "id": null},
+  {"text": "مسترجعاً الى حافظتي صدى كل كلمة لفظتها سلمى معيداً", "bbox": [187, 1458, 1212, 1554], "conf": 90.2, "heading": false, "id": null},
+  {"text": "الى نفسي حركاتها وسكناتها وملامح وجهها وملامس", "bbox": [192, 1571, 1215, 1665], "conf": 88.9, "heading": false, "id": null},
+  {"text": "يديها ، حتى اذا ما اتضحت لي حقيقة الوداع وما سيجيء", "bbox": [194, 1675, 1210, 1769], "conf": 90.6, "heading": false, "id": null},
+  {"text": "بعده من ألم الوحشة ومرارة الشوق جمدت فكرتي وتراخت", "bbox": [189, 1774, 1210, 1868], "conf": 90.6, "heading": false, "id": null}
+ ],
+ "notes": []
+}

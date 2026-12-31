@@ -1,0 +1,27 @@
+{
+ "number": 146,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ١٤٠—", "bbox": [625, 333, 810, 391], "conf": 10.7, "heading": false, "id": null},
+  {"text": "مات الطفل وسكان الحيّ يفرحون مع الوالدفي", "bbox": [210, 410, 1126, 512], "conf": 87.3, "heading": false, "id": null},
+  {"text": "القاعة الكبرى ويشربون نخبه ليعيش طويلاً ، وسلمى", "bbox": [213, 519, 1227, 613], "conf": 90.5, "heading": false, "id": null},
+  {"text": "المسكينة تحدق بالطبيب وتصرخ قائلة « اعطني ولد", "bbox": [213, 622, 1227, 719], "conf": 90.5, "heading": false, "id": null},
+  {"text": "لاضمه » ثم تحدق ثانية فترى الموت والحياة يتصارعان", "bbox": [210, 721, 1230, 823], "conf": 90.1, "heading": false, "id": null},
+  {"text": "بجانب سريرها.", "bbox": [932, 833, 1231, 924], "conf": 90.1, "heading": false, "id": null},
+  {"text": "مات الطفل ورنة الكؤوس تنمو وتتكاثر بين ايدي", "bbox": [210, 931, 1131, 1031], "conf": 90.3, "heading": false, "id": null},
+  {"text": "الفرحين بمجيئه .", "bbox": [929, 1045, 1232, 1132], "conf": 87.8, "heading": false, "id": null},
+  {"text": "ولد مع الفجر ومات عند طلوع الشمس ..", "bbox": [417, 1144, 1133, 1241], "conf": 89.4, "heading": false, "id": null},
+  {"text": "ولد مع الفجر ومات عند طلوع الشمس فأيّ بشري", "bbox": [220, 1248, 1136, 1344], "conf": 87.1, "heading": false, "id": null},
+  {"text": "يستطيع ان يقيس الزمن ليخبرنا ما اذا كانت الساعة التي", "bbox": [218, 1351, 1232, 1453], "conf": 91.1, "heading": false, "id": null},
+  {"text": "تمرّ بين مجيء الفجر وطلوع الشمس هي اقصر من الدهر", "bbox": [218, 1460, 1239, 1554], "conf": 89.8, "heading": false, "id": null},
+  {"text": "الذي يمرّ بين ظهور الامم وتواريها .", "bbox": [611, 1566, 1239, 1656], "conf": 87.4, "heading": false, "id": null},
+  {"text": "ولد كالفكر ومات كالتنهدة واختفى كالظل فاذاق", "bbox": [223, 1668, 1140, 1755], "conf": 89.2, "heading": false, "id": null},
+  {"text": "سلمى كرامه طعم الأمومة ولكنه لم يبق ليسعدها ويزيل", "bbox": [218, 1769, 1239, 1871], "conf": 88.7, "heading": false, "id": null}
+ ],
+ "notes": []
+}

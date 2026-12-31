@@ -1,0 +1,25 @@
+{
+ "number": 123,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "١١٧ —", "bbox": [580, 290, 731, 350], "conf": 82.4, "heading": false, "id": null},
+  {"text": "تظنووه ه", "bbox": [5, 374, 570, 754], "conf": 0.0, "heading": false, "id": null},
+  {"text": "٠ ٠", "bbox": [628, 405, 743, 507], "conf": 2.3, "heading": false, "id": null},
+  {"text": "التضحية", "bbox": [568, 565, 822, 685], "conf": 91.1, "heading": false, "id": null},
+  {"text": "ففي يوم من اواخر حزيران وقد ثقلت وطأة الحرّ في", "bbox": [176, 883, 1115, 1000], "conf": 90.0, "heading": false, "id": null},
+  {"text": "السواحل وطلب الناس اعالي الجبال سرت كعادتي نحو", "bbox": [184, 1002, 1208, 1093], "conf": 89.4, "heading": false, "id": null},
+  {"text": "ذلك المعبد واعداً نفسي بلقاء سلى حاملاً بيدي كتابًا", "bbox": [175, 1103, 1201, 1197], "conf": 88.2, "heading": false, "id": null},
+  {"text": "صغيراً من الموشحات الاندلسية التي كانت في ذلك العهد", "bbox": [177, 1209, 1203, 1308], "conf": 90.5, "heading": false, "id": null},
+  {"text": "ولم تزل الى الان تستميل روحي .", "bbox": [613, 1320, 1200, 1410], "conf": 88.3, "heading": false, "id": null},
+  {"text": "بلغت المعبد عند الاصيل فجلست ارقب الطريق", "bbox": [192, 1426, 1109, 1513], "conf": 88.5, "heading": false, "id": null},
+  {"text": "المنسابة بين اشجار الليمون والصفصاف ، وانظر من وقت", "bbox": [182, 1530, 1203, 1615], "conf": 90.0, "heading": false, "id": null},
+  {"text": "الى آخر الى وجه كتابي هامساً في مسامع الأثير ابيات", "bbox": [177, 1629, 1205, 1723], "conf": 89.7, "heading": false, "id": null},
+  {"text": "تلك الموشحات التي تستهوي القلب برشاقة تراكيبها ورنة", "bbox": [172, 1733, 1205, 1832], "conf": 91.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

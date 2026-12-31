@@ -1,0 +1,27 @@
+{
+ "number": 68,
+ "route": "ocr",
+ "width": 1425,
+ "height": 2338,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "– ٦٢ —", "bbox": [589, 382, 769, 451], "conf": 53.8, "heading": false, "id": null},
+  {"text": "الخمر. فسلمى كرامه كانت في عشية ذلك النهار مثل كأس", "bbox": [181, 460, 1188, 558], "conf": 90.5, "heading": false, "id": null},
+  {"text": "طافحة من خمرة علوية تمتزج بدقائقها مرارة العيش بحلاوة", "bbox": [175, 575, 1188, 667], "conf": 89.6, "heading": false, "id": null},
+  {"text": "النفس – كانت تمثل علَى غير معرفة منها حياة المرأة", "bbox": [181, 679, 1192, 767], "conf": 89.3, "heading": false, "id": null},
+  {"text": "الشرقية التي لا تغادر منزل والدها المحبوب الا لتضع عنقها", "bbox": [178, 787, 1192, 874], "conf": 86.5, "heading": false, "id": null},
+  {"text": "تحت نير زوجها الخشن ، ولا تترك ذراعي امها الرؤوف", "bbox": [178, 886, 1193, 977], "conf": 90.0, "heading": false, "id": null},
+  {"text": "الا لتعيش في عبودية والدة زوجها القاسية", "bbox": [455, 991, 1195, 1079], "conf": 89.5, "heading": false, "id": null},
+  {"text": "وبقيت محدقاً بوجه سلمى مصغياً لانفاسها المتقطعة", "bbox": [176, 1089, 1103, 1184], "conf": 89.6, "heading": false, "id": null},
+  {"text": "صامتاً مفكراً شاعراً متألمًا معها ولها حتى احسست ان الزمن", "bbox": [178, 1191, 1191, 1289], "conf": 88.5, "heading": false, "id": null},
+  {"text": "قد وقف عن مسيره والوجود قد انحجب واضمحل ولم اعد", "bbox": [181, 1310, 1192, 1391], "conf": 89.2, "heading": false, "id": null},
+  {"text": "ارى سوى عينين كبيرتين محدقتين باعماقي ، ولا اشعر بغير", "bbox": [186, 1415, 1192, 1495], "conf": 90.6, "heading": false, "id": null},
+  {"text": "يد باردة مرتعشة تضم يدي ، ولم افق من هذه الغيبوبة", "bbox": [178, 1517, 1195, 1607], "conf": 90.9, "heading": false, "id": null},
+  {"text": "حتى سمعت سلمى تقول بهدؤ « تعال نتحدث الآن", "bbox": [192, 1612, 1195, 1710], "conf": 87.4, "heading": false, "id": null},
+  {"text": "يا صديقي . تعال نحاول تصوير المستقبل قبل ان يحمل علينا", "bbox": [178, 1722, 1193, 1812], "conf": 89.5, "heading": false, "id": null},
+  {"text": "بمخاوفه واهواله . لقد ذهب والدي الى منزل الرجل الذي", "bbox": [181, 1831, 1190, 1912], "conf": 89.1, "heading": false, "id": null}
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "number": 121,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ١١٥—", "bbox": [582, 326, 771, 393], "conf": 40.1, "heading": false, "id": null},
+  {"text": "لانها كانت تترك منزل زوجها الشرعي لتختلي برجل آخر", "bbox": [175, 413, 1193, 507], "conf": 89.6, "heading": false, "id": null},
+  {"text": "فهم من السقماء الضعفاء الذين يحسبون الاصحاء مجرمين", "bbox": [160, 519, 1194, 620], "conf": 90.4, "heading": false, "id": null},
+  {"text": "وكبار النفوس متمردين. بل هم كالحشرات التي تدب في", "bbox": [165, 620, 1191, 722], "conf": 88.6, "heading": false, "id": null},
+  {"text": "الظلمة وتخشى الخروج الى نور النهار كيلا تدوسها اقدام", "bbox": [155, 721, 1194, 833], "conf": 88.7, "heading": false, "id": null},
+  {"text": "العابرين .", "bbox": [1009, 830, 1200, 929], "conf": 87.1, "heading": false, "id": null},
+  {"text": "ان السجين المظلوم الذي يستطيع ان يهدم جدران", "bbox": [174, 939, 1095, 1036], "conf": 90.3, "heading": false, "id": null},
+  {"text": "سجنه ولا يفعل يكون جباناً . وسلمى كرامه كانت سجينة", "bbox": [163, 1040, 1191, 1132], "conf": 88.4, "heading": false, "id": null},
+  {"text": "مظلومة ولم تستطع الانعتاق فهلتلام لانها كانت تنظر", "bbox": [175, 1151, 1191, 1245], "conf": 89.1, "heading": false, "id": null},
+  {"text": "من وراء نافذة السجن الى الحقول الخضراء والفضاء الوسيع ؟", "bbox": [174, 1252, 1196, 1357], "conf": 89.6, "heading": false, "id": null},
+  {"text": "هل يحسبها الناس خائنة لانها كانت تجئ من منزل", "bbox": [168, 1361, 1186, 1451], "conf": 90.9, "heading": false, "id": null},
+  {"text": "منصور بك غالب لتجلس بجانبي بين عشتروت المقدسة", "bbox": [161, 1467, 1184, 1554], "conf": 91.6, "heading": false, "id": null},
+  {"text": "والجبار المصلوب ؟ ليقل الناس ما شاءوا فسلمى قد اجتازت", "bbox": [163, 1569, 1186, 1656], "conf": 88.0, "heading": false, "id": null},
+  {"text": "المستنقعات التي تغمر ارواحهم وبلغت ذلك العالم الذي لا", "bbox": [160, 1677, 1188, 1767], "conf": 87.1, "heading": false, "id": null},
+  {"text": "ببلغه عوي الذئاب وفحيح الافاعي . وليقل الناس ما ارادوا", "bbox": [161, 1786, 1186, 1873], "conf": 89.4, "heading": false, "id": null}
+ ],
+ "notes": []
+}

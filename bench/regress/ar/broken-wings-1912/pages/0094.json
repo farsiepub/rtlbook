@@ -1,0 +1,27 @@
+{
+ "number": 94,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "— ٨٨ —", "bbox": [534, 360, 716, 427], "conf": 66.1, "heading": false, "id": null},
+  {"text": "الناس مثلما يبتعد الغزال الجريح عن سربه ويتوارى في", "bbox": [124, 444, 1148, 546], "conf": 89.8, "heading": false, "id": null},
+  {"text": "كهفه حتى يبرأ او يموت", "bbox": [718, 545, 1137, 642], "conf": 90.0, "heading": false, "id": null},
+  {"text": "ففي ذات يوم سمعت باعتلال فارس كرامه تركت", "bbox": [126, 637, 1058, 758], "conf": 91.2, "heading": false, "id": null},
+  {"text": "وحدتي وذهبت لعيادته ماشياً علَى ممرٍّ منفرد بين اشجار", "bbox": [137, 760, 1143, 847], "conf": 87.1, "heading": false, "id": null},
+  {"text": "الزيتون المتلمعة اوراقها الرصاصية بقطرات المطر، متنحياً", "bbox": [127, 862, 1148, 951], "conf": 90.3, "heading": false, "id": null},
+  {"text": "عن الطريق العمومية حيث تزعج ضجة المركبات سكينة", "bbox": [126, 960, 1148, 1065], "conf": 88.6, "heading": false, "id": null},
+  {"text": "الفضاء", "bbox": [1006, 1064, 1155, 1156], "conf": 83.0, "heading": false, "id": null},
+  {"text": "بلغت منزل الشيح ودخلت عليه فوجدته ملقىً علَى", "bbox": [129, 1175, 1049, 1270], "conf": 87.6, "heading": false, "id": null},
+  {"text": "فراشه مضنى الجسم ، شاحب الوجه ، اصفر اللون ، وقد", "bbox": [129, 1286, 1148, 1373], "conf": 89.8, "heading": false, "id": null},
+  {"text": "غرقت عيناه تحت حاجبيه فبانتا كهوتين عميقتين مظلمتين", "bbox": [129, 1378, 1150, 1475], "conf": 88.3, "heading": false, "id": null},
+  {"text": "تجول فيهما اشباح السقم والألم ، فالملامح التي كانت", "bbox": [129, 1487, 1148, 1583], "conf": 89.3, "heading": false, "id": null},
+  {"text": "بالأمس عنوان البشاشة والانبساط قد تقلصت واكفهرت", "bbox": [129, 1588, 1145, 1682], "conf": 90.6, "heading": false, "id": null},
+  {"text": "واصبحت كصحيفة رمادية متجعدة تكتب عليها العلة سطوراً", "bbox": [129, 1692, 1150, 1786], "conf": 89.2, "heading": false, "id": null},
+  {"text": "غريبة ملتبسة . واليدان اللتان كانتا مغلفتين باللطف", "bbox": [131, 1800, 1150, 1895], "conf": 90.3, "heading": false, "id": null}
+ ],
+ "notes": []
+}

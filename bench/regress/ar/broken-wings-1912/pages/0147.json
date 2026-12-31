@@ -1,0 +1,27 @@
+{
+ "number": 147,
+ "route": "ocr",
+ "width": 1380,
+ "height": 2317,
+ "settings": {"route": "ocr", "dpi": 300, "lang": "ara", "psm": 4, "binarize": true, "crop": 0.0, "reader": "pgocr-ar", "revision": 3, "lines_found_by": "pp-ocrv6 small det (parisaocr 0.8.0)", "read_by": "pg-ocr arabic v1 int8 onnx", "tesseract_models": "e9fcb4d00a5a"},
+ "seconds": 0,
+ "rules": [],
+ "lines": [
+  {"text": "- ١٤١—", "bbox": [597, 360, 771, 420], "conf": 31.2, "heading": false, "id": null},
+  {"text": "يد الموت عن قلبها . .", "bbox": [811, 441, 1192, 536], "conf": 87.4, "heading": false, "id": null},
+  {"text": "حياةٌ قصيرة ابتدأت بنهاية الليل وانقضت بابتداء", "bbox": [177, 545, 1090, 632], "conf": 89.9, "heading": false, "id": null},
+  {"text": "النهار فكانت مثل قطرة الندى التي تسكبها اجفان الظلام", "bbox": [170, 644, 1200, 748], "conf": 90.1, "heading": false, "id": null},
+  {"text": "ثم تجففها ملامس النور . .", "bbox": [724, 755, 1198, 852], "conf": 89.1, "heading": false, "id": null},
+  {"text": "كلمة لفظتها النواميس الازلية ثم ندمت عليها واعادتها", "bbox": [167, 857, 1081, 958], "conf": 88.9, "heading": false, "id": null},
+  {"text": "الى سكينة الابدية . .", "bbox": [815, 968, 1193, 1050], "conf": 88.5, "heading": false, "id": null},
+  {"text": "لؤلؤة قذفها المدُّ الى الشاطئ ثم جرفها الجزر الى", "bbox": [167, 1069, 1093, 1168], "conf": 87.7, "heading": false, "id": null},
+  {"text": "الاعماق . .", "bbox": [980, 1175, 1196, 1262], "conf": 87.8, "heading": false, "id": null},
+  {"text": "زنبقة ما انبثقت من كمام الحياة حتى انسحقت تحت", "bbox": [165, 1279, 1092, 1373], "conf": 88.5, "heading": false, "id": null},
+  {"text": "اقدام الموت . .", "bbox": [913, 1385, 1196, 1484], "conf": 80.8, "heading": false, "id": null},
+  {"text": "ضيف عزيز ترقبت سلمى قدومه ولكنه ماحلّ", "bbox": [165, 1492, 1090, 1586], "conf": 87.7, "heading": false, "id": null},
+  {"text": "حتى ارتحل وما فتح مصرعي الباب حتى اختفى . .", "bbox": [323, 1605, 1181, 1692], "conf": 90.2, "heading": false, "id": null},
+  {"text": "جنينٌ ما صار طفلاً حتى صار تراباً — وهذه حياة", "bbox": [165, 1704, 1081, 1791], "conf": 86.1, "heading": false, "id": null},
+  {"text": "الانسان . بل حياة الشعوب ، بل حياة الشموس والاقمار", "bbox": [170, 1810, 1172, 1897], "conf": 88.8, "heading": false, "id": null}
+ ],
+ "notes": []
+}
